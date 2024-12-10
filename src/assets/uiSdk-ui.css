@@ -1,0 +1,38 @@
+.fuse-theme-editor-enter-btn {
+    background-color: rgba(0, 0, 0, 0.4);
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid #ffffff;
+}
+
+.token-panel-pro-token-item-seed {
+    display: flex;
+    margin-bottom: 10px;
+    align-content: center;
+    width: 100%;
+    justify-content: space-between;
+}
+.color-title{
+    line-height: 32px;
+}
+.flex-align-center{
+    display: flex;
+    align-items: center;
+}
+.theme-config-color-container {
+    width: 32px;
+    cursor: pointer;
+    height: 32px;
+    border-radius: 4px;
+    box-shadow: rgba(0, 0, 0, 0.2) 0px 2px 3px -1px, rgba(0, 0, 0, 0.09) 0px 0px 0px 1px inset;
+}
+.theme-config-color-text{
+    font-size: 14px;
+    color: rgba(0, 0, 0, 0.7);
+    display: inline-block;
+    margin-right: 8px;
+}

@@ -1,30 +1,23 @@
 <script setup lang="ts">
 import { RouterLink, RouterView } from 'vue-router'
-import HelloWorld from './components/HelloWorld.vue'
+import {ConfigProvider} from 'ant-design-vue'
+import Layout from '@/layouts/layout.vue'
+import {ref, onMounted } from 'vue'
+import { initSDK } from '@/assets/chery-ui-sdk-es'
+const theme = ref({})
+onMounted(async () => {
+
+  initSDK((val)=>{
+    console.log('val')
+    theme.value = val
+  })
+})
 </script>
 
 <template>
   <NewConfig>
-    <a-button>阿萨德</a-button>
-    <a-input></a-input>
-    <header>
-      <img alt="Vue logo" class="logo" src="@/assets/logo.svg" width="125" height="125" />
-
-      <div class="wrapper">
-        <HelloWorld msg="You did it!" />
-
-        <nav>
-          <RouterLink to="/">Home</RouterLink>
-          <RouterLink to="/about">About</RouterLink>
-        </nav>
-      </div>
-    </header>
+    <Layout />
   </NewConfig>
-
-
-
-
-  <RouterView />
 </template>
 
 <style scoped>

@@ -27,4 +27,9 @@ coverage
 *.sln
 *.sw?
 
+sdkDist
+
 *.tsbuildinfo
+
+src/docs/.vitepress/dist
+src/docs/.vitepress/cache
