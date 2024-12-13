@@ -1,0 +1,6 @@
+{
+    "list": [
+        { "text": "test", "link": "/test" },
+        { "text": "test2", "link": "/test2"}
+    ]
+}
