@@ -7,12 +7,15 @@ export default defineConfig({
   description: 'A VitePress site',
   lang: 'en-US',
   srcDir: './packages',
-  base: '/',
+  base: '/docs',
   docFooter: {
     prev: false,
     next: false
   },
   themeConfig: {
-    sidebar: [...sidebars.list]
+    sidebar: [...sidebars.list],
+    search: {
+      provider: 'local'
+    }
   }
 })
