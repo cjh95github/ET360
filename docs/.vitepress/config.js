@@ -13,6 +13,12 @@ export default defineConfig({
     next: false
   },
   themeConfig: {
+    logo: './assets/logo/light.svg',
+    // logo: {
+    //   light: './assets/logo/light.png',
+    //   dark: './assets//logo/dark.png',
+    //   alt: ''
+    // },
     sidebar: [...sidebars.list],
     search: {
       provider: 'local'
