@@ -1,10 +1,10 @@
 import { defineConfig } from 'vitepress'
 
 export default defineConfig({
-  title:'Chery-Design',
+  title: 'Chery-Design',
   docFooter: {
-    prev:  false,
-    next:  false
+    prev: false,
+    next: false
   },
   titleTemplate: '通用组件库',
   themeConfig: {
@@ -13,16 +13,16 @@ export default defineConfig({
         // text: 'Guide',
         items: [
           { text: 'test', link: '/index' },
-          { text: 'test2', link: '/test2' },
+          { text: 'test2', link: '/test2' }
           // ...
-        ],
-      },
-    ],
+        ]
+      }
+    ]
   },
 
   description: 'A VitePress site',
   // head: [['link', { rel: 'icon', href: '/favicon.ico' }]]
   lang: 'en-US',
-  srcDir: './src',
-  base:'/vitePress/'
+  srcDir: './packages',
+  base: '/vitePress/'
 })
