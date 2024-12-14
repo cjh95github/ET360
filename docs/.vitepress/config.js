@@ -20,11 +20,23 @@ export default defineConfig({
     //   dark: './public//logo/dark.png',
     //   alt: ''
     // },
+    nav: [
+      { text: 'Home', link: '/test' },
+      { text: 'Examples', link: '/test2' }
+    ],
     sidebar: [...sidebars.list],
+    // socialLinks: [{ icon: 'github', link: 'https://github.com/vuejs/vitepress' }],
     search: {
       provider: 'local'
     }
   },
+  // pages: [
+  //   // 其他页面...
+  //   {
+  //     path: '/custom-page',
+  //     component: 'custom-page.vue'
+  //   }
+  // ],
   vite: {
     resolve: {
       alias: {
