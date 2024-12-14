@@ -28,7 +28,7 @@ export default defineConfig({
   vite: {
     resolve: {
       alias: {
-        '@': path.resolve(__dirname, '../../src') // 示例别名配置
+        '@': path.resolve(__dirname, '../../src')
       }
     }
   }
