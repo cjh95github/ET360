@@ -1,3 +1,4 @@
+import path from 'path'
 import { defineConfig } from 'vitepress'
 const sidebars = await import('./sidebars.json')
 
@@ -13,15 +14,22 @@ export default defineConfig({
     next: false
   },
   themeConfig: {
-    logo: './assets/logo/light.svg',
+    logo: '/logo/light.svg',
     // logo: {
-    //   light: './assets/logo/light.png',
-    //   dark: './assets//logo/dark.png',
+    //   light: './public/logo/light.png',
+    //   dark: './public//logo/dark.png',
     //   alt: ''
     // },
     sidebar: [...sidebars.list],
     search: {
       provider: 'local'
+    }
+  },
+  vite: {
+    resolve: {
+      alias: {
+        '@': path.resolve(__dirname, '../../src') // 示例别名配置
+      }
     }
   }
 })

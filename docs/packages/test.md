@@ -3,7 +3,7 @@
 <code>const 1a =1</code>
 
 <script setup>
-import ClipTrigger from '../../src/components/animation/ClipTrigger/index.vue'
+import ClipTrigger from '@/components/animation/ClipTrigger/index.vue'
 </script>
 
 # Docs
