@@ -22,7 +22,7 @@ export default defineConfig({
     // },
     nav: [
       { text: 'Home', link: '/test' },
-      { text: 'Examples', link: '/test2' }
+      { text: 'Examples', link: 'https://www.baidu.com' }
     ],
     sidebar: [...sidebars.list],
     // socialLinks: [{ icon: 'github', link: 'https://github.com/vuejs/vitepress' }],

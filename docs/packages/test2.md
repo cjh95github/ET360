@@ -15,6 +15,20 @@ The count is: {{ count }}
 
 <button :class="$style.button" @click="count++">Increment</button>
 
+## More docs
+
+## More docs2
+
+## More docs3
+
+## More docs4
+
+## More docs5
+
+## More docs6
+
+## More docs7
+
 <style module>
 .button {
   color: #FFFFFF;

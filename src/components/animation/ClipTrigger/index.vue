@@ -1,11 +1,11 @@
 <template>
     <!-- 内饰切换容器 -->
-    <div class="module" :style="{ height: _innerHeight + 'px' }">
+    <div class="module">
         <img src="./banner1.jpg" alt="">
     </div>
 
-    <div class="container" ref="chairwrapRef" :style="{ height: _innerHeight + 'px' }">
-        <div class="imgs">
+    <div class="container" ref="chairwrapRef">
+        <div class="imgs" :style="{ height: _innerHeight + 'px' }">
             <template v-for="(item, index) in imgUrls" :key="index">
                 <img :src="item" class="img" alt="Image description" :style="getItemStyle(index)" />
             </template>
@@ -15,7 +15,7 @@
         </div>
     </div>
 
-    <div class="module" :style="{ height: _innerHeight + 'px' }">
+    <div class="module">
         <img src="./banner2.jpg" alt="">
     </div>
 </template>
@@ -48,7 +48,7 @@ const handleScroll = async () => {
     const rateStep = 1 / (imgUrls.length - 1);
     if (chairwrapRef.value) {
         const { top } = chairwrapRef.value.getBoundingClientRect();
-        console.log(top, 888)
+        // console.log(top, 888)
 
         if (top > 0) return;
         const rate = Math.abs(top) / innerHeight;
@@ -84,7 +84,7 @@ onUnmounted(async () => {
 }
 
 .module {
-    height: 500px;
+    height: 100vh;
 }
 
 .module {
@@ -99,19 +99,20 @@ onUnmounted(async () => {
 
 .container {
     position: relative;
+    height: 200vh;
 
     .imgs {
         position: sticky;
         overflow: hidden;
-        height: 100%;
         inset-block-start: 0px;
+        height: 100vh;
 
         .img {
             position: absolute;
             width: 100%;
             height: 100%;
-            left: 0%;
-            top: 0%;
+            left: 0;
+            top: 0;
         }
     }
 }
