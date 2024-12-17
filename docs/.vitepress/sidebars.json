@@ -1,6 +1,6 @@
 {
     "list": [
-        { "text": "test", "link": "/test" },
+        { "text": "ClipTrigger", "link": "/clipTrigger" },
         { "text": "test2", "link": "/test2"}
     ]
 }

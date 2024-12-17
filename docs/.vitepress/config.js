@@ -9,20 +9,21 @@ export default defineConfig({
   lang: 'en-US',
   srcDir: './packages',
   base: '/docs',
+  // theme: './theme/index.js',
   docFooter: {
     prev: false,
     next: false
   },
   themeConfig: {
-    logo: '/logo/light.svg',
+    logo: '/.vitepress/public/logo/light.png',
     // logo: {
     //   light: './public/logo/light.png',
     //   dark: './public//logo/dark.png',
     //   alt: ''
     // },
     nav: [
-      { text: 'Home', link: '/test' },
-      { text: 'Examples', link: 'https://www.baidu.com' }
+      { text: 'Home', link: '/' },
+      { text: 'Baidu', link: 'https://www.baidu.com' }
     ],
     sidebar: [...sidebars.list],
     // socialLinks: [{ icon: 'github', link: 'https://github.com/vuejs/vitepress' }],

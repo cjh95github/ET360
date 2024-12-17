@@ -1,3 +1,7 @@
+---
+layout: Navbar
+---
+
 <script setup>
 import { VPTeamMembers } from 'vitepress/theme'
 console.log("VPTeamMembers:",VPTeamMembers)
@@ -41,6 +45,8 @@ const members = [
   }
 ]
 </script>
+
+
 
 # Our Team
 
