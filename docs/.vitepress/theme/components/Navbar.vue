@@ -6,11 +6,9 @@
             <ul class="navbar-links">
                 <li><a href="/">Home</a></li>
                 <li><a href="https://www.baidu.com" target="_blank">Baidu</a></li>
-                <!-- Add more links as needed -->
             </ul>
-            <div class="navbar-right">
-                <!-- Add custom elements like search, login, etc. -->
-            </div>
+            <!-- <div class="navbar-right">
+            </div> -->
         </div>
     </nav>
 </template>
