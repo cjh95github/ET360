@@ -1,6 +1,6 @@
----
+<!-- ---
 layout: Navbar
----
+--- -->
 
 <script setup>
 import { VPTeamMembers } from 'vitepress/theme'
@@ -52,4 +52,4 @@ const members = [
 
 Say hello to our awesome team.
 
-<VPTeamMembers size="small" :members="members" />
+<!-- <VPTeamMembers size="small" :members="members" /> -->
