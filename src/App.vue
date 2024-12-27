@@ -1,17 +1,18 @@
 <script setup lang="ts">
 import { RouterLink, RouterView } from 'vue-router'
-import {ConfigProvider} from 'ant-design-vue'
+import { ConfigProvider } from 'ant-design-vue'
 import Layout from '@/layouts/layout.vue'
-import {ref, onMounted } from 'vue'
-import { initSDK } from '@/assets/chery-ui-sdk-es'
+import { ref, onMounted } from 'vue'
+// import { initSDK } from '@/assets/chery-ui-sdk-es'
+import { initSDK } from '@/chery-ui-sdk/chery-ui-sdk'
 const theme = ref({})
 onMounted(async () => {
-
-  initSDK((val)=>{
-    console.log('val')
+  initSDK((val) => {
+    console.log('val',pixi)
     theme.value = val
   })
 })
+
 </script>
 
 <template>

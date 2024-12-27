@@ -1,11 +1,13 @@
 <script setup lang="ts">
-import { Drawer, Button, Popover, InputNumber,Slider, message } from 'ant-design-vue'
-import { ref, reactive, watch } from 'vue'
+import { Button, Drawer, InputNumber, Popover, Slider, Switch } from 'ant-design-vue'
+import { reactive, ref, watch } from 'vue'
 import { Sketch } from '@ckpack/vue-color'
 import 'vue3-colorpicker/style.css'
+import { disable, enable } from 'darkreader'
 
 const isShowModal = ref(false)
-const formToken = reactive({ colorPrimary: '#ff0000', fontSize:14 })
+const showDarkModel = ref(false)
+const formToken = reactive({ colorPrimary: '#ff0000', fontSize: 14 })
 const showModal = (val) => {
   isShowModal.value = val
 }
@@ -16,11 +18,24 @@ watch(
   },
   { deep: true, immediate: true }
 )
-
+const toogleDarkMode = (e) => {
+  if (!e) {
+    disable()
+  } else {
+    enable({
+      brightness: 200,
+      contrast: 100,
+      sepia: 0
+    })
+  }
+}
 
 const save = () => {
   const { colorPrimary } = formToken
-  const finalConfig = {...formToken, colorPrimary:typeof colorPrimary === 'object' ? colorPrimary.hex8 : colorPrimary}
+  const finalConfig = {
+    ...formToken,
+    colorPrimary: typeof colorPrimary === 'object' ? colorPrimary.hex8 : colorPrimary
+  }
   localStorage.setItem('fuseDesignThemeConfig', JSON.stringify(finalConfig))
   message.success('保存成功')
   showModal(false)
@@ -31,6 +46,12 @@ const save = () => {
   <div>
     <div class="fuse-theme-editor-enter-btn" @click="showModal(true)"></div>
     <Drawer v-model:open="isShowModal" @close="showModal(false)" title="主题配置">
+      <div class="token-panel-pro-token-item-seed">
+        <div class="color-title">暗黑主题</div>
+        <div class="token-panel-pro-token-list-seed-block">
+          <Switch v-model:checked="showDarkModel" @change="toogleDarkMode"></Switch>
+        </div>
+      </div>
       <div class="token-panel-pro-token-item-seed">
         <div class="color-title">主题色</div>
         <div class="token-panel-pro-token-list-seed-block">
@@ -57,7 +78,12 @@ const save = () => {
       <div class="token-panel-pro-token-item-seed">
         <div class="color-title">圆角</div>
         <div class="flex-align-center">
-         <Slider style="width:120px" v-model:value="formToken.borderRadius" :min="1" :max="20"></Slider>
+          <Slider
+            style="width: 120px"
+            v-model:value="formToken.borderRadius"
+            :min="1"
+            :max="20"
+          ></Slider>
           <InputNumber v-model:value="formToken.borderRadius" />
         </div>
       </div>
@@ -87,10 +113,10 @@ const save = () => {
   width: 100%;
   justify-content: space-between;
 }
-.color-title{
+.color-title {
   line-height: 32px;
 }
-.flex-align-center{
+.flex-align-center {
   display: flex;
   align-items: center;
 }
@@ -99,12 +125,22 @@ const save = () => {
   cursor: pointer;
   height: 32px;
   border-radius: 4px;
-  box-shadow: rgba(0, 0, 0, 0.2) 0px 2px 3px -1px, rgba(0, 0, 0, 0.09) 0px 0px 0px 1px inset;
+  box-shadow:
+    rgba(0, 0, 0, 0.2) 0px 2px 3px -1px,
+    rgba(0, 0, 0, 0.09) 0px 0px 0px 1px inset;
 }
-.theme-config-color-text{
+.theme-config-color-text {
   font-size: 14px;
   color: rgba(0, 0, 0, 0.7);
   display: inline-block;
   margin-right: 8px;
 }
+body{
+  --parimary-color: #ff0000;
+}
+
+.btn{
+  background-color:var(--parimary-color)
+}
+
 </style>
