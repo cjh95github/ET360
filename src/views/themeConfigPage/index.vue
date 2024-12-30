@@ -1,13 +1,364 @@
 <script setup lang="ts">
+import { generate } from '@ant-design/colors'
+import {
+  Button,
+  message,
+  Anchor,
+  theme as antdTheme,
+  Collapse,
+  Layout,
+  Space,
+  Flex,
+  Slider,
+  InputNumber,
+  ConfigProvider
+} from 'ant-design-vue'
+import { Sketch } from '@ckpack/vue-color'
+import colorPickerComponent from './colorPickerComponent.vue'
+import LogoURL from '@/assets/images/themeConfigLogo2.png'
+import CHERY_EXPAND from '@/assets/images/chery-expand.png'
+import CHERY_UNEXPAND from '@/assets/images/chery-unexpand.png'
+import CollpaseBtn from '@/assets/images/collapse-icon.png'
+import CollpaseBtnHidden from '@/assets/images/collapse-icon-hidden.png'
+import { colorRenderList, sizeList, styleList, appList } from './colorRenderList.js'
+import { ref, onMounted, watch, reactive } from 'vue'
 
+const { useToken, defaultAlgorithm, defaultSeed } = antdTheme
+// const { token } = useToken();
+const mapToken = defaultAlgorithm(defaultSeed)
+console.log(mapToken, 'fffff')
+const editCategory = ref([
+  {
+    key: 'part-1',
+    href: '#part-1',
+    title: '颜色'
+  },
+  {
+    key: 'part-2',
+    href: '#part-2',
+    title: '尺寸'
+  },
+  {
+    key: 'part-3',
+    href: '#part-3',
+    title: '风格'
+  }
+])
+const editCount = ref(0)
+const showCollpaseBtn = ref(false)
+const leftBtnActive = ref(0)
+const isHiddenSlide = ref(false)
+const editFormToken = reactive({})
+const editedMap = reactive(new Set())
+const formToken = reactive({
+  ...mapToken
+  // ...this.props.theme.token,
+})
+console.log(formToken, 'formToken')
+onMounted(() => {
+  console.log('themeConfigPage')
+})
+const checkCategory = (index) => {
+  if (index < 2) {
+    message.info('敬请期待')
+  }
+}
+
+const handleClose = (isPublish) => {
+  console.log(isPublish, 'isPublish')
+  // const { theme } = this.props;
+  // isPublish && this.changeTheme();
+  // this.props.closePage();
+}
+
+const changeSlideVisible = () => {
+  isHiddenSlide.value = !isHiddenSlide.value
+}
+
+const getContainer = () => {
+  return document.getElementById('scroll-content')
+}
+
+const setColor = (key, originVal, isInit) => {
+  console.log(key, 'key', originVal, 'originVal', isInit, 'isInit')
+  const val = typeof originVal === 'string' ? originVal : originVal.hex8
+  var colorPlatte = generate(val)
+  formToken[key] = val
+  editFormToken[key] = val
+  if (['colorPrimary', 'colorSuccess', 'colorWarning', 'colorError', 'colorInfo'].includes(key)) {
+    const arr = colorRenderList[0].stepColor.children
+    const indexMap = {
+      5: 6,
+      6: 4,
+      7: 5,
+      8: 6
+    }
+    arr.map(({ key }, index) => {
+      const target = index < 5 ? colorPlatte[index] : colorPlatte[indexMap[index] || index]
+      formToken[key] = target
+      editFormToken[key] = target
+    })
+  }
+  !isInit && editedMap.add(key)
+}
+
+const setSize = (key, val) => {
+  formToken[key] = val
+  editFormToken[key] = val
+  editedMap.add(key)
+}
+const clickCategory = (idx,index) =>{
+  if (idx + index === 0) {
+    return;
+  } else {
+    message.info("敬请期待");
+  }
+}
 </script>
 
 <template>
-<div>
-  配置平台
-</div>
+  <div class="themeConfig-container">
+    <div class="themeConfigNav">
+      <img class="nav-logo" :src="LogoURL" />
+      <div class="nav-btn-list">
+        <div @click="checkCategory(2)">B端系统</div>
+        <div @click="checkCategory(0)">App应用</div>
+        <div @click="checkCategory(1)">官网</div>
+      </div>
+      <div class="user-info-box"></div>
+    </div>
+    <div class="top-bar-container">
+      <div class="left-btn-container">
+        <div :class="['btn-child', { active: leftBtnActive === 0 }]">界面换肤</div>
+        <div @click="checkCategory(0)" :class="['btn-child', { active: leftBtnActive === 1 }]">
+          素材管理
+        </div>
+      </div>
+      <div>
+        <Space>
+          <span class="edit-count-text">
+            共<span class="edit-count">{{ editCount }}</span
+          >处修改
+          </span>
+          <Button @click="handleClose(0)">取消</Button>
+          <Button type="primary" @click="handleClose(1)"> 发布</Button>
+        </Space>
+      </div>
+    </div>
+    <div class="antd-global-token-editor">
+      <div :class="['token-panel-pro', { 'token-panel-pro-hidden': isHiddenSlide }]">
+        <div
+          class="collapse-btn"
+          :style="{
+            top: 'calc(50% - 32px)',
+            width: showCollpaseBtn || isHiddenSlide ? '24px' : '0px',
+            left: isHiddenSlide ? '0' : '480px'
+          }"
+          @click="changeSlideVisible"
+        >
+          <img :src="isHiddenSlide ? CollpaseBtnHidden : CollpaseBtn" />
+        </div>
+        <div
+          :class="['token-panel-pro-content', { 'content-hidden': isHiddenSlide }]"
+          id="scroll-content"
+        >
+          <div class="top-anchor">
+            <Anchor
+              :targetOffset="250"
+              @click="(e) => e.preventDefault()"
+              :getContainer="getContainer"
+              direction="horizontal"
+              :items="editCategory"
+            />
+          </div>
+          <div class="token-panel-pro-list" id="part-1">
+            <div class="token-panel-pro-color-themes">颜色</div>
+            <div
+              v-for="(item, index) in colorRenderList"
+              :key="index"
+              class="token-panel-pro-token-item"
+            >
+              <div class="token-panel-pro-token-item-seed">
+                <div class="color-title">
+                  {{ item.mainColor.title }}
+                </div>
+                <div v-if="item.mainColor.title === '中性色'">
+                  <div
+                    v-for="(i, idx) in item.stepColor.children"
+                    :key="`clolr-seed-${idx}`"
+                    class="token-panel-pro-token-list-seed-block mb-10"
+                  >
+                    <span>{{ i.key }}</span>
+                    <colorPickerComponent
+                      @change="(val) => setColor(i.key, val)"
+                      :value="formToken[i.key]"
+                    ></colorPickerComponent>
+                  </div>
+                </div>
+                <div v-else class="token-panel-pro-token-list-seed-block">
+                  <span>{{ item.mainColor.key }}</span>
+                  <colorPickerComponent
+                    @change="(val) => setColor(item.mainColor.key, val)"
+                    :value="formToken[item.mainColor.key]"
+                  ></colorPickerComponent>
+                </div>
+              </div>
+              <Collapse
+                v-if="item.mainColor.title !== '中性色'"
+                :bordered="false"
+                :defaultActiveKey="['品牌色']"
+              >
+                <Collapse.Panel key="size-map-token" header="梯度变量Map Token">
+                  <div>
+                    <div
+                      v-for="(item, index) in item.stepColor.children"
+                      :key="`collapse-map-${index}`"
+                      class="token-panel-pro-token-collapse-map"
+                    >
+                      <div class="color-text">
+                        {{ item.title }} <span class="color-key">{{ item.key }}</span>
+                      </div>
+                      <colorPickerComponent
+                        @change="(val) => setColor(item.key, val)"
+                        :value="formToken[item.key]"
+                      ></colorPickerComponent>
+                    </div>
+                  </div>
+                </Collapse.Panel>
+              </Collapse>
+            </div>
+          </div>
+          <div class="token-panel-pro-list" id="part-2">
+            <div class="token-panel-pro-color-themes">尺寸</div>
+            <div v-for="(item, index) in sizeList" :key="`seed${index}`">
+              <div class="token-panel-pro-token-item-seed">
+                <div class="color-title">{{ item.title }}</div>
+                <div
+                  v-for="(i, idx) in item.mainSize"
+                  :key="`block${idx}`"
+                  class="token-panel-pro-token-list-seed-block mb-10"
+                >
+                  <span>
+                    {{ i.title }}
+                    {{ i.key }}
+                  </span>
+                  <div :style="{ display: 'flex', width: '200px' }">
+                    <Slider
+                      class="size-slider"
+                      :min="1"
+                      :max="50"
+                      @change="(val) => setSize(i.key, val)"
+                      :value="formToken[i.key]"
+                    ></Slider>
+                    <InputNumber
+                      className="size-input-number"
+                      :min="1"
+                      :max="50"
+                      @change="(val) => setSize(i.key, val)"
+                      :value="formToken[i.key]"
+                    ></InputNumber>
+                  </div>
+                </div>
+              </div>
+              <Collapse :bordered="false" defaultActiveKey="['品牌色']">
+                <Collapse.Panel key="size-map-token" header="梯度变量Map Token">
+                  <Collapse :size="snall" expandIconPosition="end">
+                    <Collapse.Panel
+                      v-for="(obj, i) in item.stepSize"
+                      :key="`size-${obj.title}-${i}`"
+                      :header="obj.title"
+                    >
+                      <div
+                        v-for="(item, index) in obj.children"
+                        class="token-panel-pro-token-collapse-map"
+                        :key="`collapse-size-map-${index}`"
+                      >
+                        <div class="color-text">
+                          {{ item.title }} <span class="color-key">{{ item.key }}</span>
+                        </div>
+                        <InputNumber
+                          style="width: 60px"
+                          :value="formToken[item.key]"
+                          @change="
+                            (val) => {
+                              setSize(item.key, val)
+                            }
+                          "
+                        ></InputNumber>
+                      </div>
+                    </Collapse.Panel>
+                  </Collapse>
+                </Collapse.Panel>
+              </Collapse>
+            </div>
+          </div>
+          <div class="token-panel-pro-list" id="part-3">
+            <div class="token-panel-pro-color-themes">风格</div>
+            <div v-for="(item, index) in styleList" :key="`style-seed-${index}`">
+              <div class="token-panel-pro-token-item-seed">
+                <div class="color-title">{{ item.title }}</div>
+                <div v-if="item.mainSize">
+                  <div class="token-panel-pro-token-list-seed-block mb-10">
+                    <span>{{ item.mainSize.key }}</span>
+                    <div :style="{ display: 'flex', width: '200px' }">
+                      <Slider
+                        class="size-slider"
+                        :min="1"
+                        :max="50"
+                        @change="(val) => setSize(item.mainSize.key, val)"
+                        :value="formToken[item.mainSize.key]"
+                      ></Slider>
+                      <InputNumber
+                        class="size-input-number"
+                        :min="1"
+                        :max="50"
+                        @change="(val) => setSize(item.mainSize.key, val)"
+                        :value="formToken[item.mainSize.key]"
+                      ></InputNumber>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <Collapse :bordered="false">
+                <Collapse.Panel key="size-map-token" :header="item.stepSize.title">
+                  <div
+                    v-for="(item, index) in item.stepSize.children"
+                    class="token-panel-pro-token-collapse-map"
+                    :key="`collapse-size-map-${index}`"
+                  >
+                    <div class="color-text">
+                      {{ item.title }} <span class="color-key">{{ item.key }}</span>
+                    </div>
+                    <InputNumber
+                      style="width: 60px"
+                      :value="formToken[item.key]"
+                      @change="
+                        (val) => {
+                          setSize(item.key, val)
+                        }
+                      "
+                    ></InputNumber>
+                  </div>
+                </Collapse.Panel>
+              </Collapse>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="preview-container" style="{ width: 'calc(100vw - 480px)' }"></div>
+      <div className="appList">
+        <div v-for="item,index in appList">
+          <div class="app-category">
+            <div class="app-category-title">{{ item.title }}</div>
+            <div v-for="i,idx in item.list" class="app-item" @click="clickCategory(idx,index)">
+            <img :src="i" />
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
 </template>
 
-<style scoped>
-
-</style>
+<style scoped lang="scss" src="./style.scss"></style>

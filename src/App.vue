@@ -5,20 +5,21 @@ import Layout from '@/layouts/layout.vue'
 import { ref, onMounted } from 'vue'
 // import { initSDK } from '@/assets/chery-ui-sdk-es'
 import { initSDK } from '@/chery-ui-sdk/chery-ui-sdk'
-const theme = ref({})
+const theme = ref({cssVar: {key: 'themeConfigContainer'},token: {
+    fontFamily: 'MiSans-normal',borderRadius:4}})
 onMounted(async () => {
   initSDK((val) => {
-    console.log('val',pixi)
-    theme.value = val
+    console.log('我草触发了没啊',val)
+    theme.value = {...theme.value,...val}
   })
 })
 
 </script>
 
 <template>
-  <NewConfig>
+  <ConfigProvider :theme="theme">
     <Layout />
-  </NewConfig>
+  </ConfigProvider>
 </template>
 
 <style scoped>

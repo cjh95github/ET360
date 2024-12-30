@@ -1,5 +1,5 @@
 <template>
-  <a-layout-header id="header">
+  <LayoutHeader id="header">
     <img
       @click="goPage"
       class="logo-img"
@@ -11,10 +11,11 @@
         {{ item.title }}
       </a-menu-item>
     </a-menu>
-  </a-layout-header>
+  </LayoutHeader>
 </template>
 
 <script setup>
+import {LayoutHeader, Menu,MenuItem} from 'ant-design-vue'
 import { onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
