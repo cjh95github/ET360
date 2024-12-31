@@ -36,7 +36,7 @@ onMounted(() => {
 const router = useRouter()
 const goPage = (item) => {
   if(item.path === '/componentLibPage') {
-    location.href = location.origin + '/vitePress'
+    location.href = location.origin + '/docs'
   }else{
     router.push(item?.path || '/')
   }

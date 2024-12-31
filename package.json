@@ -8,8 +8,8 @@
     "@design-middle-center": "https://pass-gitlab.mychery.com/api/v4/projects/812/packages/npm/"
   },
   "scripts": {
-    "docs:dev": "vitepress dev src/docs",
-    "docs:build": "vitepress build src/docs",
+    "docs:dev": "vitepress dev docs",
+    "docs:build": "vitepress build docs",
     "build:component": "vite build --config src/fused-design-vue/lib.config.ts",
     "build:sdk": "vite build --config src/chery-ui-sdk/uiSdk.config.js",
     "dev": "vite",
