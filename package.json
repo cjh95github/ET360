@@ -1,16 +1,16 @@
 {
-  "name": "@design-middle-center/chery-ui-test",
+  "name": "fused-design",
   "version": "0.0.1",
   "private": false,
   "type": "module",
-  "main": "src/chery-design/index.js",
+  "main": "src/fused-design-vue/index.js",
   "publishConfig": {
     "@design-middle-center": "https://pass-gitlab.mychery.com/api/v4/projects/812/packages/npm/"
   },
   "scripts": {
     "docs:dev": "vitepress dev src/docs",
     "docs:build": "vitepress build src/docs",
-    "build:component": "vite build --config src/chery-design/lib.config.ts",
+    "build:component": "vite build --config src/fused-design-vue/lib.config.ts",
     "build:sdk": "vite build --config src/chery-ui-sdk/uiSdk.config.js",
     "dev": "vite",
     "build": "run-p type-check \"build-only {@}\" --",
@@ -28,6 +28,7 @@
   },
   "devDependencies": {
     "@ckpack/vue-color": "^1.6.0",
+    "@design-middle-center/fused-design-vue": "^0.0.6",
     "@rushstack/eslint-patch": "^1.8.0",
     "@tsconfig/node20": "^20.1.4",
     "@types/node": "^20.14.5",

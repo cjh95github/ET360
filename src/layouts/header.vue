@@ -15,7 +15,7 @@
 </template>
 
 <script setup>
-import {LayoutHeader, Menu,MenuItem} from 'ant-design-vue'
+import {LayoutHeader, Menu,MenuItem} from '@design-middle-center/fused-design-vue'
 import { onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 

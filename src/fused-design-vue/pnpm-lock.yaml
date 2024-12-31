@@ -1,0 +1,22 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: true
+  excludeLinksFromLockfile: false
+
+importers:
+
+  .:
+    devDependencies:
+      '@design-middle-center/fused-design-vue':
+        specifier: ^0.0.1
+        version: 0.0.1
+
+packages:
+
+  '@design-middle-center/fused-design-vue@0.0.1':
+    resolution: {integrity: sha512-AMlxPdvlsRInqaa/AOH+6flyIB925MiVaCwQFHjLFAba50yB/YgY8RFp5VkTB6ad930iGdohFBsXpZipgr1gAw==, tarball: https://devsecops.mychery.com:8443/pkg/chery/npm/npm/release/@design-middle-center/fused-design-vue/-/@design-middle-center/fused-design-vue-0.0.1.tgz}
+
+snapshots:
+
+  '@design-middle-center/fused-design-vue@0.0.1': {}

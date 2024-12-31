@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { RouterLink, RouterView } from 'vue-router'
-import { ConfigProvider } from 'ant-design-vue'
+import { ConfigProvider } from '@design-middle-center/fused-design-vue'
 import Layout from '@/layouts/layout.vue'
 import { ref, onMounted } from 'vue'
 // import { initSDK } from '@/assets/chery-ui-sdk-es'
@@ -9,7 +9,6 @@ const theme = ref({cssVar: {key: 'themeConfigContainer'},token: {
     fontFamily: 'MiSans-normal',borderRadius:4}})
 onMounted(async () => {
   initSDK((val) => {
-    console.log('我草触发了没啊',val)
     theme.value = {...theme.value,...val}
   })
 })

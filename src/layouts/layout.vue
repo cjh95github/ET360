@@ -1,15 +1,15 @@
 <script setup lang="ts">
 import { RouterLink, RouterView } from 'vue-router'
 import Header from './header.vue'
-import {Layout} from 'ant-design-vue'
+import {Layout} from '@design-middle-center/fused-design-vue'
 </script>
 
 <template>
  <div>
    <Header></Header>
-   <a-layout>
+   <Layout>
      <RouterView></RouterView>
-   </a-layout>
+   </Layout>
  </div>
 </template>
 

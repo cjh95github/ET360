@@ -4,7 +4,7 @@ import {Button} from 'ant-design-vue'
 
 <template>
     <div>
-      <Button>test</Button>
+      <Button>slideModuleEfectContainer</Button>
     </div>
 </template>
 

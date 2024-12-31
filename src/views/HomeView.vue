@@ -5,7 +5,6 @@
         <h1 :class="[isMounted && 'displayed']" class="index-title">WELCOME TO FUSE DESIGN!</h1>
         <h1 :class="[isMounted && 'displayed']" class="index-title">WHAT FUSE DESIGN?</h1>
         <h1 :class="[isMounted && 'displayed']" class="index-title">THE BEST UI&TECH TEAM IN WUHOO!</h1>
-        <SliderModuleEffectContainer></SliderModuleEffectContainer>
       </div>
     </a-card>
   </a-layout>
@@ -13,7 +12,6 @@
 
 <script setup>
 import { useRouter, useRoute } from 'vue-router'
-import SliderModuleEffectContainer from '@/chery-design/higherComponents/slideModuleEffectContainer/index.vue'
 import {onMounted,watch,ref } from 'vue'
 const router = useRouter()
 const isMounted = ref(false)
