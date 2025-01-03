@@ -1,22 +1,20 @@
-import Antd from 'ant-design-vue'
+import { default as Fused } from 'ant-design-vue'
 export * from 'ant-design-vue'
-import NewConfig from './NewConfig.vue'
-import * as components from './higherComponents';
-const install = (app) =>{
+import * as components from './higherComponents'
+export * from './higherComponents'
+const install = (app) => {
   // 遍历 components 对象，注册每个组件
-  Object.keys(components).forEach(key => {
-    console.log(key,'ffff')
-    app.component(key, components[key]);
-    // todo i-tag
-  });
-
-  app.component('NewConfig',NewConfig)
+  Object.keys(components).forEach((key) => {
+    app.component(key, components[key])
+  })
   return app
 }
-const myPlugin = {
-  install
+const antdInstall = Fused.install
+let newInstall = function (app) {
+  //将antd基础组件和业务组件的注册合并
+  antdInstall(app)
+  install(app)
 }
-export {
-  Antd,
-  myPlugin
-}
+Fused.install = newInstall
+
+export default Fused

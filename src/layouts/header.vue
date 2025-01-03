@@ -25,7 +25,8 @@ const isMounted = ref(false)
 const headerList = ref([
   { title: '首页', path: '/' },
   { title: '配置平台', path: '/themeConfigPage' },
-  { title: '组件库', path: '/componentLibPage' }
+  { title: '组件库', path: '/componentLibPage' },
+  { title: 'banner配置平台', path: '/bannerConfigPage' }
 ])
 onMounted(() => {
   isMounted.value = true
@@ -36,7 +37,9 @@ onMounted(() => {
 const router = useRouter()
 const goPage = (item) => {
   if(item.path === '/componentLibPage') {
-    location.href = location.origin + '/docs'
+    location.href = location.origin + '/vitePress'
+  }else if(item.path === '/bannerConfigPage'){
+    location.href = location.origin + '/bannerEditor'
   }else{
     router.push(item?.path || '/')
   }

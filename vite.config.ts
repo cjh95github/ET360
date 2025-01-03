@@ -14,5 +14,18 @@ export default defineConfig({
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url))
     }
+  },
+  build:{
+    rollupOptions:{
+      output:{
+        manualChunks(id){
+          if(id.includes('node_modules')||id.includes('pnpm')){
+            console.log('wocao',id)
+            const array = id.toString().split('node_modules/')
+            return array[array.length-1].split('/')[0].toString()
+          }
+        }
+      }
+    }
   }
 })

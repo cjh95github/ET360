@@ -1,1 +1,2 @@
-export { default as SlideModuleEffectContainer } from './SlideModuleEffectContainer';
+export { default as FusedThemeConfig } from './FusedThemeConfig'
+export { default as ClipTrigger } from './ClipTrigger'

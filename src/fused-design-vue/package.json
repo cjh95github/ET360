@@ -1,11 +1,14 @@
 {
   "name": "@design-middle-center/fused-design-vue",
-  "version": "0.0.6",
+  "version": "0.0.7",
   "description": "A higher components Library with vue3 by Chery middle design team",
   "module": "dist/fused-design-vue-es.js",
   "main": "dist/fused-design-vue-umd.js",
   "license": "MIT",
   "author": "Allen,Van",
+  "files": [
+    "dist/*"
+  ],
   "scripts": {
     "build:component": "vite build --config lib.config.ts",
     "test": "echo \"Error: no test specified\" && exit 1"
@@ -13,5 +16,11 @@
   "repository": {
     "type": "git",
     "url": "http://paas-gitlab.mychery.com/design-middle-center/chery-ui-demo.git"
+  },
+  "devDependencies": {
+    "ant-design-vue": "^4.2.6"
+  },
+  "peerDependencies": {
+    "ant-design-vue": "^4.2.6"
   }
 }

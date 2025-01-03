@@ -3,12 +3,13 @@ import { defineConfig } from 'vitepress'
 const sidebars = await import('./sidebars.json')
 
 export default defineConfig({
-  title: 'Chery-Design',
+  title: 'Fused-Design',
   titleTemplate: '通用组件库',
   description: 'A VitePress site',
   lang: 'en-US',
   srcDir: './packages',
-  base: '/docs',
+  base: '/vitePress/',
+  assetsInclude: ['**/*.png', '**/*.jpg'],
   // theme: './theme/index.js',
   docFooter: {
     prev: false,
@@ -41,8 +42,9 @@ export default defineConfig({
   vite: {
     resolve: {
       alias: {
-        '@': path.resolve(__dirname, '../../src')
+        '@': path.resolve(__dirname, '../../src'),
       }
-    }
+    },
+
   }
 })

@@ -8,7 +8,7 @@
 
 <ClipTrigger />
 <script setup>
-import ClipTrigger from '@/fused-design-vue/higherComponents/ClipTrigger/example.vue'
+import ClipTrigger from './examples/clipTrigger.vue'
 </script>
 
 ## 组件使用

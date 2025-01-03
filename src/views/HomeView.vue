@@ -4,7 +4,9 @@
       <div class="moveIn-container">
         <h1 :class="[isMounted && 'displayed']" class="index-title">WELCOME TO FUSE DESIGN!</h1>
         <h1 :class="[isMounted && 'displayed']" class="index-title">WHAT FUSE DESIGN?</h1>
-        <h1 :class="[isMounted && 'displayed']" class="index-title">THE BEST UI&TECH TEAM IN WUHOO!</h1>
+        <h1 :class="[isMounted && 'displayed']" class="index-title">
+          THE BEST UI&TECH TEAM IN WUHOO!
+        </h1>
       </div>
     </a-card>
   </a-layout>
@@ -12,7 +14,7 @@
 
 <script setup>
 import { useRouter, useRoute } from 'vue-router'
-import {onMounted,watch,ref } from 'vue'
+import { onMounted, watch, ref } from 'vue'
 const router = useRouter()
 const isMounted = ref(false)
 const route = useRoute()
@@ -23,24 +25,22 @@ const mounted = async () => {
   isMounted.value = true
 }
 onMounted(mounted)
-
 </script>
 <style scoped>
-.index-title{
+.index-title {
   text-align: center;
   font-size: 48px;
   cursor: default;
 }
-.main-container{
+.main-container {
   height: 100%;
 }
-.moveIn-container{
-  h1{
+.moveIn-container {
+  h1 {
     opacity: 0;
   }
 }
-.displayed{
-  opacity: 1!important;
+.displayed {
+  opacity: 1 !important;
 }
-
 </style>
