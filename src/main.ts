@@ -1,7 +1,7 @@
 import './assets/main.css'
 import { createApp } from 'vue'
 import { createPinia } from 'pinia'
-import '@/assets/style.css'
+// import '@/assets/style.css'
 import Fused from '@design-middle-center/fused-design-vue'
 // import Fused from '@/fused-design-vue/index.js'
 import App from './App.vue'
