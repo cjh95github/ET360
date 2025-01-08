@@ -12,7 +12,7 @@ import {
   Slider,
   InputNumber,
   ConfigProvider
-} from 'ant-design-vue'
+} from '@design-middle-center/fused-design-vue'
 import { Sketch } from '@ckpack/vue-color'
 import colorPickerComponent from './colorPickerComponent.vue'
 import LogoURL from '@/assets/images/themeConfigLogo2.png'
@@ -107,11 +107,11 @@ const setSize = (key, val) => {
   editFormToken[key] = val
   editedMap.add(key)
 }
-const clickCategory = (idx,index) =>{
+const clickCategory = (idx, index) => {
   if (idx + index === 0) {
-    return;
+    return
   } else {
-    message.info("敬请期待");
+    message.info('敬请期待')
   }
 }
 </script>
@@ -138,7 +138,7 @@ const clickCategory = (idx,index) =>{
         <Space>
           <span class="edit-count-text">
             共<span class="edit-count">{{ editCount }}</span
-          >处修改
+            >处修改
           </span>
           <Button @click="handleClose(0)">取消</Button>
           <Button type="primary" @click="handleClose(1)"> 发布</Button>
@@ -347,17 +347,16 @@ const clickCategory = (idx,index) =>{
       </div>
       <div class="preview-container" style="{ width: 'calc(100vw - 480px)' }"></div>
       <div className="appList">
-        <div v-for="item,index in appList">
+        <div v-for="(item, index) in appList">
           <div class="app-category">
             <div class="app-category-title">{{ item.title }}</div>
-            <div v-for="i,idx in item.list" class="app-item" @click="clickCategory(idx,index)">
-            <img :src="i" />
-
+            <div v-for="(i, idx) in item.list" class="app-item" @click="clickCategory(idx, index)">
+              <img :src="i" />
+            </div>
           </div>
         </div>
       </div>
     </div>
-  </div>
   </div>
 </template>
 

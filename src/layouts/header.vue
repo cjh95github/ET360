@@ -3,7 +3,7 @@
     <img
       @click="goPage"
       class="logo-img"
-      src="https://dmstest-template.omodaglobal.com/node_modules/@shsdt/web-shell/assets/img/themeConfigLogo.png"
+      src="https://dmstest-template.omodaglobal.com/node_modules/@shsdt/web-shell/assets/img/themeConfigLogo2.png"
       alt=""
     />
     <a-menu v-model:selectedKeys="activeIndex" mode="horizontal">
@@ -15,7 +15,7 @@
 </template>
 
 <script setup>
-import {LayoutHeader, Menu,MenuItem} from '@design-middle-center/fused-design-vue'
+import { LayoutHeader, Menu, MenuItem } from '@design-middle-center/fused-design-vue'
 import { onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
@@ -36,14 +36,13 @@ onMounted(() => {
 
 const router = useRouter()
 const goPage = (item) => {
-  if(item.path === '/componentLibPage') {
+  if (item.path === '/componentLibPage') {
     location.href = location.origin + '/vitePress'
-  }else if(item.path === '/bannerConfigPage'){
+  } else if (item.path === '/bannerConfigPage') {
     location.href = location.origin + '/bannerEditor'
-  }else{
+  } else {
     router.push(item?.path || '/')
   }
-
 }
 </script>
 

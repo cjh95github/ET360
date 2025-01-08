@@ -1,17 +1,17 @@
 <script setup lang="ts">
 import { Sketch } from '@ckpack/vue-color'
-import { Popover } from 'ant-design-vue'
+import { Popover } from '@design-middle-center/fused-design-vue'
 import { ref, onMounted } from 'vue'
 const props = defineProps<{
-  value: string;
-  onChange: (value: string) => void;
+  value: string
+  onChange: (value: string) => void
 }>()
-const emits = defineEmits(['change']);
+const emits = defineEmits(['change'])
 const color = ref('')
 
 const changeColor = (val: string) => {
   color.value = val.hex
-  emits('change',val.hex)
+  emits('change', val.hex)
 }
 onMounted(() => {
   color.value = props.value
@@ -21,20 +21,17 @@ onMounted(() => {
 <template>
   <Popover placement="bottomRight" trigger="click">
     <template #content>
-      <Sketch v-model="color"  @update:modelValue="changeColor"/>
+      <Sketch v-model="color" @update:modelValue="changeColor" />
     </template>
     <div class="color-picker-container">
-      <div
-        :style="{ backgroundColor: color }"
-        class="theme-config-color-container"
-      ></div>
+      <div :style="{ backgroundColor: color }" class="theme-config-color-container"></div>
       <div class="theme-config-color-text">{{ color }}</div>
     </div>
   </Popover>
 </template>
 
 <style scoped>
-.color-picker-container{
+.color-picker-container {
   cursor: pointer;
   border: 1px solid #dee0e4;
   pointer-events: auto;
@@ -49,7 +46,7 @@ onMounted(() => {
 .theme-config-color-container {
   width: 24px;
   cursor: pointer;
-  border: 1px solid rgba(0,0,0,0.1);
+  border: 1px solid rgba(0, 0, 0, 0.1);
   height: 24px;
   border-radius: 2px;
 }

@@ -8,7 +8,7 @@ import { initSDK } from '@/chery-ui-sdk/chery-ui-sdk'
 const theme = ref({
   cssVar: { key: 'themeConfigContainer' },
   token: {
-    fontFamily: 'MiSans-normal',
+    fontFamily: 'MiSans-Regular',
     borderRadius: 4
   }
 })

@@ -16,6 +16,9 @@ export default defineConfig({
     next: false
   },
   themeConfig: {
+    outline: {
+      label: '页面导航'
+    },
     logo: '/.vitepress/public/logo/light.png',
     // logo: {
     //   light: './public/logo/light.png',
@@ -42,9 +45,8 @@ export default defineConfig({
   vite: {
     resolve: {
       alias: {
-        '@': path.resolve(__dirname, '../../src'),
+        '@': path.resolve(__dirname, '../../src')
       }
-    },
-
+    }
   }
 })

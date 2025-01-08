@@ -1,5 +1,13 @@
 <script setup lang="ts">
-import { Button, Drawer, InputNumber, Popover, Slider, Switch,message } from 'ant-design-vue'
+import {
+  Button,
+  Drawer,
+  InputNumber,
+  Popover,
+  Slider,
+  Switch,
+  message
+} from '@design-middle-center/fused-design-vue'
 import { reactive, ref, watch } from 'vue'
 import { Sketch } from '@ckpack/vue-color'
 import 'vue3-colorpicker/style.css'
@@ -135,12 +143,11 @@ const save = () => {
   display: inline-block;
   margin-right: 8px;
 }
-body{
+body {
   --parimary-color: #ff0000;
 }
 
-.btn{
-  background-color:var(--parimary-color)
+.btn {
+  background-color: var(--parimary-color);
 }
-
 </style>

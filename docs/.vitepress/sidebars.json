@@ -1,5 +1,12 @@
 {
     "list": [
+        {
+            "text": "简介",
+            "items": [
+                { "text": "什么是Fused Design组件库？", "link": "/index" },
+                { "text": "快速开始", "link": "/quickstart" }
+            ]
+        },
         { "text": "ClipTrigger", "link": "/clipTrigger" },
         { "text": "test2", "link": "/test2"}
     ]
