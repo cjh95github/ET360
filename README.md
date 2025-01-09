@@ -1,5 +1,14 @@
-# chery-ui-demo
+# fused-design
 
+How to start fused design platform front project:
+```
+pnpm i
+pnpm dev
+```
+to build dist package:
+```
+pnpm build-only
+```
 
 
 ## Getting started

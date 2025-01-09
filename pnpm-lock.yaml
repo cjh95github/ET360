@@ -21,6 +21,9 @@ importers:
         specifier: ^4.5.0
         version: 4.5.0(vue@3.5.13(typescript@5.4.5))
     devDependencies:
+      '@ant-design/colors':
+        specifier: ^7.2.0
+        version: 7.2.0
       '@ckpack/vue-color':
         specifier: ^1.6.0
         version: 1.6.0(vue@3.5.13(typescript@5.4.5))
@@ -174,6 +177,13 @@ packages:
 
   '@ant-design/colors@6.0.0':
     resolution: {integrity: sha512-qAZRvPzfdWHtfameEGP2Qvuf838NhergR35o+EuVyB5XvSA98xod5r4utvi4TJ3ywmevm290g9nsCG5MryrdWQ==, tarball: https://devsecops.mychery.com:8443/mirrors/npm/pkgproxy?proxy=964476165317263397&pkgName=@ant-design/colors&version=6.0.0&remote=aHR0cHM6Ly9yZWdpc3RyeS5ucG1taXJyb3IuY29tL0BhbnQtZGVzaWduL2NvbG9ycy8tL2NvbG9ycy02LjAuMC50Z3o=}
+
+  '@ant-design/colors@7.2.0':
+    resolution: {integrity: sha512-bjTObSnZ9C/O8MB/B4OUtd/q9COomuJAR2SYfhxLyHvCKn4EKwCN3e+fWGMo7H5InAyV0wL17jdE9ALrdOW/6A==, tarball: https://devsecops.mychery.com:8443/mirrors/npm/pkgproxy?proxy=964476165317263397&pkgName=@ant-design/colors&version=7.2.0&remote=aHR0cHM6Ly9yZWdpc3RyeS5ucG1taXJyb3IuY29tL0BhbnQtZGVzaWduL2NvbG9ycy8tL2NvbG9ycy03LjIuMC50Z3o=}
+
+  '@ant-design/fast-color@2.0.6':
+    resolution: {integrity: sha512-y2217gk4NqL35giHl72o6Zzqji9O7vHh9YmhUVkPtAOpoTCH4uWxo/pr4VE8t0+ChEPs0qo4eJRC5Q1eXWo3vA==, tarball: https://devsecops.mychery.com:8443/mirrors/npm/pkgproxy?proxy=964476165317263397&pkgName=@ant-design/fast-color&version=2.0.6&remote=aHR0cHM6Ly9yZWdpc3RyeS5ucG1taXJyb3IuY29tL0BhbnQtZGVzaWduL2Zhc3QtY29sb3IvLS9mYXN0LWNvbG9yLTIuMC42LnRneg==}
+    engines: {node: '>=8.x'}
 
   '@ant-design/icons-svg@4.4.2':
     resolution: {integrity: sha512-vHbT+zJEVzllwP+CM+ul7reTEfBR0vgxFe7+lREAsAA7YGsYpboiq2sQNeQeRvh09GfQgs/GyFEvZpJ9cLXpXA==, tarball: https://devsecops.mychery.com:8443/mirrors/npm/pkgproxy?proxy=964476165317263397&pkgName=@ant-design/icons-svg&version=4.4.2&remote=aHR0cHM6Ly9yZWdpc3RyeS5ucG1taXJyb3IuY29tL0BhbnQtZGVzaWduL2ljb25zLXN2Zy8tL2ljb25zLXN2Zy00LjQuMi50Z3o=}
@@ -2844,6 +2854,14 @@ snapshots:
   '@ant-design/colors@6.0.0':
     dependencies:
       '@ctrl/tinycolor': 3.6.1
+
+  '@ant-design/colors@7.2.0':
+    dependencies:
+      '@ant-design/fast-color': 2.0.6
+
+  '@ant-design/fast-color@2.0.6':
+    dependencies:
+      '@babel/runtime': 7.26.0
 
   '@ant-design/icons-svg@4.4.2': {}
 

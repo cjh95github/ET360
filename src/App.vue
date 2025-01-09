@@ -3,8 +3,8 @@ import { RouterLink, RouterView } from 'vue-router'
 import { ConfigProvider } from '@design-middle-center/fused-design-vue'
 import Layout from '@/layouts/layout.vue'
 import { ref, onMounted } from 'vue'
-// import { initSDK } from '@/assets/chery-ui-sdk-es'
-import { initSDK } from '@/chery-ui-sdk/chery-ui-sdk'
+import { initSDK } from '/chery-ui-sdk/chery-ui-sdk'
+console.log('process.env.VITE_API_URL:', import.meta.env)
 const theme = ref({
   cssVar: { key: 'themeConfigContainer' },
   token: {
