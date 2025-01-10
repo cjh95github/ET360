@@ -13,9 +13,8 @@
 </template>
 
 <script setup>
-import { useRouter, useRoute } from 'vue-router'
-import { onMounted, watch, ref } from 'vue'
-const router = useRouter()
+import { useRoute } from 'vue-router'
+import { onMounted, ref } from 'vue'
 const isMounted = ref(false)
 const route = useRoute()
 

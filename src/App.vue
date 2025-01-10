@@ -1,15 +1,19 @@
-<script setup lang="ts">
-import { RouterLink, RouterView } from 'vue-router'
+<script setup>
 import { ConfigProvider } from '@design-middle-center/fused-design-vue'
 import Layout from '@/layouts/layout.vue'
 import { ref, onMounted } from 'vue'
 import { initSDK } from '/chery-ui-sdk/chery-ui-sdk'
 console.log('process.env.VITE_API_URL:', import.meta.env)
+const defaultData = {
+  colorPrimary: '#1677ff',
+};
+const data = ref(defaultData);
+
 const theme = ref({
   cssVar: { key: 'themeConfigContainer' },
   token: {
     fontFamily: 'MiSans-Regular',
-    borderRadius: 4
+    borderRadius: 4,
   }
 })
 onMounted(async () => {
@@ -20,7 +24,12 @@ onMounted(async () => {
 </script>
 
 <template>
-  <ConfigProvider :theme="theme">
+  <ConfigProvider :theme="{...theme,token:{...theme.token,colorPrimary:data.colorPrimary}}">
+    <input
+          type="color"
+          :value="data.colorPrimary"
+          @input="e => (data.colorPrimary = e.target.value)"
+        />
     <Layout />
   </ConfigProvider>
 </template>

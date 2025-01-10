@@ -322,19 +322,19 @@ const clickCategory = (idx, index) => {
               <Collapse :bordered="false">
                 <Collapse.Panel key="size-map-token" :header="item.stepSize.title">
                   <div
-                    v-for="(item, index) in item.stepSize.children"
+                    v-for="(item1, index) in item.stepSize.children"
                     class="token-panel-pro-token-collapse-map"
                     :key="`collapse-size-map-${index}`"
                   >
                     <div class="color-text">
-                      {{ item.title }} <span class="color-key">{{ item.key }}</span>
+                      {{ item1.title }} <span class="color-key">{{ item1.key }}</span>
                     </div>
                     <InputNumber
                       style="width: 60px"
-                      :value="formToken[item.key]"
+                      :value="formToken[item1.key]"
                       @change="
                         (val) => {
-                          setSize(item.key, val)
+                          setSize(item1.key, val)
                         }
                       "
                     ></InputNumber>
@@ -347,10 +347,10 @@ const clickCategory = (idx, index) => {
       </div>
       <div class="preview-container" style="{ width: 'calc(100vw - 480px)' }"></div>
       <div className="appList">
-        <div v-for="(item, index) in appList">
+        <div v-for="(item, index) in appList" :key="index">
           <div class="app-category">
             <div class="app-category-title">{{ item.title }}</div>
-            <div v-for="(i, idx) in item.list" class="app-item" @click="clickCategory(idx, index)">
+            <div v-for="(i, idx) in item.list" class="app-item" @click="clickCategory(idx, index)" :key="idx">
               <img :src="i" />
             </div>
           </div>

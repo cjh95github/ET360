@@ -18,7 +18,6 @@
 import { LayoutHeader, Menu, MenuItem } from '@design-middle-center/fused-design-vue'
 import { onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-
 const route = useRoute()
 const activeIndex = ref([0])
 const isMounted = ref(false)
@@ -37,7 +36,11 @@ onMounted(() => {
 const router = useRouter()
 const goPage = (item) => {
   if (item.path === '/componentLibPage') {
-    location.href = location.origin + '/vitePress'
+    if(process.env.NODE_ENV === 'development') {
+      location.href = 'http://localhost:5174/vitePress/'
+    }else{
+      location.href = location.origin + '/vitePress'
+    }
   } else if (item.path === '/bannerConfigPage') {
     location.href = location.origin + '/bannerEditor'
   } else {
