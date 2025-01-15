@@ -30,3 +30,28 @@ const app = createApp(App);
 
 app.use(Fused).mount('#app');
 ```
+
+## 统一默认组件规范配置
+> [!IMPORTANT]
+> 由于Fuse-design是基于ant-design-vue组件库，所以我们的组件库也需要进行一些配置，以保证组件的一致性。
+需要你在项目最外层组件中引入FusedThemeConfig组件，这个组件基于ant-design-vue的ThemeProvider组件进行封装，
+并默认配置了公司统一组件规范配置，如果你有个性化的组件样式需要配置，也可以传入theme对象。
+
+```
+// App.vue
+<script>
+import { FusedThemeConfig } from '@design-middle-center/fused-design-vue'
+const theme = ref({
+  token: {
+    fontFamily: 'MiSans-Regular',
+    colorPrimary: 'red'
+  }
+})
+</script>
+<template>
+  <FusedThemeConfig :theme="theme“> // [!code highlight]
+    <Layout />
+  </FusedThemeConfig>
+</template>
+```
+
