@@ -23,7 +23,8 @@
       "collapsed": false,
       "items": [
         { "text": "ClipTrigger", "link": "/clipTrigger" },
-        { "text": "FuseThemeConfig", "link": "/fuseThemeConfig" }
+        { "text": "FuseThemeConfig", "link": "/fuseThemeConfig" },
+        { "text": "FusedNumber", "link": "/fusedNumber" }
       ]
     }
   ]
