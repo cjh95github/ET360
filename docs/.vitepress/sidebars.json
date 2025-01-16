@@ -21,7 +21,8 @@
       "text": "业务组件",
       "collapsed": false,
       "items": [
-        { "text": "ClipTrigger", "link": "/clipTrigger" }
+        { "text": "ClipTrigger", "link": "/clipTrigger" },
+        { "text": "FusedNumber", "link": "/fusedNumber" }
       ]
     }
   ]
