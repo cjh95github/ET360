@@ -34,8 +34,8 @@
 
 ```
 // terminal
-$ npm install @design-middle-center/fused-design-vue@0.0.8 --save
-$ yarn add @design-middle-center/fused-design-vue@0.0.8 --save
+$ npm install @design-middle-center/fused-design-vue --save
+$ yarn add @design-middle-center/fused-design-vue --save
 ```
 
 如果你的网络环境不佳，推荐使用 [cnpm](https://github.com/cnpm/cnpm)。

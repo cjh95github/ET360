@@ -32,4 +32,6 @@ sdkDist
 *.tsbuildinfo
 
 docs/.vitePress/cache
+designDocs/.vitePress/cache
 docs/.vitePress/dist
+designDocs/.vitePress/dist

@@ -12,9 +12,19 @@
 ## 使用组件
 
 ### 安装
+> [!IMPORTANT]
+> 1、确保公司内网访问
+> 
+> 2、项目根目录下，.npmrc文件中添加以下配置，以保证组件的正常使用
 
 ```
-npm install @design-middle-center/fused-design-vue --save
+ // .npmrc
+@design-middle-center:registry=https://devsecops.mychery.com:8443/pkg/chery/npm/npm/release/
+```
+npm安装组件库依赖包
+```
+$ npm install @design-middle-center/fused-design-vue --save
+$ yarn add @design-middle-center/fused-design-vue --save
 ```
 
 ### 注册组件
@@ -55,3 +65,18 @@ const theme = ref({
 </template>
 ```
 
+## 使用基础组件
+
+```
+// index.vue
+<template>
+<DatePicker></DatePicker>
+</template>
+<script>
+import { DatePicker } from '@design-middle-center/fused-design-vue';
+</script>
+```
+
+## 使用业务组件
+
+> 具体使用方法参考左侧各个业务组件说明文档使用

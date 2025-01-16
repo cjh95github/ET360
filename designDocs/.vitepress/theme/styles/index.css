@@ -1,0 +1,10 @@
+/* Add any global styles or overrides here */
+
+h1{
+    margin:20px 0;
+}
+@media (min-width: 640px) {
+    .vp-doc div[class*='language-'], .vp-block {
+        margin:24px 0;
+    }
+}
