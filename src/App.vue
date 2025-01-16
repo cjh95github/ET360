@@ -1,9 +1,8 @@
 <script setup>
-import { FusedThemeConfig, theme as defaultTheme } from '/fused-design-vue/index.js'
+import { FusedThemeConfig } from '/fused-design-vue/dist/fused-design-vue-es.js'
 import Layout from '@/layouts/layout.vue'
 import { ref, onMounted } from 'vue'
 import { initSDK } from '/chery-ui-sdk/chery-ui-sdk'
-console.log('process.env.VITE_API_URL:', defaultTheme)
 const defaultData = {
   colorPrimary: '#ff0000'
 }
@@ -24,12 +23,6 @@ onMounted(async () => {
       token: { ...theme.token, colorPrimary: data.colorPrimary }
     }"
   >
-    <input
-      type="color"
-      :value="data.colorPrimary"
-      @input="(e) => (data.colorPrimary = e.target.value)"
-    />
-    <Button>asd</Button>
     <Layout />
   </FusedThemeConfig>
 </template>

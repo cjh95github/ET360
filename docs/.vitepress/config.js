@@ -4,23 +4,23 @@ const sidebars = await import('./sidebars.json')
 
 const hostUrl = 'http://106.15.106.115/'
 export default defineConfig({
-  title: 'Fused-Design',
+  title: 'Fuse Design',
   titleTemplate: '通用组件库',
   description: 'A VitePress site',
   lang: 'en-US',
   srcDir: './packages',
   base: '/vitePress/',
   assetsInclude: ['**/*.png', '**/*.jpg'],
+
   // theme: './theme/index.js',
-  docFooter: {
-    prev: false,
-    next: false
-  },
   themeConfig: {
+    siteTitle: false,
+    prev: false,
+    next: false,
     outline: {
       label: '页面导航'
     },
-    logo: '/.vitepress/public/logo/light.png',
+    logo: '/logo.png',
     // logo: {
     //   light: './public/logo/light.png',
     //   dark: './public//logo/dark.png',
