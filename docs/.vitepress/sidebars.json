@@ -16,7 +16,8 @@
         { "text": "Button", "link": "/button" },
         { "text": "Menu", "link": "/menu" },
         { "text": "Form", "link": "/form" },
-        { "text": "DropDown", "link": "/dropDown" }
+        { "text": "DropDown", "link": "/dropDown" },
+        { "text": "Rate", "link": "/rate" }
       ]
     },
     {
