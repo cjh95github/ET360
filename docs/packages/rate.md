@@ -62,7 +62,7 @@
 |allowClear|是否允许再次点击后清除|boolean|true|
 |allowHalf|是否允许半选|boolean|false|
 |autofocus|自动获取焦点|boolean|false|
-|character|自定义字符|string \| slot|<StarOutlined />|
+|character|自定义字符|string \| slot|\<StarOutlined \/\>|
 |count|star总数|number|5|
 |disabled|只读，无法进行交互|boolean|false|
 |tooltips|自定义每项的提示信息|string[]|-|

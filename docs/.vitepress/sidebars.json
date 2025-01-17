@@ -17,7 +17,9 @@
         { "text": "Menu", "link": "/menu" },
         { "text": "Form", "link": "/form" },
         { "text": "DropDown", "link": "/dropDown" },
-        { "text": "Rate", "link": "/rate" }
+        { "text": "Rate", "link": "/rate" },
+        { "text": "Slider", "link": "/slider" },
+        { "text": "Table", "link": "/table" }
       ]
     },
     {
