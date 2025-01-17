@@ -23,9 +23,6 @@ FusedNumber 组件是一个用于展示数字信息的灵活组件。它支持�
 ## 组件演示
 
 <FusedNumber />
-<script setup>
-import FusedNumber from './examples/fused_number/index.vue'
-</script>
 
 ## 组件使用
 
@@ -42,3 +39,7 @@ import FusedNumber from './examples/fused_number/index.vue'
 | fontFamily | 使用的字体家族 | String | 'MiSans' |
 | clearFont | 是否清除字体样式 | Boolean | false |
 | style | 自定义样式 | Object | {} |
+
+<script setup>
+import FusedNumber from './examples/fused_number/index.vue'
+</script>

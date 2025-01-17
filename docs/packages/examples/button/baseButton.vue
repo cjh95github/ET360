@@ -1,6 +1,6 @@
 <template>
   <a-space wrap>
-    <a-button type="primary">Primary Button111</a-button>
+    <a-button type="primary">Primary Button</a-button>
     <a-button>Default Button</a-button>
     <a-button type="dashed">Dashed Button</a-button>
     <a-button type="text">Text Button</a-button>
