@@ -27,7 +27,7 @@ export default defineConfig({
     //   alt: ''
     // },
     nav: [
-      { text: '设计', link: `${hostUrl}vitePress/`, target: '_self' },
+      { text: '设计', link: `${hostUrl}vitePressDesignDoc/`, target: '_self' },
       { text: '研发', link: '/' }
     ],
     sidebar: [...sidebars.list],
