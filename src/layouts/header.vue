@@ -36,10 +36,10 @@ onMounted(() => {
 const router = useRouter()
 const goPage = (item) => {
   if (item.path === '/componentLibPage') {
-    if(process.env.NODE_ENV === 'development') {
-      location.href = 'http://localhost:5174/vitePress/'
-    }else{
-      location.href = location.origin + '/vitePress'
+    if (process.env.NODE_ENV === 'development') {
+      location.href = 'http://localhost:5174/vitePress/developDoc/'
+    } else {
+      location.href = location.origin + '/vitePress/developDoc/'
     }
   } else if (item.path === '/bannerConfigPage') {
     location.href = location.origin + '/bannerEditor'

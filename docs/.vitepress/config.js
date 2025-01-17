@@ -27,14 +27,10 @@ export default defineConfig({
     //   alt: ''
     // },
     nav: [
-      { text: '设计', link: `${hostUrl}vitePress/`, target: '_self' },
-      { text: '研发', link: '/' }
+      { text: '设计', link: `/designDoc/` },
+      { text: '研发', link: '/developDoc/' }
     ],
-    sidebar: [...sidebars.list],
-    // socialLinks: [{ icon: 'github', link: 'https://github.com/vuejs/vitepress' }],
-    search: {
-      provider: 'local'
-    }
+    sidebar: sidebars
   },
   // pages: [
   //   // 其他页面...

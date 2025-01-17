@@ -1,36 +1,93 @@
 {
-  "list": [
+  "/developDoc/": [
     {
       "text": "简介",
       "collapsed": false,
       "items": [
-        { "text": "什么是Fused Design组件库？", "link": "/index" },
-        { "text": "快速开始", "link": "/quickstart" },
-        { "text": "Fuse主题", "link": "/themeSetting" }
+        {
+          "text": "什么是Fused Design组件库？",
+          "link": "/developDoc/"
+        },
+        {
+          "text": "快速开始",
+          "link": "/developDoc/quickStart"
+        },
+        {
+          "text": "Fuse主题",
+          "link": "/developDoc/themeSetting"
+        }
       ]
     },
     {
       "text": "基础组件",
       "collapsed": false,
       "items": [
-        { "text": "Button", "link": "/button" },
-        { "text": "Menu", "link": "/menu" },
-        { "text": "Form", "link": "/form" },
-        { "text": "DropDown", "link": "/dropDown" },
-        { "text": "Rate", "link": "/rate" },
-        { "text": "Slider", "link": "/slider" },
-        { "text": "Table", "link": "/table" },
-        { "text": "Timeline", "link": "/timeline" },
-        { "text": "Progress", "link": "/progress" }
+        {
+          "text": "Button",
+          "link": "/developDoc/button"
+        },
+        {
+          "text": "Menu",
+          "link": "/developDoc/menu"
+        },
+        {
+          "text": "Form",
+          "link": "/developDoc/form"
+        },
+        {
+          "text": "DropDown",
+          "link": "/developDoc/dropDown"
+        },
+        {
+          "text": "Rate",
+          "link": "/developDoc/rate"
+        },
+        {
+          "text": "Slider",
+          "link": "/developDoc/slider"
+        },
+        {
+          "text": "Table",
+          "link": "/developDoc/table"
+        }
       ]
     },
     {
       "text": "业务组件",
       "collapsed": false,
       "items": [
-        { "text": "ClipTrigger", "link": "/clipTrigger" },
-        { "text": "FuseThemeConfig", "link": "/fuseThemeConfig" },
-        { "text": "FusedNumber", "link": "/fusedNumber" }
+        {
+          "text": "ClipTrigger",
+          "link": "/developDoc/clipTrigger"
+        },
+        {
+          "text": "FuseThemeConfig",
+          "link": "/developDoc/fuseThemeConfig"
+        },
+        {
+          "text": "FusedNumber",
+          "link": "/developDoc/fusedNumber"
+        }
+      ]
+    }
+  ],
+  "/designDoc/": [
+    {
+      "text": "设计指南",
+      "collapsed": false,
+      "items": [
+        {
+          "text": "介绍",
+          "link": "/designDoc/index"
+        },
+        {
+          "text": "价值观",
+          "link": "/designDoc/valueSystem"
+        },
+        {
+          "text": "实践案例",
+          "link": "/designDoc/practicalCase"
+        }
       ]
     }
   ]

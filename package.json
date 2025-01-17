@@ -9,9 +9,7 @@
   },
   "scripts": {
     "docs:dev": "vitepress dev docs",
-    "design-docs:dev": "vitepress dev designDocs",
     "docs:build": "vitepress build docs",
-    "design-docs:build": "vitepress build designDocs",
     "build:component": "vite build --config src/fused-design-vue/lib.config.ts",
     "build:sdk": "vite build --config src/chery-ui-sdk/uiSdk.config.js",
     "dev": "vite --mode development",
