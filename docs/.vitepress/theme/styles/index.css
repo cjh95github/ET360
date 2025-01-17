@@ -15,3 +15,8 @@ h1{
 .VPDoc.has-aside .content-container{
     max-width: 750px!important;
 }
+
+.gray-list{
+    color:gray;
+    font-size: 14px;
+}

@@ -89,6 +89,28 @@
           "link": "/designDoc/practicalCase"
         }
       ]
+    },
+    {
+      "text": "设计原则",
+      "collapsed": false,
+      "items": [
+        {
+          "text": "风格",
+          "link": "/designDoc/styleSystem"
+        },
+        {
+          "text": "字体",
+          "link": "/designDoc/fontSystem"
+        },
+        {
+          "text": "色彩",
+          "link": "/designDoc/colorSystem"
+        },
+        {
+          "text": "尺寸",
+          "link": "/designDoc/sizeSystem"
+        }
+      ]
     }
   ]
 }
