@@ -1,8 +1,5 @@
-# Ant Design Vue Table表格组件
+# Table表格组件
 表格组件用于展示行列数据，适用于大量结构化数据的展现，以及对数据进行排序、搜索、分页、自定义操作等复杂行为。
-
-### 安装
-可安装Kitchen Sketch插件，两步即可自动生成Ant Design表格组件。
 
 ### 如何使用
 通过指定`dataSource`（一个数组）和`columns`来创建表格，示例如下：
@@ -59,25 +56,21 @@
 
 <<< ./examples/table/baseTable.vue
 
-2. **远程加载数据**：通过简单ajax读取演示从服务端读取并展现数据，具备筛选、排序功能和页面loading效果。筛选排序可交给服务端处理，使用`rowSelection`时需设置`rowSelection.preserveSelectedRowKeys`属性保留`key`。
-3. **带边框**：添加表格边框线、页头和页脚。通过`bordered`属性开启边框，使用`#title`和`#footer`插槽设置页头和页脚内容。
-4. **单元格自动省略**：设置`column.ellipsis`可让单元格内容根据宽度自动省略，但列头缩略暂不支持与排序筛选一起使用。
-5. **表格行/列合并**：表头通过`colSpan`进行列合并，表格行/列合并通过`render`里的单元格属性`colSpan`或`rowSpan`实现，设为0时对应表格不会渲染。
-6. **可编辑单元格**：实现带单元格编辑功能的表格，通过`editableData`对象管理编辑状态，点击编辑图标切换输入框和文本显示，按回车键或点击确认图标保存编辑内容。
-7. **可编辑行**：具备行编辑功能的表格，点击编辑按钮切换行内单元格为输入框，可编辑多个字段，点击保存或取消按钮完成相应操作。
-8. **树形数据展示**：表格支持树形数据展示，当数据中有`children`字段时自动展示为树形表格，可通过`childrenColumnName`配置树形结构列名，通过`indentSize`控制缩进宽度。
-9. **可展开**：当表格内容较多时，可通过`#expandedRowRender`插槽展示额外的展开行信息。
-10. **固定头和列**：适合展示大量数据和数据列。固定列需指定`width`，并合理设置`scroll.x`，避免列头与内容不对齐或出现布局问题。
-11. **表头分组**：通过`columns[n]`内嵌`children`渲染分组表头。
-12. **多列排序**：`column.sorter`支持`multiple`字段配置多列排序优先级，通过`sorter.compare`配置排序逻辑。
-13. **嵌套子表格**：展示每行数据更详细信息，在`#expandedRowRender`插槽中嵌套另一个表格。
-14. **筛选和排序**：通过`filters`属性指定筛选菜单，`onFilter`进行筛选操作，`sorter`函数实现排序，还可通过`sortDirections`和`defaultSortOrder`设置排序方式和默认排序顺序。
-15. **自定义筛选菜单**：使用`customFilterDropdown`定义自定义列筛选功能，可实现搜索列等功能。
-16. **可控的筛选和排序**：使用受控属性`filteredValue`和`sortOrder`控制筛选和排序状态，需指定`column.key`。
-17. **自定义筛选的搜索**：通过`filterSearch`开启筛选项搜索，可设置自定义筛选方法。
-18. **树型筛选菜单**：使用`filterMode`修改筛选菜单UI，可选`menu`（默认）和`tree`，`filterSearch`可开启筛选项搜索。
-19. **选择和操作**：通过`rowSelection.selectedRowKeys`控制选中项，选择后可进行操作，操作完成后可清空选择。
-20. **自定义选择项**：通过`rowSelection.selections`自定义选择项，设为`true`时显示默认选择项。
+2. **树形数据展示**：表格支持树形数据展示，当数据中有`children`字段时自动展示为树形表格，可通过`childrenColumnName`配置树形结构列名，通过`indentSize`控制缩进宽度。
+
+::: raw
+<TreeTable />
+:::
+
+<<< ./examples/table/treeTable.vue
+
+3. **表头分组**：通过`columns[n]`内嵌`children`渲染分组表头。
+
+::: raw
+<HeaderTable />
+:::
+
+<<< ./examples/table/headerTable.vue
 
 ### API
 1. **Table**
@@ -239,4 +232,6 @@ interface FilterResetProps {
 
 <script setup>
 import BaseTable from './examples/table/baseTable.vue'
+import TreeTable from './examples/table/treeTable.vue'
+import HeaderTable from './examples/table/headerTable.vue'
 </script>

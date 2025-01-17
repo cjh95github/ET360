@@ -49,6 +49,18 @@
         {
           "text": "Table",
           "link": "/developDoc/table"
+        },
+        {
+          "text": "Timeline",
+          "link": "/developDoc/timeline"
+        },
+        {
+          "text": "Progress",
+          "link": "/developDoc/progress"
+        },
+        {
+          "text": "Modal",
+          "link": "/developDoc/modal"
         }
       ]
     },
