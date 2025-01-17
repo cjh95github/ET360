@@ -20,7 +20,7 @@ export default defineConfig({
     outline: {
       label: '页面导航'
     },
-    logo: '/.vitepress/public/logo/light.png',
+    logo: '/logo.png',
     // logo: {
     //   light: './public/logo/light.png',
     //   dark: './public//logo/dark.png',
