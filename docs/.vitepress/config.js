@@ -42,7 +42,8 @@ export default defineConfig({
   vite: {
     resolve: {
       alias: {
-        '@': path.resolve(__dirname, '../../src')
+        '@': path.resolve(__dirname, '../../src'),
+        '%': path.resolve(__dirname, '../../fused-design-vue/higherComponents')
       }
     }
   }
