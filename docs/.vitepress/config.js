@@ -1,5 +1,6 @@
 import path from 'path'
 import { defineConfig } from 'vitepress'
+
 const sidebars = await import('./sidebars.json')
 
 const hostUrl = 'http://106.15.106.115/'
@@ -28,7 +29,8 @@ export default defineConfig({
     // },
     nav: [
       { text: '设计', link: `/designDoc/` },
-      { text: '研发', link: '/developDoc/' }
+      { text: '研发', link: '/developDoc/' },
+      { text: 'Fuse平台', link: hostUrl, target: '_self' }
     ],
     sidebar: sidebars
   },
