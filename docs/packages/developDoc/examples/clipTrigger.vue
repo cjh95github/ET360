@@ -13,7 +13,8 @@
 </template>
 
 <script setup lang="ts">
-import ClipTrigger from '%/ClipTrigger/index.vue'
+import { ClipTrigger } from '@design-middle-center/fused-design-vue'
+import '@design-middle-center/fused-design-vue/dist/style.css'
 const container = ref()
 import { onMounted, onUnmounted, ref, reactive, nextTick } from 'vue'
 

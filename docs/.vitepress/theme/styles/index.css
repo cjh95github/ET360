@@ -1,5 +1,4 @@
 /* Add any global styles or overrides here */
-
 h1{
     margin:20px 0;
 }
@@ -13,10 +12,55 @@ h1{
     --vp-layout-max-width:1600px;
 }
 .VPDoc.has-aside .content-container{
-    max-width: 750px!important;
+    max-width: 100% !important;
 }
 
-.gray-list{
+.gray-list,.gray-text{
     color:gray;
     font-size: 14px;
+}
+.mb-10{
+    margin-bottom:16px;
+}
+
+.vp-doc h1 {
+    border-bottom: 1px solid #e2e2e3!important;
+    padding-bottom: 48px!important;
+}
+
+.vp-doc h2 {
+    padding-top: 0!important;
+    border-top: none!important;
+}
+.VPDocFooter{
+    margin-top: 48px!important;
+}
+.prev-next{
+    padding-top: 48px!important;
+}
+
+.VPSidebarItem.level-1.is-link >.item > a > p{
+    transition:background-color 0.35s;
+    padding-left: 16px;
+    padding-bottom: 8px;
+    padding-top: 8px;
+    border-radius: 2px;
+    margin-bottom: 8px;
+}
+.VPSidebarItem.level-1.is-link >.item > a > p:hover{
+    transition:none;
+    background: #eff2f3;
+}
+.dark .VPSidebarItem.level-1.is-link >.item > a > p:hover{
+    transition:none;
+    background: rgba(255,255,255,0.08);
+}
+.VPSidebarItem.level-1.is-link.is-active.has-active >.item > a > p{
+    background: #eff2f3;
+    color: #176bf8;
+}
+
+.dark .VPSidebarItem.level-1.is-link.is-active.has-active >.item > a > p{
+    background: rgba(255,255,255,0.08);
+    color: #176bf8;
 }

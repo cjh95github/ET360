@@ -11,5 +11,6 @@
 </template>
 
 <script setup>
-import FusedNumber from '../../../../../fused-design-vue/higherComponents/FusedNumber/index.vue'
+import { FusedNumber } from '../../../../../fused-design-vue/dist/fused-design-vue-es.js'
+import '../../../../../fused-design-vue/dist/style.css'
 </script>

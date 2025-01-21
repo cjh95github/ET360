@@ -15,6 +15,27 @@
         {
           "text": "Fuse主题",
           "link": "/developDoc/themeSetting"
+        }, {
+          "text": "字体特色",
+          "link": "/developDoc/font"
+        }
+      ]
+    },
+    {
+      "text": "业务组件",
+      "collapsed": false,
+      "items": [
+        {
+          "text": "ClipTrigger",
+          "link": "/developDoc/clipTrigger"
+        },
+        {
+          "text": "FuseThemeConfig",
+          "link": "/developDoc/fuseThemeConfig"
+        },
+        {
+          "text": "FusedNumber",
+          "link": "/developDoc/fusedNumber"
         }
       ]
     },
@@ -63,24 +84,6 @@
           "link": "/developDoc/modal"
         }
       ]
-    },
-    {
-      "text": "业务组件",
-      "collapsed": false,
-      "items": [
-        {
-          "text": "ClipTrigger",
-          "link": "/developDoc/clipTrigger"
-        },
-        {
-          "text": "FuseThemeConfig",
-          "link": "/developDoc/fuseThemeConfig"
-        },
-        {
-          "text": "FusedNumber",
-          "link": "/developDoc/fusedNumber"
-        }
-      ]
     }
   ],
   "/designDoc/": [
@@ -107,8 +110,12 @@
       "collapsed": false,
       "items": [
         {
-          "text": "风格",
-          "link": "/designDoc/styleSystem"
+          "text": "圆角",
+          "link": "/designDoc/border"
+        },
+        {
+          "text": "阴影",
+          "link": "/designDoc/shadow"
         },
         {
           "text": "字体",
@@ -119,10 +126,18 @@
           "link": "/designDoc/colorSystem"
         },
         {
-          "text": "尺寸",
+          "text": "间距",
           "link": "/designDoc/sizeSystem"
+        },
+        {
+          "text": "布局",
+          "link": "/designDoc/layoutSystem"
+        },
+        {
+          "text": "栅格",
+          "link": "/designDoc/gridSystem"
         }
-      ]
+        ]
     }
   ]
 }

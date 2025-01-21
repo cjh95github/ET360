@@ -31,8 +31,8 @@ importers:
         specifier: ^1.6.0
         version: 1.6.0(vue@3.5.13(typescript@5.4.5))
       '@design-middle-center/fused-design-vue':
-        specifier: ^0.0.9
-        version: 0.0.9(ant-design-vue@4.2.6(vue@3.5.13(typescript@5.4.5)))
+        specifier: ^0.0.11
+        version: 0.0.11(ant-design-vue@4.2.6(vue@3.5.13(typescript@5.4.5)))
       '@rushstack/eslint-patch':
         specifier: ^1.10.4
         version: 1.10.5
@@ -326,8 +326,8 @@ packages:
     resolution: {integrity: sha512-SITSV6aIXsuVNV3f3O0f2n/cgyEDWoSqtZMYiAmcsYHydcKrOz3gUxB/iXd/Qf08+IZX4KpgNbvUdMBmWz+kcA==}
     engines: {node: '>=10'}
 
-  '@design-middle-center/fused-design-vue@0.0.9':
-    resolution: {integrity: sha512-svO5+ByHNtsbAjcsB9wCCBiUNOZgjlpUT2gcWmg5VCkCUcOJmft7efh2mCnmt2w7aAhGdymSlwa+HOZg/x67+w==, tarball: https://devsecops.mychery.com:8443/pkg/chery/npm/npm/release/@design-middle-center/fused-design-vue/-/@design-middle-center/fused-design-vue-0.0.9.tgz}
+  '@design-middle-center/fused-design-vue@0.0.11':
+    resolution: {integrity: sha512-Voqa2y4EiNq/Lb5XLrG7+1oXZF3q+N/rT6t+QNuZUFhDSZjui/IUGHIXJ8Uw4Nqfcl8GFCusR1H/k++bc3v41w==, tarball: https://devsecops.mychery.com:8443/pkg/chery/npm/npm/release/@design-middle-center/fused-design-vue/-/@design-middle-center/fused-design-vue-0.0.11.tgz}
     peerDependencies:
       ant-design-vue: ^4.2.6
 
@@ -2452,7 +2452,7 @@ snapshots:
 
   '@ctrl/tinycolor@3.6.1': {}
 
-  '@design-middle-center/fused-design-vue@0.0.9(ant-design-vue@4.2.6(vue@3.5.13(typescript@5.4.5)))':
+  '@design-middle-center/fused-design-vue@0.0.11(ant-design-vue@4.2.6(vue@3.5.13(typescript@5.4.5)))':
     dependencies:
       ant-design-vue: 4.2.6(vue@3.5.13(typescript@5.4.5))
 
