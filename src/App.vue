@@ -1,5 +1,5 @@
 <script setup>
-import { FusedThemeConfig } from '/fused-design-vue/dist/fused-design-vue-es.js'
+import { FusedThemeConfig } from '/fused-design-vue/index.js'
 import Layout from '@/layouts/layout.vue'
 import { ref, onMounted } from 'vue'
 import { initSDK } from '/chery-ui-sdk/chery-ui-sdk'
@@ -17,12 +17,10 @@ onMounted(async () => {
 </script>
 
 <template>
-  <FusedThemeConfig
-    :theme="{
-      ...theme,
-      token: { ...theme.token, colorPrimary: data.colorPrimary }
-    }"
-  >
+  <FusedThemeConfig :theme="{
+    ...theme,
+    token: { ...theme.token, colorPrimary: data.colorPrimary }
+  }">
     <Layout />
   </FusedThemeConfig>
 </template>
