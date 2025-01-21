@@ -50,3 +50,5 @@ defineExpose({
   </ConfigProvider>
 </template>
 <style src="./miSans-Regular.css"></style>
+<style src="./miSans-Thin.css"></style>
+<style src="../FusedNumber/miSans-Bold.css"></style>

@@ -45,7 +45,7 @@ export default defineConfig({
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '../../src'),
-        '%': path.resolve(__dirname, '../../fused-design-vue/higherComponents')
+        '%': path.resolve(__dirname, '../../fused-design-vue/index.js')
       }
     }
   }

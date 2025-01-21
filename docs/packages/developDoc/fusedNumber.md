@@ -26,7 +26,24 @@ FusedNumber 组件是一个用于展示数字信息的灵活组件。它支持�
 
 ## 组件使用
 
-<<< ./examples/fused_number/index.vue
+```vue
+<template>
+  <div>
+    <FusedNumber :value="12345.6789" :style="{ color: '#ff00ff' }" /><br />
+    <FusedNumber :value="'14/50'" /><br />
+    <FusedNumber :value="-123456789" isBig /><br />
+    <FusedNumber :value="1234567890" isAmount /><br />
+    <FusedNumber :value="'+1234567891'" clearFont /><br />
+    <FusedNumber :value="1234567893" isAmount isInChart clearFont /><br />
+    <FusedNumber :value="1234567892" isPercent fontFamily="MiSans-Regular" />
+  </div>
+</template>
+
+<script setup>
+import { FusedNumber } from '@design-middle-center/fused-design-vue'
+import '@design-middle-center/fused-design-vue/dist/style.css'
+</script>
+```
 
 ## API说明
   | 参数  |       说明       |    类型    | 默认值  |
