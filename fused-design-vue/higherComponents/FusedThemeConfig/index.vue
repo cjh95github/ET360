@@ -49,6 +49,8 @@ defineExpose({
     <slot></slot>
   </ConfigProvider>
 </template>
-<style src="./miSans-Regular.css"></style>
-<style src="./miSans-Thin.css"></style>
-<style src="../FusedNumber/miSans-Bold.css"></style>
+<style>
+@import './miSans-Bold.css';
+@import './miSans-Regular.css';
+@import './miSans-Thin.css';
+</style>

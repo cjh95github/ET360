@@ -108,4 +108,6 @@ watch(
   }
 )
 </script>
-<style src="./miSans-Bold.css"></style>
+<style>
+@import '../FusedThemeConfig/miSans-Bold.css';
+</style>
