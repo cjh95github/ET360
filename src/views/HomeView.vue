@@ -90,7 +90,12 @@ const toolsList = ref([
 const hoverIndex = ref(null)
 
 const changeHoverIndex = e => {
-  hoverIndex.value = e.target.dataset.index || null
+  if (e.target && e.target.classList.contains('toolsItem')) {
+    hoverIndex.value = e.target?.dataset?.index || null
+  } else {
+    const closestAncestor = e.target?.closest('.toolsItem')
+    hoverIndex.value = closestAncestor?.dataset?.index || null
+  }
 }
 
 const removeHoverIndex = () => {
