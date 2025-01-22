@@ -5,7 +5,7 @@
       "collapsed": false,
       "items": [
         {
-          "text": "什么是Fused Design组件库？",
+          "text": "什么是Fuse Design组件库？",
           "link": "/developDoc/"
         },
         {
@@ -30,8 +30,8 @@
           "link": "/developDoc/clipTrigger"
         },
         {
-          "text": "FuseThemeConfig",
-          "link": "/developDoc/fuseThemeConfig"
+          "text": "FusedThemeConfig",
+          "link": "/developDoc/fusedThemeConfig"
         },
         {
           "text": "FusedNumber",

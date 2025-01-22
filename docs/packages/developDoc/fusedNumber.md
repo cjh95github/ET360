@@ -40,8 +40,8 @@ FusedNumber 组件是一个用于展示数字信息的灵活组件。它支持�
 </template>
 
 <script setup>
-import { FusedNumber } from '@design-middle-center/fused-design-vue'
-import '@design-middle-center/fused-design-vue/dist/style.css'
+import { FusedNumber } from '@design-middle-center/fuse-design-vue'
+import '@design-middle-center/fuse-design-vue/dist/style.css'
 </script>
 ```
 

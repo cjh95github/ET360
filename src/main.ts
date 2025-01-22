@@ -3,7 +3,7 @@ import { createApp } from 'vue'
 import { createPinia } from 'pinia'
 // import '@/assets/style.css'
 // import Fused from '@design-middle-center/fused-design-vue'
-import Fused from '../fused-design-vue/index.js'
+import Fused from '../fuse-design-vue/index.js'
 import App from './App.vue'
 import router from './router'
 const app = createApp(App)

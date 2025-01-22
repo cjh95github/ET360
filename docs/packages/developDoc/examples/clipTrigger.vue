@@ -13,8 +13,8 @@
 </template>
 
 <script setup lang="ts">
-import { ClipTrigger } from '../../../../fused-design-vue/index.js'
-import '@design-middle-center/fused-design-vue/dist/style.css'
+import { ClipTrigger } from '../../../../fuse-design-vue/index.js'
+import '@design-middle-center/fuse-design-vue/dist/style.css'
 import { onMounted, onUnmounted, ref, reactive, nextTick } from 'vue'
 const container = ref()
 const imgUrls = reactive(['../assets/chair1.jpg', '../assets/chair2.jpg', '../assets/chair3.jpg'])

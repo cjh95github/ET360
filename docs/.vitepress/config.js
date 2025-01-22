@@ -12,6 +12,9 @@ export default defineConfig({
   srcDir: './packages',
   base: '/vitePress/',
   assetsInclude: ['**/*.png', '**/*.jpg'],
+  rewrites: {
+    '/developDoc/index.md': '/index.md'
+  },
 
   // theme: './theme/index.js',
   themeConfig: {
@@ -45,7 +48,7 @@ export default defineConfig({
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '../../src'),
-        '%': path.resolve(__dirname, '../../fused-design-vue/index.js')
+        '%': path.resolve(__dirname, '../../fuse-design-vue/index.js')
       }
     }
   }

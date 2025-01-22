@@ -1,7 +1,5 @@
 /* Add any global styles or overrides here */
-h1{
-    margin:20px 0;
-}
+
 @media (min-width: 640px) {
     .vp-doc div[class*='language-'], .vp-block {
         margin:24px 0;
@@ -85,16 +83,4 @@ h1{
 
 .dark .VPImage .logo {
     color:#ffffff;
-}
-.title{
-   pointer-events: none!important;
-}
-.title::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 1;
 }

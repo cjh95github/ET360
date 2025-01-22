@@ -14,7 +14,7 @@
 ```
 // App.vue
 <script>
-import { FusedThemeConfig } from '@design-middle-center/fused-design-vue'
+import { FusedThemeConfig } from '@design-middle-center/fuse-design-vue'
 const theme  = ref()
 这里的theme是你自己项目的配置，比如Fuse自带的token配置无法满足你的需求，你可以在这里配置一些个性化的token // [!code highlight]
 </script>
