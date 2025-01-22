@@ -1,31 +1,25 @@
 <template>
-  <LayoutHeader id="header">
-    <img
-      @click="goPage"
-      class="logo-img"
-      src="https://dmstest-template.omodaglobal.com/node_modules/@shsdt/web-shell/assets/img/themeConfigLogo2.png"
-      alt=""
-    />
-    <a-menu v-model:selectedKeys="activeIndex" mode="horizontal">
-      <a-menu-item @click="goPage(item)" v-for="(item, index) in headerList" :key="index">
-        {{ item.title }}
-      </a-menu-item>
-    </a-menu>
-  </LayoutHeader>
+<div class="header">
+  <img class="platform" src="../assets/images/Fuse.png" />
+  <div class="menuList">
+    <a class="menuItem" @click="goPage(item)" v-for="(item, index) in headerList" :key="index">{{ item.title }}</a>
+  </div>
+</div>
 </template>
 
 <script setup>
-import { LayoutHeader, Menu, MenuItem } from '@design-middle-center/fused-design-vue'
 import { onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
+
 const route = useRoute()
 const activeIndex = ref([0])
 const isMounted = ref(false)
 const headerList = ref([
-  { title: '首页', path: '/' },
-  { title: '配置平台', path: '/themeConfigPage' },
-  { title: '组件库', path: '/componentLibPage' },
-  { title: 'banner配置平台', path: '/bannerConfigPage' }
+  { title: '设计规范', path: '/' },
+  { title: '研发资产', path: '/componentLibPage' },
+  { title: '换肤工具', path: '/themeConfigPage' },
+  { title: '运营推广', path: '/bannerConfigPage' },
+  { title: '创意生成', path: '/themeConfigPage' },
 ])
 onMounted(() => {
   isMounted.value = true
@@ -34,6 +28,7 @@ onMounted(() => {
 })
 
 const router = useRouter()
+
 const goPage = (item) => {
   if (item.path === '/componentLibPage') {
     if (process.env.NODE_ENV === 'development') {
