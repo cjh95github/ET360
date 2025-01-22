@@ -12,6 +12,9 @@ export default defineConfig({
   srcDir: './packages',
   base: '/vitePress/',
   assetsInclude: ['**/*.png', '**/*.jpg'],
+  rewrites: {
+    '/developDoc/index.md': '/index.md'
+  },
 
   // theme: './theme/index.js',
   themeConfig: {
@@ -21,15 +24,15 @@ export default defineConfig({
     outline: {
       label: '页面导航'
     },
-    logo: '/logo.png',
+    logo: { light: '/logo.svg', dark: '/logo-dark.svg', alt: 'ssss', link: '/developDoc' },
     // logo: {
     //   light: './public/logo/light.png',
     //   dark: './public//logo/dark.png',
     //   alt: ''
     // },
     nav: [
-      { text: '设计', link: `/designDoc/` },
-      { text: '研发', link: '/developDoc/' },
+      { text: '设计', link: `/designDoc/`, activeMatch: '/designDoc/' },
+      { text: '研发', link: '/developDoc/', activeMatch: '/developDoc/' },
       { text: 'Fuse平台', link: hostUrl, target: '_self' }
     ],
     sidebar: sidebars
@@ -45,7 +48,7 @@ export default defineConfig({
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '../../src'),
-        '%': path.resolve(__dirname, '../../fused-design-vue/index.js')
+        '%': path.resolve(__dirname, '../../fuse-design-vue/index.js')
       }
     }
   }

@@ -7,7 +7,7 @@ export default defineConfig({
     lib: {
       entry: resolve(__dirname, './index.js'),
       name: 'test-vue-component',
-      fileName: (format) => `fused-design-vue-${format}.js`
+      fileName: (format) => `fuse-design-vue-${format}.js`
     },
     rollupOptions: {
       external: ['vue', 'ant-design-vue'],

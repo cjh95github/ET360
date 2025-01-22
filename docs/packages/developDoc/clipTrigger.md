@@ -29,8 +29,8 @@ import ClipTrigger from './examples/clipTrigger.vue'
 </template>
 
 <script setup lang="ts">
-import { ClipTrigger } from '@design-middle-center/fused-design-vue'
-import '@design-middle-center/fused-design-vue/dist/style.css'
+import { ClipTrigger } from '@design-middle-center/fuse-design-vue'
+import '@design-middle-center/fuse-design-vue/dist/style.css'
 import { ref, reactive } from 'vue'
 const container = ref()
 const imgUrls = reactive(['../assets/chair1.jpg', '../assets/chair2.jpg', '../assets/chair3.jpg'])

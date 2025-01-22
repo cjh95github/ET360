@@ -2,12 +2,15 @@
 
 ## 组件说明
 
-本组件用于配置Fuse主题。theme配置与ant-design的ConfigProvider组件属性一致
+本组件用于配置Fuse主题。组件内部集成了组件统一设计规范，theme配置与ant-design的ConfigProvider组件属性一致
+
+> [!TIP]
+> 组件仍然支持传入项目需要的主题配置，并且优先级 **高于** 组件内部的主题配置。
 
 ## 组件演示
-<fuseThemeConfig />
+<FusedThemeConfig />
 <script setup>
-import fuseThemeConfig from './examples/fuseThemeConfig.vue'
+import FusedThemeConfig from './examples/fusedThemeConfig.vue'
 </script>
 
 
@@ -16,7 +19,7 @@ import fuseThemeConfig from './examples/fuseThemeConfig.vue'
 ```
 // App.vue
 <script>
-import { FuseThemeConfig } from '@middle-design-center/fused-design-vue'
+import { FusedThemeConfig } from '@middle-design-center/fuse-design-vue'
 </script>
 <template>
   <FusedThemeConfig :theme="theme“> // [!code highlight]
@@ -26,7 +29,7 @@ import { FuseThemeConfig } from '@middle-design-center/fused-design-vue'
 ```
 
 
-## 组件属性
+## API说明
 | 属性名             | 类型 | 默认值 | 说明             |
 |-----------------| --- | --- |----------------|
 | theme           | object | {} | 主题配置           |

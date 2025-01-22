@@ -1,6 +1,6 @@
-# 什么是Fused Design组件库？
+# 什么是Fuse Design组件库？
 
-### Fused Design组件库是一个基于Ant-design-vue，进行上层封装的UI组件库
+### Fuse Design组件库是一个基于Ant-design-vue，进行上层封装的UI组件库
 它提供了丰富的UI组件，这包括ant-design-vue自有的基础组件，以及我们根据奇瑞特有的业务实际，基于此开发的大量业务组件，这将会帮助开发者快速构建美观、易用的Web应用程序。
 
 ## 特性
@@ -34,8 +34,8 @@
 
 ```
 // terminal
-$ npm install @design-middle-center/fused-design-vue --save
-$ yarn add @design-middle-center/fused-design-vue --save
+$ npm install @design-middle-center/fuse-design-vue --save
+$ yarn add @design-middle-center/fuse-design-vue --save
 ```
 
 如果你的网络环境不佳，推荐使用 [cnpm](https://github.com/cnpm/cnpm)。
@@ -44,10 +44,10 @@ $ yarn add @design-middle-center/fused-design-vue --save
 ### 浏览器引入
 
 在浏览器中使用 script 和 link 标签直接引入文件，并使用全局变量 **Fused**。
-我们在 npm 发布包内的 /dist 目录下提供了 fused-design-vue-umd.js。可以通过npm下载后再放到项目中使用。
+我们在 npm 发布包内的 /dist 目录下提供了 fuse-design-vue-umd.js。可以通过npm下载后再放到项目中使用。
 > 强烈不推荐使用已构建文件，这样无法按需加载，而且难以获得底层依赖模块的 bug 快速修复支持。
 >
-> 注意：引入 fused-design-vue-umd.js 前你需要自行引入 vue、dayjs 及其相关插件。
+> 注意：引入 fuse-design-vue-umd.js 前你需要自行引入 vue、dayjs 及其相关插件。
 >
 
 如：
@@ -65,14 +65,14 @@ $ yarn add @design-middle-center/fused-design-vue --save
 ```
 ## 按需加载
 
-fused-design-vue继承了ant-design-vue的按需加载特性，你可以只引入你需要的组件，以达到减小项目体积的目的。
+fuse-design-vue继承了ant-design-vue的按需加载特性，你可以只引入你需要的组件，以达到减小项目体积的目的。
 ```
 // index.vue
 <template>
 <DatePicker></DatePicker>
 </template>
 <script>
-import { DatePicker } from '@design-middle-center/fused-design-vue';
+import { DatePicker } from '@design-middle-center/fuse-design-vue';
 </script>
 ```
 
@@ -80,10 +80,10 @@ import { DatePicker } from '@design-middle-center/fused-design-vue';
 
 如果你希望参与贡献或者反馈问题，欢迎加入[反馈群](https://applink.feishu.cn/client/chat/chatter/add_by_link?link_token=ae1h0e52-ec03-4c5c-a900-c72b6d40a4be)
 
-## 关于 fused-design-vue
+## 关于 fuse-design-vue
 众所周知，Ant Design 作为一门设计语言面世，经历过多年的迭代和积累，它对 UI 的设计思想已经成为一套事实标准，受到众多前端开发者及企业的追捧和喜爱
 
-fused-design-vue 是设计中台基于 ant-design-vue，以实际业务场景需求为驱动，从而开发的上层封装组件库，
+fuse-design-vue 是设计中台基于 ant-design-vue，以实际业务场景需求为驱动，从而开发的上层封装组件库，
 致力于保持组件的风格与 Ant Design 同步，组件的 html 结构和 css 样式也保持一致，真正做到了样式 0 修改，组件 API 也尽量保持了一致，同时，我们会不断更新迭代，丰富业务组件，为开发者带来更高效率的开发体验。
 <style>
     h1{

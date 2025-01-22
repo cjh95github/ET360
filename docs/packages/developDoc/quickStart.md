@@ -23,8 +23,8 @@
 ```
 npm安装组件库依赖包
 ```
-$ npm install @design-middle-center/fused-design-vue --save
-$ yarn add @design-middle-center/fused-design-vue --save
+$ npm install @design-middle-center/fuse-design-vue --save
+$ yarn add @design-middle-center/fuse-design-vue --save
 ```
 
 ### 注册组件
@@ -33,7 +33,7 @@ $ yarn add @design-middle-center/fused-design-vue --save
 
 ```
 import { createApp } from 'vue';
-import Fused from 'fused-design-vue';
+import Fused from 'fuse-design-vue';
 import App from './App';
 
 const app = createApp(App);
@@ -50,7 +50,7 @@ app.use(Fused).mount('#app');
 ```
 // App.vue
 <script>
-import { FusedThemeConfig } from '@design-middle-center/fused-design-vue'
+import { FusedThemeConfig } from '@design-middle-center/fuse-design-vue'
 const theme = ref({
   token: {
     fontFamily: 'MiSans-Regular',
@@ -73,7 +73,7 @@ const theme = ref({
 <DatePicker></DatePicker>
 </template>
 <script>
-import { DatePicker } from '@design-middle-center/fused-design-vue';
+import { DatePicker } from '@design-middle-center/fuse-design-vue';
 </script>
 ```
 

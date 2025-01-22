@@ -22,6 +22,7 @@
   },
   "dependencies": {
     "@ant-design/icons-vue": "^7.0.1",
+    "@design-middle-center/fuse-design-vue": "^0.0.12",
     "ant-design-vue": "^4.2.6",
     "pinia": "^2.3.0",
     "vue": "^3.5.13",
@@ -30,7 +31,6 @@
   "devDependencies": {
     "@ant-design/colors": "^7.2.0",
     "@ckpack/vue-color": "^1.6.0",
-    "@design-middle-center/fused-design-vue": "^0.0.11",
     "@rushstack/eslint-patch": "^1.10.4",
     "@tsconfig/node20": "^20.1.4",
     "@types/node": "^20.17.11",
