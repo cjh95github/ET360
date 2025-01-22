@@ -5,7 +5,7 @@ import Button from './button/baseButton.vue'
 </script>
 
 <template>
-  <FuseThemeConfig :theme="{ token: { colorPrimary: '#01c2c3' } }">
+  <FuseThemeConfig :theme="{ token: { colorPrimary: '#176BF8' } }">
     <Button></Button>
   </FuseThemeConfig>
 </template>

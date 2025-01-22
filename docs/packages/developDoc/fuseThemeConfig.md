@@ -26,7 +26,7 @@ import { FuseThemeConfig } from '@middle-design-center/fused-design-vue'
 ```
 
 
-## 组件属性
+## API说明
 | 属性名             | 类型 | 默认值 | 说明             |
 |-----------------| --- | --- |----------------|
 | theme           | object | {} | 主题配置           |
