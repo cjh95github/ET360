@@ -29,7 +29,10 @@
         </p>
       </div>
       <div class="footer" v-if="item.footer">
-        <img :src="item.footer.animationUrl" class="animation" />
+        <img :src="item.footer.animationUrl" class="animation"
+          :style="{ display: hoverIndex == index ? 'none' : 'block' }" />
+        <img :src="item.footer.animationDarkUrl" class="animation"
+          :style="{ display: hoverIndex == index ? 'block' : 'none' }" />
       </div>
     </div>
   </div>
@@ -51,11 +54,12 @@ const toolsList = ref([
       text: '为前端研发人员提供工具与组件，加速产品开发，提升效能。',
       experience: {
         btnText: '立即体验',
-        iconUrl: '/src/assets/svg/arrow-right.svg'
+        iconUrl: '/src/assets/svg/arrow-right.svg',
       }
     },
     footer: {
-      animationUrl: '/src/assets/webp/white.webp'
+      animationUrl: '/src/assets/webp/design.webp',
+      animationDarkUrl: '/src/assets/webp/design_dark.webp'
     }
   },
   {
@@ -64,7 +68,8 @@ const toolsList = ref([
       sub: '产品一键换肤工具'
     },
     footer: {
-      animationUrl: '/src/assets/webp/white.webp'
+      animationUrl: '/src/assets/webp/skin.webp',
+      animationDarkUrl: '/src/assets/webp/skin_dark.webp'
     }
   },
   {
@@ -73,7 +78,8 @@ const toolsList = ref([
       sub: '活动运营推广工具'
     },
     footer: {
-      animationUrl: '/src/assets/webp/white.webp'
+      animationUrl: '/src/assets/webp/promote.webp',
+      animationDarkUrl: '/src/assets/webp/promote_dark.webp',
     }
   },
   {
@@ -82,7 +88,8 @@ const toolsList = ref([
       sub: '运营banner生成工具'
     },
     footer: {
-      animationUrl: '/src/assets/webp/white.webp'
+      animationUrl: '/src/assets/webp/editor.webp',
+      animationDarkUrl: '/src/assets/webp/editor_dark.webp'
     }
   }
 ])
