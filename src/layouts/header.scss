@@ -5,6 +5,37 @@
   display: flex;
   justify-content: center;
 }
+
+.header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 3.5rem;
+  .platform {
+    width: 3.35rem;
+    height: 1rem;
+    cursor: pointer;
+  }
+  .menuList {
+    font-family: MiSans;
+    font-size: 14px;
+    font-weight: 330;
+    line-height: 22px;
+    letter-spacing: 0px;
+    font-variation-settings: "opsz" auto;
+    color: #FFFFFF;
+    display: flex;
+    gap: 2rem;
+    .menuItem {
+      cursor: pointer;
+    }
+  }
+}
 .logo-img{
   position: absolute;
   top: 8px;
