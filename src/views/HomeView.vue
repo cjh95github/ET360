@@ -15,47 +15,21 @@
       Fuse.为前端研发人员提供工具与组件，加速产品开发，提升效能。为运营设计师一站式提供素材，避免繁琐操作，提高效率。助力运营业务方整合功能、调配资源，高效开展活动。协助产品业务方轻松完成自定义换肤，降低技术门槛。致力于为不同角色提供高效赋能，解决工作痛点，推动业务提升。
     </div>
   </div>
-  <div class="toolsContainer">
-    <div class="toolsItem">
-      <div class="header">
-        <p class="main">Fuse.Design</p>
-        <p class="sub">前端研发组件库</p>
-        <p class="divide"></p>
-        <p class="text">为前端研发人员提供工具与组件，加速产品开发，提升效能。</p>
-        <p class="experience">
-          <a class="experienceBtn">立即体验</a>
-          <img src="../assets/svg/arrow-right.svg" alt="icon" class="arrow_right" />
+  <div class="toolsContainer" @mouseover="changeHoverIndex" @mouseleave="removeHoverIndex">
+    <div class="toolsItem" v-for="(item, index) in toolsList" :key="index" :data-index="index"
+      :class="{ 'focus': hoverIndex == index }">
+      <div class="header" v-if="item.header">
+        <p class="main" v-if="item.header.main">{{ item.header.main }}</p>
+        <p class="sub" v-if="item.header.sub">{{ item.header.sub }}</p>
+        <p class="divide" v-if="item.header.divide"></p>
+        <p class="text" v-if="item.header.text">{{ item.header.text }}</p>
+        <p class="experience" v-if="item.header.experience">
+          <a class="experienceBtn">{{ item.header.experience.btnText }}</a>
+          <img :src="item.header.experience.iconUrl" alt="icon" class="arrow_right" />
         </p>
       </div>
-      <div class="footer hover:active">
-        <img src="../assets/webp/white.webp" class="animation" />
-      </div>
-    </div>
-    <div class="toolsItem">
-      <div class="header">
-        <p class="main">Fuse.Skin</p>
-        <p class="sub">产品一键换肤工具</p>
-      </div>
-      <div class="footer">
-        <img src="../assets/images/app-item9.png" class="animation" />
-      </div>
-    </div>
-    <div class="toolsItem">
-      <div class="header">
-        <p class="main">Fuse.Promote</p>
-        <p class="sub">活动运营推广工具</p>
-      </div>
-      <div class="footer">
-        <img src="../assets/images/app-item9.png" class="animation" />
-      </div>
-    </div>
-    <div class="toolsItem">
-      <div class="header">
-        <p class="main">Fuse.Editor</p>
-        <p class="sub">运营banner生成工具</p>
-      </div>
-      <div class="footer">
-        <img src="../assets/images/app-item9.png" class="animation" />
+      <div class="footer" v-if="item.footer">
+        <img :src="item.footer.animationUrl" class="animation" />
       </div>
     </div>
   </div>
@@ -67,6 +41,61 @@ import { useRoute } from 'vue-router'
 import { onMounted, ref } from 'vue'
 const isMounted = ref(false)
 const route = useRoute()
+
+const toolsList = ref([
+  {
+    header: {
+      main: 'Fuse.Design',
+      sub: '前端研发组件库',
+      divide: true,
+      text: '为前端研发人员提供工具与组件，加速产品开发，提升效能。',
+      experience: {
+        btnText: '立即体验',
+        iconUrl: '/src/assets/svg/arrow-right.svg'
+      }
+    },
+    footer: {
+      animationUrl: '/src/assets/webp/white.webp'
+    }
+  },
+  {
+    header: {
+      main: 'Fuse.Skin',
+      sub: '产品一键换肤工具'
+    },
+    footer: {
+      animationUrl: '/src/assets/webp/white.webp'
+    }
+  },
+  {
+    header: {
+      main: 'Fuse.Promote',
+      sub: '活动运营推广工具'
+    },
+    footer: {
+      animationUrl: '/src/assets/webp/white.webp'
+    }
+  },
+  {
+    header: {
+      main: 'Fuse.Editor',
+      sub: '运营banner生成工具'
+    },
+    footer: {
+      animationUrl: '/src/assets/webp/white.webp'
+    }
+  }
+])
+
+const hoverIndex = ref(null)
+
+const changeHoverIndex = e => {
+  hoverIndex.value = e.target.dataset.index || null
+}
+
+const removeHoverIndex = () => {
+  hoverIndex.value = null
+}
 
 const mounted = async () => {
   // await api.getData('sss')
@@ -165,6 +194,7 @@ const onVideoReady = () => {
       justify-content: space-between;
       border-radius: 1.25rem;
       background: #FFFFFF;
+      transition: background-color 0.5s linear;
       padding: 2rem;
 
       .header {
@@ -193,7 +223,7 @@ const onVideoReady = () => {
         .divide {
           width: 16.125rem;
           height: 1px;
-          background: #EBEBED;
+          background: #35353B;
           margin-top: .75rem;
           margin-bottom: .75rem;
         }
@@ -218,7 +248,7 @@ const onVideoReady = () => {
           gap: .25rem;
           height: 2rem;
           width: 6.3125rem;
-          border: 1px solid #3D3D3D;
+          border: 1px solid #16161A;
           margin-top: 1rem;
 
           .experienceBtn {
@@ -247,6 +277,36 @@ const onVideoReady = () => {
           width: 4.25rem;
           height: 4.25rem;
           object-fit: cover;
+        }
+      }
+    }
+
+    .focus {
+      background-color: #252C30;
+
+      .header {
+        .main {
+          color: #FFFFFF;
+        }
+
+        .sub {
+          color: #FFFFFF;
+        }
+
+        .divide {
+          background: #EBEBED;
+        }
+
+        .text {
+          color: #FFFFFF;
+        }
+
+        .experience {
+          border: 1px solid #FFFFFF;
+
+          .experienceBtn {
+            color: #FFFFFF;
+          }
         }
       }
     }
