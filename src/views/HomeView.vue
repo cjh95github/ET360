@@ -269,7 +269,7 @@ const onVideoReady = () => {
     width: 100%;
     height: 31.25rem;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(20.0938rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(18.0938rem, 1fr));
     gap: .875rem;
 
     .toolsItem {
