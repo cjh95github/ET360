@@ -5,11 +5,14 @@
 <div class="content">
   <div class="introduce">
     <div class="left">
-      <div class="design">
-        <p class="fused">Fuse.Design</p>
-        <p class="fused">Fuse.Skin</p>
-        <p class="fused">Fuse.Promote</p>
-        <p class="fused">Fuse.Editor</p>
+      <div class="designContainer">
+        <div class="prefix">Fuse.</div>
+        <div class="design" ref="designRef">
+          <p class="fused">Design</p>
+          <p class="fused">Skin</p>
+          <p class="fused">Promote</p>
+          <p class="fused">Editor</p>
+        </div>
       </div>
       <p class="explain">行业领先的设计解决方案提供者</p>
     </div>
@@ -43,10 +46,8 @@
 </template>
 
 <script setup>
-import { useRoute } from 'vue-router'
-import { onMounted, ref } from 'vue'
-const isMounted = ref(false)
-const route = useRoute()
+import { onMounted, onUnmounted, ref } from 'vue'
+const designRef = ref()
 
 const isDev = process.env.NODE_ENV === 'development'
 const designUrl = isDev ? 'http://106.15.106.115/vitePress/developDoc' : 'http://106.15.106.115/vitePress/developDoc'
@@ -141,13 +142,25 @@ const changeHoverIndex = e => {
 const removeHoverIndex = () => {
   hoverIndex.value = null
 }
+let timeoutId = null
+const beginAnimation = () => {
+  let index = 0
+  timeoutId = setInterval(() => {
+    index++
+    if (index > 3)
+      index = 0
+    designRef.value.style.transform = `translateY(-${index * 100}%)`
+  }, 1500)
+}
 
 const mounted = async () => {
-  // await api.getData('sss')
-  console.log(route, 'router')
-  isMounted.value = true
+  beginAnimation()
 }
 onMounted(mounted)
+
+onUnmounted(() => {
+  timeoutId && clearInterval(timeoutId)
+})
 
 const onVideoReady = () => {
   console.log("Video is ready to play!");
@@ -186,32 +199,44 @@ const onVideoReady = () => {
       justify-content: space-between;
       gap: 1.3125rem;
 
-      .design {
-        display: flex;
-        justify-content: flex-start;
-        align-items: center;
-        gap: .5rem;
-        font-family: Helvetica;
-        font-size: 20px;
-        font-weight: bold;
-        line-height: 150%;
-        letter-spacing: 0em;
-        font-variation-settings: "opsz" auto;
-        color: #1A1A1A;
-        position: relative;
+      .designContainer {
+        width: auto;
         height: 2.5625rem;
-        width: 100%;
-        overflow-y: hidden;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
 
-        .fused {
+        .prefix {
+          font-family: Helvetica;
+          font-size: 20px;
+          font-weight: bold;
+          line-height: 150%;
+          letter-spacing: 0em;
+          font-variation-settings: "opsz" auto;
+          color: #1A1A1A;
+        }
+
+        .design {
+          gap: .5rem;
+          font-family: Helvetica;
+          font-size: 20px;
+          font-weight: bold;
+          line-height: 150%;
+          letter-spacing: 0em;
+          font-variation-settings: "opsz" auto;
+          color: #1A1A1A;
           height: 2.5625rem;
-          display: flex;
-          align-items: center;
-          justify-content: flex-start;
-          position: absolute;
-          bottom: 0;
-          white-space: nowrap;
-          animation: scrollUp 3s linear infinite;
+          width: 100%;
+          transition: transform 0.5s linear;
+
+          .fused {
+            height: 2.5625rem;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            white-space: nowrap;
+          }
         }
       }
 
@@ -419,19 +444,6 @@ const onVideoReady = () => {
           }
         }
       }
-    }
-  }
-
-  /* 定义关键帧动画 */
-  @keyframes scrollUp {
-    0% {
-      transform: translateY(100%);
-      /* 初始位置在容器外（下方） */
-    }
-
-    100% {
-      transform: translateY(-100%);
-      /* 结束时位置在容器外（上方） */
     }
   }
 }
