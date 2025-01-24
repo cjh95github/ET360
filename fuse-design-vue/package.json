@@ -1,6 +1,6 @@
 {
   "name": "@design-middle-center/fuse-design-vue",
-  "version": "0.0.12",
+  "version": "0.0.13",
   "description": "A higher components Library with vue3 by Chery middle design team",
   "module": "dist/fuse-design-vue-es.js",
   "main": "dist/fuse-design-vue-umd.js",

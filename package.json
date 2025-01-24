@@ -22,7 +22,7 @@
   },
   "dependencies": {
     "@ant-design/icons-vue": "^7.0.1",
-    "@design-middle-center/fuse-design-vue": "^0.0.12",
+    "@design-middle-center/fuse-design-vue": "^0.0.13",
     "ant-design-vue": "^4.2.6",
     "pinia": "^2.3.0",
     "vue": "^3.5.13",

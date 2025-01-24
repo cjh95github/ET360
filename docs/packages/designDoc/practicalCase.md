@@ -4,7 +4,7 @@
 
 ODIN为奇瑞DITC营销服领域自研数字平台，服务于主机厂备货，经销商提报计划订单，旨在促进产销平衡，提升OTD效率，加快库存周转，提升营销整体数字运营水平。
 
-<img src="/assets/Odin@2x.jpg">
+<img src="/assets/ODIN-NEW.jpg">
 
 ## 海外经销商管理平台（DMS）
 

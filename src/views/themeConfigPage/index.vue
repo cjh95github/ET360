@@ -12,7 +12,7 @@ import {
   Slider,
   InputNumber,
   ConfigProvider
-} from '@design-middle-center/fused-design-vue'
+} from '@design-middle-center/fuse-design-vue'
 import { Sketch } from '@ckpack/vue-color'
 import colorPickerComponent from './colorPickerComponent.vue'
 import LogoURL from '@/assets/images/themeConfigLogo2.png'
@@ -350,7 +350,12 @@ const clickCategory = (idx, index) => {
         <div v-for="(item, index) in appList" :key="index">
           <div class="app-category">
             <div class="app-category-title">{{ item.title }}</div>
-            <div v-for="(i, idx) in item.list" class="app-item" @click="clickCategory(idx, index)" :key="idx">
+            <div
+              v-for="(i, idx) in item.list"
+              class="app-item"
+              @click="clickCategory(idx, index)"
+              :key="idx"
+            >
               <img :src="i" />
             </div>
           </div>

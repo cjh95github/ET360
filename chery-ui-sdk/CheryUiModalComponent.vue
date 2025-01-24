@@ -7,7 +7,7 @@ import {
   Slider,
   Switch,
   message
-} from '@design-middle-center/fused-design-vue'
+} from '@design-middle-center/fuse-design-vue'
 import { reactive, ref, watch } from 'vue'
 import { Sketch } from '@ckpack/vue-color'
 import 'vue3-colorpicker/style.css'

@@ -1,44 +1,59 @@
 <template>
-<div class="videoContainer">
-  <video src="../assets/video/home.mp4" class="homeVideo" autoplay muted preload="auto" loop @canplay="onVideoReady" />
-</div>
-<div class="content">
-  <div class="introduce">
-    <div class="left">
-      <div class="design">
-        <span class="fused">Fuse.</span>
-        <span class="fused">Design</span>
+  <div class="videoContainer">
+    <video
+      src="../assets/video/home.mp4"
+      class="homeVideo"
+      autoplay
+      muted
+      preload="auto"
+      loop
+      @canplay="onVideoReady"
+    />
+  </div>
+  <div class="content">
+    <!--    <FuseUpload></FuseUpload>-->
+    <div class="introduce">
+      <div class="left">
+        <div class="design">
+          <span class="fused">Fuse.</span>
+          <span class="fused">Design</span>
+        </div>
+        <p class="explain">行业领先的设计解决方案提供者</p>
       </div>
-      <p class="explain">行业领先的设计解决方案提供者</p>
+      <div class="right">
+        Fuse.为前端研发人员提供工具与组件，加速产品开发，提升效能。为运营设计师一站式提供素材，避免繁琐操作，提高效率。助力运营业务方整合功能、调配资源，高效开展活动。协助产品业务方轻松完成自定义换肤，降低技术门槛。致力于为不同角色提供高效赋能，解决工作痛点，推动业务提升。
+      </div>
     </div>
-    <div class="right">
-      Fuse.为前端研发人员提供工具与组件，加速产品开发，提升效能。为运营设计师一站式提供素材，避免繁琐操作，提高效率。助力运营业务方整合功能、调配资源，高效开展活动。协助产品业务方轻松完成自定义换肤，降低技术门槛。致力于为不同角色提供高效赋能，解决工作痛点，推动业务提升。
+    <div class="toolsContainer" @mouseover="changeHoverIndex" @mouseleave="removeHoverIndex">
+      <div
+        class="toolsItem"
+        v-for="(item, index) in toolsList"
+        :key="index"
+        :data-index="index"
+        :class="{ focus: hoverIndex == index }"
+      >
+        <div class="header" v-if="item.header">
+          <p class="main" v-if="item.header.main">{{ item.header.main }}</p>
+          <p class="sub" v-if="item.header.sub">{{ item.header.sub }}</p>
+          <p class="divide" v-if="item.header.divide"></p>
+          <p class="text" v-if="item.header.text">{{ item.header.text }}</p>
+          <p class="experience" v-if="item.header.experience">
+            <a class="experienceBtn">{{ item.header.experience.btnText }}</a>
+            <img :src="item.header.experience.iconUrl" alt="icon" class="arrow_right" />
+          </p>
+        </div>
+        <div class="footer" v-if="item.footer">
+          <img :src="item.footer.animationUrl" class="animation" />
+        </div>
+      </div>
     </div>
   </div>
-  <div class="toolsContainer" @mouseover="changeHoverIndex" @mouseleave="removeHoverIndex">
-    <div class="toolsItem" v-for="(item, index) in toolsList" :key="index" :data-index="index"
-      :class="{ 'focus': hoverIndex == index }">
-      <div class="header" v-if="item.header">
-        <p class="main" v-if="item.header.main">{{ item.header.main }}</p>
-        <p class="sub" v-if="item.header.sub">{{ item.header.sub }}</p>
-        <p class="divide" v-if="item.header.divide"></p>
-        <p class="text" v-if="item.header.text">{{ item.header.text }}</p>
-        <p class="experience" v-if="item.header.experience">
-          <a class="experienceBtn">{{ item.header.experience.btnText }}</a>
-          <img :src="item.header.experience.iconUrl" alt="icon" class="arrow_right" />
-        </p>
-      </div>
-      <div class="footer" v-if="item.footer">
-        <img :src="item.footer.animationUrl" class="animation" />
-      </div>
-    </div>
-  </div>
-</div>
 </template>
 
 <script setup>
 import { useRoute } from 'vue-router'
 import { onMounted, ref } from 'vue'
+import FuseUpload from '@/components/fuseUpload.vue'
 const isMounted = ref(false)
 const route = useRoute()
 
@@ -89,7 +104,7 @@ const toolsList = ref([
 
 const hoverIndex = ref(null)
 
-const changeHoverIndex = e => {
+const changeHoverIndex = (e) => {
   hoverIndex.value = e.target.dataset.index || null
 }
 
@@ -105,7 +120,7 @@ const mounted = async () => {
 onMounted(mounted)
 
 const onVideoReady = () => {
-  console.log("Video is ready to play!");
+  console.log('Video is ready to play!')
 }
 </script>
 <style scoped>
@@ -126,7 +141,7 @@ const onVideoReady = () => {
   width: 100%;
   height: auto;
   padding: 6.25rem 3.5rem;
-  background: #FAFAFA;
+  background: #fafafa;
 
   .introduce {
     display: flex;
@@ -145,14 +160,14 @@ const onVideoReady = () => {
         display: flex;
         justify-content: flex-start;
         align-items: center;
-        gap: .5rem;
+        gap: 0.5rem;
         font-family: Helvetica;
         font-size: 20px;
         font-weight: bold;
         line-height: 150%;
         letter-spacing: 0em;
-        font-variation-settings: "opsz" auto;
-        color: #1A1A1A;
+        font-variation-settings: 'opsz' auto;
+        color: #1a1a1a;
       }
 
       .explain {
@@ -162,7 +177,7 @@ const onVideoReady = () => {
         line-height: 122%;
         text-transform: uppercase;
         letter-spacing: 0.1em;
-        font-variation-settings: "opsz" auto;
+        font-variation-settings: 'opsz' auto;
         color: #292929;
       }
     }
@@ -174,7 +189,7 @@ const onVideoReady = () => {
       line-height: 150%;
       text-transform: capitalize;
       letter-spacing: 0.1em;
-      font-variation-settings: "opsz" auto;
+      font-variation-settings: 'opsz' auto;
       color: #333333;
     }
   }
@@ -185,7 +200,7 @@ const onVideoReady = () => {
     height: 31.25rem;
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(20.0938rem, 1fr));
-    gap: .875rem;
+    gap: 0.875rem;
 
     .toolsItem {
       display: flex;
@@ -193,7 +208,7 @@ const onVideoReady = () => {
       align-items: flex-start;
       justify-content: space-between;
       border-radius: 1.25rem;
-      background: #FFFFFF;
+      background: #ffffff;
       transition: background-color 0.5s linear;
       padding: 2rem;
 
@@ -204,28 +219,28 @@ const onVideoReady = () => {
           font-weight: bold;
           line-height: 150%;
           letter-spacing: 0.1em;
-          font-variation-settings: "opsz" auto;
+          font-variation-settings: 'opsz' auto;
           /* 深色配色/主标题 */
-          color: #3D3D3D;
+          color: #3d3d3d;
         }
 
         .sub {
-          margin-top: .1875rem;
+          margin-top: 0.1875rem;
           font-family: MiSans;
           font-size: 14px;
           font-weight: 305;
           line-height: 150%;
           letter-spacing: 0.1em;
-          font-variation-settings: "opsz" auto;
-          color: #3D3D3D;
+          font-variation-settings: 'opsz' auto;
+          color: #3d3d3d;
         }
 
         .divide {
           width: 16.125rem;
           height: 1px;
-          background: #35353B;
-          margin-top: .75rem;
-          margin-bottom: .75rem;
+          background: #35353b;
+          margin-top: 0.75rem;
+          margin-bottom: 0.75rem;
         }
 
         .text {
@@ -235,8 +250,8 @@ const onVideoReady = () => {
           line-height: 150%;
           text-transform: capitalize;
           letter-spacing: 0.1em;
-          font-variation-settings: "opsz" auto;
-          color: #3D3D3D;
+          font-variation-settings: 'opsz' auto;
+          color: #3d3d3d;
         }
 
         .experience {
@@ -245,10 +260,10 @@ const onVideoReady = () => {
           justify-content: center;
           align-items: center;
           border-radius: 6.25rem;
-          gap: .25rem;
+          gap: 0.25rem;
           height: 2rem;
           width: 6.3125rem;
-          border: 1px solid #16161A;
+          border: 1px solid #16161a;
           margin-top: 1rem;
 
           .experienceBtn {
@@ -258,14 +273,14 @@ const onVideoReady = () => {
             line-height: 150%;
             text-transform: capitalize;
             letter-spacing: 0.1em;
-            font-variation-settings: "opsz" auto;
-            color: #3D3D3D;
+            font-variation-settings: 'opsz' auto;
+            color: #3d3d3d;
             cursor: pointer;
           }
 
           .arrow_right {
-            width: .625rem;
-            height: .625rem;
+            width: 0.625rem;
+            height: 0.625rem;
           }
         }
       }
@@ -282,30 +297,30 @@ const onVideoReady = () => {
     }
 
     .focus {
-      background-color: #252C30;
+      background-color: #252c30;
 
       .header {
         .main {
-          color: #FFFFFF;
+          color: #ffffff;
         }
 
         .sub {
-          color: #FFFFFF;
+          color: #ffffff;
         }
 
         .divide {
-          background: #EBEBED;
+          background: #ebebed;
         }
 
         .text {
-          color: #FFFFFF;
+          color: #ffffff;
         }
 
         .experience {
-          border: 1px solid #FFFFFF;
+          border: 1px solid #ffffff;
 
           .experienceBtn {
-            color: #FFFFFF;
+            color: #ffffff;
           }
         }
       }

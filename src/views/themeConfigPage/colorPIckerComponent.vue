@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Sketch } from '@ckpack/vue-color'
-import { Popover } from '@design-middle-center/fused-design-vue'
+import { Popover } from '@design-middle-center/fuse-design-vue'
 import { ref, onMounted } from 'vue'
 const props = defineProps<{
   value: string

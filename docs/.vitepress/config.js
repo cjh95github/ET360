@@ -12,9 +12,6 @@ export default defineConfig({
   srcDir: './packages',
   base: '/vitePress/',
   assetsInclude: ['**/*.png', '**/*.jpg'],
-  rewrites: {
-    '/developDoc/index.md': '/index.md'
-  },
 
   // theme: './theme/index.js',
   themeConfig: {
