@@ -7,7 +7,9 @@
 }
 
 .header {
-  position: absolute;
+  position: fixed;
+  min-width: 1440px;
+  transition: background-color 0.3s ease-in-out;
   top: 0;
   left: 0;
   z-index: 1;
@@ -22,7 +24,8 @@
     cursor: pointer;
   }
   .menuList {
-    font-family: MiSans;
+
+    font-family: MiSans-Normal;
     font-size: 14px;
     font-weight: 330;
     line-height: 22px;
@@ -32,10 +35,38 @@
     display: flex;
     gap: 2rem;
     .menuItem {
+      position:relative;
       cursor: pointer;
+      &:hover{
+        .line{
+          background: linear-gradient(to right, #176bf8, #176bf8) no-repeat left bottom;
+          background-size: 100% 2px;
+        }
+      }
+      .line{
+        position: absolute;
+        width: 80%;
+        height: 2px;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: -2px;
+        background: linear-gradient(to right, #176bf8, #176bf8) no-repeat right bottom;
+        background-size: 0% 100%;
+        transition: background-size .3s ease;
+        border-radius: 1px;
+      }
     }
   }
 }
+
+.blackHeader{
+  background-color: #ffffff;
+    .menuList{
+      color: #000000;
+    }
+}
+
+
 .logo-img{
   position: absolute;
   top: 8px;
