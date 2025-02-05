@@ -1,7 +1,7 @@
 <template>
   <div class="videoContainer">
     <video
-      src="https://zhangl.obs.cn-east-3.myhuaweicloud.com/egg-multipart-test/home.mp4"
+      src="https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/home.mp4"
       class="homeVideo"
       autoplay
       muted

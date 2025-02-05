@@ -2,7 +2,7 @@
   <a-upload
     v-model:file-list="fileList"
     name="file"
-    action="http://localhost:7001/uploadImg"
+    :action="apiUrl"
     :headers="headers"
     @change="handleChange"
   >
@@ -17,6 +17,8 @@ import { ref } from 'vue'
 import { message } from 'ant-design-vue'
 import { UploadOutlined } from '@ant-design/icons-vue'
 import type { UploadChangeParam } from 'ant-design-vue'
+const API_HOST = import.meta.env.VITE_API_URL
+const apiUrl = ref(`${API_HOST}/uploadImg`)
 
 const handleChange = (info: UploadChangeParam) => {
   if (info.file.status !== 'uploading') {
