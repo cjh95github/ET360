@@ -1,69 +1,51 @@
 <template>
-  <div class="videoContainer">
-    <video
-      src="../assets/video/home.mp4"
-      class="homeVideo"
-      autoplay
-      muted
-      preload="auto"
-      loop
-      @canplay="onVideoReady"
-    />
-  </div>
-  <div class="content">
-    <div class="introduce">
-      <div class="left">
-        <div class="designContainer">
-          <div class="prefix">Fuse.</div>
-          <div class="design" ref="designRef">
-            <p class="fused">Design</p>
-            <p class="fused">Skin</p>
-            <p class="fused">Promote</p>
-            <p class="fused">Editor</p>
-          </div>
+<div class="videoContainer">
+  <video src="../assets/video/home.mp4" class="homeVideo" autoplay muted preload="auto" loop @canplay="onVideoReady" />
+</div>
+<div class="content">
+  <div class="introduce">
+    <div class="left">
+      <div class="designContainer">
+        <div class="prefix">Fuse.</div>
+        <div class="design" ref="designRef">
+          <p class="fused">Design</p>
+          <p class="fused">Skin</p>
+          <p class="fused">Promote</p>
+          <p class="fused">Editor</p>
+          <p class="fused">Design</p>
         </div>
-        <p class="explain">行业领先的设计解决方案提供者</p>
       </div>
-      <div class="right">
-        Fuse.为前端研发人员提供工具与组件，加速产品开发，提升效能。为运营设计师一站式提供素材，避免繁琐操作，提高效率。助力运营业务方整合功能、调配资源，高效开展活动。协助产品业务方轻松完成自定义换肤，降低技术门槛。致力于为不同角色提供高效赋能，解决工作痛点，推动业务提升。
-      </div>
+      <p class="explain">行业领先的设计解决方案提供者</p>
     </div>
-    <div class="toolsContainer" @mouseover="changeHoverIndex" @mouseleave="removeHoverIndex">
-      <div
-        class="toolsItem"
-        v-for="(item, index) in toolsList"
-        :key="index"
-        :data-index="index"
-        :class="{ focus: hoverIndex == index }"
-      >
-        <div class="header" v-if="item.header">
-          <p class="main" v-if="item.header.main">{{ item.header.main }}</p>
-          <p class="sub" v-if="item.header.sub">{{ item.header.sub }}</p>
-          <p class="divide" v-if="item.header.divide"></p>
-          <p class="text" v-if="item.header.text">{{ item.header.text }}</p>
-          <p class="experience" v-if="item.header.experience">
-            <a class="experienceBtn" :href="item.header.experience.url">{{
-              item.header.experience.btnText
-            }}</a>
-            <img :src="item.header.experience.iconUrl" alt="icon" class="arrow_white_right" />
-            <img :src="item.header.experience.iconBlackUrl" alt="icon" class="arrow_black_right" />
-          </p>
-        </div>
-        <div class="footer" v-if="item.footer">
-          <img
-            :src="item.footer.animationUrl"
-            class="animation"
-            :style="{ display: hoverIndex == index ? 'none' : 'block' }"
-          />
-          <img
-            :src="item.footer.animationDarkUrl"
-            class="animation"
-            :style="{ display: hoverIndex == index ? 'block' : 'none' }"
-          />
-        </div>
+    <div class="right">
+      Fuse.为前端研发人员提供工具与组件，加速产品开发，提升效能。为运营设计师一站式提供素材，避免繁琐操作，提高效率。助力运营业务方整合功能、调配资源，高效开展活动。协助产品业务方轻松完成自定义换肤，降低技术门槛。致力于为不同角色提供高效赋能，解决工作痛点，推动业务提升。
+    </div>
+  </div>
+  <div class="toolsContainer" @mouseover="changeHoverIndex" @mouseleave="removeHoverIndex">
+    <div class="toolsItem" v-for="(item, index) in toolsList" :key="index" :data-index="index"
+      :class="{ focus: hoverIndex == index }">
+      <div class="header" v-if="item.header">
+        <p class="main" v-if="item.header.main">{{ item.header.main }}</p>
+        <p class="sub" v-if="item.header.sub">{{ item.header.sub }}</p>
+        <p class="divide" v-if="item.header.divide"></p>
+        <p class="text" v-if="item.header.text">{{ item.header.text }}</p>
+        <p class="experience" v-if="item.header.experience">
+          <a class="experienceBtn" :href="item.header.experience.url">{{
+            item.header.experience.btnText
+          }}</a>
+          <img :src="item.header.experience.iconUrl" alt="icon" class="arrow_white_right" />
+          <img :src="item.header.experience.iconBlackUrl" alt="icon" class="arrow_black_right" />
+        </p>
+      </div>
+      <div class="footer" v-if="item.footer">
+        <img :src="item.footer.animationUrl" class="animation"
+          :style="{ display: hoverIndex == index ? 'none' : 'block' }" />
+        <img :src="item.footer.animationDarkUrl" class="animation"
+          :style="{ display: hoverIndex == index ? 'block' : 'none' }" />
       </div>
     </div>
   </div>
+</div>
 </template>
 
 <script setup>
@@ -172,10 +154,24 @@ const removeHoverIndex = () => {
 let timeoutId = null
 const beginAnimation = () => {
   let index = 0
+  let t1 = null, t2 = null
   timeoutId = setInterval(() => {
     index++
-    if (index > 3) index = 0
-    designRef.value.style.transform = `translateY(-${index * 100}%)`
+    t1 && clearTimeout(t1)
+    t2 && clearTimeout(t2)
+    if (index === 4) {
+      designRef.value.style.transform = `translateY(-${index * 100}%)`
+      t1 = setTimeout(() => {
+        designRef.value.style.transition = `none`
+        index = 0
+        designRef.value.style.transform = `translateY(0)`
+      }, 500)
+      t2 = setTimeout(() => {
+        designRef.value.style.transition = `transform 0.5s linear`
+      }, 1000)
+    } else {
+      designRef.value.style.transform = `translateY(-${index * 100}%)`
+    }
   }, 1500)
 }
 
@@ -287,6 +283,7 @@ const onVideoReady = () => {
       letter-spacing: 0.1em;
       font-variation-settings: 'opsz' auto;
       color: #333333;
+      max-width: 40.625rem;
     }
   }
 
