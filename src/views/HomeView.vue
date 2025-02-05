@@ -1,7 +1,7 @@
 <template>
 <div class="videoContainer">
-  <video src="https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/home.mp4" class="homeVideo" autoplay
-    muted preload="auto" loop @canplay="onVideoReady" />
+  <video src="https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/home.mp4"
+    class="homeVideo" autoplay muted preload="auto" loop @canplay="onVideoReady" />
 </div>
 <div class="content">
   <div class="introduce">
@@ -33,7 +33,7 @@
         <p class="experience" v-if="item.header.experience">
           <a class="experienceBtn" :href="item.header.experience.url">{{
             item.header.experience.btnText
-          }}</a>
+            }}</a>
           <img :src="item.header.experience.iconUrl" alt="icon" class="arrow_white_right" />
           <img :src="item.header.experience.iconBlackUrl" alt="icon" class="arrow_black_right" />
         </p>
@@ -304,7 +304,7 @@ const onVideoReady = () => {
       justify-content: space-between;
       border-radius: 1.25rem;
       background: #ffffff;
-      transition: background-color 0.5s linear;
+      transition: background-color 0.5s ease-in-out;
       padding: 2rem;
 
       .header {
@@ -315,7 +315,6 @@ const onVideoReady = () => {
           line-height: 150%;
           letter-spacing: 0.1em;
           font-variation-settings: 'opsz' auto;
-          /* 深色配色/主标题 */
           color: #3d3d3d;
         }
 
@@ -337,7 +336,7 @@ const onVideoReady = () => {
           margin-top: 0.75rem;
           margin-bottom: 0.75rem;
           visibility: hidden;
-          transition: visibility 0.3s ease-in-out;
+          transition: visibility 0.1s ease-in-out;
         }
 
         .text {
@@ -350,7 +349,7 @@ const onVideoReady = () => {
           font-variation-settings: 'opsz' auto;
           color: #3d3d3d;
           visibility: hidden;
-          transition: visibility 0.3s ease-in-out;
+          transition: visibility 0.1s ease-in-out;
         }
 
         .experience {
@@ -365,7 +364,7 @@ const onVideoReady = () => {
           border: 1px solid #16161a;
           margin-top: 1rem;
           visibility: hidden;
-          transition: visibility 0.3s ease-in-out;
+          transition: visibility 0.1s ease-in-out;
 
           .experienceBtn {
             font-family: MiSans-normal;
