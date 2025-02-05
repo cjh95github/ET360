@@ -1,7 +1,7 @@
 <template>
   <div class="videoContainer">
     <video
-      src="../assets/video/home.mp4"
+      src="https://zhangl.obs.cn-east-3.myhuaweicloud.com/egg-multipart-test/home.mp4"
       class="homeVideo"
       autoplay
       muted
@@ -67,6 +67,7 @@
 </template>
 
 <script setup>
+import { getAssetsFile } from '@/utils/util.js'
 import { onMounted, onUnmounted, ref } from 'vue'
 const designRef = ref()
 
@@ -90,14 +91,14 @@ const toolsList = ref([
       text: '为前端研发人员提供工具与组件，加速产品开发，提升效能。',
       experience: {
         btnText: '立即体验',
-        iconUrl: '/src/assets/images/arrow_white.png',
-        iconBlackUrl: '/src/assets/images/arrow_black.png',
+        iconUrl: getAssetsFile('images/arrow_white.png'),
+        iconBlackUrl: getAssetsFile('images/arrow_black.png'),
         url: designUrl
       }
     },
     footer: {
-      animationUrl: '/src/assets/webp/design.webp',
-      animationDarkUrl: '/src/assets/webp/design_dark.webp'
+      animationUrl: getAssetsFile('webp/design.webp'),
+      animationDarkUrl: getAssetsFile('webp/design_dark.webp')
     }
   },
   {
@@ -108,14 +109,14 @@ const toolsList = ref([
       text: '千人千面一键换肤工具，体验强大风格配置与代码生成，无缝衔接。',
       experience: {
         btnText: '立即体验',
-        iconUrl: '/src/assets/images/arrow_white.png',
-        iconBlackUrl: '/src/assets/images/arrow_black.png',
+        iconUrl: getAssetsFile('images/arrow_white.png'),
+        iconBlackUrl: getAssetsFile('images/arrow_black.png'),
         url: skinUrl
       }
     },
     footer: {
-      animationUrl: '/src/assets/webp/skin.webp',
-      animationDarkUrl: '/src/assets/webp/skin_dark.webp'
+      animationUrl: getAssetsFile('webp/skin.webp'),
+      animationDarkUrl: getAssetsFile('webp/skin_dark.webp')
     }
   },
   {
@@ -126,13 +127,13 @@ const toolsList = ref([
       text: '智能便捷的模板体系，一键精准投放运营目标人群，降本增效。',
       experience: {
         btnText: '立即体验',
-        iconUrl: '/src/assets/images/arrow_white.png',
-        iconBlackUrl: '/src/assets/images/arrow_black.png'
+        iconUrl: getAssetsFile('images/arrow_white.png'),
+        iconBlackUrl: getAssetsFile('images/arrow_black.png')
       }
     },
     footer: {
-      animationUrl: '/src/assets/webp/promote.webp',
-      animationDarkUrl: '/src/assets/webp/promote_dark.webp'
+      animationUrl: getAssetsFile('webp/promote.webp'),
+      animationDarkUrl: getAssetsFile('webp/promote_dark.webp')
     }
   },
   {
@@ -143,14 +144,14 @@ const toolsList = ref([
       text: '利用CHERY AI，快速生成专业Banner，创意速成。',
       experience: {
         btnText: '立即体验',
-        iconUrl: '/src/assets/images/arrow_white.png',
-        iconBlackUrl: '/src/assets/images/arrow_black.png',
+        iconUrl: getAssetsFile('images/arrow_white.png'),
+        iconBlackUrl: getAssetsFile('images/arrow_black.png'),
         url: editorUrl
       }
     },
     footer: {
-      animationUrl: '/src/assets/webp/editor.webp',
-      animationDarkUrl: '/src/assets/webp/editor_dark.webp'
+      animationUrl: getAssetsFile('webp/editor.webp'),
+      animationDarkUrl: getAssetsFile('webp/editor_dark.webp')
     }
   }
 ])
