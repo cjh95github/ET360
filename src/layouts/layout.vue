@@ -7,7 +7,7 @@ import Copyright from './copyright.vue'
 
 <template>
 <div>
-  <Header></Header>
+  <Header :cssStyle="{ position: 'fixed', top: 0, left: 0, zIndex: 3 }"></Header>
   <RouterView></RouterView>
   <Footer></Footer>
   <Copyright></Copyright>

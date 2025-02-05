@@ -7,12 +7,7 @@
 }
 
 .header {
-  position: fixed;
-  // min-width: 1440px;
   transition: background-color 0.3s ease-in-out;
-  top: 0;
-  left: 0;
-  z-index: 3;
   width: 100%;
   display: flex;
   align-items: center;

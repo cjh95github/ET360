@@ -1,19 +1,20 @@
 <template>
-  <div class="header" :class="[blackHeader ? 'blackHeader' : '']">
-    <img v-if="!blackHeader" class="platform" src="../assets/images/Fuse.png" />
-    <img v-else class="platform" src="../assets/images/Fuse-black.png" />
-    <div class="menuList">
-      <a class="menuItem" @click="goPage(item)" v-for="(item, index) in headerList" :key="index"
-        >{{ item.title }}
-        <div class="line"></div>
-      </a>
-    </div>
+<div class="header" :class="[blackHeader ? 'blackHeader' : '']" :style="cssStyle">
+  <img v-if="!blackHeader" class="platform" src="../assets/images/Fuse.png" />
+  <img v-else class="platform" src="../assets/images/Fuse-black.png" />
+  <div class="menuList">
+    <a class="menuItem" @click="goPage(item)" v-for="(item, index) in headerList" :key="index">{{ item.title }}
+      <div class="line"></div>
+    </a>
   </div>
+</div>
 </template>
 
 <script setup>
 import { ref, onMounted } from 'vue'
-// import { useRouter } from 'vue-router'
+defineProps({
+  cssStyle: Object
+})
 const isDev = process.env.NODE_ENV === 'development'
 const blackHeader = ref(false)
 const headerList = ref([
