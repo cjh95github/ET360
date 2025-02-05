@@ -32,7 +32,7 @@
         <p class="experience" v-if="item.header.experience">
           <a class="experienceBtn" :href="item.header.experience.url">{{
             item.header.experience.btnText
-          }}</a>
+            }}</a>
           <img :src="item.header.experience.iconUrl" alt="icon" class="arrow_white_right" />
           <img :src="item.header.experience.iconBlackUrl" alt="icon" class="arrow_black_right" />
         </p>
@@ -162,12 +162,12 @@ const beginAnimation = () => {
     if (index === 4) {
       designRef.value.style.transform = `translateY(-${index * 100}%)`
       t1 = setTimeout(() => {
-        designRef.value.style.transition = `none`
+        designRef.value.style.transition = 'none'
         index = 0
-        designRef.value.style.transform = `translateY(0)`
+        designRef.value.style.transform = 'translateY(0)'
       }, 500)
       t2 = setTimeout(() => {
-        designRef.value.style.transition = `transform 0.5s linear`
+        designRef.value.style.transition = 'transform 0.5s linear'
       }, 1000)
     } else {
       designRef.value.style.transform = `translateY(-${index * 100}%)`
