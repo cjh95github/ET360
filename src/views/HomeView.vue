@@ -1,8 +1,8 @@
 <template>
 <div class="videoContainer">
-  <div class="videoBg"></div>
+  <div class="videoBg" :style="{ visibility: isVideoReady ? 'visible' : 'hidden' }"></div>
   <video src="https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/home.mp4"
-    class="homeVideo" autoplay muted preload="auto" loop @canplay="onVideoReady" />
+    class="homeVideo" autoplay muted preload="metadata" loop loading="lazy" @canplay="onVideoReady" />
 </div>
 <div class="content">
   <div class="introduce">
@@ -54,6 +54,8 @@
 <script setup>
 import { getAssetsFile } from '@/utils/util.js'
 import { onMounted, onUnmounted, ref } from 'vue'
+
+const isVideoReady = ref(false)
 const designRef = ref()
 const HOST_URL = import.meta.env.VITE_HOST_URL
 const isDev = process.env.NODE_ENV === 'development'
@@ -185,6 +187,7 @@ onUnmounted(() => {
 
 const onVideoReady = () => {
   console.log('Video is ready to play!')
+  isVideoReady.value = true
 }
 </script>
 <style scoped>
