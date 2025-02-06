@@ -3,7 +3,7 @@ import { defineConfig } from 'vitepress'
 
 const sidebars = await import('./sidebars.json')
 
-const hostUrl = 'http://106.15.106.115/'
+const hostUrl = 'http://fuse.pengbishenghui.top/'
 export default defineConfig({
   title: 'Fuse Design',
   titleTemplate: '通用组件库',

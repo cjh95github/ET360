@@ -1,17 +1,19 @@
 <template>
-<div class="header" :class="[blackHeader ? 'blackHeader' : '']" :style="cssStyle">
-  <img v-if="!blackHeader" class="platform" src="../assets/images/Fuse.png" />
-  <img v-else class="platform" src="../assets/images/Fuse-black.png" />
-  <div class="menuList">
-    <a class="menuItem" @click="goPage(item)" v-for="(item, index) in headerList" :key="index">{{ item.title }}
-      <div class="line"></div>
-    </a>
+  <div class="header" :class="[blackHeader ? 'blackHeader' : '']" :style="cssStyle">
+    <img v-if="!blackHeader" class="platform" src="../assets/images/Fuse.png" />
+    <img v-else class="platform" src="../assets/images/Fuse-black.png" />
+    <div class="menuList">
+      <a class="menuItem" @click="goPage(item)" v-for="(item, index) in headerList" :key="index"
+        >{{ item.title }}
+        <div class="line"></div>
+      </a>
+    </div>
   </div>
-</div>
 </template>
 
 <script setup>
 import { ref, onMounted } from 'vue'
+const VITE_HOST_URL = import.meta.env.VITE_HOST_URL
 defineProps({
   cssStyle: Object
 })
@@ -20,24 +22,20 @@ const blackHeader = ref(false)
 const headerList = ref([
   {
     title: '设计规范',
-    url: isDev
-      ? 'http://106.15.106.115/vitePress/designDoc'
-      : 'http://106.15.106.115/vitePress/designDoc'
+    url: isDev ? `${VITE_HOST_URL}/vitePress/designDoc` : `${VITE_HOST_URL}/vitePress/designDoc`
   },
   {
     title: '研发资产',
-    url: isDev
-      ? 'http://106.15.106.115/vitePress/developDoc'
-      : 'http://106.15.106.115/vitePress/developDoc'
+    url: isDev ? `${VITE_HOST_URL}/vitePress/developDoc` : `${VITE_HOST_URL}/vitePress/developDoc`
   },
   {
     title: '换肤工具',
-    url: isDev ? 'http://106.15.106.115/themeConfigPage' : 'http://106.15.106.115/themeConfigPage'
+    url: isDev ? `${VITE_HOST_URL}/themeConfigPage` : `${VITE_HOST_URL}/themeConfigPage`
   },
   { title: '运营推广', url: isDev ? '' : '' },
   {
     title: '创意生成',
-    url: isDev ? 'http://106.15.106.115/bannerEditor/#' : 'http://106.15.106.115/bannerEditor/#'
+    url: isDev ? `${VITE_HOST_URL}/bannerEditor/#` : `${VITE_HOST_URL}/bannerEditor/#`
   }
 ])
 
