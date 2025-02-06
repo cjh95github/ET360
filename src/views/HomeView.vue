@@ -36,16 +36,16 @@
         <p class="experience" v-if="item.header.experience">
           <a class="experienceBtn" :href="item.header.experience.url">{{
             item.header.experience.btnText
-          }}</a>
+            }}</a>
           <img :src="item.header.experience.iconUrl" alt="icon" class="arrow_white_right" />
           <img :src="item.header.experience.iconBlackUrl" alt="icon" class="arrow_black_right" />
         </p>
       </div>
       <div class="footer" v-if="item.footer">
-        <img  v-show="item.header.experience.iconUrl" :src="item.footer.animationUrl" class="animation" :class="{ circle: index === 2 }"
-          :style="{ display: hoverIndex == index ? 'none' : 'block' }" />
-        <img v-show="item.header.experience.iconBlackUrl" :src="item.footer.animationDarkUrl" class="animation" :class="{ circle: index === 2 }"
-          :style="{ display: hoverIndex == index ? 'block' : 'none' }" />
+        <img v-show="item.header.experience.iconUrl" :src="item.footer.animationUrl" class="animation"
+          :class="{ circle: index === 2 }" :style="{ display: hoverIndex == index ? 'none' : 'block' }" />
+        <img v-show="item.header.experience.iconBlackUrl" :src="item.footer.animationDarkUrl" class="animation"
+          :class="{ circle: index === 2 }" :style="{ display: hoverIndex == index ? 'block' : 'none' }" />
       </div>
     </div>
   </div>
@@ -352,8 +352,9 @@ const onVideoReady = () => {
           background: #35353b;
           margin-top: 0.75rem;
           margin-bottom: 0.75rem;
+          visibility: hidden;
           opacity: 0;
-          transition: opacity 0.4s ease-in-out;
+          transition: opacity 0.6s ease-in;
         }
 
         .text {
@@ -365,8 +366,9 @@ const onVideoReady = () => {
           letter-spacing: 0.1em;
           font-variation-settings: 'opsz' auto;
           color: #3d3d3d;
+          visibility: hidden;
           opacity: 0;
-          transition: opacity 0.4s ease-in-out;
+          transition: opacity 0.6s ease-in;
         }
 
         .experience {
@@ -380,8 +382,9 @@ const onVideoReady = () => {
           width: 6.3125rem;
           border: 1px solid #16161a;
           margin-top: 1rem;
+          visibility: hidden;
           opacity: 0;
-          transition: opacity 0.4s ease-in-out;
+          transition: opacity 0.6s ease-in;
 
           .experienceBtn {
             font-family: MiSans-normal;
@@ -441,16 +444,19 @@ const onVideoReady = () => {
         .divide {
           background: #ebebed;
           opacity: 1;
+          visibility: visible;
         }
 
         .text {
           color: #ffffff;
           opacity: 1;
+          visibility: visible;
         }
 
         .experience {
           border: 1px solid #ffffff;
           opacity: 1;
+          visibility: visible;
           transition: background-color 0.5s linear;
 
           .experienceBtn {
