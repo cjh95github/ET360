@@ -84,3 +84,9 @@
 .dark .VPImage .logo {
     color:#ffffff;
 }
+
+.vp-doc blockquote>p:not(:where(.vp-raw,.vp-raw *)){
+    font-size: 20px;
+    font-weight: bold;
+    color: #000;
+}

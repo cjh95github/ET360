@@ -12,6 +12,7 @@
 </template>
 
 <script setup>
+import { message } from '@design-middle-center/fuse-design-vue'
 import { ref, onMounted } from 'vue'
 const VITE_HOST_URL = import.meta.env.VITE_HOST_URL
 defineProps({
@@ -42,6 +43,13 @@ const headerList = ref([
 // const router = useRouter()
 
 const goPage = (item) => {
+  if (item.title === '运营推广') {
+    message.info({
+      content: '敬请期待!',
+      icon: () => null
+    })
+    return
+  }
   location.href = item?.url
 }
 

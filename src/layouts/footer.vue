@@ -8,7 +8,7 @@
       <div class="design" v-for="(item, index) in footerList" :key="index">
         <p class="mainTitle" v-if="item.mainTitle">{{ item.mainTitle }}</p>
         <div class="subList" v-if="item.subTitleList">
-          <a class="subItem" v-for="(sub, k) in item.subTitleList" :href="sub.url" :key="k">{{
+          <a class="subItem" v-for="(sub, k) in item.subTitleList" @click="goPage(sub)" :key="k">{{
             sub.title
           }}</a>
         </div>
@@ -19,7 +19,7 @@
 
 <script setup>
 import { ref } from 'vue'
-
+import { message } from '@design-middle-center/fuse-design-vue'
 const isDev = process.env.NODE_ENV === 'development'
 const HOST_URL = import.meta.env.VITE_HOST_URL
 console.log('isDev', isDev)
@@ -100,19 +100,16 @@ const footerList = ref([
 
 // const router = useRouter()
 
-// const goPage = (item) => {
-//   if (item.path === '/componentLibPage') {
-//     if (process.env.NODE_ENV === 'development') {
-//       location.href = 'http://localhost:5174/vitePress/developDoc/'
-//     } else {
-//       location.href = location.origin + '/vitePress/developDoc/'
-//     }
-//   } else if (item.path === '/bannerConfigPage') {
-//     location.href = location.origin + '/bannerEditor'
-//   } else {
-//     router.push(item?.path || '/')
-//   }
-// }
+const goPage = (item) => {
+  if (item.url) {
+    location.href = item.url
+    return
+  }
+  message.info({
+    content: '敬请期待!',
+    icon: () => null
+  })
+}
 </script>
 
 <style scoped lang="scss" src="./footer.scss"></style>

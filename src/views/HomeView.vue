@@ -47,8 +47,18 @@
             <a class="experienceBtn" :href="item.header.experience.url">{{
               item.header.experience.btnText
             }}</a>
-            <img :src="item.header.experience.iconUrl" alt="icon" class="arrow_white_right" />
-            <img :src="item.header.experience.iconBlackUrl" alt="icon" class="arrow_black_right" />
+            <img
+              v-show="item.header.experience.iconUrl"
+              :src="item.header.experience.iconUrl"
+              alt="icon"
+              class="arrow_white_right"
+            />
+            <img
+              v-show="item.header.experience.iconBlackUrl"
+              :src="item.header.experience.iconBlackUrl"
+              alt="icon"
+              class="arrow_black_right"
+            />
           </p>
         </div>
         <div class="footer" v-if="item.footer">
@@ -122,9 +132,9 @@ const toolsList = ref([
       divide: true,
       text: '智能便捷的模板体系，一键精准投放运营目标人群，降本增效。',
       experience: {
-        btnText: '立即体验',
-        iconUrl: getAssetsFile('images/arrow_white.png'),
-        iconBlackUrl: getAssetsFile('images/arrow_black.png')
+        btnText: '敬请期待！'
+        // iconUrl: getAssetsFile('images/arrow_white.png'),
+        // iconBlackUrl: getAssetsFile('images/arrow_black.png')
       }
     },
     footer: {

@@ -15,7 +15,7 @@ import {
 } from '@design-middle-center/fuse-design-vue'
 import { Sketch } from '@ckpack/vue-color'
 import colorPickerComponent from './colorPickerComponent.vue'
-import LogoURL from '@/assets/images/themeConfigLogo2.png'
+import LogoURL from '@/assets/images/Fuse-black.png'
 import CHERY_EXPAND from '@/assets/images/chery-expand.png'
 import CHERY_UNEXPAND from '@/assets/images/chery-unexpand.png'
 import CollpaseBtn from '@/assets/images/collapse-icon.png'
