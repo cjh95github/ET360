@@ -1,86 +1,62 @@
 <template>
-  <div class="videoContainer">
-    <div class="videoBg"></div>
-    <video
-      src="https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/home.mp4"
-      class="homeVideo"
-      autoplay
-      muted
-      preload="auto"
-      loop
-      @canplay="onVideoReady"
-    />
-  </div>
-  <div class="content">
-    <div class="introduce">
-      <div class="left">
-        <div class="designContainer">
-          <div class="prefix">Fuse.</div>
-          <div class="design" ref="designRef">
-            <p class="fused">Design</p>
-            <p class="fused">Skin</p>
-            <p class="fused">Promote</p>
-            <p class="fused">Editor</p>
-            <p class="fused">Design</p>
-          </div>
-        </div>
-        <p class="explain">行业领先的设计解决方案提供者</p>
-      </div>
-      <div class="right">
-        Fuse.为前端研发人员提供工具与组件，加速产品开发，提升效能。为运营设计师一站式提供素材，避免繁琐操作，提高效率。助力运营业务方整合功能、调配资源，高效开展活动。协助产品业务方轻松完成自定义换肤，降低技术门槛。致力于为不同角色提供高效赋能，解决工作痛点，推动业务提升。
-      </div>
-    </div>
-    <div class="toolsContainer" @mouseover="changeHoverIndex" @mouseleave="removeHoverIndex">
-      <div
-        class="toolsItem"
-        v-for="(item, index) in toolsList"
-        :key="index"
-        :data-index="index"
-        :class="{ focus: hoverIndex == index }"
-      >
-        <div class="header" v-if="item.header">
-          <p class="main" v-if="item.header.main">{{ item.header.main }}</p>
-          <p class="sub" v-if="item.header.sub">{{ item.header.sub }}</p>
-          <p class="divide" v-if="item.header.divide"></p>
-          <p class="text" v-if="item.header.text">{{ item.header.text }}</p>
-          <p class="experience" v-if="item.header.experience">
-            <a class="experienceBtn" :href="item.header.experience.url">{{
-              item.header.experience.btnText
-            }}</a>
-            <img
-              v-show="item.header.experience.iconUrl"
-              :src="item.header.experience.iconUrl"
-              alt="icon"
-              class="arrow_white_right"
-            />
-            <img
-              v-show="item.header.experience.iconBlackUrl"
-              :src="item.header.experience.iconBlackUrl"
-              alt="icon"
-              class="arrow_black_right"
-            />
-          </p>
-        </div>
-        <div class="footer" v-if="item.footer">
-          <img
-            :src="item.footer.animationUrl"
-            class="animation"
-            :style="{ display: hoverIndex == index ? 'none' : 'block' }"
-          />
-          <img
-            :src="item.footer.animationDarkUrl"
-            class="animation"
-            :style="{ display: hoverIndex == index ? 'block' : 'none' }"
-          />
+<div class="videoContainer">
+  <div class="videoBg" :style="{ visibility: isVideoReady ? 'visible' : 'hidden' }"></div>
+  <video poster="https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/poster.png"
+    src="https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/home.mp4" class="homeVideo"
+    autoplay muted preload="metadata" loop @canplay="onVideoReady" />
+</div>
+<div class="content">
+  <div class="introduce">
+    <div class="swiper">
+      <div class="designContainer">
+        <div class="prefix">Fuse. </div>
+        <div class="design" ref="designRef">
+          <p class="fused">Design</p>
+          <p class="fused">Skin</p>
+          <p class="fused">Promote</p>
+          <p class="fused">Editor</p>
+          <p class="fused">Design</p>
         </div>
       </div>
     </div>
+    <div class="bottom">
+      <span class="explain">行业领先的设计解决方案提供者</span>
+      <span
+        class="right">Fuse.为前端研发人员提供工具与组件，加速产品开发，提升效能。为运营设计师一站式提供素材，避免繁琐操作，提高效率。助力运营业务方整合功能、调配资源，高效开展活动。协助产品业务方轻松完成自定义换肤，降低技术门槛。致力于为不同角色提供高效赋能，解决工作痛点，推动业务提升。</span>
+    </div>
   </div>
+  <div class="toolsContainer" @mouseover="changeHoverIndex" @mouseleave="removeHoverIndex">
+    <div class="toolsItem" v-for="(item, index) in toolsList" :key="index" :data-index="index"
+      :class="{ focus: hoverIndex == index }">
+      <div class="header" v-if="item.header">
+        <p class="main" v-if="item.header.main">{{ item.header.main }}</p>
+        <p class="sub" v-if="item.header.sub">{{ item.header.sub }}</p>
+        <p class="divide" v-if="item.header.divide"></p>
+        <p class="text" v-if="item.header.text">{{ item.header.text }}</p>
+        <p class="experience" v-if="item.header.experience">
+          <a class="experienceBtn" :href="item.header.experience.url">{{
+            item.header.experience.btnText
+          }}</a>
+          <img :src="item.header.experience.iconUrl" alt="icon" class="arrow_white_right" />
+          <img :src="item.header.experience.iconBlackUrl" alt="icon" class="arrow_black_right" />
+        </p>
+      </div>
+      <div class="footer" v-if="item.footer">
+        <img  v-show="item.header.experience.iconUrl" :src="item.footer.animationUrl" class="animation" :class="{ circle: index === 2 }"
+          :style="{ display: hoverIndex == index ? 'none' : 'block' }" />
+        <img v-show="item.header.experience.iconBlackUrl" :src="item.footer.animationDarkUrl" class="animation" :class="{ circle: index === 2 }"
+          :style="{ display: hoverIndex == index ? 'block' : 'none' }" />
+      </div>
+    </div>
+  </div>
+</div>
 </template>
 
 <script setup>
 import { getAssetsFile } from '@/utils/util.js'
 import { onMounted, onUnmounted, ref } from 'vue'
+
+const isVideoReady = ref(false)
 const designRef = ref()
 const HOST_URL = import.meta.env.VITE_HOST_URL
 const isDev = process.env.NODE_ENV === 'development'
@@ -212,6 +188,7 @@ onUnmounted(() => {
 
 const onVideoReady = () => {
   console.log('Video is ready to play!')
+  isVideoReady.value = true
 }
 </script>
 <style scoped>
@@ -248,17 +225,12 @@ const onVideoReady = () => {
   background: #fafafa;
 
   .introduce {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12.8125rem;
-
-    .left {
+    .swiper {
       display: flex;
       flex-direction: column;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 1.3125rem;
+      margin-bottom: 1.375rem;
 
       .designContainer {
         width: auto;
@@ -300,6 +272,13 @@ const onVideoReady = () => {
           }
         }
       }
+    }
+
+    .bottom {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
 
       .explain {
         font-family: MiSans-normal;
@@ -310,19 +289,20 @@ const onVideoReady = () => {
         letter-spacing: 0.1em;
         font-variation-settings: 'opsz' auto;
         color: #292929;
+        width: 35.6%;
       }
-    }
 
-    .right {
-      font-family: MiSans-normal;
-      font-size: 14px;
-      font-weight: 305;
-      line-height: 150%;
-      text-transform: capitalize;
-      letter-spacing: 0.1em;
-      font-variation-settings: 'opsz' auto;
-      color: #333333;
-      max-width: 40.625rem;
+      .right {
+        width: 48.9%;
+        font-family: MiSans-normal;
+        font-size: 14px;
+        font-weight: 305;
+        line-height: 150%;
+        text-transform: capitalize;
+        letter-spacing: 0.1em;
+        font-variation-settings: 'opsz' auto;
+        color: #333333;
+      }
     }
   }
 
@@ -372,8 +352,8 @@ const onVideoReady = () => {
           background: #35353b;
           margin-top: 0.75rem;
           margin-bottom: 0.75rem;
-          visibility: hidden;
-          transition: visibility 0.1s ease-in-out;
+          opacity: 0;
+          transition: opacity 0.4s ease-in-out;
         }
 
         .text {
@@ -385,8 +365,8 @@ const onVideoReady = () => {
           letter-spacing: 0.1em;
           font-variation-settings: 'opsz' auto;
           color: #3d3d3d;
-          visibility: hidden;
-          transition: visibility 0.1s ease-in-out;
+          opacity: 0;
+          transition: opacity 0.4s ease-in-out;
         }
 
         .experience {
@@ -400,8 +380,8 @@ const onVideoReady = () => {
           width: 6.3125rem;
           border: 1px solid #16161a;
           margin-top: 1rem;
-          visibility: hidden;
-          transition: visibility 0.1s ease-in-out;
+          opacity: 0;
+          transition: opacity 0.4s ease-in-out;
 
           .experienceBtn {
             font-family: MiSans-normal;
@@ -438,6 +418,11 @@ const onVideoReady = () => {
           height: 4.25rem;
           object-fit: cover;
         }
+
+        .circle {
+          width: 4.625rem;
+          height: 4.625rem;
+        }
       }
     }
 
@@ -455,17 +440,17 @@ const onVideoReady = () => {
 
         .divide {
           background: #ebebed;
-          visibility: visible;
+          opacity: 1;
         }
 
         .text {
           color: #ffffff;
-          visibility: visible;
+          opacity: 1;
         }
 
         .experience {
           border: 1px solid #ffffff;
-          visibility: visible;
+          opacity: 1;
           transition: background-color 0.5s linear;
 
           .experienceBtn {
