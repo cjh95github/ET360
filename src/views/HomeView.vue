@@ -36,7 +36,7 @@
         <p class="experience" v-if="item.header.experience">
           <a class="experienceBtn" :href="item.header.experience.url">{{
             item.header.experience.btnText
-            }}</a>
+          }}</a>
           <img :src="item.header.experience.iconUrl" alt="icon" class="arrow_white_right" />
           <img :src="item.header.experience.iconBlackUrl" alt="icon" class="arrow_black_right" />
         </p>
@@ -311,7 +311,7 @@ const onVideoReady = () => {
     width: 100%;
     height: 31.25rem;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(18.0938rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(16.0938rem, 1fr));
     gap: 0.875rem;
 
     .toolsItem {
