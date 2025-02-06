@@ -1,48 +1,60 @@
 <template>
-<div class="footer">
-  <div class="left">
-    <div class="feishu"></div>
-    <p class="words">飞书扫码加入群聊</p>
-  </div>
-  <div class="right">
-    <div class="design" v-for="(item, index) in footerList" :key="index">
-      <p class="mainTitle" v-if="item.mainTitle">{{ item.mainTitle }}</p>
-      <div class="subList" v-if="item.subTitleList">
-        <a class="subItem" v-for="(sub, k) in item.subTitleList" :href="sub.url" :key="k">{{ sub.title }}</a>
+  <div class="footer">
+    <div class="left">
+      <div class="feishu"></div>
+      <p class="words">飞书扫码加入群聊</p>
+    </div>
+    <div class="right">
+      <div class="design" v-for="(item, index) in footerList" :key="index">
+        <p class="mainTitle" v-if="item.mainTitle">{{ item.mainTitle }}</p>
+        <div class="subList" v-if="item.subTitleList">
+          <a class="subItem" v-for="(sub, k) in item.subTitleList" :href="sub.url" :key="k">{{
+            sub.title
+          }}</a>
+        </div>
       </div>
     </div>
   </div>
-</div>
 </template>
 
 <script setup>
 import { ref } from 'vue'
 
 const isDev = process.env.NODE_ENV === 'development'
+const HOST_URL = import.meta.env.VITE_HOST_URL
+console.log('isDev', isDev)
 //设计
-const pricipleUrl = isDev ? 'http://106.15.106.115/vitePress/designDoc/border.html' : 'http://106.15.106.115/vitePress/designDoc/border.html'
-const formatUrl = isDev ? 'http://106.15.106.115/vitePress/designDoc/' : 'http://106.15.106.115/vitePress/designDoc/'
+const pricipleUrl = isDev
+  ? `${HOST_URL}/vitePress/designDoc/border.html`
+  : `${HOST_URL}/vitePress/designDoc/border.html`
+const formatUrl = isDev ? `${HOST_URL}/vitePress/designDoc/` : `${HOST_URL}/vitePress/designDoc/`
 
 //生态产品
-const designUrl = isDev ? 'http://106.15.106.115/vitePress/developDoc' : 'http://106.15.106.115/vitePress/developDoc'
-const skinUrl = isDev ? 'http://106.15.106.115/themeConfigPage' : 'http://106.15.106.115/themeConfigPage'
-const editorUrl = isDev ? 'http://106.15.106.115/bannerEditor/#' : 'http://106.15.106.115/bannerEditor/#'
+const designUrl = isDev ? `${HOST_URL}/vitePress/developDoc` : `${HOST_URL}/vitePress/developDoc`
+const skinUrl = isDev ? `${HOST_URL}/themeConfigPage` : `${HOST_URL}/themeConfigPage`
+const editorUrl = isDev ? `${HOST_URL}/bannerEditor/#` : `${HOST_URL}/bannerEditor/#`
 
 //资源
-const web_mastergo_url = isDev ? 'https://mastergo.com/goto/GF1GGVtw?page_id=2565:147804&file=137376088182701' : 'https://mastergo.com/goto/GF1GGVtw?page_id=2565:147804&file=137376088182701'
-const mobile_mastergo_url = isDev ? 'https://mastergo.com/goto/GF1FQ73g?page_id=0:92&file=119802558162705' : 'https://mastergo.com/goto/GF1FQ73g?page_id=0:92&file=119802558162705'
-const icon_mastergo_url = isDev ? 'https://mastergo.com/goto/GF1Hkx5G?page_id=1:4723&file=150236202454308' : 'https://mastergo.com/goto/GF1Hkx5G?page_id=1:4723&file=150236202454308'
+const web_mastergo_url = isDev
+  ? 'https://mastergo.com/goto/GF1GGVtw?page_id=2565:147804&file=137376088182701'
+  : 'https://mastergo.com/goto/GF1GGVtw?page_id=2565:147804&file=137376088182701'
+const mobile_mastergo_url = isDev
+  ? 'https://mastergo.com/goto/GF1FQ73g?page_id=0:92&file=119802558162705'
+  : 'https://mastergo.com/goto/GF1FQ73g?page_id=0:92&file=119802558162705'
+const icon_mastergo_url = isDev
+  ? 'https://mastergo.com/goto/GF1Hkx5G?page_id=1:4723&file=150236202454308'
+  : 'https://mastergo.com/goto/GF1Hkx5G?page_id=1:4723&file=150236202454308'
 
 const footerList = ref([
   {
     mainTitle: '设计',
     subTitleList: [
       {
-        title: "设计原则",
+        title: '设计原则',
         url: pricipleUrl
       },
       {
-        title: "设计规范",
+        title: '设计规范',
         url: formatUrl
       }
     ]
@@ -51,18 +63,18 @@ const footerList = ref([
     mainTitle: '生态产品',
     subTitleList: [
       {
-        title: "Fuse.Design",
+        title: 'Fuse.Design',
         url: designUrl
       },
       {
-        title: "Fuse.Skin",
+        title: 'Fuse.Skin',
         url: skinUrl
       },
       {
-        title: "Fues.Promote"
+        title: 'Fues.Promote'
       },
       {
-        title: "Fues.Editor",
+        title: 'Fues.Editor',
         url: editorUrl
       }
     ]
@@ -71,15 +83,15 @@ const footerList = ref([
     mainTitle: '资源',
     subTitleList: [
       {
-        title: "Web 组件库 MasterGo资源",
+        title: 'Web 组件库 MasterGo资源',
         url: web_mastergo_url
       },
       {
-        title: "Mobile 组件库 MasterGo资源",
+        title: 'Mobile 组件库 MasterGo资源',
         url: mobile_mastergo_url
       },
       {
-        title: "图标 MasterGo资源",
+        title: '图标 MasterGo资源',
         url: icon_mastergo_url
       }
     ]

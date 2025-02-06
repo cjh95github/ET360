@@ -55,17 +55,11 @@
 import { getAssetsFile } from '@/utils/util.js'
 import { onMounted, onUnmounted, ref } from 'vue'
 const designRef = ref()
-
+const HOST_URL = import.meta.env.VITE_HOST_URL
 const isDev = process.env.NODE_ENV === 'development'
-const designUrl = isDev
-  ? 'http://106.15.106.115/vitePress/developDoc'
-  : 'http://106.15.106.115/vitePress/developDoc'
-const skinUrl = isDev
-  ? 'http://106.15.106.115/themeConfigPage'
-  : 'http://106.15.106.115/themeConfigPage'
-const editorUrl = isDev
-  ? 'http://106.15.106.115/bannerEditor/#'
-  : 'http://106.15.106.115/bannerEditor/#'
+const designUrl = isDev ? `${HOST_URL}/vitePress/developDoc` : `${HOST_URL}/vitePress/developDoc`
+const skinUrl = isDev ? `${HOST_URL}/themeConfigPage` : `${HOST_URL}/themeConfigPage`
+const editorUrl = isDev ? `${HOST_URL}/bannerEditor/#` : `${HOST_URL}/bannerEditor/#`
 
 const toolsList = ref([
   {
@@ -158,7 +152,8 @@ const removeHoverIndex = () => {
 let timeoutId = null
 const beginAnimation = () => {
   let index = 0
-  let t1 = null, t2 = null
+  let t1 = null,
+    t2 = null
   timeoutId = setInterval(() => {
     index++
     t1 && clearTimeout(t1)
