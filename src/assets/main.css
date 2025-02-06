@@ -8,3 +8,11 @@ body{
   min-width: 1200px;
   overflow-x: auto;
 }
+.ant-message-notice-content{
+  padding: 9px 16px!important;
+  border-radius: 8px!important;
+}
+.ant-message-custom-content .ant-message-info{
+  display:flex;
+  align-items: center;
+}

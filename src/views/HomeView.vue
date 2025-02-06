@@ -1,55 +1,86 @@
 <template>
-<div class="videoContainer">
-  <div class="videoBg" :style="{ visibility: isVideoReady ? 'visible' : 'hidden' }"></div>
-  <video poster="https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/poster.png"
-    src="https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/home.mp4" class="homeVideo"
-    autoplay muted preload="metadata" loop @canplay="onVideoReady" />
-</div>
-<div class="content">
-  <div class="introduce">
-    <div class="swiper">
-      <div class="designContainer">
-        <div class="prefix">Fuse. </div>
-        <div class="design" ref="designRef">
-          <p class="fused">Design</p>
-          <p class="fused">Skin</p>
-          <p class="fused">Promote</p>
-          <p class="fused">Editor</p>
-          <p class="fused">Design</p>
+  <div class="videoContainer">
+    <div class="videoBg" :style="{ visibility: isVideoReady ? 'visible' : 'hidden' }"></div>
+    <video
+      poster="https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/poster.png"
+      src="https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/home.mp4"
+      class="homeVideo"
+      autoplay
+      muted
+      preload="metadata"
+      loop
+      @canplay="onVideoReady"
+    />
+  </div>
+  <div class="content">
+    <div class="introduce">
+      <div class="swiper">
+        <div class="designContainer">
+          <div class="prefix">Fuse.</div>
+          <div class="design" ref="designRef">
+            <p class="fused">Design</p>
+            <p class="fused">Skin</p>
+            <p class="fused">Promote</p>
+            <p class="fused">Editor</p>
+            <p class="fused">Design</p>
+          </div>
+        </div>
+      </div>
+      <div class="bottom">
+        <span class="explain">行业领先的设计解决方案提供者</span>
+        <span class="right"
+          >Fuse.为前端研发人员提供工具与组件，加速产品开发，提升效能。为运营设计师一站式提供素材，避免繁琐操作，提高效率。助力运营业务方整合功能、调配资源，高效开展活动。协助产品业务方轻松完成自定义换肤，降低技术门槛。致力于为不同角色提供高效赋能，解决工作痛点，推动业务提升。</span
+        >
+      </div>
+    </div>
+    <div class="toolsContainer" @mouseover="changeHoverIndex" @mouseleave="removeHoverIndex">
+      <div
+        class="toolsItem"
+        v-for="(item, index) in toolsList"
+        :key="index"
+        :data-index="index"
+        :class="{ focus: hoverIndex == index }"
+      >
+        <div class="header" v-if="item.header">
+          <p class="main" v-if="item.header.main">{{ item.header.main }}</p>
+          <p class="sub" v-if="item.header.sub">{{ item.header.sub }}</p>
+          <p class="divide" v-if="item.header.divide"></p>
+          <p class="text" v-if="item.header.text">{{ item.header.text }}</p>
+          <p class="experience" v-if="item.header.experience">
+            <a class="experienceBtn" :href="item.header.experience.url">{{
+              item.header.experience.btnText
+            }}</a>
+            <img
+              v-show="item.header.experience.iconUrl"
+              :src="item.header.experience.iconUrl"
+              alt="icon"
+              class="arrow_white_right"
+            />
+            <img
+              v-show="item.header.experience.iconBlackUrl"
+              :src="item.header.experience.iconBlackUrl"
+              alt="icon"
+              class="arrow_black_right"
+            />
+          </p>
+        </div>
+        <div class="footer" v-if="item.footer">
+          <img
+            :src="item.footer.animationUrl"
+            class="animation"
+            :class="{ circle: index === 2 }"
+            :style="{ display: hoverIndex == index ? 'none' : 'block' }"
+          />
+          <img
+            :src="item.footer.animationDarkUrl"
+            class="animation"
+            :class="{ circle: index === 2 }"
+            :style="{ display: hoverIndex == index ? 'block' : 'none' }"
+          />
         </div>
       </div>
     </div>
-    <div class="bottom">
-      <span class="explain">行业领先的设计解决方案提供者</span>
-      <span
-        class="right">Fuse.为前端研发人员提供工具与组件，加速产品开发，提升效能。为运营设计师一站式提供素材，避免繁琐操作，提高效率。助力运营业务方整合功能、调配资源，高效开展活动。协助产品业务方轻松完成自定义换肤，降低技术门槛。致力于为不同角色提供高效赋能，解决工作痛点，推动业务提升。</span>
-    </div>
   </div>
-  <div class="toolsContainer" @mouseover="changeHoverIndex" @mouseleave="removeHoverIndex">
-    <div class="toolsItem" v-for="(item, index) in toolsList" :key="index" :data-index="index"
-      :class="{ focus: hoverIndex == index }">
-      <div class="header" v-if="item.header">
-        <p class="main" v-if="item.header.main">{{ item.header.main }}</p>
-        <p class="sub" v-if="item.header.sub">{{ item.header.sub }}</p>
-        <p class="divide" v-if="item.header.divide"></p>
-        <p class="text" v-if="item.header.text">{{ item.header.text }}</p>
-        <p class="experience" v-if="item.header.experience">
-          <a class="experienceBtn" :href="item.header.experience.url">{{
-            item.header.experience.btnText
-            }}</a>
-          <img :src="item.header.experience.iconUrl" alt="icon" class="arrow_white_right" />
-          <img :src="item.header.experience.iconBlackUrl" alt="icon" class="arrow_black_right" />
-        </p>
-      </div>
-      <div class="footer" v-if="item.footer">
-        <img v-show="item.header.experience.iconUrl" :src="item.footer.animationUrl" class="animation"
-          :class="{ circle: index === 2 }" :style="{ display: hoverIndex == index ? 'none' : 'block' }" />
-        <img v-show="item.header.experience.iconBlackUrl" :src="item.footer.animationDarkUrl" class="animation"
-          :class="{ circle: index === 2 }" :style="{ display: hoverIndex == index ? 'block' : 'none' }" />
-      </div>
-    </div>
-  </div>
-</div>
 </template>
 
 <script setup>
