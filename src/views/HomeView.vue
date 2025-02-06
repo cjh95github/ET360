@@ -36,7 +36,7 @@
         <p class="experience" v-if="item.header.experience">
           <a class="experienceBtn" :href="item.header.experience.url">{{
             item.header.experience.btnText
-            }}</a>
+          }}</a>
           <img v-show="item.header.experience.iconUrl" :src="item.header.experience.iconUrl" alt="icon"
             class="arrow_white_right" />
           <img v-show="item.header.experience.iconBlackUrl" :src="item.header.experience.iconBlackUrl" alt="icon"
@@ -51,33 +51,6 @@
       </div>
     </div>
   </div>
-</div>
-<div class="toolsContainer" @mouseover="changeHoverIndex" @mouseleave="removeHoverIndex">
-  <div class="toolsItem" v-for="(item, index) in toolsList" :key="index" :data-index="index"
-    :class="{ focus: hoverIndex == index }">
-    <div class="header" v-if="item.header">
-      <p class="main" v-if="item.header.main">{{ item.header.main }}</p>
-      <p class="sub" v-if="item.header.sub">{{ item.header.sub }}</p>
-      <p class="divide" v-if="item.header.divide"></p>
-      <p class="text" v-if="item.header.text">{{ item.header.text }}</p>
-      <p class="experience" v-if="item.header.experience">
-        <a class="experienceBtn" :href="item.header.experience.url">{{
-          item.header.experience.btnText
-          }}</a>
-        <img :src="item.header.experience.iconUrl" v-if="item.header.experience.iconUrl" alt="icon"
-          class="arrow_white_right" />
-        <img :src="item.header.experience.iconBlackUrl" v-if="item.header.experience.iconBlackUrl" alt="icon"
-          class="arrow_black_right" />
-      </p>
-    </div>
-    <div class="footer" v-if="item.footer">
-      <img v-show="item.footer.animationUrl" :src="item.footer.animationUrl" class="animation"
-        :class="{ circle: index === 2 }" :style="{ display: hoverIndex == index ? 'none' : 'block' }" />
-      <img v-show="item.footer.animationDarkUrl" :src="item.footer.animationDarkUrl" class="animation"
-        :class="{ circle: index === 2 }" :style="{ display: hoverIndex == index ? 'block' : 'none' }" />
-    </div>
-  </div>
-</div>
 </div>
 </template>
 
@@ -190,11 +163,11 @@ const beginAnimation = () => {
     index++
     t1 && clearTimeout(t1)
     t2 && clearTimeout(t2)
-    if (index === 4) {
+    if (index >= 4) {
       designRef.value.style.transform = `translateY(-${index * 100}%)`
+      index = 0
       t1 = setTimeout(() => {
         designRef.value.style.transition = 'none'
-        index = 0
         designRef.value.style.transform = 'translateY(0)'
       }, 500)
       t2 = setTimeout(() => {
