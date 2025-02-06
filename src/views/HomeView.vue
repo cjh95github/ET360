@@ -460,7 +460,6 @@ const onVideoReady = () => {
           border: 1px solid #ffffff;
           opacity: 1;
           visibility: visible;
-          transition: background-color 0.5s linear;
 
           .experienceBtn {
             color: #ffffff;
@@ -481,6 +480,7 @@ const onVideoReady = () => {
 
         .experience:hover {
           background-color: #ffffff;
+          transition: background-color 0.5s linear;
 
           .experienceBtn {
             color: #252c30;
