@@ -13,7 +13,8 @@
 
 <script setup>
 import { message } from '@design-middle-center/fuse-design-vue'
-import { ref, onMounted } from 'vue'
+import { ExclamationCircleOutlined } from '@ant-design/icons-vue'
+import { ref, onMounted, h } from 'vue'
 const VITE_HOST_URL = import.meta.env.VITE_HOST_URL
 defineProps({
   cssStyle: Object
@@ -45,8 +46,13 @@ const headerList = ref([
 const goPage = (item) => {
   if (item.title === '运营推广') {
     message.info({
-      content: '敬请期待!',
-      icon: () => null
+      content: '正在研发中，敬请期待!',
+      duration: 20000,
+      icon: h(ExclamationCircleOutlined, {
+        style: {
+          color: 'black' // 设置图标颜色为黑色
+        }
+      })
     })
     return
   }

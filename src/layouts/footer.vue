@@ -18,8 +18,9 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { h, ref } from 'vue'
 import { message } from '@design-middle-center/fuse-design-vue'
+import { ExclamationCircleOutlined } from '@ant-design/icons-vue'
 const isDev = process.env.NODE_ENV === 'development'
 const HOST_URL = import.meta.env.VITE_HOST_URL
 console.log('isDev', isDev)
@@ -106,8 +107,12 @@ const goPage = (item) => {
     return
   }
   message.info({
-    content: '敬请期待!',
-    icon: () => null
+    content: '正在研发中，敬请期待!',
+    icon: h(ExclamationCircleOutlined, {
+      style: {
+        color: 'black' // 设置图标颜色为黑色
+      }
+    })
   })
 }
 </script>
