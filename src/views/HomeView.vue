@@ -44,9 +44,9 @@
         </p>
       </div>
       <div class="footer" v-if="item.footer">
-        <img v-show="item.header.experience.iconUrl" :src="item.footer.animationUrl" class="animation"
+        <img v-show="item.footer.animationUrl" :src="item.footer.animationUrl" class="animation"
           :class="{ circle: index === 2 }" :style="{ display: hoverIndex == index ? 'none' : 'block' }" />
-        <img v-show="item.header.experience.iconBlackUrl" :src="item.footer.animationDarkUrl" class="animation"
+        <img v-show="item.footer.animationDarkUrl" :src="item.footer.animationDarkUrl" class="animation"
           :class="{ circle: index === 2 }" :style="{ display: hoverIndex == index ? 'block' : 'none' }" />
       </div>
     </div>
@@ -110,7 +110,7 @@ const toolsList = ref([
       divide: true,
       text: '智能便捷的模板体系，一键精准投放运营目标人群，降本增效。',
       experience: {
-        btnText: '敬请期待！'
+        btnText: '敬请期待'
         // iconUrl: getAssetsFile('images/arrow_white.png'),
         // iconBlackUrl: getAssetsFile('images/arrow_black.png')
       }
@@ -250,6 +250,7 @@ const onVideoReady = () => {
           letter-spacing: 0em;
           font-variation-settings: 'opsz' auto;
           color: #1a1a1a;
+          margin-right: .5rem;
         }
 
         .design {
@@ -392,7 +393,7 @@ const onVideoReady = () => {
             font-family: MiSans-normal;
             font-size: 14px;
             font-weight: 305;
-            line-height: 150%;
+            line-height: 2rem;
             text-transform: capitalize;
             letter-spacing: 0.1em;
             font-variation-settings: 'opsz' auto;
