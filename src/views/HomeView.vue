@@ -36,9 +36,11 @@
         <p class="experience" v-if="item.header.experience">
           <a class="experienceBtn" :href="item.header.experience.url">{{
             item.header.experience.btnText
-          }}</a>
-          <img :src="item.header.experience.iconUrl" alt="icon" class="arrow_white_right" />
-          <img :src="item.header.experience.iconBlackUrl" alt="icon" class="arrow_black_right" />
+            }}</a>
+          <img :src="item.header.experience.iconUrl" v-if="item.header.experience.iconUrl" alt="icon"
+            class="arrow_white_right" />
+          <img :src="item.header.experience.iconBlackUrl" v-if="item.header.experience.iconBlackUrl" alt="icon"
+            class="arrow_black_right" />
         </p>
       </div>
       <div class="footer" v-if="item.footer">
