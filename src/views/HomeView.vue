@@ -38,7 +38,7 @@
         <p class="experience" v-if="item.header.experience">
           <a class="experienceBtn" :href="item.header.experience.url">{{
             item.header.experience.btnText
-            }}</a>
+          }}</a>
           <img v-show="item.header.experience.iconUrl" :src="item.header.experience.iconUrl" alt="icon"
             class="arrow_white_right" />
           <img v-show="item.header.experience.iconBlackUrl" :src="item.header.experience.iconBlackUrl" alt="icon"
@@ -189,6 +189,7 @@ const beginAnimation = () => {
   }, 1500)
 }
 
+// 行业领先的设计解决方案提供者 动画
 const startExplain = () => {
   let tl = gsap.timeline({
     scrollTrigger: {
