@@ -20,7 +20,9 @@
       </div>
     </div>
     <div class="bottom">
-      <span class="explain">行业领先的设计解决方案提供者</span>
+      <span class="explain">
+        <span v-for="(item, index) in explainArr" :key="index" class="word" ref="wordRefs">{{ item }}</span>
+      </span>
       <span
         class="right">Fuse.为前端研发人员提供工具与组件，加速产品开发，提升效能。为运营设计师一站式提供素材，避免繁琐操作，提高效率。助力运营业务方整合功能、调配资源，高效开展活动。协助产品业务方轻松完成自定义换肤，降低技术门槛。致力于为不同角色提供高效赋能，解决工作痛点，推动业务提升。</span>
     </div>
@@ -36,7 +38,7 @@
         <p class="experience" v-if="item.header.experience">
           <a class="experienceBtn" :href="item.header.experience.url">{{
             item.header.experience.btnText
-          }}</a>
+            }}</a>
           <img v-show="item.header.experience.iconUrl" :src="item.header.experience.iconUrl" alt="icon"
             class="arrow_white_right" />
           <img v-show="item.header.experience.iconBlackUrl" :src="item.header.experience.iconBlackUrl" alt="icon"
@@ -57,15 +59,23 @@
 <script setup>
 import { getAssetsFile } from '@/utils/util.js'
 import { onMounted, onUnmounted, ref } from 'vue'
+import gsap from 'gsap'
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+// 注册 ScrollTrigger 插件
+gsap.registerPlugin(ScrollTrigger);
 
 const isVideoReady = ref(false)
-const designRef = ref()
+const designRef = ref(null)
 const HOST_URL = import.meta.env.VITE_HOST_URL
 const isDev = process.env.NODE_ENV === 'development'
 const designUrl = isDev ? `${HOST_URL}/vitePress/developDoc` : `${HOST_URL}/vitePress/developDoc`
 const skinUrl = isDev ? `${HOST_URL}/themeConfigPage` : `${HOST_URL}/themeConfigPage`
 const editorUrl = isDev ? `${HOST_URL}/bannerEditor/#` : `${HOST_URL}/bannerEditor/#`
 
+const explainWords = '行业领先的设计解决方案提供者'
+const explainArr = ref(explainWords.split(''))
+const wordRefs = ref([])
 const toolsList = ref([
   {
     header: {
@@ -179,8 +189,23 @@ const beginAnimation = () => {
   }, 1500)
 }
 
+const startExplain = () => {
+  let tl = gsap.timeline({
+    scrollTrigger: {
+      trigger: ".explain",
+      start: "top 80%",
+      end: "top 20%",
+      scrub: true
+    }
+  });
+  wordRefs.value.forEach(el => {
+    tl.fromTo(el, { opacity: 0.2, duration: 0.2, ease: "power1.out", stagger: { each: 0.4 } }, { opacity: 0.8 });
+  })
+}
+
 const mounted = async () => {
   beginAnimation()
+  startExplain()
 }
 onMounted(mounted)
 
@@ -189,7 +214,6 @@ onUnmounted(() => {
 })
 
 const onVideoReady = () => {
-  console.log('Video is ready to play!')
   isVideoReady.value = true
 }
 </script>
@@ -295,6 +319,10 @@ const onVideoReady = () => {
         font-variation-settings: 'opsz' auto;
         color: #292929;
         width: 35.6%;
+
+        .word {
+          opacity: 0.2;
+        }
       }
 
       .right {
