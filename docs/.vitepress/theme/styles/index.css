@@ -72,14 +72,16 @@
   padding-bottom:2px!important;
 }
 .VPSidebarItem.level-0 .items {
+    height: 100%;
+    opacity: 1;
     margin-bottom:8px!important;
-    transform: scaleY(1);
-    transform-origin: top;
-    transition: transform 0.3s linear;
+    transition: opacity 0.5s linear,height 0.5s linear;
 }
 .VPSidebarItem.collapsed .items{
+    opacity: 0;
+    height: 0;
+    /* transition-delay: 0.3s; */
     display: block !important;
-    transform: scaleY(0);
 }
 .VPSidebarItem.level-0> .item> .text {
     margin-bottom:8px!important;
