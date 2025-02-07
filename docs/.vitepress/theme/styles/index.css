@@ -73,6 +73,13 @@
 }
 .VPSidebarItem.level-0 .items {
     margin-bottom:8px!important;
+    transform: scaleY(1);
+    transform-origin: top;
+    transition: transform 0.3s linear;
+}
+.VPSidebarItem.collapsed .items{
+    display: block !important;
+    transform: scaleY(0);
 }
 .VPSidebarItem.level-0> .item> .text {
     margin-bottom:8px!important;
