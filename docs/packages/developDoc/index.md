@@ -1,6 +1,6 @@
-# 什么是Fuse Design组件库？
+# 什么是Fuse.Design组件库？
 
-### Fuse Design组件库是一个基于Ant-design-vue，进行上层封装的UI组件库
+### Fuse.Design组件库是一个基于Ant-design-vue，进行上层封装的UI组件库
 它提供了丰富的UI组件，这包括ant-design-vue自有的基础组件，以及我们根据奇瑞特有的业务实际，基于此开发的大量业务组件，这将会帮助开发者快速构建美观、易用的Web应用程序。
 
 ## 特性
@@ -16,7 +16,7 @@
 
 | IE / Edge | Firefox | Chrome | Safari |
 | :-------: | :-----: | :----: | :----: |
-|    9+     |   31+   |  49+   |   10+  |
+|    9+     |   31+   |  49+   |  10+   |
 
 ## 版本
 
@@ -81,7 +81,7 @@ import { DatePicker } from '@design-middle-center/fuse-design-vue';
 如果你希望参与贡献或者反馈问题，欢迎加入[反馈群](https://applink.feishu.cn/client/chat/chatter/add_by_link?link_token=ae1h0e52-ec03-4c5c-a900-c72b6d40a4be)
 
 ## 关于 fuse-design-vue
-众所周知，Ant Design 作为一门设计语言面世，经历过多年的迭代和积累，它对 UI 的设计思想已经成为一套事实标准，受到众多前端开发者及企业的追捧和喜爱
+众所周知，Ant Design 作为一门设计语言面世，经历过多年的迭代和积累，它对 UI 的设计思想已经成为一套事实标准，受到众多前端开发者及企业的追捧和喜爱。
 
 fuse-design-vue 是设计中台基于 ant-design-vue，以实际业务场景需求为驱动，从而开发的上层封装组件库，
 致力于保持组件的风格与 Ant Design 同步，组件的 html 结构和 css 样式也保持一致，真正做到了样式 0 修改，组件 API 也尽量保持了一致，同时，我们会不断更新迭代，丰富业务组件，为开发者带来更高效率的开发体验。
