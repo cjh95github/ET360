@@ -11,11 +11,7 @@
       <div class="designContainer">
         <div class="prefix">Fuse.</div>
         <div class="design" ref="designRef">
-          <p class="fused">Design</p>
-          <p class="fused">Skin</p>
-          <p class="fused">Promote</p>
-          <p class="fused">Editor</p>
-          <p class="fused">Design</p>
+          <p class="fused">{{ currentWord }}</p>
         </div>
       </div>
     </div>
@@ -172,29 +168,29 @@ const removeHoverIndex = () => {
   hoverIndex.value = null
 }
 let timeoutId = null
-const beginAnimation = () => {
-  let index = 0
-  let t1 = null,
-    t2 = null
-  timeoutId = setInterval(() => {
-    index++
-    t1 && clearTimeout(t1)
-    t2 && clearTimeout(t2)
-    if (index >= 4) {
-      designRef.value.style.transform = `translateY(-${index * 100}%)`
-      index = 0
-      t1 = setTimeout(() => {
-        designRef.value.style.transition = 'none'
-        designRef.value.style.transform = 'translateY(0)'
-      }, 500)
-      t2 = setTimeout(() => {
-        designRef.value.style.transition = 'transform 0.5s linear'
-      }, 1000)
-    } else {
-      designRef.value.style.transform = `translateY(-${index * 100}%)`
-    }
-  }, 1500)
-}
+// const beginAnimation = () => {
+//   let index = 0
+//   let t1 = null,
+//     t2 = null
+//   timeoutId = setInterval(() => {
+//     index++
+//     t1 && clearTimeout(t1)
+//     t2 && clearTimeout(t2)
+//     if (index >= 4) {
+//       designRef.value.style.transform = `translateY(-${index * 100}%)`
+//       index = 0
+//       t1 = setTimeout(() => {
+//         designRef.value.style.transition = 'none'
+//         designRef.value.style.transform = 'translateY(0)'
+//       }, 500)
+//       t2 = setTimeout(() => {
+//         designRef.value.style.transition = 'transform 0.5s linear'
+//       }, 1000)
+//     } else {
+//       designRef.value.style.transform = `translateY(-${index * 100}%)`
+//     }
+//   }, 1500)
+// }
 
 // 行业领先的设计解决方案提供者 动画
 const startExplainAnimation = () => {
@@ -234,13 +230,59 @@ const createScrollTrigger = (triggerElement, timeline) => {
   // Play tl when scrolled into view (60% from top of screen)
   ScrollTrigger.create({
     trigger: triggerElement,
-    start: "top 80%",
+    start: "top 70%",
     onEnter: () => timeline.play(),
   });
 }
 
+// 单词列表
+const words = ["Design", "Skin", "Promote", "Editor"];
+const currentWord = ref(""); // 当前显示的单词
+let wordIndex = 0; // 当前单词索引
+
+const typeEffect = () => {
+  let word = words[wordIndex]; // 取当前单词
+  const tl = gsap.timeline({
+    repeat: -1, // 无限循环
+    repeatDelay: 1, // 停留时间
+    onRepeat: () => {
+      wordIndex = (wordIndex + 1) % words.length; // 切换到下一个单词
+      word = words[wordIndex]; // 取当前单词
+    }
+  });
+
+  // **逐个字母出现**
+  for (let i = 0; i <= word.length; i++) {
+    tl.to({}, {
+      duration: 0.1, // 每个字母出现间隔时间
+      onUpdate: () => {
+        currentWord.value = word.slice(0, i);
+      },
+    });
+  }
+
+  // **完整显示后，停留 1 秒**
+  tl.to({}, { duration: 1 });
+
+  // **逐个字母消失**
+  for (let i = word.length; i >= 0; i--) {
+    tl.to({}, {
+      duration: 0.1, // 每个字母消失间隔
+      onUpdate: () => {
+        currentWord.value = word.slice(0, i);
+      },
+    });
+  }
+
+  // **切换到下一个单词**
+  // tl.call(() => {
+  //   wordIndex = (wordIndex + 1) % words.length;
+  // typeEffect(); // 递归调用，继续播放下个单词动画
+  // });
+};
+
 const mounted = async () => {
-  beginAnimation()
+  typeEffect(); // 开始动画
   startExplainAnimation()
   startFuseFunctionAnimation()
 }
