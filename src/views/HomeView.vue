@@ -11,7 +11,8 @@
       <div class="designContainer">
         <div class="prefix">Fuse.</div>
         <div class="design" ref="designRef">
-          <p class="fused">{{ currentWord }}</p>
+          <span class="fused">{{ currentWord }}</span>
+          <span class="mouse"></span>
         </div>
       </div>
     </div>
@@ -36,7 +37,7 @@
         <p class="experience" v-if="item.header.experience">
           <a class="experienceBtn" :href="item.header.experience.url">{{
             item.header.experience.btnText
-          }}</a>
+            }}</a>
           <img v-show="item.header.experience.iconUrl" :src="item.header.experience.iconUrl" alt="icon"
             class="arrow_white_right" />
           <img v-show="item.header.experience.iconBlackUrl" :src="item.header.experience.iconBlackUrl" alt="icon"
@@ -369,7 +370,8 @@ const onVideoReady = () => {
           color: #1a1a1a;
           height: 2.5625rem;
           width: 100%;
-          transition: transform 0.5s linear;
+          display: flex;
+          align-items: center;
 
           .fused {
             height: 2.5625rem;
@@ -377,6 +379,16 @@ const onVideoReady = () => {
             align-items: center;
             justify-content: flex-start;
             white-space: nowrap;
+          }
+
+          .mouse {
+            margin-left: -0.3rem;
+            width: .125rem;
+            height: 1.125rem;
+            background: #1A1A1A;
+            display: inline-block;
+            animation: blink 0.5s infinite;
+            transform: translateY(-1px);
           }
         }
       }
@@ -603,6 +615,12 @@ const onVideoReady = () => {
         }
       }
     }
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
   }
 }
 </style>
