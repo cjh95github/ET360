@@ -7,7 +7,8 @@ const hostUrl = 'http://fuse.pengbishenghui.top/'
 export default defineConfig({
   title: 'Fuse Design',
   titleTemplate: '通用组件库',
-  description: 'A VitePress site',
+  description: 'Fuse Design通用组件库',
+  head: [['link', { rel: 'icon', href: '/favicon.ico' }]],
   lang: 'en-US',
   srcDir: './packages',
   base: '/vitePress/',

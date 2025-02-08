@@ -12,7 +12,7 @@
     --vp-home-hero-image-filter: blur(68px);
     --vp-nav-logo-height:28px;
     --vp-c-indigo-1:#176bf8;
-    --vp-layout-max-width:1600px;
+    --vp-layout-max-width:1440px;
 }
 .VPDoc.has-aside .content-container{
     max-width: 100% !important;
@@ -28,8 +28,7 @@
 
 .vp-doc h1 {
     margin-top:0 !important;
-    border-bottom: 1px solid #e2e2e3!important;
-    padding-bottom: 48px!important;
+    margin-bottom:0!important;
 }
 
 .vp-doc h2 {
