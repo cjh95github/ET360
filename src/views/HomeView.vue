@@ -214,9 +214,10 @@ const startExplainAnimation = () => {
 // Fuse.功能 动画
 const startFuseFunctionAnimation = () => {
   const tl = gsap.timeline({ paused: true });
-  fuseFunctionRefs.value.forEach(el => {
-    tl.from(el, { opacity: 0, duration: 0.05, delay: 0, ease: "power1.out", stagger: { amount: 0.2 } });
-  })
+  tl.from(document.getElementsByClassName('fuseFunction'), { opacity: 0, duration: 1, delay: 0, ease: "power1.out", stagger: { amount: 0.2 } });
+  // fuseFunctionRefs.value.forEach(el => {
+  //   tl.from(el, { opacity: 0, duration: 0.05, delay: 0, ease: "power1.out", stagger: { amount: 0.2 } });
+  // })
   createScrollTrigger(document.getElementsByClassName('fuseFunction'), tl);
 }
 
