@@ -240,6 +240,7 @@ const createScrollTrigger = (triggerElement, timeline) => {
 const words = ["Design", "Skin", "Promote", "Editor"];
 const currentWord = ref(""); // 当前显示的单词
 let wordIndex = 0; // 当前单词索引
+let maxLength = Math.max(...words.map(word => word.length))
 
 const typeEffect = () => {
   let word = words[wordIndex]; // 取当前单词
@@ -253,7 +254,7 @@ const typeEffect = () => {
   });
 
   // **逐个字母出现**
-  for (let i = 0; i <= word.length; i++) {
+  for (let i = 0; i <= maxLength; i++) {
     tl.to({}, {
       duration: 0.1, // 每个字母出现间隔时间
       onUpdate: () => {
