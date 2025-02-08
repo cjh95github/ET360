@@ -37,7 +37,7 @@
         <p class="experience" v-if="item.header.experience">
           <a class="experienceBtn" :href="item.header.experience.url">{{
             item.header.experience.btnText
-            }}</a>
+          }}</a>
           <img v-show="item.header.experience.iconUrl" :src="item.header.experience.iconUrl" alt="icon"
             class="arrow_white_right" />
           <img v-show="item.header.experience.iconBlackUrl" :src="item.header.experience.iconBlackUrl" alt="icon"
@@ -421,6 +421,33 @@ const onVideoReady = () => {
         text-transform: capitalize;
         letter-spacing: 0.1em;
         color: #333333;
+        position: relative;
+
+        &::before,
+        &::after {
+          font-family: MiSans-Normal;
+          font-size: 156px;
+          font-variation-settings: "opsz" auto;
+          font-weight: 520;
+          line-height: unset;
+          letter-spacing: 0em;
+          color: #3D3D3D;
+          opacity: 0.05;
+        }
+
+        &::before {
+          content: "“";
+          position: absolute;
+          left: -3rem;
+          top: 2.5rem;
+        }
+
+        &::after {
+          content: "”";
+          position: absolute;
+          right: -1.5rem;
+          bottom: -3.125rem;
+        }
       }
     }
   }
