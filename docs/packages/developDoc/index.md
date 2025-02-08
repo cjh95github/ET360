@@ -45,10 +45,11 @@ $ yarn add @design-middle-center/fuse-design-vue --save
 
 在浏览器中使用 script 和 link 标签直接引入文件，并使用全局变量 **Fused**。
 我们在 npm 发布包内的 /dist 目录下提供了 fuse-design-vue-umd.js。可以通过npm下载后再放到项目中使用。
+
+> [!TIP]
 > 强烈不推荐使用已构建文件，这样无法按需加载，而且难以获得底层依赖模块的 bug 快速修复支持。
 >
 > 注意：引入 fuse-design-vue-umd.js 前你需要自行引入 vue、dayjs 及其相关插件。
->
 
 如：
 ```

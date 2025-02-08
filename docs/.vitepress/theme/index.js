@@ -2,6 +2,8 @@ import DefaultTheme from 'vitepress/theme'
 import CustomLayout from './components/CustomLayout.vue'
 import CustomNavbar from './components/Navbar.vue'
 import './styles/index.css'
+import './styles/miSans-Regular.css'
+import './styles/miSans-Bold.css'
 import Antd from 'ant-design-vue'
 import 'ant-design-vue/dist/reset.css'
 
