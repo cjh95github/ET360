@@ -185,7 +185,7 @@ const handleMenuClick: MenuProps['onClick'] = (e) => {
 根据 Ant Design 设计规范要求，我们会在按钮内（文本按钮和链接按钮除外）只有两个汉字时自动添加空格，如果你不需要这个特性，可以设置 ConfigProvider 的 `autoInsertSpaceInButton` 为 `false`。
 
 <script setup>
-import Button from './examples/button/basebutton.vue'
+import Button from './examples/button/baseButton.vue'
 import IconButton from './examples/button/iconButton.vue'
 import DropdownButton from './examples/button/dropdownButton.vue'
 </script>

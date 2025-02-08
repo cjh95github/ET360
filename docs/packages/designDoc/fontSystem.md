@@ -52,7 +52,7 @@
 <img src="/assets/font-7-img.webp">
 
 ## 金额货币符号展示规则
-<ul class="gray-list">
+<ul>
   <li>单位和符号不可同时使用</li>
   <li>金额前有 “+” 或 “-” 符号时，不使用货币符号</li>
   <li>金额在一句句子中时，使用货币单位 “元”</li>

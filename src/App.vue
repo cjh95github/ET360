@@ -10,9 +10,9 @@ import { initSDK } from '/chery-ui-sdk/chery-ui-sdk'
 
 const theme = ref({})
 onMounted(async () => {
-  initSDK((val) => {
-    theme.value = { ...theme.value, ...val }
-  })
+  // initSDK((val) => {
+  //   theme.value = { ...theme.value, ...val }
+  // })
 })
 </script>
 

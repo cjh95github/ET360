@@ -5,6 +5,10 @@
         margin:24px 0;
     }
 }
+@font-face {
+    font-family: MiSans-Medium;
+    src:url('./MiSans-Medium.otf') format('opentype');
+}
 :root{
     --vp-home-hero-name-background: -webkit-linear-gradient(120deg, #bd34fe 30%, #41d1ff);
     --vp-home-hero-image-background-image: linear-gradient(-45deg, #bd34fe 50%, #47caff 50%);
@@ -12,7 +16,8 @@
     --vp-home-hero-image-filter: blur(68px);
     --vp-nav-logo-height:28px;
     --vp-c-indigo-1:#176bf8;
-    --vp-layout-max-width:1600px;
+    --vp-layout-max-width:1440px;
+    --vp-font-family-base:MiSans-Regular;
 }
 .VPDoc.has-aside .content-container{
     max-width: 100% !important;
@@ -28,13 +33,20 @@
 
 .vp-doc h1 {
     margin-top:0 !important;
-    border-bottom: 1px solid #e2e2e3!important;
-    padding-bottom: 48px!important;
+    font-family: MiSans-Bold;
+    margin-bottom:0!important;
+}
+
+.vp-doc h2 {
+    font-family: MiSans-Medium;
 }
 
 .vp-doc h2 {
     padding-top: 0!important;
     border-top: none!important;
+}
+.vp-doc h3 {
+    margin-top: 24px;
 }
 .VPDocFooter{
     margin-top: 48px!important;
@@ -84,7 +96,7 @@
     display: block !important;
 }
 .VPSidebarItem.level-0> .item> .text {
-    margin-bottom:8px!important;
+    margin-bottom:0px!important;
 }
 .VPImage .logo {
     color:#000000;
@@ -98,4 +110,38 @@
     font-size: 20px;
     font-weight: bold;
     color: #000;
+}
+
+:is(.vp-external-link-icon, .vp-doc a[href*='://'], .vp-doc a[target='_blank']):not(:where(.vp-raw, .vp-raw *)):not(.no-icon)::after{
+    display:none;
+}
+@media screen and (-webkit-min-device-pixel-ratio:0) and (min-resolution:.001dpcm){
+
+    /* 定义滚动条的宽度和颜色 */
+    ::-webkit-scrollbar {
+        width: 8px;
+
+    }
+
+    /* 定义滚动条轨道的颜色 */
+    ::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    /* 定义滚动条滑块的颜色 */
+    ::-webkit-scrollbar-thumb {
+        background: #eaeaea;
+        border-radius:8px;
+    }
+
+    /* 定义滚动条滑块在悬停时的颜色 */
+    ::-webkit-scrollbar-thumb:hover {
+        background: #e5e5e5;
+    }
+}
+
+
+
+ .logo {
+    width:54px;
 }
