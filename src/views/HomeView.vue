@@ -20,9 +20,13 @@
       </div>
     </div>
     <div class="bottom">
-      <span class="explain">行业领先的设计解决方案提供者</span>
-      <span
-        class="right">Fuse.为前端研发人员提供工具与组件，加速产品开发，提升效能。为运营设计师一站式提供素材，避免繁琐操作，提高效率。助力运营业务方整合功能、调配资源，高效开展活动。协助产品业务方轻松完成自定义换肤，降低技术门槛。致力于为不同角色提供高效赋能，解决工作痛点，推动业务提升。</span>
+      <span class="explain">
+        <span v-for="(item, index) in explainArr" :key="index" class="word" ref="wordRefs">{{ item }}</span>
+      </span>
+      <span class="fuseFunction">
+        <span class="word" v-for="(item, index) in fuseFunctionArr" :key="index" ref="fuseFunctionRefs">{{ item
+          }}</span>
+      </span>
     </div>
   </div>
   <div class="toolsContainer" @mouseover="changeHoverIndex" @mouseleave="removeHoverIndex">
@@ -57,14 +61,27 @@
 <script setup>
 import { getAssetsFile } from '@/utils/util.js'
 import { onMounted, onUnmounted, ref } from 'vue'
+import gsap from 'gsap'
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+// 注册 ScrollTrigger 插件
+gsap.registerPlugin(ScrollTrigger);
 
 const isVideoReady = ref(false)
-const designRef = ref()
+const designRef = ref(null)
 const HOST_URL = import.meta.env.VITE_HOST_URL
 const isDev = process.env.NODE_ENV === 'development'
 const designUrl = isDev ? `${HOST_URL}/vitePress/developDoc` : `${HOST_URL}/vitePress/developDoc`
 const skinUrl = isDev ? `${HOST_URL}/themeConfigPage` : `${HOST_URL}/themeConfigPage`
 const editorUrl = isDev ? `${HOST_URL}/bannerEditor/#` : `${HOST_URL}/bannerEditor/#`
+
+const explainWords = '行业领先的设计解决方案提供者'
+const explainArr = ref(explainWords.split(''))
+const wordRefs = ref([])
+
+const fuseFunctionWords = 'Fuse.为前端研发人员提供工具与组件，加速产品开发，提升效能。为运营设计师一站式提供素材，避免繁琐操作，提高效率。助力运营业务方整合功能、调配资源，高效开展活动。协助产品业务方轻松完成自定义换肤，降低技术门槛。致力于为不同角色提供高效赋能，解决工作痛点，推动业务提升。'
+const fuseFunctionArr = ref(fuseFunctionWords.split(''))
+const fuseFunctionRefs = ref([])
 
 const toolsList = ref([
   {
@@ -179,8 +196,53 @@ const beginAnimation = () => {
   }, 1500)
 }
 
+// 行业领先的设计解决方案提供者 动画
+const startExplainAnimation = () => {
+  const tl = gsap.timeline({
+    scrollTrigger: {
+      trigger: ".explain",
+      start: "top 80%",
+      end: "top 40%",
+      scrub: true
+    }
+  });
+  wordRefs.value.forEach(el => {
+    tl.fromTo(el, { opacity: 0.2, duration: 0.2, ease: "power1.out", stagger: { each: 0.4 } }, { opacity: 1 });
+  })
+}
+
+// Fuse.功能 动画
+const startFuseFunctionAnimation = () => {
+  const tl = gsap.timeline({ paused: true });
+  tl.from(document.getElementsByClassName('fuseFunction'), { opacity: 0, duration: 1, delay: 0, ease: "power1.out", stagger: { amount: 0.2 } });
+  // fuseFunctionRefs.value.forEach(el => {
+  //   tl.from(el, { opacity: 0, duration: 0.05, delay: 0, ease: "power1.out", stagger: { amount: 0.2 } });
+  // })
+  createScrollTrigger(document.getElementsByClassName('fuseFunction'), tl);
+}
+
+const createScrollTrigger = (triggerElement, timeline) => {
+  // Reset tl when scroll out of view past bottom of screen
+  ScrollTrigger.create({
+    trigger: triggerElement,
+    start: "top bottom",
+    onLeaveBack: () => {
+      timeline.progress(0);
+      timeline.pause();
+    }
+  });
+  // Play tl when scrolled into view (60% from top of screen)
+  ScrollTrigger.create({
+    trigger: triggerElement,
+    start: "top 80%",
+    onEnter: () => timeline.play(),
+  });
+}
+
 const mounted = async () => {
   beginAnimation()
+  startExplainAnimation()
+  startFuseFunctionAnimation()
 }
 onMounted(mounted)
 
@@ -189,7 +251,6 @@ onUnmounted(() => {
 })
 
 const onVideoReady = () => {
-  console.log('Video is ready to play!')
   isVideoReady.value = true
 }
 </script>
@@ -203,9 +264,11 @@ const onVideoReady = () => {
 
   .videoBg {
     width: 100%;
-    height: 100%;
-    background: linear-gradient(0deg, rgba(0, 0, 0, 0) 80%, rgba(0, 0, 0, 0.3) 90%);
-    filter: blur(20px);
+    height: 31.25rem;
+    background-image: url('../assets/images/videoBg.png');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
     opacity: 1;
     position: absolute;
     left: 0;
@@ -290,12 +353,11 @@ const onVideoReady = () => {
         line-height: 122%;
         text-transform: uppercase;
         letter-spacing: 0.1em;
-        font-variation-settings: 'opsz' auto;
         color: #292929;
         width: 35.6%;
       }
 
-      .right {
+      .fuseFunction {
         width: 48.9%;
         font-family: MiSans-normal;
         font-size: 14px;
@@ -303,7 +365,6 @@ const onVideoReady = () => {
         line-height: 150%;
         text-transform: capitalize;
         letter-spacing: 0.1em;
-        font-variation-settings: 'opsz' auto;
         color: #333333;
       }
     }
