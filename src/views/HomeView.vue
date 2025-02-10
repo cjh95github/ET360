@@ -28,7 +28,7 @@
   </div>
   <div class="toolsContainer" @mouseover="changeHoverIndex" @mouseleave="removeHoverIndex">
     <div class="toolsItem" v-for="(item, index) in toolsList" :key="index" :data-index="index"
-      :class="{ focus: hoverIndex == index }">
+      :class="{ focus: hoverIndex == index }" ref="toolsRefs">
       <div class="header" v-if="item.header">
         <p class="main" v-if="item.header.main">{{ item.header.main }}</p>
         <p class="sub" v-if="item.header.sub">{{ item.header.sub }}</p>
@@ -37,7 +37,7 @@
         <p class="experience" v-if="item.header.experience">
           <a class="experienceBtn" :href="item.header.experience.url">{{
             item.header.experience.btnText
-          }}</a>
+            }}</a>
           <img v-show="item.header.experience.iconUrl" :src="item.header.experience.iconUrl" alt="icon"
             class="arrow_white_right" />
           <img v-show="item.header.experience.iconBlackUrl" :src="item.header.experience.iconBlackUrl" alt="icon"
@@ -283,10 +283,23 @@ const typeEffect = () => {
   // });
 };
 
+// Fuse.产品动画
+const toolsRefs = ref([])
+const startToolsAnimation = () => {
+  const duration = 0.7
+  const tl = gsap.timeline({ paused: true });
+  toolsRefs.value.forEach((el, index) => {
+    const gap = `-=${0.3 * index}`
+    tl.from(el, { y: 80, duration: duration, ease: "bounce.out", gap });
+  })
+  createScrollTrigger(document.getElementsByClassName('toolsContainer'), tl);
+}
+
 const mounted = async () => {
   typeEffect(); // 开始动画
   startExplainAnimation()
   startFuseFunctionAnimation()
+  startToolsAnimation()
 }
 onMounted(mounted)
 
