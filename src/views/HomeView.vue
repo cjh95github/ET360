@@ -37,7 +37,7 @@
         <p class="experience" v-if="item.header.experience">
           <a class="experienceBtn" :href="item.header.experience.url">{{
             item.header.experience.btnText
-            }}</a>
+          }}</a>
           <img v-show="item.header.experience.iconUrl" :src="item.header.experience.iconUrl" alt="icon"
             class="arrow_white_right" />
           <img v-show="item.header.experience.iconBlackUrl" :src="item.header.experience.iconBlackUrl" alt="icon"
@@ -211,7 +211,7 @@ const startExplainAnimation = () => {
 // Fuse.功能 动画
 const startFuseFunctionAnimation = () => {
   const tl = gsap.timeline({ paused: true });
-  tl.from(document.getElementsByClassName('fuseFunction'), { opacity: 0, duration: 1, delay: 0, ease: "power1.out", stagger: { amount: 0.2 } });
+  tl.from(document.getElementsByClassName('fuseFunction'), { opacity: 0, duration: 3, delay: 0, ease: "power1.out", stagger: { amount: 0.2 } });
   // fuseFunctionRefs.value.forEach(el => {
   //   tl.from(el, { opacity: 0, duration: 0.05, delay: 0, ease: "power1.out", stagger: { amount: 0.2 } });
   // })
@@ -231,7 +231,7 @@ const createScrollTrigger = (triggerElement, timeline) => {
   // Play tl when scrolled into view (60% from top of screen)
   ScrollTrigger.create({
     trigger: triggerElement,
-    start: "top 70%",
+    start: "top 80%",
     onEnter: () => timeline.play(),
   });
 }
@@ -290,7 +290,7 @@ const startToolsAnimation = () => {
   const tl = gsap.timeline({ paused: true });
   toolsRefs.value.forEach((el, index) => {
     const gap = `-=${0.3 * index}`
-    tl.from(el, { y: 80, duration: duration, ease: "bounce.out", gap });
+    tl.from(el, { y: 40, duration: duration, ease: "bounce.out", gap });
   })
   createScrollTrigger(document.getElementsByClassName('toolsContainer'), tl);
 }
