@@ -13,11 +13,43 @@
   align-items: center;
   justify-content: space-between;
   padding: 1.25rem 3.5rem;
-  .platform {
-    width: 3.35rem;
-    height: 1rem;
-    cursor: pointer;
+  .leftContainer{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .75rem;
+    .platform {
+      width: 3.35rem;
+      height: 1rem;
+      cursor: pointer;
+    }
+
+    .divide {
+      width: .0625rem;
+      height: 1rem;
+      opacity: 0.8;
+      background-color: #FFFFFF;
+    }
+
+    .divide.black {
+      background-color: #000000;
+    }
+
+    .word {
+      font-family: MiSans;
+      font-size: 16px;
+      font-weight: 380;
+      line-height: normal;
+      letter-spacing: 0em;
+      color: #FFFFFF;
+      opacity: 0.8;
+    }
+
+    .word.black {
+      color: #000000;
+    }
   }
+  
   .menuList {
 
     font-family: MiSans-Normal;
