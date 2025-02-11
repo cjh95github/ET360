@@ -30,12 +30,14 @@
     width: 100%;
     padding: 0 16px;
     display: flex;
+    align-items: center;
     justify-content: space-between;
   }
 
   .nav-logo {
-    width: 143px;
-    height: 30px;
+    cursor: pointer;
+    width: 54px;
+    height: 16px;
   }
 
   .nav-btn-list {

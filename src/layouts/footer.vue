@@ -8,9 +8,14 @@
       <div class="design" v-for="(item, index) in footerList" :key="index">
         <p class="mainTitle" v-if="item.mainTitle">{{ item.mainTitle }}</p>
         <div class="subList" v-if="item.subTitleList">
-          <a class="subItem" v-for="(sub, k) in item.subTitleList" @click="goPage(sub)" :key="k">{{
-            sub.title
-          }}</a>
+          <a
+            class="subItem"
+            :class="[sub.disable ? 'disable' : 'active']"
+            v-for="(sub, k) in item.subTitleList"
+            @click="goPage(sub)"
+            :key="k"
+            >{{ sub.title }}</a
+          >
         </div>
       </div>
     </div>
@@ -65,18 +70,22 @@ const footerList = ref([
     subTitleList: [
       {
         title: 'Fuse.Design',
-        url: designUrl
+        url: designUrl,
+        disable: false
       },
       {
         title: 'Fuse.Skin',
-        url: skinUrl
+        url: skinUrl,
+        disable: true
       },
       {
-        title: 'Fues.Promote'
+        title: 'Fues.Promote',
+        disable: true
       },
       {
         title: 'Fues.Editor',
-        url: editorUrl
+        url: editorUrl,
+        disable: true
       }
     ]
   },
@@ -102,18 +111,19 @@ const footerList = ref([
 // const router = useRouter()
 
 const goPage = (item) => {
-  if (item.url) {
-    location.href = item.url
+  if (item.disable) {
+    // message.info({
+    //   content: '正在研发中，敬请期待!',
+    //   icon: h(ExclamationCircleOutlined, {
+    //     style: {
+    //       color: 'black' // 设置图标颜色为黑色
+    //     }
+    //   })
+    // })
     return
+  } else if (item.url) {
+    location.href = item.url
   }
-  message.info({
-    content: '正在研发中，敬请期待!',
-    icon: h(ExclamationCircleOutlined, {
-      style: {
-        color: 'black' // 设置图标颜色为黑色
-      }
-    })
-  })
 }
 </script>
 

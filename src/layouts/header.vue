@@ -3,7 +3,12 @@
     <img v-if="!blackHeader" class="platform" src="../assets/images/Fuse.png" />
     <img v-else class="platform" src="../assets/images/Fuse-black.png" />
     <div class="menuList">
-      <a class="menuItem" @click="goPage(item)" v-for="(item, index) in headerList" :key="index"
+      <a
+        :disabled="true"
+        class="menuItem"
+        @click="goPage(item)"
+        v-for="(item, index) in headerList"
+        :key="index"
         >{{ item.title }}
         <div class="line"></div>
       </a>
@@ -24,36 +29,40 @@ const blackHeader = ref(false)
 const headerList = ref([
   {
     title: '设计规范',
-    url: isDev ? `${VITE_HOST_URL}/vitePress/designDoc` : `${VITE_HOST_URL}/vitePress/designDoc`
+    url: isDev ? `${VITE_HOST_URL}/vitePress/designDoc` : `${VITE_HOST_URL}/vitePress/designDoc`,
+    disable: false
   },
   {
     title: '研发资产',
-    url: isDev ? `${VITE_HOST_URL}/vitePress/developDoc` : `${VITE_HOST_URL}/vitePress/developDoc`
+    url: isDev ? `${VITE_HOST_URL}/vitePress/developDoc` : `${VITE_HOST_URL}/vitePress/developDoc`,
+    disable: false
   },
   {
     title: '换肤工具',
-    url: isDev ? `${VITE_HOST_URL}/themeConfigPage` : `${VITE_HOST_URL}/themeConfigPage`
+    url: isDev ? `${VITE_HOST_URL}/themeConfigPage` : `${VITE_HOST_URL}/themeConfigPage`,
+    disable: true
   },
-  { title: '运营推广', url: isDev ? '' : '' },
+  { title: '运营推广', url: isDev ? '' : '', disable: true },
   {
     title: '创意生成',
-    url: isDev ? `${VITE_HOST_URL}/bannerEditor/#` : `${VITE_HOST_URL}/bannerEditor/#`
+    url: isDev ? `${VITE_HOST_URL}/bannerEditor/#` : `${VITE_HOST_URL}/bannerEditor/#`,
+    disable: true
   }
 ])
 
 // const router = useRouter()
 
 const goPage = (item) => {
-  if (item.title === '运营推广') {
-    message.info({
-      content: '正在研发中，敬请期待!',
-      duration: 20000,
-      icon: h(ExclamationCircleOutlined, {
-        style: {
-          color: 'black' // 设置图标颜色为黑色
-        }
-      })
-    })
+  if (item.disable) {
+    // message.info({
+    //   content: '正在研发中，敬请期待!',
+    //   duration: 20000,
+    //   icon: h(ExclamationCircleOutlined, {
+    //     style: {
+    //       color: 'black' // 设置图标颜色为黑色
+    //     }
+    //   })
+    // })
     return
   }
   location.href = item?.url

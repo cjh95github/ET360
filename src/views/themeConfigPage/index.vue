@@ -22,7 +22,7 @@ import CollpaseBtn from '@/assets/images/collapse-icon.png'
 import CollpaseBtnHidden from '@/assets/images/collapse-icon-hidden.png'
 import { colorRenderList, sizeList, styleList, appList } from './colorRenderList.js'
 import { ref, onMounted, watch, reactive } from 'vue'
-
+const HOST_URL = import.meta.env.VITE_HOST_URL
 const { useToken, defaultAlgorithm, defaultSeed } = antdTheme
 // const { token } = useToken();
 const mapToken = defaultAlgorithm(defaultSeed)
@@ -101,7 +101,9 @@ const setColor = (key, originVal, isInit) => {
   }
   !isInit && editedMap.add(key)
 }
-
+const goHome = () => {
+  location.href = HOST_URL
+}
 const setSize = (key, val) => {
   formToken[key] = val
   editFormToken[key] = val
@@ -119,7 +121,7 @@ const clickCategory = (idx, index) => {
 <template>
   <div class="themeConfig-container">
     <div class="themeConfigNav">
-      <img class="nav-logo" :src="LogoURL" />
+      <img class="nav-logo" :src="LogoURL" @click="goHome" />
       <div class="nav-btn-list">
         <div @click="checkCategory(2)">B端系统</div>
         <div @click="checkCategory(0)">App应用</div>

@@ -38,6 +38,9 @@
           background-size: 100% 2px;
         }
       }
+      &:nth-child(n+3){
+        cursor: not-allowed;
+      }
       .line{
         position: absolute;
         width: 80%;
