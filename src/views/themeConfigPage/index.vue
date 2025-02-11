@@ -11,6 +11,7 @@ import {
   Flex,
   Slider,
   InputNumber,
+  FusedThemeConfig,
   ConfigProvider
 } from '@design-middle-center/fuse-design-vue'
 import { Sketch } from '@ckpack/vue-color'
@@ -21,6 +22,7 @@ import CHERY_UNEXPAND from '@/assets/images/chery-unexpand.png'
 import CollpaseBtn from '@/assets/images/collapse-icon.png'
 import CollpaseBtnHidden from '@/assets/images/collapse-icon-hidden.png'
 import { colorRenderList, sizeList, styleList, appList } from './colorRenderList.js'
+import exampleComponent from './exampleComponent.vue'
 import { ref, onMounted, watch, reactive } from 'vue'
 const HOST_URL = import.meta.env.VITE_HOST_URL
 const { useToken, defaultAlgorithm, defaultSeed } = antdTheme
@@ -347,7 +349,11 @@ const clickCategory = (idx, index) => {
           </div>
         </div>
       </div>
-      <div class="preview-container" style="{ width: 'calc(100vw - 480px)' }"></div>
+      <div class="preview-container" :style="{ height: 'calc(100vh - 94px)' }">
+        <FusedThemeConfig :theme="{ cssVar: { key: 'themeConfig' }, token: { ...editFormToken } }">
+          <exampleComponent></exampleComponent>
+        </FusedThemeConfig>
+      </div>
       <div className="appList">
         <div v-for="(item, index) in appList" :key="index">
           <div class="app-category">

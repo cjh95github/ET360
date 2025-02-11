@@ -8,7 +8,7 @@
 }
 
 .themeConfig-container {
-  font-family: 'MiSans-normal';
+  font-family: 'MiSans-Regular';
   .breadcrumb-container{
     // display: none!important;
   }
@@ -355,7 +355,8 @@
 }
 .preview-container{
   background-color: rgba(0,0,0,0.05);
-  padding:104px 182px 94px 94px;
+  padding:16px 104px 16px 16px;
+  overflow-y:auto;
   flex: 1;
   .route-box{
     overflow: hidden;

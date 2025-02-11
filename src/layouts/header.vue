@@ -3,12 +3,7 @@
     <img v-if="!blackHeader" class="platform" src="../assets/images/Fuse.png" />
     <img v-else class="platform" src="../assets/images/Fuse-black.png" />
     <div class="menuList">
-      <a
-        :disabled="true"
-        class="menuItem"
-        @click="goPage(item)"
-        v-for="(item, index) in headerList"
-        :key="index"
+      <a class="menuItem" @click="goPage(item)" v-for="(item, index) in headerList" :key="index"
         >{{ item.title }}
         <div class="line"></div>
       </a>
@@ -40,7 +35,7 @@ const headerList = ref([
   {
     title: '换肤工具',
     url: isDev ? `${VITE_HOST_URL}/themeConfigPage` : `${VITE_HOST_URL}/themeConfigPage`,
-    disable: true
+    disable: false
   },
   { title: '运营推广', url: isDev ? '' : '', disable: true },
   {

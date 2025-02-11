@@ -76,7 +76,7 @@ const footerList = ref([
       {
         title: 'Fuse.Skin',
         url: skinUrl,
-        disable: true
+        disable: false
       },
       {
         title: 'Fues.Promote',

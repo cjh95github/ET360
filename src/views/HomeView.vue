@@ -143,10 +143,10 @@ const toolsList = ref([
       divide: true,
       text: '千人千面一键换肤工具，体验强大风格配置与代码生成，无缝衔接。',
       experience: {
-        btnText: '敬请期待'
-        // iconUrl: getAssetsFile('images/arrow_white.png'),
-        // iconBlackUrl: getAssetsFile('images/arrow_black.png'),
-        // url: skinUrl
+        btnText: '立即体验',
+        iconUrl: getAssetsFile('images/arrow_white.png'),
+        iconBlackUrl: getAssetsFile('images/arrow_black.png'),
+        url: skinUrl
       }
     },
     footer: {
