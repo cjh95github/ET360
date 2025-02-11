@@ -603,6 +603,7 @@ const onVideoReady = () => {
           visibility: hidden;
           opacity: 0;
           transition: opacity 0.6s ease-in;
+          cursor: pointer;
 
           .experienceBtn {
             font-family: MiSans-normal;
@@ -613,7 +614,6 @@ const onVideoReady = () => {
             letter-spacing: 0.1em;
             font-variation-settings: 'opsz' auto;
             color: #3d3d3d;
-            cursor: pointer;
             text-decoration: none;
           }
 
