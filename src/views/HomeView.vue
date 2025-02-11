@@ -346,6 +346,7 @@ const startToolsAnimation = () => {
   const tl = gsap.timeline({})
   tl.from('.toolsItem', {
     y: 40,
+    opacity: 0,
     duration: 0.5,
     stagger: { amount: 0.5, from: 'start' },
     ease: 'power1.inOut'
