@@ -1,68 +1,104 @@
 <template>
-<div class="videoContainer">
-  <div class="videoBg" :style="{ visibility: isVideoReady ? 'visible' : 'hidden' }"></div>
-  <video poster="https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/poster.png"
-    src="https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/home.mp4" class="homeVideo"
-    autoplay muted preload="metadata" loop @canplay="onVideoReady" />
-</div>
-<div class="content">
-  <div class="introduce">
-    <div class="swiper">
-      <div class="designContainer">
-        <div class="prefix">Fuse.</div>
-        <div class="design" ref="designRef">
-          <span class="fused">{{ currentWord }}</span>
-          <span class="mouse"></span>
+  <div class="videoContainer">
+    <div class="videoBg" :style="{ visibility: isVideoReady ? 'visible' : 'hidden' }"></div>
+    <video
+      poster="https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/poster.png"
+      src="https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/home.mp4"
+      class="homeVideo"
+      autoplay
+      muted
+      preload="metadata"
+      loop
+      @canplay="onVideoReady"
+    />
+  </div>
+  <div class="content">
+    <div class="introduce">
+      <div class="swiper">
+        <div class="designContainer">
+          <div class="prefix">Fuse.</div>
+          <div class="design" ref="designRef">
+            <span class="fused">{{ currentWord }}</span>
+            <span class="mouse"></span>
+          </div>
+        </div>
+      </div>
+      <div class="bottom">
+        <span class="explain">
+          <span v-for="(item, index) in explainArr" :key="index" class="word" ref="wordRefs">{{
+            item
+          }}</span>
+        </span>
+        <span class="fuseFunction">
+          <span
+            class="word"
+            v-for="(item, index) in fuseFunctionArr"
+            :key="index"
+            ref="fuseFunctionRefs"
+            >{{ item }}</span
+          >
+        </span>
+      </div>
+    </div>
+    <div class="toolsContainer" @mouseover="changeHoverIndex" @mouseleave="removeHoverIndex">
+      <div
+        class="toolsItem"
+        v-for="(item, index) in toolsList"
+        :key="index"
+        :data-index="index"
+        :class="{ focus: hoverIndex == index }"
+        ref="toolsRefs"
+      >
+        <div class="header" v-if="item.header">
+          <p class="main" v-if="item.header.main">{{ item.header.main }}</p>
+          <p class="sub" v-if="item.header.sub">{{ item.header.sub }}</p>
+          <p class="divide" v-if="item.header.divide"></p>
+          <p class="text" v-if="item.header.text">{{ item.header.text }}</p>
+          <p class="experience" v-if="item.header.experience">
+            <a class="experienceBtn" :href="item.header.experience.url">{{
+              item.header.experience.btnText
+            }}</a>
+            <img
+              v-show="item.header.experience.iconUrl"
+              :src="item.header.experience.iconUrl"
+              alt="icon"
+              class="arrow_white_right"
+            />
+            <img
+              v-show="item.header.experience.iconBlackUrl"
+              :src="item.header.experience.iconBlackUrl"
+              alt="icon"
+              class="arrow_black_right"
+            />
+          </p>
+        </div>
+        <div class="footer" v-if="item.footer">
+          <img
+            :src="item.footer.animationUrl"
+            class="animation"
+            :class="{ circle: index === 2 }"
+            :style="{ display: hoverIndex == index ? 'none' : 'block' }"
+          />
+          <img
+            :src="item.footer.animationDarkUrl"
+            class="animation"
+            :class="{ circle: index === 2 }"
+            :style="{ display: hoverIndex == index ? 'block' : 'none' }"
+          />
         </div>
       </div>
     </div>
-    <div class="bottom">
-      <span class="explain">
-        <span v-for="(item, index) in explainArr" :key="index" class="word" ref="wordRefs">{{ item }}</span>
-      </span>
-      <span class="fuseFunction">
-        <span class="word" v-for="(item, index) in fuseFunctionArr" :key="index" ref="fuseFunctionRefs">{{ item
-          }}</span>
-      </span>
-    </div>
   </div>
-  <div class="toolsContainer" @mouseover="changeHoverIndex" @mouseleave="removeHoverIndex">
-    <div class="toolsItem" v-for="(item, index) in toolsList" :key="index" :data-index="index"
-      :class="{ focus: hoverIndex == index }" ref="toolsRefs">
-      <div class="header" v-if="item.header">
-        <p class="main" v-if="item.header.main">{{ item.header.main }}</p>
-        <p class="sub" v-if="item.header.sub">{{ item.header.sub }}</p>
-        <p class="divide" v-if="item.header.divide"></p>
-        <p class="text" v-if="item.header.text">{{ item.header.text }}</p>
-        <p class="experience" v-if="item.header.experience">
-          <a class="experienceBtn" :href="item.header.experience.url">{{
-            item.header.experience.btnText
-          }}</a>
-          <img v-show="item.header.experience.iconUrl" :src="item.header.experience.iconUrl" alt="icon"
-            class="arrow_white_right" />
-          <img v-show="item.header.experience.iconBlackUrl" :src="item.header.experience.iconBlackUrl" alt="icon"
-            class="arrow_black_right" />
-        </p>
-      </div>
-      <div class="footer" v-if="item.footer">
-        <img :src="item.footer.animationUrl" class="animation" :class="{ circle: index === 2 }"
-          :style="{ display: hoverIndex == index ? 'none' : 'block' }" />
-        <img :src="item.footer.animationDarkUrl" class="animation" :class="{ circle: index === 2 }"
-          :style="{ display: hoverIndex == index ? 'block' : 'none' }" />
-      </div>
-    </div>
-  </div>
-</div>
 </template>
 
 <script setup>
 import { getAssetsFile } from '@/utils/util.js'
 import { onMounted, onUnmounted, ref } from 'vue'
 import gsap from 'gsap'
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 // 注册 ScrollTrigger 插件
-gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(ScrollTrigger)
 
 const isVideoReady = ref(false)
 const designRef = ref(null)
@@ -76,7 +112,8 @@ const explainWords = '行业领先的设计解决方案提供者'
 const explainArr = ref(explainWords.split(''))
 const wordRefs = ref([])
 
-const fuseFunctionWords = 'Fuse.为前端研发人员提供工具与组件，加速产品开发，提升效能。为运营设计师一站式提供素材，避免繁琐操作，提高效率。助力运营业务方整合功能、调配资源，高效开展活动。协助产品业务方轻松完成自定义换肤，降低技术门槛。致力于为不同角色提供高效赋能，解决工作痛点，推动业务提升。'
+const fuseFunctionWords =
+  'Fuse.为前端研发人员提供工具与组件，加速产品开发，提升效能。为运营设计师一站式提供素材，避免繁琐操作，提高效率。助力运营业务方整合功能、调配资源，高效开展活动。协助产品业务方轻松完成自定义换肤，降低技术门槛。致力于为不同角色提供高效赋能，解决工作痛点，推动业务提升。'
 const fuseFunctionArr = ref(fuseFunctionWords.split(''))
 const fuseFunctionRefs = ref([])
 
@@ -197,83 +234,103 @@ let timeoutId = null
 const startExplainAnimation = () => {
   const tl = gsap.timeline({
     scrollTrigger: {
-      trigger: ".explain",
-      start: "top 80%",
-      end: "top 40%",
+      trigger: '.explain',
+      start: 'top 80%',
+      end: 'top 40%',
       scrub: true
     }
-  });
-  wordRefs.value.forEach(el => {
-    tl.fromTo(el, { opacity: 0.2, duration: 0.2, ease: "power1.out", stagger: { each: 0.4 } }, { opacity: 1 });
+  })
+  wordRefs.value.forEach((el) => {
+    tl.fromTo(
+      el,
+      { opacity: 0.2, duration: 0.2, ease: 'power1.out', stagger: { each: 0.4 } },
+      { opacity: 1 }
+    )
   })
 }
 
 // Fuse.功能 动画
 const startFuseFunctionAnimation = () => {
-  const tl = gsap.timeline({ paused: true });
-  tl.from(document.getElementsByClassName('fuseFunction'), { opacity: 0, duration: 3, delay: 0, ease: "power1.out", stagger: { amount: 0.2 } });
+  const tl = gsap.timeline({ paused: true })
+  tl.from(document.getElementsByClassName('fuseFunction'), {
+    opacity: 0,
+    duration: 3,
+    delay: 0,
+    ease: 'power1.out',
+    stagger: { amount: 0.2 }
+  })
   // fuseFunctionRefs.value.forEach(el => {
   //   tl.from(el, { opacity: 0, duration: 0.05, delay: 0, ease: "power1.out", stagger: { amount: 0.2 } });
   // })
-  createScrollTrigger(document.getElementsByClassName('fuseFunction'), tl);
+  createScrollTrigger(document.getElementsByClassName('fuseFunction'), tl)
 }
 
-const createScrollTrigger = (triggerElement, timeline) => {
+const createScrollTrigger = (triggerElement, timeline, config = {}) => {
   // Reset tl when scroll out of view past bottom of screen
   ScrollTrigger.create({
     trigger: triggerElement,
-    start: "top bottom",
+    start: config.start || 'top bottom',
     onLeaveBack: () => {
-      timeline.progress(0);
-      timeline.pause();
+      timeline.progress(0)
+      timeline.pause()
+    },
+    onEnter: () => {
+      timeline.progress(0)
+      timeline.play()
     }
-  });
+  })
   // Play tl when scrolled into view (60% from top of screen)
-  ScrollTrigger.create({
-    trigger: triggerElement,
-    start: "top 80%",
-    onEnter: () => timeline.play(),
-  });
+  // ScrollTrigger.create({
+  //   trigger: triggerElement,
+  //   start: config.start || 'top 85%',
+  //
+  // })
 }
 
 // 单词列表
-const words = ["Design", "Skin", "Promote", "Editor"];
-const currentWord = ref(""); // 当前显示的单词
-let wordIndex = 0; // 当前单词索引
-let maxLength = Math.max(...words.map(word => word.length))
+const words = ['Design', 'Skin', 'Promote', 'Editor']
+const currentWord = ref('') // 当前显示的单词
+let wordIndex = 0 // 当前单词索引
+let maxLength = Math.max(...words.map((word) => word.length))
 
 const typeEffect = () => {
-  let word = words[wordIndex]; // 取当前单词
+  let word = words[wordIndex] // 取当前单词
   const tl = gsap.timeline({
     repeat: -1, // 无限循环
     repeatDelay: 1, // 停留时间
     onRepeat: () => {
-      wordIndex = (wordIndex + 1) % words.length; // 切换到下一个单词
-      word = words[wordIndex]; // 取当前单词
+      wordIndex = (wordIndex + 1) % words.length // 切换到下一个单词
+      word = words[wordIndex] // 取当前单词
     }
-  });
+  })
 
   // **逐个字母出现**
   for (let i = 0; i <= maxLength; i++) {
-    tl.to({}, {
-      duration: 0.1, // 每个字母出现间隔时间
-      onUpdate: () => {
-        currentWord.value = word.slice(0, i);
-      },
-    });
+    tl.to(
+      {},
+      {
+        duration: 0.1, // 每个字母出现间隔时间
+        onUpdate: () => {
+          currentWord.value = word.slice(0, i)
+        }
+      }
+    )
   }
 
   // **完整显示后，停留 1 秒**
-  tl.to({}, { duration: 1 });
+  tl.to({}, { duration: 1 })
 
   // **逐个字母消失**
   for (let i = word.length; i >= 0; i--) {
-    tl.to({}, {
-      duration: 0.1, // 每个字母消失间隔
-      onUpdate: () => {
-        currentWord.value = word.slice(0, i);
-      },
-    });
+    tl.to(
+      {},
+      {
+        duration: 0.1, // 每个字母消失间隔
+        onUpdate: () => {
+          currentWord.value = word.slice(0, i)
+        }
+      }
+    )
   }
 
   // **切换到下一个单词**
@@ -281,22 +338,23 @@ const typeEffect = () => {
   //   wordIndex = (wordIndex + 1) % words.length;
   // typeEffect(); // 递归调用，继续播放下个单词动画
   // });
-};
+}
 
 // Fuse.产品动画
 const toolsRefs = ref([])
 const startToolsAnimation = () => {
-  const duration = 0.7
-  const tl = gsap.timeline({ paused: true });
-  toolsRefs.value.forEach((el, index) => {
-    const gap = `-=${0.3 * index}`
-    tl.from(el, { y: 40, duration: duration, ease: "bounce.out", gap });
+  const tl = gsap.timeline({})
+  tl.from('.toolsItem', {
+    y: 40,
+    duration: 0.5,
+    stagger: { amount: 0.5, from: 'start' },
+    ease: 'power1.inOut'
   })
-  createScrollTrigger(document.getElementsByClassName('toolsContainer'), tl);
+  createScrollTrigger(document.getElementsByClassName('toolsContainer'), tl, { start: 'top 90%' })
 }
 
 const mounted = async () => {
-  typeEffect(); // 开始动画
+  typeEffect() // 开始动画
   startExplainAnimation()
   startFuseFunctionAnimation()
   startToolsAnimation()
@@ -370,7 +428,7 @@ const onVideoReady = () => {
           letter-spacing: 0em;
           font-variation-settings: 'opsz' auto;
           color: #1a1a1a;
-          margin-right: .5rem;
+          margin-right: 0.5rem;
         }
 
         .design {
@@ -397,9 +455,9 @@ const onVideoReady = () => {
 
           .mouse {
             margin-left: -0.3rem;
-            width: .125rem;
+            width: 0.125rem;
             height: 1.125rem;
-            background: #1A1A1A;
+            background: #1a1a1a;
             display: inline-block;
             animation: blink 0.5s infinite;
             transform: translateY(-1px);
@@ -440,23 +498,23 @@ const onVideoReady = () => {
         &::after {
           font-family: MiSans-Normal;
           font-size: 156px;
-          font-variation-settings: "opsz" auto;
+          font-variation-settings: 'opsz' auto;
           font-weight: 520;
           line-height: unset;
           letter-spacing: 0em;
-          color: #3D3D3D;
+          color: #3d3d3d;
           opacity: 0.05;
         }
 
         &::before {
-          content: "“";
+          content: '“';
           position: absolute;
           left: -3rem;
           top: 2.5rem;
         }
 
         &::after {
-          content: "”";
+          content: '”';
           position: absolute;
           right: -1.5rem;
           bottom: -3.125rem;
