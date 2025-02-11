@@ -343,7 +343,7 @@ const typeEffect = () => {
 // Fuse.产品动画
 const toolsRefs = ref([])
 const startToolsAnimation = () => {
-  const tl = gsap.timeline({})
+  const tl = gsap.timeline({ paused: true })
   tl.from('.toolsItem', {
     y: 40,
     opacity: 0,
