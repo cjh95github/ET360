@@ -2,6 +2,7 @@ import { default as Fused } from 'ant-design-vue'
 export * from 'ant-design-vue'
 import * as components from './higherComponents'
 export * from './higherComponents'
+export { defaultToken } from './higherComponents/FusedThemeConfig/defaultToken.js'
 const install = (app) => {
   // 遍历 components 对象，注册每个组件
   Object.keys(components).forEach((key) => {

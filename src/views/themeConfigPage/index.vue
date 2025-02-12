@@ -12,9 +12,11 @@ import {
   Slider,
   InputNumber,
   FusedThemeConfig,
+  defaultToken,
   ConfigProvider
 } from '@design-middle-center/fuse-design-vue'
 import { Sketch } from '@ckpack/vue-color'
+import api from '@/api/index.js'
 import colorPickerComponent from './colorPickerComponent.vue'
 import LogoURL from '@/assets/images/Fuse-black.png'
 // import LogoURL from '@/assets/images/Fuse-Skin.png'
@@ -29,7 +31,6 @@ const HOST_URL = import.meta.env.VITE_HOST_URL
 const { useToken, defaultAlgorithm, defaultSeed } = antdTheme
 // const { token } = useToken();
 const mapToken = defaultAlgorithm(defaultSeed)
-console.log(mapToken, 'fffff')
 const editCategory = ref([
   {
     key: 'part-1',
@@ -54,11 +55,13 @@ const isHiddenSlide = ref(false)
 const editFormToken = reactive({})
 const editedMap = reactive(new Set())
 const formToken = reactive({
-  ...mapToken
+  ...mapToken,
+  ...defaultToken
   // ...this.props.theme.token,
 })
 console.log(formToken, 'formToken')
 onMounted(() => {
+  getThemeConfigFromDB()
   console.log('themeConfigPage')
 })
 const checkCategory = (index) => {
@@ -116,6 +119,26 @@ const setColor = (key, originVal, isInit) => {
 const goHome = () => {
   location.href = HOST_URL
 }
+
+const handlePublish = async () => {
+  const res = await api.setThemeConfig({
+    appId: 1,
+    tokenData: JSON.stringify(editFormToken)
+  })
+  if (res) {
+    message.success('发布成功')
+  }
+}
+
+const getThemeConfigFromDB = async () => {
+  const res = await api.getThemeConfig({
+    appId: 1
+  })
+  if (res) {
+    console.log(res, 'res')
+  }
+}
+
 const setSize = (key, val) => {
   formToken[key] = val
   editFormToken[key] = val
@@ -163,7 +186,7 @@ const clickCategory = (idx, index) => {
             >处修改
           </span>
           <Button @click="handleClose(0)">取消</Button>
-          <Button type="primary" @click="handleClose(1)"> 发布</Button>
+          <Button type="primary" @click="handlePublish"> 发布</Button>
         </Space>
       </div>
     </div>
