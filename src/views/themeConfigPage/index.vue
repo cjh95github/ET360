@@ -17,6 +17,7 @@ import {
 import { Sketch } from '@ckpack/vue-color'
 import colorPickerComponent from './colorPickerComponent.vue'
 import LogoURL from '@/assets/images/Fuse-black.png'
+// import LogoURL from '@/assets/images/Fuse-Skin.png'
 import CHERY_EXPAND from '@/assets/images/chery-expand.png'
 import CHERY_UNEXPAND from '@/assets/images/chery-unexpand.png'
 import CollpaseBtn from '@/assets/images/collapse-icon.png'
@@ -73,6 +74,15 @@ const handleClose = (isPublish) => {
   // this.props.closePage();
 }
 
+const handleReset = () => {
+  for (let key in formToken) {
+    formToken[key] = mapToken[key]
+    editFormToken[key] = mapToken[key]
+  }
+  console.log('reset theme...')
+  console.log(formToken)
+}
+
 const changeSlideVisible = () => {
   isHiddenSlide.value = !isHiddenSlide.value
 }
@@ -115,7 +125,7 @@ const clickCategory = (idx, index) => {
   if (idx + index === 0) {
     return
   } else {
-    message.info('敬请期待')
+    // message.info('敬请期待')
   }
 }
 </script>
@@ -123,11 +133,18 @@ const clickCategory = (idx, index) => {
 <template>
   <div class="themeConfig-container">
     <div class="themeConfigNav">
-      <img class="nav-logo" :src="LogoURL" @click="goHome" />
+      <div class="logo-wrap">
+        <img class="nav-logo" :src="LogoURL" @click="goHome" />
+        <span class="divide"></span>
+        <span class="word">奇瑞数字化设计体系平台</span>
+      </div>
+      
       <div class="nav-btn-list">
         <div @click="checkCategory(2)">B端系统</div>
-        <div @click="checkCategory(0)">App应用</div>
-        <div @click="checkCategory(1)">官网</div>
+        <!-- <div @click="checkCategory(0)">App应用</div>
+        <div @click="checkCategory(1)">官网</div> -->
+        <div class="disabled">App应用</div>
+        <div class="disabled">官网</div>
       </div>
       <div class="user-info-box"></div>
     </div>
@@ -140,6 +157,7 @@ const clickCategory = (idx, index) => {
       </div>
       <div>
         <Space>
+          <Button @click="handleReset">重置</Button>
           <span class="edit-count-text">
             共<span class="edit-count">{{ editCount }}</span
             >处修改
@@ -361,6 +379,7 @@ const clickCategory = (idx, index) => {
             <div
               v-for="(i, idx) in item.list"
               class="app-item"
+              :class="{ disabled: !(idx === 0 && index === 0) }"
               @click="clickCategory(idx, index)"
               :key="idx"
             >
