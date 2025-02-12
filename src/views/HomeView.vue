@@ -205,30 +205,6 @@ const changeHoverIndex = (e) => {
 const removeHoverIndex = () => {
   hoverIndex.value = null
 }
-let timeoutId = null
-// const beginAnimation = () => {
-//   let index = 0
-//   let t1 = null,
-//     t2 = null
-//   timeoutId = setInterval(() => {
-//     index++
-//     t1 && clearTimeout(t1)
-//     t2 && clearTimeout(t2)
-//     if (index >= 4) {
-//       designRef.value.style.transform = `translateY(-${index * 100}%)`
-//       index = 0
-//       t1 = setTimeout(() => {
-//         designRef.value.style.transition = 'none'
-//         designRef.value.style.transform = 'translateY(0)'
-//       }, 500)
-//       t2 = setTimeout(() => {
-//         designRef.value.style.transition = 'transform 0.5s linear'
-//       }, 1000)
-//     } else {
-//       designRef.value.style.transform = `translateY(-${index * 100}%)`
-//     }
-//   }, 1500)
-// }
 
 // 行业领先的设计解决方案提供者 动画
 const startExplainAnimation = () => {
@@ -361,10 +337,6 @@ const mounted = async () => {
   startToolsAnimation()
 }
 onMounted(mounted)
-
-onUnmounted(() => {
-  timeoutId && clearInterval(timeoutId)
-})
 
 const onVideoReady = () => {
   isVideoReady.value = true
@@ -603,6 +575,7 @@ const onVideoReady = () => {
           visibility: hidden;
           opacity: 0;
           transition: opacity 0.6s ease-in;
+          cursor: pointer;
 
           .experienceBtn {
             font-family: MiSans-normal;
@@ -613,7 +586,6 @@ const onVideoReady = () => {
             letter-spacing: 0.1em;
             font-variation-settings: 'opsz' auto;
             color: #3d3d3d;
-            cursor: pointer;
             text-decoration: none;
           }
 
