@@ -131,11 +131,15 @@ const handlePublish = async () => {
 }
 
 const getThemeConfigFromDB = async () => {
-  const res = await api.getThemeConfig({
-    appId: 1
-  })
-  if (res) {
-    console.log(res, 'res')
+  try {
+    const res = await api.getThemeConfig({
+      appId: 1
+    })
+    if (res) {
+      console.log(res, 'res')
+    }
+  } catch (err) {
+    console.log(err, 'err')
   }
 }
 
@@ -161,7 +165,7 @@ const clickCategory = (idx, index) => {
         <span class="divide"></span>
         <span class="word">奇瑞数字化设计体系平台</span>
       </div>
-      
+
       <div class="nav-btn-list">
         <div @click="checkCategory(2)">B端系统</div>
         <!-- <div @click="checkCategory(0)">App应用</div>

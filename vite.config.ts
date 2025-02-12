@@ -16,7 +16,7 @@ export default ({ mode }) => {
     server: {
       proxy: {
         // 代理所有以 /api 开头的请求
-        '/api/getThemeConfig': {
+        '/api': {
           target: 'http://106.15.106.115:7001/', // 测试环境的 API 地址
           changeOrigin: true, // 允许跨域
           secure: false,
