@@ -12,8 +12,8 @@ importers:
         specifier: ^7.0.1
         version: 7.0.1(vue@3.5.13(typescript@5.4.5))
       '@design-middle-center/fuse-design-vue':
-        specifier: ^0.0.13
-        version: 0.0.13(ant-design-vue@4.2.6(vue@3.5.13(typescript@5.4.5)))
+        specifier: ^0.0.14
+        version: 0.0.14(ant-design-vue@4.2.6(vue@3.5.13(typescript@5.4.5)))
       ant-design-vue:
         specifier: ^4.2.6
         version: 4.2.6(vue@3.5.13(typescript@5.4.5))
@@ -329,8 +329,8 @@ packages:
     resolution: {integrity: sha512-SITSV6aIXsuVNV3f3O0f2n/cgyEDWoSqtZMYiAmcsYHydcKrOz3gUxB/iXd/Qf08+IZX4KpgNbvUdMBmWz+kcA==}
     engines: {node: '>=10'}
 
-  '@design-middle-center/fuse-design-vue@0.0.13':
-    resolution: {integrity: sha512-HFYauy+/cVqKXP/AZbzCrXVKz4GnWE/l6LNHHpVqmWE3yvSGXw7hvmqEqmUHNZOcJqKHddtdeAakhGAu3MS+/A==, tarball: https://devsecops.mychery.com:8443/pkg/chery/npm/npm/release/@design-middle-center/fuse-design-vue/-/@design-middle-center/fuse-design-vue-0.0.13.tgz}
+  '@design-middle-center/fuse-design-vue@0.0.14':
+    resolution: {integrity: sha512-kzBLRCt+swCemfj/RvSxYypEY++YkKx8W1WwfnM8zcTZ8eqRCSI8mSJLk6NXDypGjbEB+LiIR7RGc+Xy/o7DTA==, tarball: https://devsecops.mychery.com:8443/pkg/chery/npm/npm/release/@design-middle-center/fuse-design-vue/-/@design-middle-center/fuse-design-vue-0.0.14.tgz}
     peerDependencies:
       ant-design-vue: ^4.2.6
 
@@ -2446,7 +2446,7 @@ snapshots:
 
   '@ctrl/tinycolor@3.6.1': {}
 
-  '@design-middle-center/fuse-design-vue@0.0.13(ant-design-vue@4.2.6(vue@3.5.13(typescript@5.4.5)))':
+  '@design-middle-center/fuse-design-vue@0.0.14(ant-design-vue@4.2.6(vue@3.5.13(typescript@5.4.5)))':
     dependencies:
       ant-design-vue: 4.2.6(vue@3.5.13(typescript@5.4.5))
 
