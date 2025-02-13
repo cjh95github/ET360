@@ -9,7 +9,11 @@
           >奇瑞数字化设计体系平台</span
         >
       </div>
-      <span class="menuOutlined" @click="toggleMenu"></span>
+      <span class="menuOutlined" :class="{ close: isShowMenu }" @click="toggleMenu">
+        <span class="line"></span>
+        <span class="line"></span>
+        <span class="line"></span>
+      </span>
     </div>
   </div>
   <div class="menuList" :class="{ showMenu: isShowMenu }">
@@ -33,6 +37,8 @@ const headerList = ref(_headerList)
 const toggleMenu = () => {
   isShowMenu.value = !isShowMenu.value
   blackHeader.value = !blackHeader.value
+  if (isShowMenu.value) document.body.style.overflow = 'hidden'
+  else document.body.style.overflow = 'auto'
 }
 
 const goPage = (item) => {
