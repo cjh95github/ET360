@@ -72,7 +72,6 @@
 </template>
 
 <script setup>
-import _isMobile from '@/utils/isMobile.js'
 import { toolsList as _toolsList, fuseFunctionWords, explainWords } from './data.js'
 import { onMounted, ref } from 'vue'
 import gsap from 'gsap'
@@ -83,7 +82,6 @@ gsap.registerPlugin(ScrollTrigger)
 
 const isVideoReady = ref(false)
 const designRef = ref(null)
-const isMobile = ref(_isMobile())
 const explainArr = ref(explainWords.split(''))
 const wordRefs = ref([])
 const fuseFunctionArr = ref(fuseFunctionWords.split(''))
