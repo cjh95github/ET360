@@ -83,7 +83,7 @@ const handleReset = () => {
     editFormToken[key] = mapToken[key]
   }
   console.log('reset theme...')
-  console.log(formToken)
+  console.log(editForm)
 }
 
 const changeSlideVisible = () => {
