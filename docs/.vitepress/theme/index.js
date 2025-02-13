@@ -6,10 +6,12 @@ import './styles/miSans-Regular.css'
 import './styles/miSans-Bold.css'
 import Antd from 'ant-design-vue'
 import 'ant-design-vue/dist/reset.css'
+import CustomNav from './components/CustomNav.vue'
 
 export default {
   ...DefaultTheme,
   enhanceApp({ app, router, siteData, isServer }) {
+    app.component('CustomNav', CustomNav)
     // Override the default Navbar component
     if (typeof window !== 'undefined') {
       window.addEventListener('load', () => {
@@ -19,17 +21,17 @@ export default {
           logo.removeAttribute('href')
         }
         // 首页图标按钮
-        setTimeout(() => {
-          const menuList = document.querySelector('.VPNavBarMenu.menu')
-          if (!menuList) return
-          const homeMenu = menuList.querySelectorAll('.VPLink.link')[2]
-          const htmlStr = `
-            <span class="home-icon">
-              <img class="home-icon-black" src="/vitePress/web-home.png" style="height: 18px" />
-              <img  class="home-icon-white" src="/vitePress/web_home_white.png" style="height: 18px" />
-            </span>`
-          homeMenu.innerHTML = htmlStr
-        }, 50)
+        // setTimeout(() => {
+        //   const menuList = document.querySelector('.VPNavBarMenu.menu')
+        //   if (!menuList) return
+        //   const homeMenu = menuList.querySelectorAll('.VPLink.link')[2]
+        //   const htmlStr = `
+        //     <span class="home-icon">
+        //       <img class="home-icon-black" src="/vitePress/web-home.png" style="height: 18px" />
+        //       <img  class="home-icon-white" src="/vitePress/web_home_white.png" style="height: 18px" />
+        //     </span>`
+        //   homeMenu.innerHTML = htmlStr
+        // }, 200)
       })
       // 获取侧边栏高度，以增加侧边栏的折叠/展开动画
       setTimeout(() => {
