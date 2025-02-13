@@ -88,18 +88,6 @@
       &:nth-child(n+4){
         cursor: not-allowed;
       }
-      .line{
-        position: absolute;
-        width: 80%;
-        height: 2px;
-        left: 50%;
-        transform: translateX(-50%);
-        bottom: -2px;
-        background: linear-gradient(to right, #ffffff, #ffffff) no-repeat right bottom;
-        background-size: 0% 100%;
-        transition: background-size .3s ease;
-        border-radius: 1px;
-      }
     }
   }
 }

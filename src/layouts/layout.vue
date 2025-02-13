@@ -3,7 +3,7 @@ import { RouterView } from 'vue-router'
 import HeaderPC from './header.vue'
 import HeaderMobile from './headerMobile.vue'
 import FooterPC from './footer.vue'
-import FooterMobile from './footer.vue'
+import FooterMobile from './footerMobile.vue'
 import Copyright from './copyright.vue'
 import isMobile from '../utils/isMobile.js'
 
