@@ -169,7 +169,7 @@ const data = [
 </script>
 
 <template>
-  <Card style="max-width: 960px; margin: auto">
+  <Card style="max-width: 960px; min-width: 760px; margin: auto">
     <Space direction="vertical" :size="20">
       <div style="display: flex; align-items: start">
         <div>

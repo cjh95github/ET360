@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Sketch } from '@ckpack/vue-color'
 import { Popover } from '@design-middle-center/fuse-design-vue'
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, watch } from 'vue'
 const props = defineProps<{
   value: string
   onChange: (value: string) => void
@@ -16,6 +16,17 @@ const changeColor = (val: string) => {
 onMounted(() => {
   color.value = props.value
 })
+
+watch(
+  () => props.value,
+  (val) => {
+    color.value = val
+    console.log('asd')
+  },
+  {
+    immediate: true
+  }
+)
 </script>
 
 <template>

@@ -12,11 +12,14 @@ import {
   Slider,
   InputNumber,
   FusedThemeConfig,
+  defaultToken,
   ConfigProvider
 } from '@design-middle-center/fuse-design-vue'
 import { Sketch } from '@ckpack/vue-color'
+import api from '@/api/index.js'
 import colorPickerComponent from './colorPickerComponent.vue'
-import LogoURL from '@/assets/images/Fuse-black.png'
+// import LogoURL from '@/assets/images/Fuse-black.png'
+import LogoURL from '@/assets/images/Fuse-Skin.png'
 import CHERY_EXPAND from '@/assets/images/chery-expand.png'
 import CHERY_UNEXPAND from '@/assets/images/chery-unexpand.png'
 import CollpaseBtn from '@/assets/images/collapse-icon.png'
@@ -28,7 +31,6 @@ const HOST_URL = import.meta.env.VITE_HOST_URL
 const { useToken, defaultAlgorithm, defaultSeed } = antdTheme
 // const { token } = useToken();
 const mapToken = defaultAlgorithm(defaultSeed)
-console.log(mapToken, 'fffff')
 const editCategory = ref([
   {
     key: 'part-1',
@@ -53,11 +55,13 @@ const isHiddenSlide = ref(false)
 const editFormToken = reactive({})
 const editedMap = reactive(new Set())
 const formToken = reactive({
-  ...mapToken
+  ...mapToken,
+  ...defaultToken
   // ...this.props.theme.token,
 })
 console.log(formToken, 'formToken')
 onMounted(() => {
+  getThemeConfigFromDB()
   console.log('themeConfigPage')
 })
 const checkCategory = (index) => {
@@ -71,6 +75,15 @@ const handleClose = (isPublish) => {
   // const { theme } = this.props;
   // isPublish && this.changeTheme();
   // this.props.closePage();
+}
+
+const handleReset = () => {
+  for (let key in formToken) {
+    formToken[key] = mapToken[key]
+    editFormToken[key] = mapToken[key]
+  }
+  console.log('reset theme...')
+  console.log(formToken)
 }
 
 const changeSlideVisible = () => {
@@ -106,6 +119,30 @@ const setColor = (key, originVal, isInit) => {
 const goHome = () => {
   location.href = HOST_URL
 }
+
+const handlePublish = async () => {
+  const res = await api.setThemeConfig({
+    appId: 1,
+    tokenData: JSON.stringify(editFormToken)
+  })
+  if (res) {
+    message.success('发布成功')
+  }
+}
+
+const getThemeConfigFromDB = async () => {
+  try {
+    const res = await api.getThemeConfig({
+      appId: 1
+    })
+    if (res) {
+      console.log(res, 'res')
+    }
+  } catch (err) {
+    console.log(err, 'err')
+  }
+}
+
 const setSize = (key, val) => {
   formToken[key] = val
   editFormToken[key] = val
@@ -115,7 +152,7 @@ const clickCategory = (idx, index) => {
   if (idx + index === 0) {
     return
   } else {
-    message.info('敬请期待')
+    // message.info('敬请期待')
   }
 }
 </script>
@@ -123,11 +160,18 @@ const clickCategory = (idx, index) => {
 <template>
   <div class="themeConfig-container">
     <div class="themeConfigNav">
-      <img class="nav-logo" :src="LogoURL" @click="goHome" />
+      <div class="logo-wrap">
+        <img class="nav-logo" :src="LogoURL" @click="goHome" />
+        <!-- <span class="divide"></span>
+        <span class="word">一键换肤平台</span> -->
+      </div>
+
       <div class="nav-btn-list">
         <div @click="checkCategory(2)">B端系统</div>
-        <div @click="checkCategory(0)">App应用</div>
-        <div @click="checkCategory(1)">官网</div>
+        <!-- <div @click="checkCategory(0)">App应用</div>
+        <div @click="checkCategory(1)">官网</div> -->
+        <div class="disabled">App应用</div>
+        <div class="disabled">官网</div>
       </div>
       <div class="user-info-box"></div>
     </div>
@@ -140,12 +184,13 @@ const clickCategory = (idx, index) => {
       </div>
       <div>
         <Space>
+          <Button @click="handleReset">重置</Button>
           <span class="edit-count-text">
             共<span class="edit-count">{{ editCount }}</span
             >处修改
           </span>
           <Button @click="handleClose(0)">取消</Button>
-          <Button type="primary" @click="handleClose(1)"> 发布</Button>
+          <Button type="primary" @click="handlePublish"> 发布</Button>
         </Space>
       </div>
     </div>
@@ -361,6 +406,7 @@ const clickCategory = (idx, index) => {
             <div
               v-for="(i, idx) in item.list"
               class="app-item"
+              :class="{ disabled: !(idx === 0 && index === 0) }"
               @click="clickCategory(idx, index)"
               :key="idx"
             >

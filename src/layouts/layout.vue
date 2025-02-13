@@ -9,13 +9,24 @@ import isMobile from '../utils/isMobile.js'
 
 const Header = isMobile() ? HeaderMobile : HeaderPC
 const Footer = isMobile() ? FooterMobile : FooterPC
+import { ref } from 'vue'
+import { useRoute } from 'vue-router'
+const showHeadFoot = ref(false)
+const router = useRoute()
+console.log(router)
+if (router.path === '/') {
+  showHeadFoot.value = true
+}
 </script>
 
 <template>
   <div>
-    <Header :cssStyle="{ position: 'fixed', top: 0, left: 0, zIndex: 3 }"></Header>
+    <Header
+      v-if="showHeadFoot"
+      :cssStyle="{ position: 'fixed', top: 0, left: 0, zIndex: 3 }"
+    ></Header>
     <RouterView></RouterView>
-    <Footer></Footer>
+    <Footer v-if="showHeadFoot"></Footer>
     <Copyright></Copyright>
   </div>
 </template>
