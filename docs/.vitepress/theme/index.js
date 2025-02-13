@@ -25,8 +25,8 @@ export default {
           const homeMenu = menuList.querySelectorAll('.VPLink.link')[2]
           const htmlStr = `
             <span class="home-icon">
-              <img class="home-icon-black" src="/vitePress/web-home.png" style="height: 16px" />
-              <img  class="home-icon-white" src="/vitePress/web_home_white.png" style="height: 16px" />
+              <img class="home-icon-black" src="/vitePress/web-home.png" style="height: 18px" />
+              <img  class="home-icon-white" src="/vitePress/web_home_white.png" style="height: 18px" />
             </span>`
           homeMenu.innerHTML = htmlStr
         }, 50)

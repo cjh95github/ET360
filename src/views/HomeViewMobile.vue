@@ -216,7 +216,7 @@ const mounted = async () => {
   typeEffect() // 开始动画
   startExplainAnimation()
   startFuseFunctionAnimation()
-  startToolsAnimation()
+  // startToolsAnimation()
 }
 onMounted(mounted)
 
