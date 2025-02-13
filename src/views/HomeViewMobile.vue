@@ -23,30 +23,27 @@
           </div>
         </div>
       </div>
-      <div class="bottom">
-        <span class="explain">
-          <span v-for="(item, index) in explainArr" :key="index" class="word" ref="wordRefs">{{
-            item
-          }}</span>
-        </span>
-        <span class="fuseFunction">
-          <span
-            class="word"
-            v-for="(item, index) in fuseFunctionArr"
-            :key="index"
-            ref="fuseFunctionRefs"
-            >{{ item }}</span
-          >
-        </span>
+      <div class="explain">
+        <span v-for="(item, index) in explainArr" :key="index" class="word" ref="wordRefs">{{
+          item
+        }}</span>
+      </div>
+      <div class="fuseFunction">
+        <span
+          class="word"
+          v-for="(item, index) in fuseFunctionArr"
+          :key="index"
+          ref="fuseFunctionRefs"
+          >{{ item }}</span
+        >
       </div>
     </div>
-    <div class="toolsContainer" @mouseover="changeHoverIndex" @mouseleave="removeHoverIndex">
+    <div class="toolsContainer">
       <div
         class="toolsItem"
         v-for="(item, index) in toolsList"
         :key="index"
         :data-index="index"
-        :class="{ focus: hoverIndex == index }"
         ref="toolsRefs"
       >
         <div class="header" v-if="item.header">
@@ -59,12 +56,6 @@
               item.header.experience.btnText
             }}</a>
             <img
-              v-show="item.header.experience.iconUrl"
-              :src="item.header.experience.iconUrl"
-              alt="icon"
-              class="arrow_white_right"
-            />
-            <img
               v-show="item.header.experience.iconBlackUrl"
               :src="item.header.experience.iconBlackUrl"
               alt="icon"
@@ -73,18 +64,7 @@
           </p>
         </div>
         <div class="footer" v-if="item.footer">
-          <img
-            :src="item.footer.animationUrl"
-            class="animation"
-            :class="{ circle: index === 2 }"
-            :style="{ display: hoverIndex == index ? 'none' : 'block' }"
-          />
-          <img
-            :src="item.footer.animationDarkUrl"
-            class="animation"
-            :class="{ circle: index === 2 }"
-            :style="{ display: hoverIndex == index ? 'block' : 'none' }"
-          />
+          <img :src="item.footer.animationUrl" class="animation" :class="{ circle: index === 2 }" />
         </div>
       </div>
     </div>
@@ -109,20 +89,6 @@ const wordRefs = ref([])
 const fuseFunctionArr = ref(fuseFunctionWords.split(''))
 const fuseFunctionRefs = ref([])
 const toolsList = ref(_toolsList)
-const hoverIndex = ref(null)
-
-const changeHoverIndex = (e) => {
-  if (e.target && e.target.classList.contains('toolsItem')) {
-    hoverIndex.value = e.target?.dataset?.index || null
-  } else {
-    const closestAncestor = e.target?.closest('.toolsItem')
-    hoverIndex.value = closestAncestor?.dataset?.index || null
-  }
-}
-
-const removeHoverIndex = () => {
-  hoverIndex.value = null
-}
 
 // 行业领先的设计解决方案提供者 动画
 const startExplainAnimation = () => {
@@ -293,7 +259,7 @@ const onVideoReady = () => {
 .content {
   width: 100%;
   height: auto;
-  padding: 6.25rem 3.5rem;
+  padding: 4.5rem 1.25rem 4rem 1.25rem;
   background: #fafafa;
 
   .introduce {
@@ -302,7 +268,7 @@ const onVideoReady = () => {
       flex-direction: column;
       align-items: flex-start;
       justify-content: space-between;
-      margin-bottom: 1.375rem;
+      margin-bottom: 1rem;
 
       .designContainer {
         width: auto;
@@ -357,71 +323,62 @@ const onVideoReady = () => {
         }
       }
     }
+    .explain {
+      font-family: MiSans-normal;
+      font-size: 28px;
+      font-weight: 305;
+      line-height: 122%;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #292929;
+      width: 75.7%;
+      margin-bottom: 2.75rem;
+    }
 
-    .bottom {
-      width: 100%;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
+    .fuseFunction {
+      font-family: MiSans-normal;
+      font-size: 14px;
+      font-weight: 305;
+      line-height: 150%;
+      text-transform: capitalize;
+      letter-spacing: 0.1em;
+      color: #333333;
+      position: relative;
 
-      .explain {
-        font-family: MiSans-normal;
-        font-size: 48px;
-        font-weight: 305;
-        line-height: 122%;
-        text-transform: uppercase;
-        letter-spacing: 0.1em;
-        color: #292929;
-        width: 35.6%;
+      &::before,
+      &::after {
+        font-family: MiSans-Normal;
+        font-size: 156px;
+        font-variation-settings: 'opsz' auto;
+        font-weight: 520;
+        line-height: unset;
+        letter-spacing: 0em;
+        color: #3d3d3d;
+        opacity: 0.05;
       }
 
-      .fuseFunction {
-        width: 48.9%;
-        font-family: MiSans-normal;
-        font-size: 14px;
-        font-weight: 305;
-        line-height: 150%;
-        text-transform: capitalize;
-        letter-spacing: 0.1em;
-        color: #333333;
-        position: relative;
+      &::before {
+        content: '“';
+        position: absolute;
+        left: -1.125rem;
+        top: 2.5rem;
+      }
 
-        &::before,
-        &::after {
-          font-family: MiSans-Normal;
-          font-size: 156px;
-          font-variation-settings: 'opsz' auto;
-          font-weight: 520;
-          line-height: unset;
-          letter-spacing: 0em;
-          color: #3d3d3d;
-          opacity: 0.05;
-        }
-
-        &::before {
-          content: '“';
-          position: absolute;
-          left: -3rem;
-          top: 2.5rem;
-        }
-
-        &::after {
-          content: '”';
-          position: absolute;
-          right: -1.5rem;
-          bottom: -3.125rem;
-        }
+      &::after {
+        content: '”';
+        position: absolute;
+        right: -0.5rem;
+        bottom: -3.125rem;
       }
     }
   }
 
   .toolsContainer {
-    margin-top: 8.9375rem;
+    margin-top: 3.5rem;
     width: 100%;
-    height: 31.25rem;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(16.0938rem, 1fr));
-    gap: 0.875rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
 
     .toolsItem {
       display: flex;
@@ -440,30 +397,25 @@ const onVideoReady = () => {
           font-weight: bold;
           line-height: 150%;
           letter-spacing: 0.1em;
-          font-variation-settings: 'opsz' auto;
-          color: #3d3d3d;
+          color: #16161a;
         }
 
         .sub {
           margin-top: 0.1875rem;
-          font-family: MiSans-normal;
+          font-family: MiSans;
           font-size: 14px;
           font-weight: 305;
           line-height: 150%;
           letter-spacing: 0.1em;
-          font-variation-settings: 'opsz' auto;
           color: #3d3d3d;
         }
 
         .divide {
-          width: 16.125rem;
+          width: 100%;
           height: 1px;
           background: #35353b;
           margin-top: 0.75rem;
           margin-bottom: 0.75rem;
-          visibility: hidden;
-          opacity: 0;
-          transition: opacity 0.6s ease-in;
         }
 
         .text {
@@ -473,11 +425,7 @@ const onVideoReady = () => {
           line-height: 150%;
           text-transform: capitalize;
           letter-spacing: 0.1em;
-          font-variation-settings: 'opsz' auto;
-          color: #3d3d3d;
-          visibility: hidden;
-          opacity: 0;
-          transition: opacity 0.6s ease-in;
+          color: #16161a;
         }
 
         .experience {
@@ -485,45 +433,33 @@ const onVideoReady = () => {
           flex-direction: row;
           justify-content: center;
           align-items: center;
-          border-radius: 6.25rem;
           gap: 0.25rem;
           height: 2rem;
           width: 6.3125rem;
+          border-radius: 6.25rem;
           border: 1px solid #16161a;
           margin-top: 1rem;
-          visibility: hidden;
-          opacity: 0;
-          transition: opacity 0.6s ease-in;
-          cursor: pointer;
 
           .experienceBtn {
-            font-family: MiSans-normal;
+            font-family: MiSans;
             font-size: 14px;
             font-weight: 305;
             line-height: 2rem;
             text-transform: capitalize;
             letter-spacing: 0.1em;
-            font-variation-settings: 'opsz' auto;
-            color: #3d3d3d;
+            color: #16161a;
             text-decoration: none;
-          }
-
-          .arrow_white_right {
-            width: 0.625rem;
-            height: 0.625rem;
-            display: none;
           }
 
           .arrow_black_right {
             width: 0.625rem;
             height: 0.625rem;
-            display: none;
           }
         }
       }
 
       .footer {
-        margin-bottom: 1rem;
+        margin-top: 7.5rem;
 
         .animation {
           width: 4.25rem;
@@ -534,75 +470,6 @@ const onVideoReady = () => {
         .circle {
           width: 4.625rem;
           height: 4.625rem;
-        }
-      }
-    }
-
-    .focus {
-      background-color: #252c30;
-
-      .header {
-        .main {
-          color: #ffffff;
-        }
-
-        .sub {
-          color: #ffffff;
-        }
-
-        .divide {
-          background: #ebebed;
-          opacity: 1;
-          visibility: visible;
-        }
-
-        .text {
-          color: #ffffff;
-          opacity: 1;
-          visibility: visible;
-        }
-
-        .experience {
-          border: 1px solid #ffffff;
-          opacity: 1;
-          visibility: visible;
-
-          .experienceBtn {
-            color: #ffffff;
-          }
-
-          .arrow_white_right {
-            width: 0.625rem;
-            height: 0.625rem;
-            display: block;
-          }
-
-          .arrow_black_right {
-            width: 0.625rem;
-            height: 0.625rem;
-            display: none;
-          }
-        }
-
-        .experience:hover {
-          background-color: #ffffff;
-          transition: background-color 0.5s linear;
-
-          .experienceBtn {
-            color: #252c30;
-          }
-
-          .arrow_white_right {
-            width: 0.625rem;
-            height: 0.625rem;
-            display: none;
-          }
-
-          .arrow_black_right {
-            width: 0.625rem;
-            height: 0.625rem;
-            display: block;
-          }
         }
       }
     }
