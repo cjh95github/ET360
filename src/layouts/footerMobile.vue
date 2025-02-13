@@ -1,10 +1,6 @@
 <template>
   <div class="footer">
-    <div class="left">
-      <div class="feishu"></div>
-      <p class="words">飞书扫码加入群聊</p>
-    </div>
-    <div class="right">
+    <div class="top">
       <div class="design" v-for="(item, index) in footerList" :key="index">
         <p class="mainTitle" v-if="item.mainTitle">{{ item.mainTitle }}</p>
         <div class="subList" v-if="item.subTitleList">
@@ -18,6 +14,10 @@
           >
         </div>
       </div>
+    </div>
+    <div class="bottom">
+      <div class="feishu"></div>
+      <p class="words">飞书扫码加入群聊</p>
     </div>
   </div>
 </template>

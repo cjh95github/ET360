@@ -2,18 +2,20 @@
   <div class="header" :class="[blackHeader ? 'blackHeader' : '']" :style="cssStyle">
     <div class="leftContainer">
       <div class="front">
-        <img v-if="!blackHeader" class="platform" src="../assets/images/Fuse.png" />
+        <img v-if="!blackHeader || isShowMenu" class="platform" src="../assets/images/Fuse.png" />
         <img v-else class="platform" src="../assets/images/Fuse-black.png" />
-        <span :class="{ divide: true, black: blackHeader }"></span>
-        <span :class="{ word: true, black: blackHeader }">奇瑞数字化设计体系平台</span>
+        <span :class="{ divide: true, black: blackHeader && !isShowMenu }"></span>
+        <span :class="{ word: true, black: blackHeader && !isShowMenu }"
+          >奇瑞数字化设计体系平台</span
+        >
       </div>
-      <span class="menuOutlined" @click="isShowMenu = !isShowMenu"></span>
+      <span class="menuOutlined" @click="toggleMenu"></span>
     </div>
-    <div class="menuList" :class="{ showMenu: isShowMenu }">
-      <a class="menuItem" @click="goPage(item)" v-for="(item, index) in headerList" :key="index"
-        >{{ item.title }}
-      </a>
-    </div>
+  </div>
+  <div class="menuList" :class="{ showMenu: isShowMenu }">
+    <a class="menuItem" @click="goPage(item)" v-for="(item, index) in headerList" :key="index"
+      >{{ item.title }}
+    </a>
   </div>
 </template>
 
@@ -24,9 +26,14 @@ defineProps({
   cssStyle: Object
 })
 
-const isShowMenu = ref(false)
+let isShowMenu = ref(false)
 const blackHeader = ref(false)
 const headerList = ref(_headerList)
+
+const toggleMenu = () => {
+  isShowMenu.value = !isShowMenu.value
+  blackHeader.value = !blackHeader.value
+}
 
 const goPage = (item) => {
   if (item.disable) {
