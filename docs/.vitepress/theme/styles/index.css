@@ -153,6 +153,15 @@
     width:218.5px;
      height:19px!important;
 }
+.home-icon .home-icon-white {
+  display: none;
+}
+ .dark .home-icon .home-icon-black {
+  display: none;
+}
+.dark .home-icon .home-icon-white {
+  display: block!important;
+}
 .home-icon:hover {
   background-color: #f0f3f4;
 }
