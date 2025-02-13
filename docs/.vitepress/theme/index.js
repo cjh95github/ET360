@@ -14,9 +14,9 @@ export default {
     if (typeof window !== 'undefined') {
       window.addEventListener('load', () => {
         const logo = document.querySelector('.VPNavBarTitle a')
+
         if (logo) {
-          logo.setAttribute('target', '_self')
-          logo.setAttribute('href', location.origin)
+          logo.removeAttribute('href')
         }
         // 首页图标按钮
         setTimeout(() => {

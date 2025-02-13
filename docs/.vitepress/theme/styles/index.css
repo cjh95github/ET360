@@ -139,10 +139,6 @@
   }
 }
 
-.logo {
-  width: 54px;
-}
-
 .home-icon {
   display: inline-flex;
   width: 24px;
@@ -153,6 +149,10 @@
   transition: 0.3s ease-in-out;
 }
 
+ .logo {
+    width:218.5px;
+     height:19px!important;
+}
 .home-icon:hover {
   background-color: #f0f3f4;
 }
