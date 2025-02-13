@@ -28,7 +28,7 @@ export default {
               <img src="/vitePress/web-home.png" style="height: 16px" />
             </span>`;
           homeMenu.innerHTML = htmlStr;
-        }, 0)
+        }, 50)
       })
       // 获取侧边栏高度，以增加侧边栏的折叠/展开动画
       setTimeout(() => {
