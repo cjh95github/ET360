@@ -1,16 +1,7 @@
 <template>
   <div class="videoContainer">
-    <div class="videoBg" :style="{ visibility: isVideoReady ? 'visible' : 'hidden' }"></div>
-    <video
-      poster="https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/poster.png"
-      src="https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/home.mp4"
-      class="homeVideo"
-      autoplay
-      muted
-      preload="metadata"
-      loop
-      @canplay="onVideoReady"
-    />
+    <div class="maskBg"></div>
+    <div class="headerBg"></div>
   </div>
   <div class="content">
     <div class="introduce">
@@ -80,7 +71,6 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 // 注册 ScrollTrigger 插件
 gsap.registerPlugin(ScrollTrigger)
 
-const isVideoReady = ref(false)
 const designRef = ref(null)
 const explainArr = ref(explainWords.split(''))
 const wordRefs = ref([])
@@ -219,10 +209,6 @@ const mounted = async () => {
   // startToolsAnimation()
 }
 onMounted(mounted)
-
-const onVideoReady = () => {
-  isVideoReady.value = true
-}
 </script>
 <style scoped>
 .videoContainer {
@@ -232,7 +218,7 @@ const onVideoReady = () => {
   overflow: hidden;
   position: relative;
 
-  .videoBg {
+  .maskBg {
     width: 100%;
     height: 31.25rem;
     background-image: url('../assets/images/videoBg.png');
@@ -246,10 +232,13 @@ const onVideoReady = () => {
     z-index: 1;
   }
 
-  .homeVideo {
+  .headerBg {
     width: 100%;
-    height: 100%;
-    object-fit: cover;
+    height: 50.75rem;
+    background-image: url('../assets/images/headerBg.png');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
   }
 }
 

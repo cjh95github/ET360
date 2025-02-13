@@ -13,47 +13,23 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  padding: 3.125rem 1.25rem .375rem 1.25rem;
+  padding: .375rem 1.25rem .375rem 1.25rem;
   .leftContainer{
     display: flex;
     justify-content: space-between;
     align-items: center;
     width: 100%;
-    .front{
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: .75rem;
-      .platform {
-        width: 3.35rem;
-        height: 1rem;
-        cursor: pointer;
-      }
-  
-      .divide {
-        width: .0625rem;
-        height: 1rem;
-        opacity: 0.8;
-        background-color: #FFFFFF;
-      }
-  
-      .divide.black {
-        background-color: #000000;
-      }
-  
-      .word {
-        font-family: MiSans;
-        font-size: 16px;
-        font-weight: 380;
-        line-height: normal;
-        letter-spacing: 0em;
-        color: #FFFFFF;
-        opacity: 0.8;
-      }
-  
-      .word.black {
-        color: #000000;
-      }
+    .front {
+      width: 14.4375rem;
+      height: 1.1875rem;
+      background-image: url('https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/logo_white.png');
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center;
+    }
+
+    .front.black {
+      background-image: url('https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/logo_black.png');
     }
     .menuOutlined {
       width: 1.5rem;
@@ -79,6 +55,10 @@
       }
     }
 
+    .menuOutlined.black .line{
+      background-color: #000000;
+    }
+
     .close .line{
       &:nth-child(1) {
         top: .6875rem;
@@ -97,8 +77,8 @@
   }
 }
 
-.blackHeader{
-  background: #252C30;
+.header.blackHeader{
+  background: #FFFFFF;
   backdrop-filter: blur(61px);
 }
 
@@ -116,7 +96,7 @@
   visibility: hidden;
   opacity: 0;
   position: fixed;
-  padding-top: 7rem;
+  padding-top: 4.25rem;
   padding-left: 1.25rem;
   width: 100%;
   height: 100%;

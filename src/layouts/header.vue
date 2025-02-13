@@ -1,10 +1,7 @@
 <template>
   <div class="header" :class="[blackHeader ? 'blackHeader' : '']" :style="cssStyle">
     <div class="leftContainer">
-      <img v-if="!blackHeader" class="platform" src="../assets/images/Fuse.png" />
-      <img v-else class="platform" src="../assets/images/Fuse-black.png" />
-      <span :class="{ divide: true, black: blackHeader }"></span>
-      <span :class="{ word: true, black: blackHeader }">奇瑞数字化设计体系平台</span>
+      <div class="front" :class="{ black: blackHeader }"></div>
     </div>
     <div class="menuList">
       <a class="menuItem" @click="goPage(item)" v-for="(item, index) in headerList" :key="index"
