@@ -9,7 +9,7 @@ const toolsList = [
   {
     header: {
       main: 'Fuse.Design',
-      sub: '前端研发组件库',
+      sub: '设计研发组件',
       divide: true,
       text: '为前端研发人员提供工具与组件，加速产品开发，提升效能。',
       experience: {
@@ -27,7 +27,7 @@ const toolsList = [
   {
     header: {
       main: 'Fuse.Skin',
-      sub: '产品一键换肤工具',
+      sub: '一键换肤平台',
       divide: true,
       text: '千人千面一键换肤工具，体验强大风格配置与代码生成，无缝衔接。',
       experience: {
@@ -45,7 +45,7 @@ const toolsList = [
   {
     header: {
       main: 'Fuse.Promote',
-      sub: '活动运营推广工具',
+      sub: '活动运营平台',
       divide: true,
       text: '智能便捷的模板体系，一键精准投放运营目标人群，降本增效。',
       experience: {
@@ -62,7 +62,7 @@ const toolsList = [
   {
     header: {
       main: 'Fuse.Editor',
-      sub: '运营banner生成工具',
+      sub: '创意素材生成器',
       divide: true,
       text: '利用CHERY AI，快速生成专业Banner，创意速成。',
       experience: {
