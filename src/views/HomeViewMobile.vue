@@ -205,7 +205,7 @@ const toolsRefs = ref([])
 const startToolsAnimation = () => {
   const tl = gsap.timeline({ paused: true })
   tl.from('.toolsItem', {
-    y: 40,
+    x: -40,
     opacity: 0,
     duration: 0.5,
     stagger: { amount: 0.5, from: 'start' },
@@ -215,7 +215,6 @@ const startToolsAnimation = () => {
 }
 
 const mounted = async () => {
-  console.log('isMobile:', isMobile)
   typeEffect() // 开始动画
   startExplainAnimation()
   startFuseFunctionAnimation()
