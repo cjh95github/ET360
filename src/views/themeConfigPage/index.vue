@@ -59,6 +59,10 @@ const formToken = reactive({
   ...defaultToken
   // ...this.props.theme.token,
 })
+const resetForm = {
+  ...mapToken,
+  ...defaultToken
+}
 console.log(formToken, 'formToken')
 onMounted(() => {
   getThemeConfigFromDB()
@@ -79,11 +83,11 @@ const handleClose = (isPublish) => {
 
 const handleReset = () => {
   for (let key in formToken) {
-    formToken[key] = mapToken[key]
-    editFormToken[key] = mapToken[key]
+    formToken[key] = resetForm[key]
+    editFormToken[key] = resetForm[key]
   }
   console.log('reset theme...')
-  console.log(formToken)
+  console.log(editForm)
 }
 
 const changeSlideVisible = () => {

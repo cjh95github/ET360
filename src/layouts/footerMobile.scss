@@ -1,0 +1,82 @@
+.footer {
+  width: 100%;
+  height: 14.625rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 35.6875rem;
+  padding: 3.625rem 3.75rem 1.625rem 3.75rem;
+  background: #252C30;
+  
+  .top{
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-start;
+    gap: 3.5rem;
+    .design {
+      .mainTitle {
+        font-family: MiSans-Normal;
+        font-size: 14px;
+        font-weight: 330;
+        line-height: 22px;
+        letter-spacing: 0px;
+        font-variation-settings: "opsz" auto;
+        color: #FFFFFF;
+        margin-bottom: 1rem;
+      }
+      .subList {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+        gap: .5rem;
+        .subItem {
+          font-family: MiSans-Normal;
+          font-size: 14px;
+          font-weight: 330;
+          line-height: 22px;
+          letter-spacing: 0px;
+          font-variation-settings: "opsz" auto;
+          color: #C9C8CC;
+          cursor: pointer;
+          text-decoration: none;
+          &:hover{
+            color: #FFFFFF;
+          }
+        }
+        .disable{
+          cursor: not-allowed;
+        }
+      }
+    }
+  }
+  .bottom {
+    width: 7.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+    justify-content: space-between;
+    align-items: center;
+    .feishu {
+      width: 100%;
+      height: 7.75rem;
+      background-image: url('../assets/images/feishu.png');
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: cover;
+    }
+    .words {
+      padding-left: .625rem;
+      padding-right: .625rem;
+      font-family: MiSans-Normal;
+      font-size: 13px;
+      font-weight: 330;
+      height: 1.25rem;
+      line-height: 1.25rem;
+      letter-spacing: 0px;
+      font-variation-settings: "opsz" auto;
+      color: #7C7C7A;
+    }
+  }
+}

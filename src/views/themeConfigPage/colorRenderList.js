@@ -523,7 +523,7 @@ export const styleList = [
   // },
 ]
 import appIcon1 from '@/assets/images/app-item1.png'
-import appIcon2 from '@/assets/images/app-item0.png'
+// import appIcon2 from '@/assets/images/app-item0.png'
 import appIcon3 from '@/assets/images/app-item3.png'
 import appIcon4 from '@/assets/images/app-item4.png'
 import appIcon5 from '@/assets/images/app-item5.png'
@@ -531,10 +531,11 @@ import appIcon6 from '@/assets/images/app-item6.png'
 import appIcon7 from '@/assets/images/app-item7.png'
 import appIcon8 from '@/assets/images/app-item8.png'
 import appIcon9 from '@/assets/images/app-item9.png'
+import appIcon_Odin from '@/assets/images/app-odin.png'
 export const appList = [
   {
     title: '国内',
-    list: [appIcon2, appIcon1, appIcon3, appIcon4]
+    list: [appIcon_Odin, appIcon1, appIcon3, appIcon4]
   },
   {
     title: '国际',

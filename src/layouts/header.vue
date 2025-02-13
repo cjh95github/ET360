@@ -16,38 +16,13 @@
 </template>
 
 <script setup>
-import { message } from '@design-middle-center/fuse-design-vue'
-import { ExclamationCircleOutlined } from '@ant-design/icons-vue'
-import { ref, onMounted, h } from 'vue'
-const VITE_HOST_URL = import.meta.env.VITE_HOST_URL
+import { ref, onMounted } from 'vue'
+import { headerList as _headerList } from './data.js'
 defineProps({
   cssStyle: Object
 })
-const isDev = process.env.NODE_ENV === 'development'
 const blackHeader = ref(false)
-const headerList = ref([
-  {
-    title: '设计规范',
-    url: isDev ? `${VITE_HOST_URL}/vitePress/designDoc` : `${VITE_HOST_URL}/vitePress/designDoc`,
-    disable: false
-  },
-  {
-    title: '研发资产',
-    url: isDev ? `${VITE_HOST_URL}/vitePress/developDoc` : `${VITE_HOST_URL}/vitePress/developDoc`,
-    disable: false
-  },
-  {
-    title: '换肤工具',
-    url: isDev ? `${VITE_HOST_URL}/themeConfigPage` : `${VITE_HOST_URL}/themeConfigPage`,
-    disable: false
-  },
-  { title: '运营推广', url: isDev ? '' : '', disable: true },
-  {
-    title: '创意生成',
-    url: isDev ? `${VITE_HOST_URL}/bannerEditor/#` : `${VITE_HOST_URL}/bannerEditor/#`,
-    disable: true
-  }
-])
+const headerList = ref(_headerList)
 
 // const router = useRouter()
 

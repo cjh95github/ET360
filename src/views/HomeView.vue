@@ -92,8 +92,9 @@
 </template>
 
 <script setup>
-import { getAssetsFile } from '@/utils/util.js'
-import { onMounted, onUnmounted, ref } from 'vue'
+import _isMobile from '@/utils/isMobile.js'
+import { toolsList as _toolsList, fuseFunctionWords, explainWords } from './data.js'
+import { onMounted, ref } from 'vue'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
@@ -102,95 +103,12 @@ gsap.registerPlugin(ScrollTrigger)
 
 const isVideoReady = ref(false)
 const designRef = ref(null)
-const HOST_URL = import.meta.env.VITE_HOST_URL
-const isDev = process.env.NODE_ENV === 'development'
-const designUrl = isDev ? `${HOST_URL}/vitePress/developDoc` : `${HOST_URL}/vitePress/developDoc`
-const skinUrl = isDev ? `${HOST_URL}/themeConfigPage` : `${HOST_URL}/themeConfigPage`
-const editorUrl = isDev ? `${HOST_URL}/bannerEditor/#` : `${HOST_URL}/bannerEditor/#`
-
-const explainWords = '行业领先的设计解决方案提供者'
+const isMobile = ref(_isMobile())
 const explainArr = ref(explainWords.split(''))
 const wordRefs = ref([])
-
-const fuseFunctionWords =
-  'Fuse.为前端研发人员提供工具与组件，加速产品开发，提升效能。为运营设计师一站式提供素材，避免繁琐操作，提高效率。助力运营业务方整合功能、调配资源，高效开展活动。协助产品业务方轻松完成自定义换肤，降低技术门槛。致力于为不同角色提供高效赋能，解决工作痛点，推动业务提升。'
 const fuseFunctionArr = ref(fuseFunctionWords.split(''))
 const fuseFunctionRefs = ref([])
-
-const toolsList = ref([
-  {
-    header: {
-      main: 'Fuse.Design',
-      sub: '前端研发组件库',
-      divide: true,
-      text: '为前端研发人员提供工具与组件，加速产品开发，提升效能。',
-      experience: {
-        btnText: '立即体验',
-        iconUrl: getAssetsFile('images/arrow_white.png'),
-        iconBlackUrl: getAssetsFile('images/arrow_black.png'),
-        url: designUrl
-      }
-    },
-    footer: {
-      animationUrl: getAssetsFile('webp/design.webp'),
-      animationDarkUrl: getAssetsFile('webp/design_dark.webp')
-    }
-  },
-  {
-    header: {
-      main: 'Fuse.Skin',
-      sub: '产品一键换肤工具',
-      divide: true,
-      text: '千人千面一键换肤工具，体验强大风格配置与代码生成，无缝衔接。',
-      experience: {
-        btnText: '立即体验',
-        iconUrl: getAssetsFile('images/arrow_white.png'),
-        iconBlackUrl: getAssetsFile('images/arrow_black.png'),
-        url: skinUrl
-      }
-    },
-    footer: {
-      animationUrl: getAssetsFile('webp/skin.webp'),
-      animationDarkUrl: getAssetsFile('webp/skin_dark.webp')
-    }
-  },
-  {
-    header: {
-      main: 'Fuse.Promote',
-      sub: '活动运营推广工具',
-      divide: true,
-      text: '智能便捷的模板体系，一键精准投放运营目标人群，降本增效。',
-      experience: {
-        btnText: '敬请期待'
-        // iconUrl: getAssetsFile('images/arrow_white.png'),
-        // iconBlackUrl: getAssetsFile('images/arrow_black.png')
-      }
-    },
-    footer: {
-      animationUrl: getAssetsFile('webp/promote.webp'),
-      animationDarkUrl: getAssetsFile('webp/promote_dark.webp')
-    }
-  },
-  {
-    header: {
-      main: 'Fuse.Editor',
-      sub: '运营banner生成工具',
-      divide: true,
-      text: '利用CHERY AI，快速生成专业Banner，创意速成。',
-      experience: {
-        btnText: '敬请期待'
-        // iconUrl: getAssetsFile('images/arrow_white.png'),
-        // iconBlackUrl: getAssetsFile('images/arrow_black.png'),
-        // url: editorUrl
-      }
-    },
-    footer: {
-      animationUrl: getAssetsFile('webp/editor.webp'),
-      animationDarkUrl: getAssetsFile('webp/editor_dark.webp')
-    }
-  }
-])
-
+const toolsList = ref(_toolsList)
 const hoverIndex = ref(null)
 
 const changeHoverIndex = (e) => {
@@ -331,6 +249,7 @@ const startToolsAnimation = () => {
 }
 
 const mounted = async () => {
+  console.log('isMobile:', isMobile)
   typeEffect() // 开始动画
   startExplainAnimation()
   startFuseFunctionAnimation()
