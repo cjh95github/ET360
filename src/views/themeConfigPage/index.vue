@@ -17,7 +17,7 @@ import {
   Tooltip
 } from '@design-middle-center/fuse-design-vue'
 import { Sketch } from '@ckpack/vue-color'
-import api from '@/api/index.js'
+import api, { getOdinTheme, setOdinTheme } from '@/api/index.js'
 import colorPickerComponent from './colorPickerComponent.vue'
 // import LogoURL from '@/assets/images/Fuse-black.png'
 import LogoURL from '@/assets/images/Fuse-Skin.png'
@@ -69,6 +69,7 @@ console.log(formToken, 'formToken')
 onMounted(() => {
   getThemeConfigFromDB()
   console.log('themeConfigPage')
+  handleGetOdinThemeInfo()
 })
 const checkCategory = (index) => {
   if (index < 2) {
@@ -127,9 +128,9 @@ const goHome = () => {
 }
 
 const handlePublish = async () => {
-  const res = await api.setThemeConfig({
-    appId: 1,
-    tokenData: JSON.stringify(editFormToken)
+  const res = await setOdinTheme({
+    // appId: 1,
+    frontConfigJson: JSON.stringify(formToken)
   })
   if (res) {
     message.success('发布成功')
@@ -146,6 +147,20 @@ const getThemeConfigFromDB = async () => {
     }
   } catch (err) {
     console.log(err, 'err')
+  }
+}
+
+const handleGetOdinThemeInfo = async () => {
+  try {
+    const res = await getOdinTheme()
+    const { frontConfigJson } = res.data
+    const data = JSON.parse(frontConfigJson)
+    console.log(data, '...............')
+    for (let key in data) {
+      formToken[key] = data[key]
+    }
+  } catch (error) {
+    console.error(error)
   }
 }
 
@@ -405,7 +420,7 @@ const clickCategory = (idx, index) => {
         </div>
       </div>
       <div class="preview-container" :style="{ height: 'calc(100vh - 94px)' }">
-        <FusedThemeConfig :theme="{ cssVar: { key: 'themeConfig' }, token: { ...editFormToken } }">
+        <FusedThemeConfig :theme="{ cssVar: { key: 'themeConfig' }, token: { ...formToken } }">
           <exampleComponent></exampleComponent>
         </FusedThemeConfig>
       </div>

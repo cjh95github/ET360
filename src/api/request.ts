@@ -1,10 +1,15 @@
 import axios from 'axios'
 
-const service = axios.create({
+export const service = axios.create({
   baseURL: import.meta.env.VITE_API_URL
 })
 
 service.interceptors.request.use((config) => {
+  // @ts-ignore
+  config.headers = {
+    ...config.headers,
+    'Content-Type': 'application/json; charset=UTF-8'
+  }
   return config
 })
 
@@ -14,7 +19,7 @@ service.interceptors.response.use(
   },
   (error) => {
     console.log('fetch error')
-    return Promise.reject(error.response)
+    return Promise.reject(error)
   }
 )
 // 封装 GET 请求
