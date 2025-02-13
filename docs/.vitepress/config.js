@@ -36,7 +36,10 @@ export default defineConfig({
     nav: [
       { text: '设计', link: `/designDoc/`, activeMatch: '/designDoc/' },
       { text: '研发', link: '/developDoc/', activeMatch: '/developDoc/' },
-      { text: ' ', link: hostUrl, target: '_self' },
+      // { text: ' ', link: hostUrl, target: '_self' },
+      {
+        component: 'CustomNav'
+      }
     ],
     sidebar: sidebars
   },
