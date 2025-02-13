@@ -54,7 +54,7 @@
   }
 
   .nav-logo {
-    cursor: pointer;
+    // cursor: pointer;
     // width: 54px;
     height: 19px;
   }
@@ -80,6 +80,23 @@
       color: #ffffff
     }
 
+  }
+
+  .user-info-box {
+    height: 24px;
+    width: 24px;
+    transition: .3s ease-in-out;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    .home-icon {
+      height: 16px;
+      cursor: pointer;
+    }
+    &:hover {
+      background-color: #F0F3F4;
+      border-radius: 4px;
+    }
   }
 
   .top-bar-container {

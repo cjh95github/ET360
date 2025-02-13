@@ -34,9 +34,9 @@ export default defineConfig({
     //   alt: ''
     // },
     nav: [
-      { text: '首页', link: hostUrl, target: '_self' },
       { text: '设计', link: `/designDoc/`, activeMatch: '/designDoc/' },
-      { text: '研发', link: '/developDoc/', activeMatch: '/developDoc/' }
+      { text: '研发', link: '/developDoc/', activeMatch: '/developDoc/' },
+      { text: ' ', link: hostUrl, target: '_self' },
     ],
     sidebar: sidebars
   },

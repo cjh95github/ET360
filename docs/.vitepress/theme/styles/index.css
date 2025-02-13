@@ -1,146 +1,158 @@
 /* Add any global styles or overrides here */
 
 @media (min-width: 640px) {
-    .vp-doc div[class*='language-'], .vp-block {
-        margin:24px 0;
-    }
+  .vp-doc div[class*='language-'],
+  .vp-block {
+    margin: 24px 0;
+  }
 }
 @font-face {
-    font-family: MiSans-Medium;
-    src:url('./MiSans-Medium.otf') format('opentype');
+  font-family: MiSans-Medium;
+  src: url('./MiSans-Medium.otf') format('opentype');
 }
-:root{
-    --vp-home-hero-name-background: -webkit-linear-gradient(120deg, #bd34fe 30%, #41d1ff);
-    --vp-home-hero-image-background-image: linear-gradient(-45deg, #bd34fe 50%, #47caff 50%);
-    --vp-home-hero-name-color:transparent;
-    --vp-home-hero-image-filter: blur(68px);
-    --vp-nav-logo-height:28px;
-    --vp-c-indigo-1:#176bf8;
-    --vp-layout-max-width:1440px;
-    --vp-font-family-base:MiSans-Regular;
+:root {
+  --vp-home-hero-name-background: -webkit-linear-gradient(120deg, #bd34fe 30%, #41d1ff);
+  --vp-home-hero-image-background-image: linear-gradient(-45deg, #bd34fe 50%, #47caff 50%);
+  --vp-home-hero-name-color: transparent;
+  --vp-home-hero-image-filter: blur(68px);
+  --vp-nav-logo-height: 28px;
+  --vp-c-indigo-1: #176bf8;
+  --vp-layout-max-width: 1440px;
+  --vp-font-family-base: MiSans-Regular;
 }
-.VPDoc.has-aside .content-container{
-    max-width: 100% !important;
+.VPDoc.has-aside .content-container {
+  max-width: 100% !important;
 }
 
-.gray-list,.gray-text{
-    color:gray;
-    font-size: 14px;
+.gray-list,
+.gray-text {
+  color: gray;
+  font-size: 14px;
 }
-.mb-10{
-    margin-bottom:16px;
+.mb-10 {
+  margin-bottom: 16px;
 }
 
 .vp-doc h1 {
-    margin-top:0 !important;
-    font-family: MiSans-Bold;
-    margin-bottom:0!important;
+  margin-top: 0 !important;
+  font-family: MiSans-Bold;
+  margin-bottom: 0 !important;
 }
 
 .vp-doc h2 {
-    font-family: MiSans-Medium;
+  font-family: MiSans-Medium;
 }
 
 .vp-doc h2 {
-    padding-top: 0!important;
-    border-top: none!important;
+  padding-top: 0 !important;
+  border-top: none !important;
 }
 .vp-doc h3 {
-    margin-top: 24px;
+  margin-top: 24px;
 }
-.VPDocFooter{
-    margin-top: 48px!important;
+.VPDocFooter {
+  margin-top: 48px !important;
 }
-.prev-next{
-    padding-top: 48px!important;
-}
-
-.VPSidebarItem.level-1.is-link >.item > a > p{
-    transition:background-color 0.35s;
-    padding-left: 16px;
-    padding-bottom: 8px;
-    padding-top: 8px;
-    border-radius: 2px;
-    margin-bottom: 2px;
-}
-.VPSidebarItem.level-1.is-link >.item > a > p:hover{
-    transition:none;
-    background: #eff2f3;
-}
-.dark .VPSidebarItem.level-1.is-link >.item > a > p:hover{
-    transition:none;
-    background: rgba(255,255,255,0.08);
-}
-.VPSidebarItem.level-1.is-link.is-active.has-active >.item > a > p{
-    background: #eff2f3;
-    color: #176bf8;
+.prev-next {
+  padding-top: 48px !important;
 }
 
-.dark .VPSidebarItem.level-1.is-link.is-active.has-active >.item > a > p{
-    background: rgba(255,255,255,0.08);
-    color: #176bf8;
+.VPSidebarItem.level-1.is-link > .item > a > p {
+  transition: background-color 0.35s;
+  padding-left: 16px;
+  padding-bottom: 8px;
+  padding-top: 8px;
+  border-radius: 2px;
+  margin-bottom: 2px;
+}
+.VPSidebarItem.level-1.is-link > .item > a > p:hover {
+  transition: none;
+  background: #eff2f3;
+}
+.dark .VPSidebarItem.level-1.is-link > .item > a > p:hover {
+  transition: none;
+  background: rgba(255, 255, 255, 0.08);
+}
+.VPSidebarItem.level-1.is-link.is-active.has-active > .item > a > p {
+  background: #eff2f3;
+  color: #176bf8;
+}
+
+.dark .VPSidebarItem.level-1.is-link.is-active.has-active > .item > a > p {
+  background: rgba(255, 255, 255, 0.08);
+  color: #176bf8;
 }
 .VPSidebarItem.level-0 {
-  padding-bottom:2px!important;
+  padding-bottom: 2px !important;
 }
 .VPSidebarItem.level-0 .items {
-    transition: height 0.1s linear;
-    margin-bottom:8px!important;
-    overflow: hidden;
+  transition: height 0.1s linear;
+  margin-bottom: 8px !important;
+  overflow: hidden;
 }
 .VPSidebarItem.collapsed .items {
-    height: 0 !important;
-    display: block !important;
-    overflow: hidden;
+  height: 0 !important;
+  display: block !important;
+  overflow: hidden;
 }
-.VPSidebarItem.level-0> .item> .text {
-    margin-bottom:0px!important;
+.VPSidebarItem.level-0 > .item > .text {
+  margin-bottom: 0px !important;
 }
 .VPImage .logo {
-    color:#000000;
+  color: #000000;
 }
 
 .dark .VPImage .logo {
-    color:#ffffff;
+  color: #ffffff;
 }
 
-.vp-doc blockquote>p:not(:where(.vp-raw,.vp-raw *)){
-    font-size: 20px;
-    font-weight: bold;
-    color: #000;
+.vp-doc blockquote > p:not(:where(.vp-raw, .vp-raw *)) {
+  font-size: 20px;
+  font-weight: bold;
+  color: #000;
 }
 
-:is(.vp-external-link-icon, .vp-doc a[href*='://'], .vp-doc a[target='_blank']):not(:where(.vp-raw, .vp-raw *)):not(.no-icon)::after{
-    display:none;
+:is(.vp-external-link-icon, .vp-doc a[href*='://'], .vp-doc a[target='_blank']):not(:where(.vp-raw, .vp-raw *)):not(.no-icon)::after
+{
+  display: none;
 }
-@media screen and (-webkit-min-device-pixel-ratio:0) and (min-resolution:.001dpcm){
+@media screen and (-webkit-min-device-pixel-ratio: 0) and (min-resolution: 0.001dpcm) {
+  /* 定义滚动条的宽度和颜色 */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
 
-    /* 定义滚动条的宽度和颜色 */
-    ::-webkit-scrollbar {
-        width: 8px;
+  /* 定义滚动条轨道的颜色 */
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
 
-    }
+  /* 定义滚动条滑块的颜色 */
+  ::-webkit-scrollbar-thumb {
+    background: #eaeaea;
+    border-radius: 8px;
+  }
 
-    /* 定义滚动条轨道的颜色 */
-    ::-webkit-scrollbar-track {
-        background: transparent;
-    }
-
-    /* 定义滚动条滑块的颜色 */
-    ::-webkit-scrollbar-thumb {
-        background: #eaeaea;
-        border-radius:8px;
-    }
-
-    /* 定义滚动条滑块在悬停时的颜色 */
-    ::-webkit-scrollbar-thumb:hover {
-        background: #e5e5e5;
-    }
+  /* 定义滚动条滑块在悬停时的颜色 */
+  ::-webkit-scrollbar-thumb:hover {
+    background: #e5e5e5;
+  }
 }
 
-
+.home-icon {
+  display: inline-flex;
+  width: 24px;
+  height: 24px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: 0.3s ease-in-out;
+}
 
  .logo {
     width:218.5px;
      height:19px!important;
+}
+.home-icon:hover {
+  background-color: #f0f3f4;
 }

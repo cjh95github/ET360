@@ -13,13 +13,15 @@ import {
   InputNumber,
   FusedThemeConfig,
   defaultToken,
-  ConfigProvider
+  ConfigProvider,
+  Tooltip
 } from '@design-middle-center/fuse-design-vue'
 import { Sketch } from '@ckpack/vue-color'
 import api from '@/api/index.js'
 import colorPickerComponent from './colorPickerComponent.vue'
 // import LogoURL from '@/assets/images/Fuse-black.png'
 import LogoURL from '@/assets/images/Fuse-Skin.png'
+import HomeURL from '@/assets/images/web-home.png'
 import CHERY_EXPAND from '@/assets/images/chery-expand.png'
 import CHERY_UNEXPAND from '@/assets/images/chery-unexpand.png'
 import CollpaseBtn from '@/assets/images/collapse-icon.png'
@@ -165,7 +167,7 @@ const clickCategory = (idx, index) => {
   <div class="themeConfig-container">
     <div class="themeConfigNav">
       <div class="logo-wrap">
-        <img class="nav-logo" :src="LogoURL" @click="goHome" />
+        <img class="nav-logo" :src="LogoURL" />
         <!-- <span class="divide"></span>
         <span class="word">一键换肤平台</span> -->
       </div>
@@ -177,7 +179,9 @@ const clickCategory = (idx, index) => {
         <div class="disabled">App应用</div>
         <div class="disabled">官网</div>
       </div>
-      <div class="user-info-box"></div>
+      <div class="user-info-box">
+        <img class="home-icon" :src="HomeURL" @click="goHome" />
+      </div>
     </div>
     <div class="top-bar-container">
       <div class="left-btn-container">
@@ -188,12 +192,14 @@ const clickCategory = (idx, index) => {
       </div>
       <div>
         <Space>
-          <Button @click="handleReset">重置</Button>
           <span class="edit-count-text">
             共<span class="edit-count">{{ editCount }}</span
             >处修改
           </span>
-          <Button @click="handleClose(0)">取消</Button>
+          <Tooltip placement="topLeft" title="恢复到 FuseDesign 默认配置">
+            <Button @click="handleReset">重置默认配置</Button>
+          </Tooltip>
+          <Button @click="handleClose(0)">取消编辑</Button>
           <Button type="primary" @click="handlePublish"> 发布</Button>
         </Space>
       </div>
@@ -403,7 +409,7 @@ const clickCategory = (idx, index) => {
           <exampleComponent></exampleComponent>
         </FusedThemeConfig>
       </div>
-      <div className="appList">
+      <div className="appList" v-if="false">
         <div v-for="(item, index) in appList" :key="index">
           <div class="app-category">
             <div class="app-category-title">{{ item.title }}</div>

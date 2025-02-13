@@ -18,6 +18,17 @@ export default {
         if (logo) {
           logo.removeAttribute('href')
         }
+        // 首页图标按钮
+        setTimeout(() => {
+          const menuList = document.querySelector('.VPNavBarMenu.menu');
+          if (!menuList) return;
+          const homeMenu = menuList.querySelectorAll('.VPLink.link')[2];
+          const htmlStr = `
+            <span class="home-icon">
+              <img src="/vitePress/web-home.png" style="height: 16px" />
+            </span>`;
+          homeMenu.innerHTML = htmlStr;
+        }, 0)
       })
       // 获取侧边栏高度，以增加侧边栏的折叠/展开动画
       setTimeout(() => {
