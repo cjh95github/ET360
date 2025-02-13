@@ -18,8 +18,8 @@ import {
 import { Sketch } from '@ckpack/vue-color'
 import api from '@/api/index.js'
 import colorPickerComponent from './colorPickerComponent.vue'
-import LogoURL from '@/assets/images/Fuse-black.png'
-// import LogoURL from '@/assets/images/Fuse-Skin.png'
+// import LogoURL from '@/assets/images/Fuse-black.png'
+import LogoURL from '@/assets/images/Fuse-Skin.png'
 import CHERY_EXPAND from '@/assets/images/chery-expand.png'
 import CHERY_UNEXPAND from '@/assets/images/chery-unexpand.png'
 import CollpaseBtn from '@/assets/images/collapse-icon.png'
@@ -158,10 +158,10 @@ const clickCategory = (idx, index) => {
     <div class="themeConfigNav">
       <div class="logo-wrap">
         <img class="nav-logo" :src="LogoURL" @click="goHome" />
-        <span class="divide"></span>
-        <span class="word">奇瑞数字化设计体系平台</span>
+        <!-- <span class="divide"></span>
+        <span class="word">一键换肤平台</span> -->
       </div>
-      
+
       <div class="nav-btn-list">
         <div @click="checkCategory(2)">B端系统</div>
         <!-- <div @click="checkCategory(0)">App应用</div>
