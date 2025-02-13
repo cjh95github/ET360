@@ -92,6 +92,7 @@
 </template>
 
 <script setup>
+import _isMobile from '@/utils/isMobile.js'
 import { getAssetsFile } from '@/utils/util.js'
 import { onMounted, onUnmounted, ref } from 'vue'
 import gsap from 'gsap'
@@ -108,6 +109,7 @@ const designUrl = isDev ? `${HOST_URL}/vitePress/developDoc` : `${HOST_URL}/vite
 const skinUrl = isDev ? `${HOST_URL}/themeConfigPage` : `${HOST_URL}/themeConfigPage`
 const editorUrl = isDev ? `${HOST_URL}/bannerEditor/#` : `${HOST_URL}/bannerEditor/#`
 
+const isMobile = ref(_isMobile())
 const explainWords = '行业领先的设计解决方案提供者'
 const explainArr = ref(explainWords.split(''))
 const wordRefs = ref([])
@@ -331,6 +333,7 @@ const startToolsAnimation = () => {
 }
 
 const mounted = async () => {
+  console.log('isMobile:', isMobile)
   typeEffect() // 开始动画
   startExplainAnimation()
   startFuseFunctionAnimation()
