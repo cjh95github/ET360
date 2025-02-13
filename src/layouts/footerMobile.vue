@@ -1,9 +1,16 @@
 <template>
   <div class="footer">
-    <div class="top">
+    <div class="container">
       <div class="design" v-for="(item, index) in footerList" :key="index">
-        <p class="mainTitle" v-if="item.mainTitle">{{ item.mainTitle }}</p>
-        <div class="subList" v-if="item.subTitleList">
+        <p class="mainTitle" v-if="item.mainTitle" @click="toggleItem(index)">
+          <span class="word">{{ item.mainTitle }}</span>
+          <span class="arrow" :class="{ rotate_180: unfolderArr.indexOf(index) > -1 }"></span>
+        </p>
+        <div
+          class="subList"
+          :class="{ active: unfolderArr.indexOf(index) > -1 }"
+          v-if="item.subTitleList"
+        >
           <a
             class="subItem"
             :class="[sub.disable ? 'disable' : 'active']"
@@ -15,7 +22,7 @@
         </div>
       </div>
     </div>
-    <div class="bottom">
+    <div class="contact">
       <div class="feishu"></div>
       <p class="words">飞书扫码加入群聊</p>
     </div>
@@ -23,9 +30,17 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, reactive } from 'vue'
 import { footerList as _footerList } from './data.js'
 const footerList = ref(_footerList)
+const unfolderArr = reactive([])
+
+const toggleItem = (index) => {
+  const postion = unfolderArr.indexOf(index)
+  if (postion > -1) unfolderArr.splice(postion, 1)
+  else unfolderArr.push(index)
+  console.log('toggleItem:', unfolderArr)
+}
 
 const goPage = (item) => {
   if (item.disable) {

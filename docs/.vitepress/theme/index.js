@@ -20,14 +20,15 @@ export default {
         }
         // 首页图标按钮
         setTimeout(() => {
-          const menuList = document.querySelector('.VPNavBarMenu.menu');
-          if (!menuList) return;
-          const homeMenu = menuList.querySelectorAll('.VPLink.link')[2];
+          const menuList = document.querySelector('.VPNavBarMenu.menu')
+          if (!menuList) return
+          const homeMenu = menuList.querySelectorAll('.VPLink.link')[2]
           const htmlStr = `
             <span class="home-icon">
-              <img src="/vitePress/web-home.png" style="height: 16px" />
-            </span>`;
-          homeMenu.innerHTML = htmlStr;
+              <img class="home-icon-black" src="/vitePress/web-home.png" style="height: 16px" />
+              <img  class="home-icon-white" src="/vitePress/web_home_white.png" style="height: 16px" />
+            </span>`
+          homeMenu.innerHTML = htmlStr
         }, 50)
       })
       // 获取侧边栏高度，以增加侧边栏的折叠/展开动画
