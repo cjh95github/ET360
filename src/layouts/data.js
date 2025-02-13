@@ -1,0 +1,111 @@
+const VITE_HOST_URL = import.meta.env.VITE_HOST_URL
+const isDev = process.env.NODE_ENV === 'development'
+const HOST_URL = import.meta.env.VITE_HOST_URL
+
+// 头部数据
+const headerList = [
+  {
+    title: '设计规范',
+    url: isDev ? `${VITE_HOST_URL}/vitePress/designDoc` : `${VITE_HOST_URL}/vitePress/designDoc`,
+    disable: false
+  },
+  {
+    title: '研发资产',
+    url: isDev ? `${VITE_HOST_URL}/vitePress/developDoc` : `${VITE_HOST_URL}/vitePress/developDoc`,
+    disable: false
+  },
+  {
+    title: '换肤工具',
+    url: isDev ? `${VITE_HOST_URL}/themeConfigPage` : `${VITE_HOST_URL}/themeConfigPage`,
+    disable: false
+  },
+  { title: '运营推广', url: isDev ? '' : '', disable: true },
+  {
+    title: '创意生成',
+    url: isDev ? `${VITE_HOST_URL}/bannerEditor/#` : `${VITE_HOST_URL}/bannerEditor/#`,
+    disable: true
+  }
+]
+
+//底部数据
+
+//设计
+const pricipleUrl = isDev
+  ? `${HOST_URL}/vitePress/designDoc/border.html`
+  : `${HOST_URL}/vitePress/designDoc/border.html`
+const formatUrl = isDev ? `${HOST_URL}/vitePress/designDoc/` : `${HOST_URL}/vitePress/designDoc/`
+
+//生态产品
+const designUrl = isDev ? `${HOST_URL}/vitePress/developDoc` : `${HOST_URL}/vitePress/developDoc`
+const skinUrl = isDev ? `${HOST_URL}/themeConfigPage` : `${HOST_URL}/themeConfigPage`
+const editorUrl = isDev ? `${HOST_URL}/bannerEditor/#` : `${HOST_URL}/bannerEditor/#`
+
+//资源
+const web_mastergo_url = isDev
+  ? 'https://mastergo.com/goto/GF1GGVtw?page_id=2565:147804&file=137376088182701'
+  : 'https://mastergo.com/goto/GF1GGVtw?page_id=2565:147804&file=137376088182701'
+const mobile_mastergo_url = isDev
+  ? 'https://mastergo.com/goto/GF1FQ73g?page_id=0:92&file=119802558162705'
+  : 'https://mastergo.com/goto/GF1FQ73g?page_id=0:92&file=119802558162705'
+const icon_mastergo_url = isDev
+  ? 'https://mastergo.com/goto/GF1Hkx5G?page_id=1:4723&file=150236202454308'
+  : 'https://mastergo.com/goto/GF1Hkx5G?page_id=1:4723&file=150236202454308'
+
+const footerList = [
+  {
+    mainTitle: '设计',
+    subTitleList: [
+      {
+        title: '设计原则',
+        url: pricipleUrl
+      },
+      {
+        title: '设计规范',
+        url: formatUrl
+      }
+    ]
+  },
+  {
+    mainTitle: '生态产品',
+    subTitleList: [
+      {
+        title: 'Fuse.Design',
+        url: designUrl,
+        disable: false
+      },
+      {
+        title: 'Fuse.Skin',
+        url: skinUrl,
+        disable: false
+      },
+      {
+        title: 'Fues.Promote',
+        disable: true
+      },
+      {
+        title: 'Fues.Editor',
+        url: editorUrl,
+        disable: true
+      }
+    ]
+  },
+  {
+    mainTitle: '资源',
+    subTitleList: [
+      {
+        title: 'Web 组件库 MasterGo资源',
+        url: web_mastergo_url
+      },
+      {
+        title: 'Mobile 组件库 MasterGo资源',
+        url: mobile_mastergo_url
+      },
+      {
+        title: '图标 MasterGo资源',
+        url: icon_mastergo_url
+      }
+    ]
+  }
+]
+
+export { headerList, footerList }

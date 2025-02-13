@@ -2,57 +2,38 @@
   <div class="header" :class="[blackHeader ? 'blackHeader' : '']" :style="cssStyle">
     <div class="leftContainer">
       <div class="front">
-        <img v-if="!blackHeader" class="platform" src="../assets/images/Fuse.png" />
+        <img v-if="!blackHeader || isShowMenu" class="platform" src="../assets/images/Fuse.png" />
         <img v-else class="platform" src="../assets/images/Fuse-black.png" />
-        <span :class="{ divide: true, black: blackHeader }"></span>
-        <span :class="{ word: true, black: blackHeader }">奇瑞数字化设计体系平台</span>
+        <span :class="{ divide: true, black: blackHeader && !isShowMenu }"></span>
+        <span :class="{ word: true, black: blackHeader && !isShowMenu }"
+          >奇瑞数字化设计体系平台</span
+        >
       </div>
-      <span class="menuOutlined" @click="isShowMenu = !isShowMenu"></span>
+      <span class="menuOutlined" @click="toggleMenu"></span>
     </div>
-    <div class="menuList" :class="{ showMenu: isShowMenu }">
-      <a class="menuItem" @click="goPage(item)" v-for="(item, index) in headerList" :key="index"
-        >{{ item.title }}
-        <div class="line"></div>
-      </a>
-    </div>
+  </div>
+  <div class="menuList" :class="{ showMenu: isShowMenu }">
+    <a class="menuItem" @click="goPage(item)" v-for="(item, index) in headerList" :key="index"
+      >{{ item.title }}
+    </a>
   </div>
 </template>
 
 <script setup>
 import { ref, onMounted } from 'vue'
-const VITE_HOST_URL = import.meta.env.VITE_HOST_URL
+import { headerList as _headerList } from './data.js'
 defineProps({
   cssStyle: Object
 })
 
-const isShowMenu = ref(false)
-const isDev = process.env.NODE_ENV === 'development'
+let isShowMenu = ref(false)
 const blackHeader = ref(false)
-const headerList = ref([
-  {
-    title: '设计规范',
-    url: isDev ? `${VITE_HOST_URL}/vitePress/designDoc` : `${VITE_HOST_URL}/vitePress/designDoc`,
-    disable: false
-  },
-  {
-    title: '研发资产',
-    url: isDev ? `${VITE_HOST_URL}/vitePress/developDoc` : `${VITE_HOST_URL}/vitePress/developDoc`,
-    disable: false
-  },
-  {
-    title: '换肤工具',
-    url: isDev ? `${VITE_HOST_URL}/themeConfigPage` : `${VITE_HOST_URL}/themeConfigPage`,
-    disable: false
-  },
-  { title: '运营推广', url: isDev ? '' : '', disable: true },
-  {
-    title: '创意生成',
-    url: isDev ? `${VITE_HOST_URL}/bannerEditor/#` : `${VITE_HOST_URL}/bannerEditor/#`,
-    disable: true
-  }
-])
+const headerList = ref(_headerList)
 
-// const router = useRouter()
+const toggleMenu = () => {
+  isShowMenu.value = !isShowMenu.value
+  blackHeader.value = !blackHeader.value
+}
 
 const goPage = (item) => {
   if (item.disable) {

@@ -18,7 +18,6 @@ export default {
           logo.setAttribute('target', '_self')
           logo.setAttribute('href', location.origin)
         }
-        console.log(11111)
         // 首页图标按钮
         setTimeout(() => {
           const menuList = document.querySelector('.VPNavBarMenu.menu');
