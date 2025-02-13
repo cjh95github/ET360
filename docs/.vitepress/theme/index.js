@@ -14,9 +14,9 @@ export default {
     if (typeof window !== 'undefined') {
       window.addEventListener('load', () => {
         const logo = document.querySelector('.VPNavBarTitle a')
+
         if (logo) {
-          logo.setAttribute('target', '_self')
-          logo.setAttribute('href', location.origin)
+          logo.removeAttribute('href')
         }
       })
       // 获取侧边栏高度，以增加侧边栏的折叠/展开动画
