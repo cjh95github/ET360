@@ -131,11 +131,15 @@ const handlePublish = async () => {
 }
 
 const getThemeConfigFromDB = async () => {
-  const res = await api.getThemeConfig({
-    appId: 1
-  })
-  if (res) {
-    console.log(res, 'res')
+  try {
+    const res = await api.getThemeConfig({
+      appId: 1
+    })
+    if (res) {
+      console.log(res, 'res')
+    }
+  } catch (err) {
+    console.log(err, 'err')
   }
 }
 
