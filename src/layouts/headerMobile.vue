@@ -1,15 +1,16 @@
 <template>
-  <div class="header" :class="[blackHeader ? 'blackHeader' : '']" :style="cssStyle">
+  <div class="header" :class="{ blackHeader: blackHeader && !isShowMenu }" :style="cssStyle">
     <div class="leftContainer">
-      <div class="front">
-        <img v-if="!blackHeader || isShowMenu" class="platform" src="../assets/images/Fuse.png" />
-        <img v-else class="platform" src="../assets/images/Fuse-black.png" />
-        <span :class="{ divide: true, black: blackHeader && !isShowMenu }"></span>
-        <span :class="{ word: true, black: blackHeader && !isShowMenu }"
-          >奇瑞数字化设计体系平台</span
-        >
-      </div>
-      <span class="menuOutlined" @click="toggleMenu"></span>
+      <div class="front" :class="{ black: blackHeader && !isShowMenu }"></div>
+      <span
+        class="menuOutlined"
+        :class="{ close: isShowMenu, black: blackHeader && !isShowMenu }"
+        @click="toggleMenu"
+      >
+        <span class="line"></span>
+        <span class="line"></span>
+        <span class="line"></span>
+      </span>
     </div>
   </div>
   <div class="menuList" :class="{ showMenu: isShowMenu }">
@@ -32,7 +33,8 @@ const headerList = ref(_headerList)
 
 const toggleMenu = () => {
   isShowMenu.value = !isShowMenu.value
-  blackHeader.value = !blackHeader.value
+  if (isShowMenu.value) document.body.style.overflow = 'hidden'
+  else document.body.style.overflow = 'auto'
 }
 
 const goPage = (item) => {
