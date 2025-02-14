@@ -33,17 +33,17 @@
 计算公式：字阶 + 8 = 行高
 
 
-<img src="/assets/font-4-img.webp">
+<img src="/assets/font-4-img.png">
 
 ## 字重
 字重的选择，在多数情况下，只出现 regular 以及 medium 的两种字体重量，分别对应代码中的 400 和 500。
 
 
-<img width="400" src="/assets/font-5-img.webp">
+<img width="400" src="/assets/font-5-img.png">
 
 建议的字号和字重对应表
 
-<img src="/assets/font-6-img.webp">
+<img src="/assets/font-6-img.png">
 
 ## 数字与金额
 数字用来表示计量大小，可单独出现，或搭配数字符号进行使用；
