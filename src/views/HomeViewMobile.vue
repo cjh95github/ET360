@@ -234,10 +234,10 @@ onMounted(mounted)
 
   .headerBg {
     width: 100%;
-    height: 50.75rem;
+    height: 100vh;
     background-image: url('../assets/images/headerBg.png');
     background-repeat: no-repeat;
-    background-size: cover;
+    background-size: 100% auto;
     background-position: center;
   }
 }
