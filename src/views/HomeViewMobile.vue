@@ -230,6 +230,7 @@ onMounted(mounted)
     left: 0;
     top: 0;
     z-index: 1;
+    display: none;
   }
 
   .headerBg {
@@ -249,6 +250,8 @@ onMounted(mounted)
   background: #fafafa;
 
   .introduce {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
     .swiper {
       display: flex;
       flex-direction: column;
@@ -360,7 +363,7 @@ onMounted(mounted)
   }
 
   .toolsContainer {
-    margin-top: 3.5rem;
+    margin-top: 2.25rem;
     width: 100%;
     display: flex;
     flex-direction: column;
