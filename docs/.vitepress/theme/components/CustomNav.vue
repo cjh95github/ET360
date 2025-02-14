@@ -1,7 +1,8 @@
 <template>
   <a class="custom-nav" :href="hostUrl">
     <div class="home-menu">
-      <img src="/vitePress/web-home.png" alt="" />
+      <img class="home-icon-black" src="/vitePress/web-home.png" alt="" />
+      <img class="home-icon-white" src="/vitePress/web_home_white.png" alt="" />
     </div>
   </a>
 </template>
@@ -27,6 +28,15 @@ const hostUrl = 'http://fuse.pengbishenghui.top/'
   border-radius: 4px;
   transition: 0.3s ease-in-out;
   cursor: pointer;
+}
+.home-menu .home-icon-white {
+  display: none;
+}
+.dark .home-menu .home-icon-black {
+  display: none;
+}
+.dark .home-menu .home-icon-white {
+  display: block !important;
 }
 .home-menu:hover {
   background-color: #f0f3f4;

@@ -147,35 +147,12 @@
   }
 }
 
-.home-icon {
-  display: inline-flex;
-  width: 24px;
-  height: 24px;
-  align-items: center;
-  justify-content: center;
-  border-radius: 4px;
-  transition: 0.3s ease-in-out;
-}
 
  .logo {
     width:218.5px;
      height:19px!important;
 }
-.home-icon .home-icon-white {
-  display: none;
-}
- .dark .home-icon .home-icon-black {
-  display: none;
-}
-.dark .home-icon .home-icon-white {
-  display: block!important;
-}
-.home-icon:hover {
-  background-color: #f0f3f4;
-}
-.dark .home-icon:hover {
-background-color: rgba(255,255,255,0.1)
-}
+
 .VPNavBarAppearance .appearance{
   display:none!important;
 }
