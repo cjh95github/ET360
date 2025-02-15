@@ -108,7 +108,8 @@ const setColor = (key, originVal, isInit) => {
   formToken[key] = val
   editFormToken[key] = val
   if (['colorPrimary', 'colorSuccess', 'colorWarning', 'colorError', 'colorInfo'].includes(key)) {
-    const arr = colorRenderList[0].stepColor.children
+    const index = colorRenderList.findIndex((item) => item.mainColor.key === key)
+    const arr = colorRenderList[index].stepColor.children
     const indexMap = {
       5: 6,
       6: 4,

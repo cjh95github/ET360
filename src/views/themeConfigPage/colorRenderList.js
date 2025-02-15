@@ -236,53 +236,6 @@ export const colorRenderList = [
   },
   {
     mainColor: {
-      title: '信息色',
-      key: 'colorInfo'
-    },
-    stepColor: {
-      title: '梯度变量Map Token',
-      children: [
-        {
-          title: '信息色的浅色背景颜色',
-          key: 'colorInfoBg'
-        },
-        {
-          title: '信息色的浅色背景色悬浮态',
-          key: 'colorInfoBgHover'
-        },
-        {
-          title: '信息色的描边色',
-          key: 'colorInfoBorder'
-        },
-        {
-          title: '信息色的描边色悬浮态',
-          key: 'colorInfoBorderHover'
-        },
-        {
-          title: '信息色的深色悬浮态',
-          key: 'colorInfoHover'
-        },
-        {
-          title: '信息色的深色激活态',
-          key: 'colorInfoActive'
-        },
-        {
-          title: '信息色的文本悬浮态',
-          key: 'colorInfoTextHover'
-        },
-        {
-          title: '信息色的文本默认态',
-          key: 'colorInfoText'
-        },
-        {
-          title: '信息色的文本激活态',
-          key: 'colorInfoTextActive'
-        }
-      ]
-    }
-  },
-  {
-    mainColor: {
       title: '中性色',
       key: 'colorTextBase'
     },

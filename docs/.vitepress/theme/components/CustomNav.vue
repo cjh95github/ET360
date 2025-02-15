@@ -1,12 +1,14 @@
 <template>
   <a class="custom-nav" :href="hostUrl">
     <div class="home-menu">
-      <img class="home-icon-black" src="/vitePress/web-home.png" alt="" />
-      <img class="home-icon-white" src="/vitePress/web_home_white.png" alt="" />
+      <img class="home-icon-black" :src="imgUrl" alt="" />
+      <img class="home-icon-white" :src="imgUrlWhite" alt="" />
     </div>
   </a>
 </template>
 <script lang="ts" setup>
+import imgUrl from '/web-home.png'
+import imgUrlWhite from '/web_home_white.png'
 const hostUrl = 'http://fuse.pengbishenghui.top/'
 </script>
 <style scoped>
