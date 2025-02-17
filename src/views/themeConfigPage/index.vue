@@ -149,10 +149,13 @@ const goHome = () => {
 }
 
 const handlePublish = async () => {
-  const res = await setOdinTheme({
-    // appId: 1,
-    frontConfigJson: JSON.stringify(formToken)
-  })
+  const res = await setOdinTheme(
+    {
+      // appId: 1,
+      frontConfigJson: JSON.stringify(formToken)
+    },
+    envValue.value
+  )
   if (res) {
     message.success('发布成功')
   }

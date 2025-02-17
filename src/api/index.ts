@@ -25,7 +25,7 @@ export const getOdinTheme = (env) => {
     dev: 'https://odin-chery-dev.mychery.com',
     sit: 'https://odin-chery-sit.mychery.com',
     uat: 'https://odin-uat.mychery.com',
-    prod: 'https://odin-uat.mychery.com'
+    prod: 'https://odin.mychery.com'
   }
   return http({
     url: `${baseMap[env]}/api/config/frontConfig/getByCode`,
@@ -40,11 +40,17 @@ export const getOdinTheme = (env) => {
   })
 }
 
-export const setOdinTheme = (data) => {
+export const setOdinTheme = (data, env) => {
   const headerParams = getHeaderParams('frontConfig/saveOrEdit', 'code', '[odin]')
   console.log('headerParams...', headerParams)
+  const baseMap = {
+    dev: 'https://odin-chery-dev.mychery.com',
+    sit: 'https://odin-chery-sit.mychery.com',
+    uat: 'https://odin-uat.mychery.com',
+    prod: 'https://odin-uat.mychery.com'
+  }
   return http({
-    url: `${ODIN_BASE_URL}/api/config/frontConfig/saveOrEdit`,
+    url: `${baseMap[env]}/api/config/frontConfig/saveOrEdit`,
     method: 'post',
     data: {
       code: 'odin',
