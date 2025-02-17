@@ -1,6 +1,6 @@
 import request, { service as http } from './request'
 import { getHeaderParams } from '../utils/util'
-const ODIN_BASE_URL = import.meta.env.VITE_ODIN_BASE_URL
+// const ODIN_BASE_URL = import.meta.env.VITE_ODIN_BASE_URL
 
 const api = {
   getData() {
@@ -18,11 +18,17 @@ const api = {
 }
 export default api
 
-export const getOdinTheme = () => {
+export const getOdinTheme = (env) => {
   const headerParams = getHeaderParams('frontConfig/getByCode', 'code', '[odin]')
   console.log('headerParams...', headerParams)
+  const baseMap = {
+    dev: 'https://odin-chery-dev.mychery.com',
+    sit: 'https://odin-chery-sit.mychery.com',
+    uat: 'https://odin-uat.mychery.com',
+    prod: 'https://odin-uat.mychery.com'
+  }
   return http({
-    url: `${ODIN_BASE_URL}/api/config/frontConfig/getByCode`,
+    url: `${baseMap[env]}/api/config/frontConfig/getByCode`,
     params: {
       code: 'odin'
     },

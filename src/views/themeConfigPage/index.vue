@@ -8,6 +8,7 @@ import {
   Collapse,
   Layout,
   Space,
+  Select,
   Flex,
   Slider,
   InputNumber,
@@ -50,6 +51,25 @@ const editCategory = ref([
     title: '风格'
   }
 ])
+const EnvOption = [
+  {
+    label: '开发环境',
+    value: 'dev'
+  },
+  {
+    label: '测试环境',
+    value: 'sit'
+  },
+  {
+    label: 'uat环境',
+    value: 'uat'
+  },
+  {
+    label: '生产环境',
+    value: 'prod'
+  }
+]
+const envValue = ref('sit')
 const editCount = ref(0)
 const showCollpaseBtn = ref(false)
 const leftBtnActive = ref(0)
@@ -153,7 +173,7 @@ const getThemeConfigFromDB = async () => {
 
 const handleGetOdinThemeInfo = async () => {
   try {
-    const res = await getOdinTheme()
+    const res = await getOdinTheme(envValue.value)
     const { frontConfigJson } = res.data
     const data = JSON.parse(frontConfigJson)
     console.log(data, '...............')
@@ -163,6 +183,12 @@ const handleGetOdinThemeInfo = async () => {
   } catch (error) {
     console.error(error)
   }
+}
+
+const setNewEnv = (val) => {
+  envValue.value = val
+  handleGetOdinThemeInfo()
+  console.log(val, 'val')
 }
 
 const setSize = (key, val) => {
@@ -196,7 +222,18 @@ const clickCategory = (idx, index) => {
         <div class="disabled">官网</div>
       </div>
       <div class="user-info-box">
-        <img class="home-icon" :src="HomeURL" @click="goHome" />
+        <Space>
+          <div>
+            <Select
+              size="small"
+              style="width: 120px"
+              @change="setNewEnv"
+              v-model:value="envValue"
+              :options="EnvOption"
+            ></Select>
+          </div>
+          <img class="home-icon" :src="HomeURL" @click="goHome" />
+        </Space>
       </div>
     </div>
     <div class="top-bar-container">
