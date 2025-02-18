@@ -12,11 +12,17 @@ importers:
         specifier: ^7.0.1
         version: 7.0.1(vue@3.5.13(typescript@5.4.5))
       '@design-middle-center/fuse-design-vue':
-        specifier: ^0.0.13
-        version: 0.0.13(ant-design-vue@4.2.6(vue@3.5.13(typescript@5.4.5)))
+        specifier: workspace:*
+        version: link:fuse-design-vue
       ant-design-vue:
         specifier: ^4.2.6
         version: 4.2.6(vue@3.5.13(typescript@5.4.5))
+      crypto-js:
+        specifier: ^4.2.0
+        version: 4.2.0
+      gsap:
+        specifier: ^3.12.7
+        version: 3.12.7
       pinia:
         specifier: ^2.3.0
         version: 2.3.0(typescript@5.4.5)(vue@3.5.13(typescript@5.4.5))
@@ -96,6 +102,12 @@ importers:
       vue3-colorpicker:
         specifier: ^2.3.0
         version: 2.3.0(@aesoper/normal-utils@0.1.5)(@popperjs/core@2.11.8)(@vueuse/core@11.3.0(vue@3.5.13(typescript@5.4.5)))(gradient-parser@1.0.2)(lodash-es@4.17.21)(tinycolor2@1.6.0)(vue-types@3.0.2(vue@3.5.13(typescript@5.4.5)))(vue@3.5.13(typescript@5.4.5))
+
+  fuse-design-vue:
+    devDependencies:
+      ant-design-vue:
+        specifier: ^4.2.6
+        version: 4.2.6(vue@3.5.13(typescript@5.4.5))
 
 packages:
 
@@ -325,11 +337,6 @@ packages:
   '@ctrl/tinycolor@3.6.1':
     resolution: {integrity: sha512-SITSV6aIXsuVNV3f3O0f2n/cgyEDWoSqtZMYiAmcsYHydcKrOz3gUxB/iXd/Qf08+IZX4KpgNbvUdMBmWz+kcA==}
     engines: {node: '>=10'}
-
-  '@design-middle-center/fuse-design-vue@0.0.13':
-    resolution: {integrity: sha512-HFYauy+/cVqKXP/AZbzCrXVKz4GnWE/l6LNHHpVqmWE3yvSGXw7hvmqEqmUHNZOcJqKHddtdeAakhGAu3MS+/A==, tarball: https://devsecops.mychery.com:8443/pkg/chery/npm/npm/release/@design-middle-center/fuse-design-vue/-/@design-middle-center/fuse-design-vue-0.0.13.tgz}
-    peerDependencies:
-      ant-design-vue: ^4.2.6
 
   '@docsearch/css@3.8.2':
     resolution: {integrity: sha512-y05ayQFyUmCXze79+56v/4HpycYF3uFqB78pLPrSV5ZKAlDuIAAJNhaRi8tTdRNXh05yxX/TyNnzD6LwSM89vQ==}
@@ -1090,6 +1097,9 @@ packages:
     resolution: {integrity: sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA==}
     engines: {node: '>= 8'}
 
+  crypto-js@4.2.0:
+    resolution: {integrity: sha512-KALDyEYgpY+Rlob/iriUtjV6d5Eq+Y191A5g4UqLAi8CyGP9N1+FdVbkc1SxKc2r4YAYqG8JzO2KGL+AizD70Q==, tarball: https://devsecops.mychery.com:8443/mirrors/npm/pkgproxy?proxy=964476165317263397&pkgName=crypto-js&version=4.2.0&remote=aHR0cHM6Ly9yZWdpc3RyeS5ucG1taXJyb3IuY29tL2NyeXB0by1qcy8tL2NyeXB0by1qcy00LjIuMC50Z3o=}
+
   cssesc@3.0.0:
     resolution: {integrity: sha512-/Tb/JcjK111nNScGob5MNtsntNM1aCNUDipB/TkwZFhyDrrE47SOx/18wF2bbjgc3ZzCSKW1T5nt5EbFoAz/Vg==}
     engines: {node: '>=4'}
@@ -1324,6 +1334,9 @@ packages:
 
   graphemer@1.4.0:
     resolution: {integrity: sha512-EtKwoO6kxCL9WO5xipiHTZlSzBm7WLT627TqC/uVRd0HKmq8NXyebnNYxDoBi7wt8eTWrUrKXCOVaFq9x1kgag==}
+
+  gsap@3.12.7:
+    resolution: {integrity: sha512-V4GsyVamhmKefvcAKaoy0h6si0xX7ogwBoBSs2CTJwt7luW0oZzC0LhdkyuKV8PJAXr7Yaj8pMjCKD4GJ+eEMg==, tarball: https://devsecops.mychery.com:8443/mirrors/npm/pkgproxy?proxy=964476165317263397&pkgName=gsap&version=3.12.7&remote=aHR0cHM6Ly9yZWdpc3RyeS5ucG1taXJyb3IuY29tL2dzYXAvLS9nc2FwLTMuMTIuNy50Z3o=}
 
   has-flag@4.0.0:
     resolution: {integrity: sha512-EykJT/Q1KjTWctppgIAgfSO0tKVuZUjhgMr17kqTumMl6Afv3EISleU7qZUzoXDFTAHTDC4NOoG/ZxU3EvlMPQ==}
@@ -2440,10 +2453,6 @@ snapshots:
 
   '@ctrl/tinycolor@3.6.1': {}
 
-  '@design-middle-center/fuse-design-vue@0.0.13(ant-design-vue@4.2.6(vue@3.5.13(typescript@5.4.5)))':
-    dependencies:
-      ant-design-vue: 4.2.6(vue@3.5.13(typescript@5.4.5))
-
   '@docsearch/css@3.8.2': {}
 
   '@docsearch/js@3.8.2(@algolia/client-search@5.19.0)(search-insights@2.17.3)':
@@ -3192,6 +3201,8 @@ snapshots:
       shebang-command: 2.0.0
       which: 2.0.2
 
+  crypto-js@4.2.0: {}
+
   cssesc@3.0.0: {}
 
   csstype@3.1.3: {}
@@ -3458,6 +3469,8 @@ snapshots:
   gradient-parser@1.0.2: {}
 
   graphemer@1.4.0: {}
+
+  gsap@3.12.7: {}
 
   has-flag@4.0.0: {}
 

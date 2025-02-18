@@ -1,5 +1,5 @@
 export const defaultToken = {
-  borderRadius: '2px',
+  borderRadius: 2,
   colorPrimary: '#176BF8',
   fontFamily: 'MiSans-Regular',
   boxShadow:

@@ -13,13 +13,25 @@
   align-items: center;
   justify-content: space-between;
   padding: 1.25rem 3.5rem;
-  .platform {
-    width: 3.35rem;
-    height: 1rem;
-    cursor: pointer;
-  }
-  .menuList {
+  .leftContainer{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    .front {
+      width: 14.4375rem;
+      height: 1.1875rem;
+      background-image: url('https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/logo_white_pc.png');
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center;
+    }
 
+    .front.black {
+      background-image: url('https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/logo_black_pc.png');
+    }
+  }
+  
+  .menuList {
     font-family: MiSans-Normal;
     font-size: 14px;
     font-weight: 330;
@@ -37,6 +49,9 @@
           background: linear-gradient(to right, #ffffff, #ffffff) no-repeat left bottom;
           background-size: 100% 2px;
         }
+      }
+      &:nth-child(n+4){
+        cursor: not-allowed;
       }
       .line{
         position: absolute;

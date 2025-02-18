@@ -22,16 +22,24 @@ export default defineConfig({
     outline: {
       label: '页面导航'
     },
-    logo: { light: '/logo-new-black.svg', dark: '/logo-new.svg', alt: 'ssss', link: '/developDoc' },
+    logo: {
+      light: '/Fuse-Design-logo-black.png',
+      dark: '/Fuse-Design-logo-white.png',
+      alt: 'ssss',
+      link: '/developDoc'
+    },
     // logo: {
     //   light: './public/logo/light.png',
     //   dark: './public//logo/dark.png',
     //   alt: ''
     // },
     nav: [
-      { text: '首页', link: hostUrl, target: '_self' },
       { text: '设计', link: `/designDoc/`, activeMatch: '/designDoc/' },
-      { text: '研发', link: '/developDoc/', activeMatch: '/developDoc/' }
+      { text: '研发', link: '/developDoc/', activeMatch: '/developDoc/' },
+      // { text: ' ', link: hostUrl, target: '_self' },
+      {
+        component: 'CustomNav'
+      }
     ],
     sidebar: sidebars
   },

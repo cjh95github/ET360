@@ -1,7 +1,8 @@
 <template>
   <div class="header" :class="[blackHeader ? 'blackHeader' : '']" :style="cssStyle">
-    <img v-if="!blackHeader" class="platform" src="../assets/images/Fuse.png" />
-    <img v-else class="platform" src="../assets/images/Fuse-black.png" />
+    <div class="leftContainer">
+      <div class="front" :class="{ black: blackHeader }"></div>
+    </div>
     <div class="menuList">
       <a class="menuItem" @click="goPage(item)" v-for="(item, index) in headerList" :key="index"
         >{{ item.title }}
@@ -12,48 +13,27 @@
 </template>
 
 <script setup>
-import { message } from '@design-middle-center/fuse-design-vue'
-import { ExclamationCircleOutlined } from '@ant-design/icons-vue'
-import { ref, onMounted, h } from 'vue'
-const VITE_HOST_URL = import.meta.env.VITE_HOST_URL
+import { ref, onMounted } from 'vue'
+import { headerList as _headerList } from './data.js'
 defineProps({
   cssStyle: Object
 })
-const isDev = process.env.NODE_ENV === 'development'
 const blackHeader = ref(false)
-const headerList = ref([
-  {
-    title: '设计规范',
-    url: isDev ? `${VITE_HOST_URL}/vitePress/designDoc` : `${VITE_HOST_URL}/vitePress/designDoc`
-  },
-  {
-    title: '研发资产',
-    url: isDev ? `${VITE_HOST_URL}/vitePress/developDoc` : `${VITE_HOST_URL}/vitePress/developDoc`
-  },
-  {
-    title: '换肤工具',
-    url: isDev ? `${VITE_HOST_URL}/themeConfigPage` : `${VITE_HOST_URL}/themeConfigPage`
-  },
-  { title: '运营推广', url: isDev ? '' : '' },
-  {
-    title: '创意生成',
-    url: isDev ? `${VITE_HOST_URL}/bannerEditor/#` : `${VITE_HOST_URL}/bannerEditor/#`
-  }
-])
+const headerList = ref(_headerList)
 
 // const router = useRouter()
 
 const goPage = (item) => {
-  if (item.title === '运营推广') {
-    message.info({
-      content: '正在研发中，敬请期待!',
-      duration: 20000,
-      icon: h(ExclamationCircleOutlined, {
-        style: {
-          color: 'black' // 设置图标颜色为黑色
-        }
-      })
-    })
+  if (item.disable) {
+    // message.info({
+    //   content: '正在研发中，敬请期待!',
+    //   duration: 20000,
+    //   icon: h(ExclamationCircleOutlined, {
+    //     style: {
+    //       color: 'black' // 设置图标颜色为黑色
+    //     }
+    //   })
+    // })
     return
   }
   location.href = item?.url
