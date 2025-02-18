@@ -1,5 +1,5 @@
 <template>
-  <a class="custom-nav" :href="hostUrl">
+  <a class="custom-nav" :href="hostUrl" target="_self">
     <div class="home-menu">
       <img class="home-icon-black" :src="imgUrl" alt="" />
       <img class="home-icon-white" :src="imgUrlWhite" alt="" />
@@ -9,7 +9,7 @@
 <script lang="ts" setup>
 import imgUrl from '/web-home.png'
 import imgUrlWhite from '/web_home_white.png'
-const hostUrl = 'http://fuse.pengbishenghui.top/'
+const hostUrl = 'http://fuse.pengbishenghui.top'
 </script>
 <style scoped>
 .custom-nav {
