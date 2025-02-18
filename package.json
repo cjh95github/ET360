@@ -9,7 +9,8 @@
   },
   "scripts": {
     "docs:dev": "vitepress dev docs",
-    "docs:build": "vitepress build docs",
+    "docs:test": "cross-env VP_MODE=test vitepress build docs",
+    "docs:build": "vitepress build docs --mode production",
     "build:component": "vite build --config src/fused-design-vue/lib.config.ts",
     "build:sdk": "vite build --config src/chery-ui-sdk/uiSdk.config.js",
     "dev": "vite --mode development",
@@ -43,6 +44,7 @@
     "@vue/eslint-config-typescript": "^13.0.0",
     "@vue/tsconfig": "^0.5.1",
     "axios": "^1.7.9",
+    "cross-env": "^7.0.3",
     "darkreader": "^4.9.96",
     "eslint": "^8.57.1",
     "eslint-plugin-vue": "^9.32.0",

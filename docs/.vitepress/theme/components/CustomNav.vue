@@ -9,7 +9,9 @@
 <script lang="ts" setup>
 import imgUrl from '/web-home.png'
 import imgUrlWhite from '/web_home_white.png'
-const hostUrl = location.origin
+const hostUrl =
+  process.env.VP_MODE === 'production' ? 'https://fuse.mychery.com' : 'https://fuse.omodaglobal.com'
+console.log('hostUrl', hostUrl, process.env.VP_MODE)
 </script>
 <style scoped>
 .custom-nav {
