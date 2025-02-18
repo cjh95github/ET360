@@ -49,4 +49,15 @@ console.log('hostUrl', hostUrl, import.meta.env.MODE)
   width: 18px;
   height: 18px;
 }
+
+@media screen and (max-width: 768px) {
+  .custom-nav {
+    line-height: var(--vp-nav-height);
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 12px 12px 12px 0;
+  }
+}
 </style>
