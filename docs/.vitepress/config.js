@@ -3,58 +3,60 @@ import { defineConfig } from 'vitepress'
 
 const sidebars = await import('./sidebars.json')
 
-const hostUrl = 'http://fuse.pengbishenghui.top/'
-export default defineConfig({
-  title: 'Fuse Design',
-  titleTemplate: '通用组件库',
-  description: 'Fuse Design通用组件库',
-  head: [['link', { rel: 'icon', href: '/favicon.ico' }]],
-  lang: 'en-US',
-  srcDir: './packages',
-  base: '/vitePress/',
-  assetsInclude: ['**/*.png', '**/*.jpg'],
+export default defineConfig(({ mode }) => {
+  console.log('mode:::', process.env.VP_MODE)
+  return {
+    title: 'Fuse Design',
+    titleTemplate: '通用组件库',
+    description: 'Fuse Design通用组件库',
+    head: [['link', { rel: 'icon', href: '/favicon.ico' }]],
+    lang: 'en-US',
+    srcDir: './packages',
+    base: '/vitePress/',
+    assetsInclude: ['**/*.png', '**/*.jpg'],
 
-  // theme: './theme/index.js',
-  themeConfig: {
-    siteTitle: false,
-    prev: false,
-    next: false,
-    outline: {
-      label: '页面导航'
+    // theme: './theme/index.js',
+    themeConfig: {
+      siteTitle: false,
+      prev: false,
+      next: false,
+      outline: {
+        label: '页面导航'
+      },
+      logo: {
+        light: '/Fuse-Design-logo-black.png',
+        dark: '/Fuse-Design-logo-white.png',
+        alt: 'ssss',
+        link: '/developDoc'
+      },
+      // logo: {
+      //   light: './public/logo/light.png',
+      //   dark: './public//logo/dark.png',
+      //   alt: ''
+      // },
+      nav: [
+        { text: '设计', link: `/designDoc/`, activeMatch: '/designDoc/' },
+        { text: '研发', link: '/developDoc/', activeMatch: '/developDoc/' },
+        // { text: ' ', link: hostUrl, target: '_self' },
+        {
+          component: 'CustomNav'
+        }
+      ],
+      sidebar: sidebars
     },
-    logo: {
-      light: '/Fuse-Design-logo-black.png',
-      dark: '/Fuse-Design-logo-white.png',
-      alt: 'ssss',
-      link: '/developDoc'
-    },
-    // logo: {
-    //   light: './public/logo/light.png',
-    //   dark: './public//logo/dark.png',
-    //   alt: ''
-    // },
-    nav: [
-      { text: '设计', link: `/designDoc/`, activeMatch: '/designDoc/' },
-      { text: '研发', link: '/developDoc/', activeMatch: '/developDoc/' },
-      // { text: ' ', link: hostUrl, target: '_self' },
-      {
-        component: 'CustomNav'
-      }
-    ],
-    sidebar: sidebars
-  },
-  // pages: [
-  //   // 其他页面...
-  //   {
-  //     path: '/custom-page',
-  //     component: 'custom-page.vue'
-  //   }
-  // ],
-  vite: {
-    resolve: {
-      alias: {
-        '@': path.resolve(__dirname, '../../src'),
-        '%': path.resolve(__dirname, '../../fuse-design-vue/index.js')
+    // pages: [
+    //   // 其他页面...
+    //   {
+    //     path: '/custom-page',
+    //     component: 'custom-page.vue'
+    //   }
+    // ],
+    vite: {
+      resolve: {
+        alias: {
+          '@': path.resolve(__dirname, '../../src'),
+          '%': path.resolve(__dirname, '../../fuse-design-vue/index.js')
+        }
       }
     }
   }
