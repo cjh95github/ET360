@@ -23,7 +23,7 @@
       </div>
     </div>
     <div class="contact">
-      <div class="feishu"></div>
+      <img src="../assets/images/feishu.png" class="feishu"></img>
       <p class="words">飞书扫码加入群聊</p>
     </div>
   </div>

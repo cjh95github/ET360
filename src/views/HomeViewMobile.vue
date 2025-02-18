@@ -336,7 +336,7 @@ onMounted(mounted)
 
       &::before,
       &::after {
-        font-family: MiSans-Normal;
+        font-family: MiSans-normal;
         font-size: 156px;
         font-variation-settings: 'opsz' auto;
         font-weight: 520;
@@ -391,7 +391,7 @@ onMounted(mounted)
 
         .sub {
           margin-top: 0.1875rem;
-          font-family: MiSans;
+          font-family: MiSans-normal;
           font-size: 14px;
           font-weight: 305;
           line-height: 150%;
@@ -430,7 +430,7 @@ onMounted(mounted)
           margin-top: 1rem;
 
           .experienceBtn {
-            font-family: MiSans;
+            font-family: MiSans-normal;
             font-size: 14px;
             font-weight: 305;
             line-height: 2rem;
