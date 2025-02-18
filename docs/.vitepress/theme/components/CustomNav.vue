@@ -9,7 +9,7 @@
 <script lang="ts" setup>
 import imgUrl from '/web-home.png'
 import imgUrlWhite from '/web_home_white.png'
-const hostUrl = 'http://fuse.pengbishenghui.top'
+const hostUrl = location.origin
 </script>
 <style scoped>
 .custom-nav {
