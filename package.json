@@ -10,7 +10,7 @@
   "scripts": {
     "docs:dev": "vitepress dev docs",
     "docs:test": "cross-env VP_MODE=test vitepress build docs",
-    "docs:build": "vitepress build docs --mode production",
+    "docs:build": "cross-env VP_MODE=production vitepress build docs",
     "build:component": "vite build --config src/fused-design-vue/lib.config.ts",
     "build:sdk": "vite build --config src/chery-ui-sdk/uiSdk.config.js",
     "dev": "vite --mode development",
