@@ -14,7 +14,11 @@
     </div>
   </div>
   <div class="menuList" :class="{ showMenu: isShowMenu }">
-    <a class="menuItem" @click="goPage(item)" v-for="(item, index) in headerList" :key="index"
+    <a
+      :class="{ menuItem: true, disable: item.disable }"
+      @click="goPage(item)"
+      v-for="(item, index) in headerList"
+      :key="index"
       >{{ item.title }}
     </a>
   </div>

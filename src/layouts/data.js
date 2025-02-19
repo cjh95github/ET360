@@ -17,7 +17,7 @@ const headerList = [
   {
     title: '换肤工具',
     url: isDev ? `${VITE_HOST_URL}/themeConfigPage` : `${VITE_HOST_URL}/themeConfigPage`,
-    disable: false
+    disable: true
   },
   { title: '运营推广', url: isDev ? '' : '', disable: true },
   {
@@ -76,7 +76,7 @@ const footerList = [
       {
         title: 'Fuse.Skin',
         url: skinUrl,
-        disable: false
+        disable: true
       },
       {
         title: 'Fues.Promote',

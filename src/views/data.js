@@ -16,7 +16,8 @@ const toolsList = [
         btnText: '立即体验',
         iconUrl: getAssetsFile('images/arrow_white.png'),
         iconBlackUrl: getAssetsFile('images/arrow_black.png'),
-        url: designUrl
+        pcUrl: designUrl,
+        mobileUrl: designUrl
       }
     },
     footer: {
@@ -34,7 +35,9 @@ const toolsList = [
         btnText: '立即体验',
         iconUrl: getAssetsFile('images/arrow_white.png'),
         iconBlackUrl: getAssetsFile('images/arrow_black.png'),
-        url: skinUrl
+        pcUrl: skinUrl,
+        mobileUrl: '',
+        alertInfo: '移动端暂不支持查看'
       }
     },
     footer: {
@@ -69,7 +72,7 @@ const toolsList = [
         btnText: '敬请期待'
         // iconUrl: getAssetsFile('images/arrow_white.png'),
         // iconBlackUrl: getAssetsFile('images/arrow_black.png'),
-        // url: editorUrl
+        // pcUrl: editorUrl
       }
     },
     footer: {

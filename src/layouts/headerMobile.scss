@@ -117,6 +117,10 @@
       cursor: not-allowed;
     }
   }
+
+  .menuItem.disable {
+    opacity: 0.4;
+  }
 }
 
 .menuList.showMenu {

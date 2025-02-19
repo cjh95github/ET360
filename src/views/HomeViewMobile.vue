@@ -43,9 +43,18 @@
           <p class="divide" v-if="item.header.divide"></p>
           <p class="text" v-if="item.header.text">{{ item.header.text }}</p>
           <p class="experience" v-if="item.header.experience">
-            <a class="experienceBtn" :href="item.header.experience.url">{{
-              item.header.experience.btnText
-            }}</a>
+            <a
+              class="experienceBtn"
+              :href="item.header.experience.mobileUrl"
+              v-if="item.header.experience.mobileUrl"
+              >{{ item.header.experience.btnText }}</a
+            >
+            <a
+              class="experienceBtn"
+              v-if="!item.header.experience.mobileUrl"
+              @click="alertMsg(item.header.experience.alertInfo)"
+              >{{ item.header.experience.btnText }}</a
+            >
             <img
               v-show="item.header.experience.iconBlackUrl"
               :src="item.header.experience.iconBlackUrl"
@@ -65,6 +74,7 @@
 <script setup>
 import { toolsList as _toolsList, fuseFunctionWords, explainWords } from './data.js'
 import { onMounted, ref } from 'vue'
+import { message } from '@design-middle-center/fuse-design-vue'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
@@ -77,6 +87,16 @@ const wordRefs = ref([])
 const fuseFunctionArr = ref(fuseFunctionWords.split(''))
 const fuseFunctionRefs = ref([])
 const toolsList = ref(_toolsList)
+
+const alertMsg = (msg) => {
+  if (!msg) return
+  message.info({
+    content: msg,
+    duration: 3,
+    icon: ' ',
+    prefixCls: 'my-message'
+  })
+}
 
 // 行业领先的设计解决方案提供者 动画
 const startExplainAnimation = () => {

@@ -55,7 +55,7 @@
           <p class="divide" v-if="item.header.divide"></p>
           <p class="text" v-if="item.header.text">{{ item.header.text }}</p>
           <p class="experience" v-if="item.header.experience">
-            <a class="experienceBtn" :href="item.header.experience.url">{{
+            <a class="experienceBtn" :href="item.header.experience.pcUrl">{{
               item.header.experience.btnText
             }}</a>
             <img

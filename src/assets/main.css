@@ -16,3 +16,19 @@ body{
   display:flex;
   align-items: center;
 }
+
+.my-message-notice-content {
+  font-family: MiSans-normal;
+  font-size: 16px;
+  font-weight: 330;
+  line-height: 1.25rem;
+  letter-spacing: 0px;
+  color: #FFFFFF;
+  padding: 12px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.8) !important;
+  border-radius: 6px !important;
+}
