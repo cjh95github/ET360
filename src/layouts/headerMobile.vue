@@ -26,6 +26,7 @@
 
 <script setup>
 import { ref, onMounted } from 'vue'
+import { message } from '@design-middle-center/fuse-design-vue'
 import { headerList as _headerList } from './data.js'
 defineProps({
   cssStyle: Object
@@ -42,19 +43,16 @@ const toggleMenu = () => {
 }
 
 const goPage = (item) => {
-  if (item.disable) {
-    // message.info({
-    //   content: '正在研发中，敬请期待!',
-    //   duration: 20000,
-    //   icon: h(ExclamationCircleOutlined, {
-    //     style: {
-    //       color: 'black' // 设置图标颜色为黑色
-    //     }
-    //   })
-    // })
-    return
+  if (item.alertInfo) {
+    message.info({
+      content: item.alertInfo,
+      duration: 3,
+      icon: ' ',
+      prefixCls: 'my-message'
+    })
+  } else {
+    location.href = item?.url
   }
-  location.href = item?.url
 }
 
 onMounted(() => {

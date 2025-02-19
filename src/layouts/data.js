@@ -17,13 +17,20 @@ const headerList = [
   {
     title: '换肤工具',
     url: isDev ? `${VITE_HOST_URL}/themeConfigPage` : `${VITE_HOST_URL}/themeConfigPage`,
-    disable: true
+    // disable: true,
+    alertInfo: '移动端暂不支持查看'
   },
-  { title: '运营推广', url: isDev ? '' : '', disable: true },
+  {
+    title: '运营推广',
+    url: isDev ? '' : '',
+    // disable: true,
+    alertInfo: '敬请期待'
+  },
   {
     title: '创意生成',
     url: isDev ? `${VITE_HOST_URL}/bannerEditor/#` : `${VITE_HOST_URL}/bannerEditor/#`,
-    disable: true
+    // disable: true,
+    alertInfo: '敬请期待'
   }
 ]
 
@@ -76,16 +83,19 @@ const footerList = [
       {
         title: 'Fuse.Skin',
         url: skinUrl,
-        disable: true
+        // disable: true,
+        alertInfo: '移动端暂不支持查看'
       },
       {
         title: 'Fues.Promote',
-        disable: true
+        // disable: true,
+        alertInfo: '敬请期待'
       },
       {
         title: 'Fues.Editor',
         url: editorUrl,
-        disable: true
+        // disable: true,
+        alertInfo: '敬请期待'
       }
     ]
   },

@@ -31,6 +31,7 @@
 
 <script setup>
 import { ref, reactive } from 'vue'
+import { message } from '@design-middle-center/fuse-design-vue'
 import { footerList as _footerList } from './data.js'
 const footerList = ref(_footerList)
 const unfolderArr = reactive([])
@@ -43,16 +44,13 @@ const toggleItem = (index) => {
 }
 
 const goPage = (item) => {
-  if (item.disable) {
-    // message.info({
-    //   content: '正在研发中，敬请期待!',
-    //   icon: h(ExclamationCircleOutlined, {
-    //     style: {
-    //       color: 'black' // 设置图标颜色为黑色
-    //     }
-    //   })
-    // })
-    return
+  if (item.alertInfo) {
+    message.info({
+      content: item.alertInfo,
+      duration: 3,
+      icon: ' ',
+      prefixCls: 'my-message'
+    })
   } else if (item.url) {
     location.href = item.url
   }
