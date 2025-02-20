@@ -1,11 +1,8 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import isMobile from '../utils/isMobile.js'
-import HomeViewPC from '../views/HomeView.vue'
-import HomeViewMobile from '../views/HomeViewMobile.vue'
+import HomeView from '../views/HomeView.vue'
 import ThemeConfigPage from '../views/themeConfigPage/index.vue'
 import uploadPage from '../views/uploadPage/index.vue'
 
-const HomeView = isMobile() ? HomeViewMobile : HomeViewPC
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
