@@ -1,7 +1,12 @@
 <template>
   <div class="videoContainer">
     <div class="maskBg"></div>
-    <div class="headerBg"></div>
+    <!-- <div class="headerBg"></div> -->
+    <img
+      src="https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/headerBg.png"
+      alt="Image"
+      class="headerBg"
+    />
   </div>
   <div class="content">
     <div class="introduce">
@@ -256,10 +261,8 @@ onMounted(mounted)
   .headerBg {
     width: 100%;
     height: 100vh;
-    background-image: url('../assets/images/headerBg.png');
-    background-repeat: no-repeat;
-    background-size: 100% auto;
-    background-position: center;
+    object-fit: cover;
+    object-position: center;
   }
 }
 
