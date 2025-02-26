@@ -37,7 +37,41 @@ const toogleDarkMode = (e) => {
     })
   }
 }
+// 定义按钮的 top 值
+const buttonTop = ref(20)
+// 标记是否正在拖拽
+const isDragging = ref(false)
+// 记录鼠标按下时的初始位置
+const initialMouseY = ref(0)
+// 记录鼠标按下时按钮的初始 top 值
+const initialTop = ref(0)
 
+// 鼠标按下事件处理函数
+const handleMouseDown = (event: MouseEvent) => {
+  isDragging.value = true
+  console.log('handleMouseDown', isDragging.value)
+  initialMouseY.value = event.clientY
+  initialTop.value = buttonTop.value
+  // 阻止默认行为和事件冒泡
+  event.preventDefault()
+  event.stopPropagation()
+}
+
+// 鼠标移动事件处理函数
+const handleMouseMove = (event: MouseEvent) => {
+  console.log('move')
+  if (isDragging.value) {
+    const offsetY = event.clientY - initialMouseY.value
+    console.log(event.clientY, initialMouseY.value, initialTop.value, offsetY)
+    buttonTop.value = initialTop.value - offsetY
+  }
+}
+
+// 鼠标松开事件处理函数
+const handleMouseUp = () => {
+  isDragging.value = false
+  console.log('handleMouseUp', isDragging.value)
+}
 const save = () => {
   const { colorPrimary } = formToken
   const finalConfig = {
@@ -52,7 +86,14 @@ const save = () => {
 
 <template>
   <div>
-    <div class="fuse-theme-editor-enter-btn" @click="showModal(true)"></div>
+    <div
+      @mousedown="handleMouseDown"
+      @mouseup="handleMouseUp"
+      @mousemove="handleMouseMove"
+      :style="{ bottom: buttonTop + 'px' }"
+      class="fuse-theme-editor-enter-btn"
+      @click="showModal(true)"
+    ></div>
     <Drawer v-model:open="isShowModal" @close="showModal(false)" title="主题配置">
       <div class="token-panel-pro-token-item-seed">
         <div class="color-title">暗黑主题</div>

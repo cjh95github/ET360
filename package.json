@@ -12,7 +12,7 @@
     "docs:test": "cross-env VP_MODE=test vitepress build docs",
     "docs:build": "cross-env VP_MODE=production vitepress build docs",
     "build:component": "vite build --config src/fused-design-vue/lib.config.ts",
-    "build:sdk": "vite build --config src/chery-ui-sdk/uiSdk.config.js",
+    "build:sdk": "vite build --config ./chery-ui-sdk/uiSdk.config.js",
     "dev": "vite --mode development",
     "build-check": "run-p type-check \"build-only {@}\" --",
     "preview": "vite preview",

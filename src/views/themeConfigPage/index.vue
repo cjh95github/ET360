@@ -2,8 +2,11 @@
 import { generate } from '@ant-design/colors'
 import {
   Button,
+  Modal,
   message,
   Anchor,
+  Form,
+  Input,
   theme as antdTheme,
   Collapse,
   Layout,
@@ -75,6 +78,9 @@ const showCollpaseBtn = ref(false)
 const leftBtnActive = ref(0)
 const isHiddenSlide = ref(false)
 const editFormToken = reactive({})
+const modalVisible = ref(false)
+const username = ref('')
+const password = ref('')
 const editedMap = reactive(new Set())
 const formToken = reactive({
   ...mapToken,
@@ -149,18 +155,39 @@ const goHome = () => {
 }
 
 const handlePublish = async () => {
-  const res = await setOdinTheme(
-    {
-      // appId: 1,
-      frontConfigJson: JSON.stringify(formToken)
-    },
-    envValue.value
-  )
-  if (res) {
-    message.success('发布成功')
+  if (location.href.includes('mychery')) {
+    message.info('仅接入方系统管理员可用，请联系管理员发布')
+    return
+  }
+  modalVisible.value = true
+}
+const handleOk = async () => {
+  try {
+    // const loginRes = await login({ username: username.value, password: password.value })
+    // if (loginRes.status === 200) {
+    modalVisible.value = false
+    // 继续执行保存表单的逻辑
+    const res = await setOdinTheme(
+      {
+        // appId: 1,
+        frontConfigJson: JSON.stringify(formToken)
+      },
+      envValue.value
+    )
+    if (res) {
+      message.success('发布成功')
+    }
+    // } else {
+    //   message.error('登录失败，请检查用户名和密码')
+    // }
+  } catch (error) {
+    message.error('登录接口调用失败')
   }
 }
 
+const handleCancel = () => {
+  modalVisible.value = false
+}
 const getThemeConfigFromDB = async () => {
   try {
     const res = await api.getThemeConfig({
@@ -482,6 +509,16 @@ const clickCategory = (idx, index) => {
         </div>
       </div>
     </div>
+    <Modal title="请输入用户名和密码" :visible="modalVisible" @ok="handleOk" @cancel="handleCancel">
+      <Form style="margin-top: 20px" :label-col="{ span: 4 }" :wrapper-col="{ span: 18 }">
+        <Form.Item label="用户名">
+          <Input v-model="username" type="text" />
+        </Form.Item>
+        <Form.Item label="密码">
+          <Input v-model="password" type="password" />
+        </Form.Item>
+      </Form>
+    </Modal>
   </div>
 </template>
 
