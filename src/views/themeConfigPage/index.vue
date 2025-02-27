@@ -21,7 +21,8 @@ import {
   Tooltip
 } from '@design-middle-center/fuse-design-vue'
 import { Sketch } from '@ckpack/vue-color'
-import api, { getOdinTheme, setOdinTheme } from '@/api/index.js'
+import api from '@/api/index.js'
+import { getOdinTheme, setOdinTheme } from '@/api/themeConfig.js'
 import colorPickerComponent from './colorPickerComponent.vue'
 // import LogoURL from '@/assets/images/Fuse-black.png'
 import LogoURL from '@/assets/images/Fuse-Skin.png'
@@ -79,8 +80,10 @@ const leftBtnActive = ref(0)
 const isHiddenSlide = ref(false)
 const editFormToken = reactive({})
 const modalVisible = ref(false)
-const username = ref('')
-const password = ref('')
+const formState = reactive({
+  username: '',
+  password: ''
+})
 const editedMap = reactive(new Set())
 const formToken = reactive({
   ...mapToken,
@@ -163,24 +166,28 @@ const handlePublish = async () => {
 }
 const handleOk = async () => {
   try {
-    // const loginRes = await login({ username: username.value, password: password.value })
-    // if (loginRes.status === 200) {
-    modalVisible.value = false
-    // 继续执行保存表单的逻辑
-    const res = await setOdinTheme(
-      {
-        // appId: 1,
-        frontConfigJson: JSON.stringify(formToken)
-      },
-      envValue.value
-    )
-    if (res) {
-      message.success('发布成功')
+    const loginRes = await api.loginOdin({
+      username: formState.username,
+      password: formState.password
+    })
+    if (loginRes.status === 200) {
+      modalVisible.value = false
+      // 继续执行保存表单的逻辑
+      const res = await setOdinTheme(
+        {
+          // appId: 1,
+          frontConfigJson: JSON.stringify(formToken)
+        },
+        envValue.value
+      )
+      if (res) {
+        message.success('发布成功')
+      }
+    } else {
+      message.error('登录失败，请检查用户名和密码')
     }
-    // } else {
-    //   message.error('登录失败，请检查用户名和密码')
-    // }
   } catch (error) {
+    console.log(err)
     message.error('登录接口调用失败')
   }
 }
@@ -509,13 +516,19 @@ const clickCategory = (idx, index) => {
         </div>
       </div>
     </div>
-    <Modal title="请输入用户名和密码" :visible="modalVisible" @ok="handleOk" @cancel="handleCancel">
+    <Modal
+      :model="formState"
+      title="请输入用户名和密码"
+      :visible="modalVisible"
+      @ok="handleOk"
+      @cancel="handleCancel"
+    >
       <Form style="margin-top: 20px" :label-col="{ span: 4 }" :wrapper-col="{ span: 18 }">
         <Form.Item label="用户名">
-          <Input v-model="username" type="text" />
+          <Input v-model:value="formState.username" />
         </Form.Item>
         <Form.Item label="密码">
-          <Input v-model="password" type="password" />
+          <Input v-model:value="formState.password" />
         </Form.Item>
       </Form>
     </Modal>
