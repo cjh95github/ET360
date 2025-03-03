@@ -106,7 +106,7 @@
       ]
     },
     {
-      "text": "设计原则",
+      "text": "全局",
       "collapsed": false,
       "items": [
         {
@@ -138,6 +138,15 @@
           "link": "/designDoc/gridSystem"
         }
         ]
+    },{
+      "text": "导航",
+      "collapsed": false,
+      "items": [
+        {
+          "text": "导航菜单",
+          "link": "/designDoc/menu"
+        }
+      ]
     }
   ]
 }
