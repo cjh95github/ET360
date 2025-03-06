@@ -115,7 +115,9 @@ onBeforeMount(() => {
           <div class="color-title">主题色</div>
           <div class="token-panel-pro-token-list-seed-block">
             <div class="theme-content" @click="toogleDarkMode(index)" v-for="(item, index) in theme" :key="index">
-              <img :src="item.img" alt="" class="theme" :class="{'themeActive': themeIndex == index}">
+              <div :class="{'themeActive': themeIndex == index}" class="theme-border">
+                <img :src="item.img" alt="" class="theme">
+              </div>
               <h5>{{ item.title }}</h5>
             </div>
           </div>
@@ -222,6 +224,7 @@ body {
 }
 .token-panel-pro-token-list-seed-block {
   display: flex;
+  margin-top: 12px;
 }
 .theme-content {
   text-align: center;
@@ -234,10 +237,23 @@ body {
     font-size: 12px;
     font-weight: 305;
     color: #3D3D3D;
+    line-height: 1.4;
+    margin-top: 4px;
   }
   .themeActive {
-    border: 2px solid #0079FF;
+    box-shadow: 0 0 0 2px #1677ff;
+    /* border: 2px solid #1677ff; */
     border-radius: 2px;
+    transform: none !important;
+  }
+  .theme-border {
+    width: 58px;
+    height: 44px;
+    transition: all 0.3s;
+    cursor: pointer !important;
+  }
+  .theme-border:hover{
+    transform: scale(1.1);
   }
 }
 .theme-content:first-child {
@@ -256,6 +272,7 @@ body {
   height: 20px;
   border-radius: 50%;
   margin-right: 12px;
+  transition: all 0.1s;
 }
 .color-bg-active::before {
   content: "";

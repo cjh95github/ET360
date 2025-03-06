@@ -29,9 +29,16 @@
   const isDragging = ref(false);
   let offsetX = 0;
   let offsetY = 0;
+  const cacheStartX = ref(x.value)
+  const cacheStartY = ref(y.value)
+  const cacheEndX = ref(x.value)
+  const cacheEndY = ref(y.value)
+  const defaultX = window.innerWidth - 100
 
   // 鼠标按下事件处理函数
   const startDrag = (event) => {
+    cacheStartX.value = x.value
+    cacheStartY.value = y.value
     isDragging.value = true;
     // 计算鼠标相对于图片左上角的偏移量
     offsetX = event.clientX - x.value;
@@ -51,17 +58,24 @@
 
   // 鼠标松开或离开事件处理函数
   const endDrag = () => {
+    if(x.value < defaultX) {
+      x.value = defaultX
+    }
+    cacheEndX.value = x.value
+    cacheEndY.value = y.value
     isDragging.value = false;
   };
 
   const parentsModel = () => {
-    emits('showModal');
+    if(cacheStartX.value == cacheEndX.value && cacheStartY.value == cacheEndY.value) {
+      emits('showModal');
+    }
   }
 </script>
 
 <style scoped>
 .fuse-theme-editor-enter-btn {
-  z-index: 999;
+  z-index: 9;
 }
 .skin-icon {
   width: 60px;
