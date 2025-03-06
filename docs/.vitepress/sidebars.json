@@ -145,6 +145,26 @@
         {
           "text": "导航菜单",
           "link": "/designDoc/menu"
+        },
+        {
+          "text": "面包屑",
+          "link": "/designDoc/breadCrumb"
+        },
+        {
+          "text": "分页",
+          "link": "/designDoc/pagination"
+        },
+        {
+          "text": "步骤条",
+          "link": "/designDoc/steps"
+        },
+        {
+          "text": "标签页",
+          "link": "/designDoc/tag"
+        },
+        {
+          "text": "锚点",
+          "link": "/designDoc/anchor"
         }
       ]
     }
