@@ -23,7 +23,7 @@ const formToken = reactive({ colorPrimary: '', fontSize: 14, borderRadius: 6, th
 const showModal = (val) => {
   isShowModal.value = val
 }
-const theme = [{img: "https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/lightTheme222.png", title: '默认'},{img: "https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/darkTheme.png", title: '暗黑（实验性）'}]
+const theme = [{img: "https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/lightTheme222.png", title: '默认'},{img: "https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/darkTheme.png", title: '暗黑&nbsp;（实验性）'}]
 const themeIndex = ref(0)
 const colors = ['#0079FF','#5B54FF','#AC27A4','#FF2894','#F4001F','#FF7800']
 const skinColor = ref('#0079FF')
@@ -118,7 +118,7 @@ onBeforeMount(() => {
               <div :class="{'themeActive': themeIndex == index}" class="theme-border">
                 <img :src="item.img" alt="" class="theme">
               </div>
-              <h5>{{ item.title }}</h5>
+              <h5 v-html="item.title"></h5>
             </div>
           </div>
         </div>
@@ -251,6 +251,8 @@ body {
     height: 44px;
     transition: all 0.3s;
     cursor: pointer !important;
+    margin-left: auto;
+    margin-right: auto;
   }
   .theme-border:hover{
     transform: scale(1.1);
