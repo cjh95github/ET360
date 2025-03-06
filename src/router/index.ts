@@ -2,6 +2,7 @@ import { createRouter, createWebHistory } from 'vue-router'
 import HomeView from '../views/HomeView.vue'
 import ThemeConfigPage from '../views/themeConfigPage/index.vue'
 import uploadPage from '../views/uploadPage/index.vue'
+import skinTest from '../views/test.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -20,6 +21,11 @@ const router = createRouter({
       path: '/uploadPage',
       name: 'uploadPage',
       component: uploadPage
+    },
+    {
+      path: '/skinTest',
+      name: 'skinTest',
+      component: skinTest
     }
   ]
 })
