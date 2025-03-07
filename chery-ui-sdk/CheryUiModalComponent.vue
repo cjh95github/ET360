@@ -23,14 +23,23 @@ const formToken = reactive({ colorPrimary: '', fontSize: 14, borderRadius: 6, th
 const showModal = (val) => {
   isShowModal.value = val
 }
-const theme = [{img: "https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/lightTheme222.png", title: '默认'},{img: "https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/darkTheme.png", title: '暗黑（实验性）'}]
+const theme = [
+  {
+    img: 'https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/lightTheme222.png',
+    title: '默认'
+  },
+  {
+    img: 'https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/darkTheme.png',
+    title: '暗黑'
+  }
+]
 const themeIndex = ref(0)
-const colors = ['#0079FF','#5B54FF','#AC27A4','#FF2894','#F4001F','#FF7800']
+const colors = ['#0079FF', '#5B54FF', '#AC27A4', '#FF2894', '#F4001F', '#FF7800']
 const skinColor = ref('#0079FF')
 const setRadioSize = () => {
-   formToken.fontSize = +radiofontSize.value 
+  formToken.fontSize = +radiofontSize.value
 }
-const changeColor = (color:string) => {
+const changeColor = (color: string) => {
   skinColor.value = color
   formToken.colorPrimary = color
 }
@@ -50,12 +59,11 @@ const toogleDarkMode = (e) => {
   } else {
     themeIndex.value = 1
     formToken.theme = 1
-    
   }
 }
 
 const darkMode = () => {
-  if(themeIndex.value === 1) {
+  if (themeIndex.value === 1) {
     enable({
       brightness: 200,
       contrast: 100,
@@ -79,14 +87,19 @@ const save = () => {
 }
 
 const reset = () => {
-  const defaultConfig = JSON.stringify({ colorPrimary: '#0079FF', fontSize: 14, borderRadius: 6, theme: 0 })
+  const defaultConfig = JSON.stringify({
+    colorPrimary: '#0079FF',
+    fontSize: 14,
+    borderRadius: 6,
+    theme: 0
+  })
   setSkinConfig(defaultConfig, false)
 }
 
 const setSkinConfig = (configObj, isPublish) => {
-  if(configObj) {
+  if (configObj) {
     const getThemeConfig = JSON.parse(configObj)
-    if(isPublish) {
+    if (isPublish) {
       toogleDarkMode(getThemeConfig.theme)
       darkMode()
     } else {
@@ -101,50 +114,62 @@ const setSkinConfig = (configObj, isPublish) => {
 }
 
 onBeforeMount(() => {
-  const configObj = localStorage.getItem("fuseDesignThemeConfig")
+  const configObj = localStorage.getItem('fuseDesignThemeConfig')
   setSkinConfig(configObj, true)
 })
 </script>
 
 <template>
-  <FusedThemeConfig :theme="{ cssVar: { key: 'themeConfig' },}">
+  <FusedThemeConfig :theme="{ cssVar: { key: 'themeConfig' } }">
     <div>
       <DraggableImage @showModal="showModal(true)"></DraggableImage>
-      <Drawer v-model:open="isShowModal" @close="showModal(false)" title="主题配置" class="panel-wrap" rootClassName="skin-panel-wrap">
+      <Drawer
+        zIndex="1001"
+        v-model:open="isShowModal"
+        @close="showModal(false)"
+        title="主题配置"
+        class="panel-wrap"
+        rootClassName="skin-panel-wrap"
+      >
         <div class="token-panel-pro-token-item-seed">
           <div class="color-title">主题色</div>
           <div class="token-panel-pro-token-list-seed-block">
-            <div class="theme-content" @click="toogleDarkMode(index)" v-for="(item, index) in theme" :key="index">
-              <div :class="{'themeActive': themeIndex == index}" class="theme-border">
-                <img :src="item.img" alt="" class="theme">
+            <div
+              class="theme-content"
+              @click="toogleDarkMode(index)"
+              v-for="(item, index) in theme"
+              :key="index"
+            >
+              <div :class="{ themeActive: themeIndex == index }" class="theme-border">
+                <img :src="item.img" alt="" class="theme" />
               </div>
               <h5>{{ item.title }}</h5>
             </div>
           </div>
         </div>
         <div class="token-panel-pro-token-item-seed">
-            <div class="color-title">主色</div>
-            <div class="">
-              <div class="color-content">
-                <div 
-                  class="color-bg" 
-                  :class="{'color-bg-active': skinColor === color }" 
-                  v-for="color in colors" 
-                  :key="color"
-                  :style="{background: color}"
-                  @click="changeColor(color)">
+          <div class="color-title">主色</div>
+          <div class="">
+            <div class="color-content">
+              <div
+                class="color-bg"
+                :class="{ 'color-bg-active': skinColor === color }"
+                v-for="color in colors"
+                :key="color"
+                :style="{ background: color }"
+                @click="changeColor(color)"
+              ></div>
+              <Popover placement="bottomRight" trigger="click">
+                <template #content>
+                  <Sketch v-model="formToken.colorPrimary" />
+                </template>
+                <div @click.stop="changeColor('')" :class="{ 'color-bg-active': skinColor == '' }">
+                  <img src="./images/colorPanel.png" alt="" class="color-panel" />
                 </div>
-                <Popover placement="bottomRight" trigger="click">
-                  <template #content>
-                    <Sketch v-model="formToken.colorPrimary" />
-                  </template>
-                  <div @click.stop="changeColor('')" :class="{'color-bg-active': skinColor == ''}">
-                    <img src="./images/colorPanel.png" alt="" class="color-panel">
-                  </div>
-                </Popover>
-              </div>
-              <Input v-model:value="skinColor" placeholder="" class="mt-12 color-input" />
+              </Popover>
             </div>
+            <Input v-model:value="skinColor" placeholder="" class="mt-12 color-input" />
+          </div>
         </div>
         <div class="token-panel-pro-token-item-seed">
           <div class="color-title">圆角</div>
@@ -156,7 +181,12 @@ onBeforeMount(() => {
               :max="20"
             ></Slider>
             <!-- <InputNumber v-model:value="formToken.borderRadius" prefix="px" /> -->
-            <Input v-model:value="formToken.borderRadius" placeholder="" class="size-input" suffix="px" />
+            <Input
+              v-model:value="formToken.borderRadius"
+              placeholder=""
+              class="size-input"
+              suffix="px"
+            />
           </div>
         </div>
         <div class="token-panel-pro-token-item-seed">
@@ -167,7 +197,12 @@ onBeforeMount(() => {
               <Radio value="24">大号</Radio>
               <Radio value="12">小号</Radio>
             </Radio.Group>
-            <Input v-model:value.number="formToken.fontSize" placeholder="" class="size-input" suffix="px" />
+            <Input
+              v-model:value.number="formToken.fontSize"
+              placeholder=""
+              class="size-input"
+              suffix="px"
+            />
           </div>
         </div>
         <template v-slot:footer>
@@ -180,9 +215,8 @@ onBeforeMount(() => {
 </template>
 
 <style scoped>
-
 .token-panel-pro-token-item-seed {
-  padding-top: ;
+  padding-top:;
   /* display: flex; */
   margin-bottom: 24px;
   /* align-content: center;
@@ -193,7 +227,7 @@ onBeforeMount(() => {
   line-height: 32px;
   font-size: 16px;
   font-weight: 380;
-  color: #3D3D3D;
+  color: #3d3d3d;
 }
 .flex-align-center {
   display: flex;
@@ -236,7 +270,6 @@ body {
   > h5 {
     font-size: 12px;
     font-weight: 305;
-    color: #3D3D3D;
     line-height: 1.4;
     margin-top: 4px;
   }
@@ -252,7 +285,7 @@ body {
     transition: all 0.3s;
     cursor: pointer !important;
   }
-  .theme-border:hover{
+  .theme-border:hover {
     transform: scale(1.1);
   }
 }
@@ -267,7 +300,7 @@ body {
 .color-bg {
   position: relative;
   cursor: pointer;
-  background: #0079FF;
+  background: #0079ff;
   width: 20px;
   height: 20px;
   border-radius: 50%;
@@ -275,12 +308,14 @@ body {
   transition: all 0.1s;
 }
 .color-bg-active::before {
-  content: "";
+  content: '';
   position: absolute;
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  box-shadow: 0 0 0 2px #fff, 0 0 0 6px #0079FF;
+  box-shadow:
+    0 0 0 2px #fff,
+    0 0 0 6px #0079ff;
 }
 .color-panel {
   width: 20px;
@@ -296,17 +331,17 @@ body {
   font-size: 14px;
   font-family: MiSans-normal;
   width: 100%;
-  border: 1px solid #D9D9D9;
+  border: 1px solid #d9d9d9;
   text-align: center;
 }
 .size-input {
   width: 64px;
   height: 28px;
-  border: 1px solid #D9D9D9;
+  border: 1px solid #d9d9d9;
   color: rgba(8, 18, 37, 0.88);
   font-size: 14px;
   margin-left: 8px;
-} 
+}
 .ant-radio-wrapper {
   margin-inline-end: 0 !important;
 }
@@ -315,45 +350,43 @@ body {
 }
 </style>
 <style>
-  .panel-wrap {
-    font-family: MiSans-normal;
-  }
-  .panel-wrap .ant-drawer-header {
-    height: 86px;
-    min-height: 86px;
-    align-items: end;
-    padding-bottom: 10px;
-  }
-  .panel-wrap .ant-drawer-title {
-    font-size: 14px;
-    font-weight: 520;
-  }
-  .panel-wrap .ant-drawer-close {
-    color: #A8A6B2;
-  }
-  .panel-wrap .ant-drawer-body {
-    padding-top: 26px !important;
-  }
-  .skin-panel-wrap .ant-drawer-content-wrapper {
-    width: 282px !important;
-  }
-  .panel-wrap .ant-slider .ant-slider-track {
-    background-color: #7FCCFF !important;
-  }
-  .panel-wrap .ant-slider .ant-slider-handle::after {
-    box-shadow: 0 0 0 2px #91c5ff !important;
-    width: 9px !important;
-    height: 9px !important;
-  }
-  .panel-wrap .ant-slider-horizontal .ant-slider-track {
-    height: 3px !important;
-  }
-  .panel-wrap .ant-radio-wrapper span.ant-radio+* {
-    font-size: 12px;
-    font-weight: 305;
-    color: #3D3D3D;
-  }
-  .panel-wrap .ant-radio-wrapper span.ant-radio+* {
-    padding-inline-start: 6px !important;
-  }
+.panel-wrap {
+  font-family: MiSans-normal;
+}
+.panel-wrap .ant-drawer-header {
+  align-items: end;
+  padding-bottom: 10px;
+}
+.panel-wrap .ant-drawer-title {
+  font-size: 14px;
+  font-weight: 520;
+}
+.panel-wrap .ant-drawer-close {
+  color: #a8a6b2;
+  padding: 0 !important;
+}
+.panel-wrap .ant-drawer-body {
+  padding-top: 26px !important;
+}
+.skin-panel-wrap .ant-drawer-content-wrapper {
+  width: 282px !important;
+}
+.panel-wrap .ant-slider .ant-slider-track {
+  background-color: #7fccff !important;
+}
+.panel-wrap .ant-slider .ant-slider-handle::after {
+  box-shadow: 0 0 0 2px #91c5ff !important;
+  width: 9px !important;
+  height: 9px !important;
+}
+.panel-wrap .ant-slider-horizontal .ant-slider-track {
+  height: 3px !important;
+}
+.panel-wrap .ant-radio-wrapper span.ant-radio + * {
+  font-size: 12px;
+  font-weight: 305;
+}
+.panel-wrap .ant-radio-wrapper span.ant-radio + * {
+  padding-inline-start: 6px !important;
+}
 </style>

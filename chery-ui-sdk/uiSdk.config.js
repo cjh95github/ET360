@@ -2,6 +2,7 @@ import { defineConfig } from 'vite'
 import { resolve } from 'path'
 import vue from '@vitejs/plugin-vue'
 import replace from '@rollup/plugin-replace'
+import { extname } from 'path'
 export default defineConfig({
   build: {
     outDir: 'sdkDist',
@@ -13,16 +14,21 @@ export default defineConfig({
     lib: {
       entry: resolve(__dirname, './chery-ui-sdk.js'),
       name: 'FuseThemeSDK',
-      fileName: (format) => `chery-ui-sdk-${format}.js`,
+      fileName: (format) => `fuseThemeSdk-${format}.js`,
       formats: ['umd']
     },
     rollupOptions: {
       // external: ['vue'],
-      // output: {
-      //   globals: {
-      //     vue: 'Vue'
-      //   }
-      // }
+      output: {
+        assetFileNames: ({ name }) => {
+          console.log(name, 'val')
+          if (extname(name) === '.css') {
+            return 'fuseThemeSdk.css'
+          } else {
+            return name
+          }
+        }
+      }
     }
   },
   plugins: [

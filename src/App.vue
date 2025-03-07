@@ -2,7 +2,7 @@
 import { FusedThemeConfig } from '@design-middle-center/fuse-design-vue'
 import Layout from '@/layouts/layout.vue'
 import { ref, onMounted } from 'vue'
-// import { initSDK } from '/chery-ui-sdk/chery-ui-sdk'
+import { initSDK } from '/chery-ui-sdk/chery-ui-sdk'
 // const defaultData = {
 //   colorPrimary: '#ff0000'
 // }
@@ -10,7 +10,7 @@ import { ref, onMounted } from 'vue'
 
 const theme = ref({})
 onMounted(async () => {
-  window.FuseThemeSDK.initSDK((val) => {
+  initSDK((val) => {
     console.log(val, 'initSDK回调=============')
     if (val) {
       theme.value = { ...theme.value, ...val }

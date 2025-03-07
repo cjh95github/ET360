@@ -24,3 +24,42 @@ const theme  = ref()
   </FusedThemeConfig>
 </template>
 ```
+
+## 千人千面的换肤SDK
+
+在我们已经确定了Fuse标准主题之后，我们还提供了一个千人千面的换肤SDK，你可以通过这个SDK来实现千人千面的换肤。每个用户都可以按照自己的喜好配置自己的主题。
+
+## 如何安装SDK
+在在外层index.html根文件中引入以下代码
+```
+<head>
+  ... 其他引入
+ <script src="https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/fuseThemeSdk-umd.js"></script>
+ <link rel="stylesheet" href="https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/fuseThemeSdk.css">
+ <head/>
+```
+## 如何使用
+在最外层组件初始化后，调用以下代码，即可获取到用户的主题配置。并实时根据用户的配置进行更新
+
+```vue
+<script setup>
+  // app.vue
+import { onMounted } from 'vue'
+const themeConfig = ref({})
+onMounted(()=>{
+  // 初始化SDK
+  window.FuseThemeSDK?.initSDK((val) => {
+    console.log(val, 'initSDK回调=============')
+    // 这里会拿到sdk保存的最新主题数据以及用户上次保存的主题数据，存在浏览器缓存中
+    if (val) {
+      // 是否已设置为暗黑模式通过localstorage.getItem('fuseDesignThemeConfig')获取theme字段是否为1判断，为1则黑色
+      // const isDark = JSon.parse(localStorage.getItem('fuseDesignThemeConfig')).theme === 1
+      // if (isDark) {
+      //  document.body.addClass('dark')
+      // }
+      themeConfig.value = { ...themeConfig.value, ...val }
+    }
+  })
+})
+</script>
+```

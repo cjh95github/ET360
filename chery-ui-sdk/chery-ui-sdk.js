@@ -9,7 +9,8 @@ function initSDK(cb) {
   // 使用createApp创建Vue应用实例并挂载组件
   const app = createApp(ModalComponent)
   app.use(dispatchEventStorage).mount(mountDiv)
-  cb && cb('')
+  const configObj = JSON.parse(localStorage.getItem('fuseDesignThemeConfig')) || null
+  cb && cb(configObj)
   window.addEventListener('setItemEvent', function (e) {
     console.log('staorgechange...', e)
     if (e.key === 'fuseDesignThemeConfig') {
