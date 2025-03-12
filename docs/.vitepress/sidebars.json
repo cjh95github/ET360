@@ -231,6 +231,130 @@
           "link": "/designDoc/dataOperate/rate"
         }
       ]
+    },
+    {
+      "text": "反馈提醒",
+      "collapsed": false,
+      "items": [
+        {
+          "text": "对话框",
+          "link": "/designDoc/feedback/dialog"
+        },
+        {
+          "text": "通知提醒框",
+          "link": "/designDoc/feedback/notification"
+        },
+        {
+          "text": "气泡确认框",
+          "link": "/designDoc/feedback/bubble"
+        },
+        {
+          "text": "警告提示",
+          "link": "/designDoc/feedback/warning"
+        },
+        {
+          "text": "全局提示",
+          "link": "/designDoc/feedback/global"
+        },
+        {
+          "text": "进度条",
+          "link": "/designDoc/feedback/progress"
+        },
+        {
+          "text": "结果页",
+          "link": "/designDoc/feedback/result"
+        },
+        {
+          "text": "抽屉",
+          "link": "/designDoc/feedback/drawer"
+        },
+        {
+          "text": "骨架屏",
+          "link": "/designDoc/feedback/skeleton"
+        }
+      ]
+    },
+    {
+      "text": "数据展示",
+      "collapsed": false,
+      "items": [
+        {
+          "text": "徽标",
+          "link": "/designDoc/dataDisplay/logo"
+        },
+        {
+          "text": "分段控制器",
+          "link": "/designDoc/dataDisplay/segment"
+        },
+        {
+          "text": "描述列表",
+          "link": "/designDoc/dataDisplay/description"
+        },
+        {
+          "text": "头像",
+          "link": "/designDoc/dataDisplay/avatar"
+        },
+        {
+          "text": "日历选择器",
+          "link": "/designDoc/dataDisplay/datepicker"
+        },
+        {
+          "text": "走马灯",
+          "link": "/designDoc/dataDisplay/lantern"
+        },
+        {
+          "text": "漫游式引导",
+          "link": "/designDoc/dataDisplay/roamingGuidance"
+        },
+        {
+          "text": "树形控件",
+          "link": "/designDoc/dataDisplay/tree"
+        },
+        {
+          "text": "按钮",
+          "link": "/designDoc/dataDisplay/button"
+        },
+        {
+          "text": "悬浮按钮",
+          "link": "/designDoc/dataDisplay/floatButton"
+        },
+        {
+          "text": "标签",
+          "link": "/designDoc/dataDisplay/label"
+        },
+        {
+          "text": "气泡提示",
+          "link": "/designDoc/dataDisplay/bubbleTips"
+        },
+        {
+          "text": "气泡卡片",
+          "link": "/designDoc/dataDisplay/bubbleCard"
+        },
+        {
+          "text": "空状态",
+          "link": "/designDoc/dataDisplay/empty"
+        },
+        {
+          "text": "表格",
+          "link": "/designDoc/dataDisplay/sheet"
+        },
+        {
+          "text": "列表",
+          "link": "/designDoc/dataDisplay/list"
+        },
+        {
+          "text": "折叠面板",
+          "link": "/designDoc/dataDisplay/collapse"
+        },
+        {
+          "text": "时间轴",
+          "link": "/designDoc/dataDisplay/timeline"
+        },
+        {
+          "text": "卡片",
+          "link": "/designDoc/dataDisplay/card"
+        }
+      ]
     }
   ]
 }
