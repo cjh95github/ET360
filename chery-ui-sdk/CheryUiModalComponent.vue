@@ -16,8 +16,13 @@ import { Sketch } from '@ckpack/vue-color'
 import 'vue3-colorpicker/style.css'
 import { disable, enable } from 'darkreader'
 import DraggableImage from './components/DraggableImage.vue'
-
-console.log(props, 'props')
+const props = defineProps({
+  options: {
+    type: Object,
+    default: () => {}
+  }
+})
+console.log(props.top, 'props')
 const isShowModal = ref(false)
 const showDarkModel = ref(false)
 const formToken = reactive({ colorPrimary: '', fontSize: 14, borderRadius: 6, theme: 0 })
@@ -123,7 +128,7 @@ onBeforeMount(() => {
 <template>
   <FusedThemeConfig :theme="{ cssVar: { key: 'themeConfig' } }">
     <div>
-      <DraggableImage @showModal="showModal(true)"></DraggableImage>
+      <DraggableImage :options="props.options" @showModal="showModal(true)"></DraggableImage>
       <Drawer
         zIndex="1001"
         v-model:open="isShowModal"

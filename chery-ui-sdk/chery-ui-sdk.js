@@ -4,10 +4,15 @@ import dispatchEventStorage from './watchLocalStorage.js'
 function initSDK(cb, options = { top: '15%' }) {
   const mountDiv = document.createElement('div')
   mountDiv.classList.add('fuse-theme-editor-sdk-container')
-  document.body.appendChild(mountDiv)
 
+  if (options.domElement) {
+    const parent = document.querySelector(options.domElement)
+    parent.prepend(mountDiv)
+  } else {
+    document.body.appendChild(mountDiv)
+  }
   // 使用createApp创建Vue应用实例并挂载组件
-  const app = createApp(ModalComponent, options)
+  const app = createApp(ModalComponent, { options })
   app.use(dispatchEventStorage).mount(mountDiv)
   const configObj = JSON.parse(localStorage.getItem('fuseDesignThemeConfig')) || null
   cb && cb({ token: configObj })
