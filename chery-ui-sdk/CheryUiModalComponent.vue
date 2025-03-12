@@ -17,6 +17,7 @@ import 'vue3-colorpicker/style.css'
 import { disable, enable } from 'darkreader'
 import DraggableImage from './components/DraggableImage.vue'
 
+console.log(props, 'props')
 const isShowModal = ref(false)
 const showDarkModel = ref(false)
 const formToken = reactive({ colorPrimary: '', fontSize: 14, borderRadius: 6, theme: 0 })
@@ -327,7 +328,6 @@ body {
 }
 .color-input {
   height: 28px;
-  color: rgba(8, 18, 37, 0.88);
   font-size: 14px;
   font-family: MiSans-normal;
   width: 100%;
@@ -338,7 +338,6 @@ body {
   width: 64px;
   height: 28px;
   border: 1px solid #d9d9d9;
-  color: rgba(8, 18, 37, 0.88);
   font-size: 14px;
   margin-left: 8px;
 }

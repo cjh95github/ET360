@@ -26,6 +26,11 @@ const router = createRouter({
       path: '/skinTest',
       name: 'skinTest',
       component: skinTest
+    },
+    {
+      path: '/animationTest',
+      name: 'skinTest',
+      component: () => import('../views/exeedAnimation.vue')
     }
   ]
 })

@@ -19,6 +19,10 @@
   --vp-c-indigo-1: #176bf8;
   --vp-layout-max-width: 1440px;
   --vp-font-family-base: MiSans-Regular;
+  --vp-sidebar-bg-color:#ffffff;
+}
+.dark {
+  --vp-sidebar-bg-color:#161618;
 }
 .VPDoc.has-aside .content-container {
   max-width: 100% !important;
@@ -156,3 +160,22 @@
 .VPNavBarAppearance .appearance{
   display:none!important;
 }
+/*.VPSidebar{*/
+/*  border-right: 1px solid var(--vp-c-divider);*/
+/*}*/
+
+
+/*.VPLocalNav .has-sidebar{*/
+/*  display: none !important;*/
+/*}*/
+/*@media (min-width: 960px) {*/
+/*  .VPNavBarTitle.has-sidebar .title{*/
+/*    border-bottom:none!important;*/
+/*  }*/
+/*  .VPNav{*/
+/*    border-bottom:1px solid var(--vp-c-divider)*/
+/*  }*/
+/*  .VPNavBar.has-sidebar .divider{*/
+/*    display: none;*/
+/*  }*/
+/*}*/

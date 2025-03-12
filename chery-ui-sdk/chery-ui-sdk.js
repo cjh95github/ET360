@@ -1,16 +1,16 @@
 import { createApp } from 'vue'
 import ModalComponent from './CheryUiModalComponent.vue'
 import dispatchEventStorage from './watchLocalStorage.js'
-function initSDK(cb) {
+function initSDK(cb, options = { top: '15%' }) {
   const mountDiv = document.createElement('div')
   mountDiv.classList.add('fuse-theme-editor-sdk-container')
   document.body.appendChild(mountDiv)
 
   // 使用createApp创建Vue应用实例并挂载组件
-  const app = createApp(ModalComponent)
+  const app = createApp(ModalComponent, options)
   app.use(dispatchEventStorage).mount(mountDiv)
   const configObj = JSON.parse(localStorage.getItem('fuseDesignThemeConfig')) || null
-  cb && cb(configObj)
+  cb && cb({ token: configObj })
   window.addEventListener('setItemEvent', function (e) {
     console.log('staorgechange...', e)
     if (e.key === 'fuseDesignThemeConfig') {
