@@ -15,7 +15,8 @@
         {
           "text": "Fuse主题",
           "link": "/developDoc/themeSetting"
-        }, {
+        },
+        {
           "text": "字体特色",
           "link": "/developDoc/font"
         }
@@ -137,8 +138,9 @@
           "text": "栅格",
           "link": "/designDoc/gridSystem"
         }
-        ]
-    },{
+      ]
+    },
+    {
       "text": "导航",
       "collapsed": false,
       "items": [
@@ -213,7 +215,7 @@
           "link": "/designDoc/dataOperate/form"
         },
         {
-          "text": "表单",
+          "text": "穿梭框",
           "link": "/designDoc/dataOperate/transfer"
         },
         {
