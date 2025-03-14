@@ -13,6 +13,7 @@ import {
 } from '@design-middle-center/fuse-design-vue'
 import { reactive, ref, watch, onBeforeMount } from 'vue'
 import { Sketch } from '@ckpack/vue-color'
+import { generate } from '@ant-design/colors'
 import 'vue3-colorpicker/style.css'
 import { disable, enable } from 'darkreader'
 import DraggableImage from './components/DraggableImage.vue'
@@ -25,7 +26,15 @@ const props = defineProps({
 console.log(props.top, 'props')
 const isShowModal = ref(false)
 const showDarkModel = ref(false)
-const formToken = reactive({ colorPrimary: '', fontSize: 14, borderRadius: 6, theme: 0 })
+const formToken = reactive({
+  colorPrimary: '',
+  fontSize: 14,
+  borderRadius: 6,
+  theme: 0,
+  sizeStep: 4,
+  sizeUnit: 4,
+  hideHeader: false
+})
 const showModal = (val) => {
   isShowModal.value = val
 }
@@ -45,9 +54,77 @@ const skinColor = ref('#0079FF')
 const setRadioSize = () => {
   formToken.fontSize = +radiofontSize.value
 }
+const setPrimaryThemeSeries = (color) => {
+  const colorPlatte = generate(color)
+  const list = [
+    {
+      title: '主色浅色背景色',
+      key: 'colorPrimaryBg'
+    },
+    {
+      title: '主色浅色背景悬浮态',
+      key: 'colorPrimaryBgHover'
+    },
+    {
+      title: '主色描边色',
+      key: 'colorPrimaryBorder'
+    },
+    {
+      title: '主色描边色悬浮态',
+      key: 'colorPrimaryBorderHover'
+    },
+    {
+      title: '主色悬浮态',
+      key: 'colorPrimaryHover'
+    },
+    {
+      title: '主色激活态',
+      key: 'colorPrimaryActive'
+    },
+    {
+      title: '主色文本悬浮态',
+      key: 'colorPrimaryTextHover'
+    },
+    {
+      title: '主色文本',
+      key: 'colorPrimaryText'
+    },
+    {
+      title: '主色文本激活态',
+      key: 'colorPrimaryTextActive'
+    }
+  ]
+  const indexMap = {
+    5: 6,
+    6: 4,
+    7: 5,
+    8: 6
+  }
+  list.map(({ key }, index) => {
+    const target = index < 5 ? colorPlatte[index] : colorPlatte[indexMap[index] || index]
+    formToken[key] = target
+  })
+  console.log(formToken, 'hhhhhhh')
+}
 const changeColor = (color: string) => {
   skinColor.value = color
   formToken.colorPrimary = color
+  setPrimaryThemeSeries(color)
+}
+const genSizeMapToken2 = (token2) => {
+  const { sizeUnit, sizeStep } = token2
+  const compactSizeStep = sizeStep - 2
+  return {
+    sizeXXL: sizeUnit * (compactSizeStep + 10),
+    sizeXL: sizeUnit * (compactSizeStep + 6),
+    sizeLG: sizeUnit * (compactSizeStep + 2),
+    sizeMD: sizeUnit * (compactSizeStep + 2),
+    sizeMS: sizeUnit * (compactSizeStep + 1),
+    size: sizeUnit * compactSizeStep,
+    sizeSM: sizeUnit * compactSizeStep,
+    sizeXS: sizeUnit * (compactSizeStep - 1),
+    sizeXXS: sizeUnit * (compactSizeStep - 1)
+  }
 }
 const radiofontSize = ref<string>('14')
 watch(
@@ -79,13 +156,21 @@ const darkMode = () => {
     disable()
   }
 }
-
+const handleOdinConfig = (config) => {
+  const { hideHeader } = config
+  if (hideHeader) {
+  }
+}
 const save = () => {
   const { colorPrimary } = formToken
+  setPrimaryThemeSeries(colorPrimary)
+  const sizeConfig = genSizeMapToken2(formToken)
   const finalConfig = {
     ...formToken,
+    ...sizeConfig,
     colorPrimary: typeof colorPrimary === 'object' ? colorPrimary.hex8 : colorPrimary
   }
+  props.options.systemName === 'odin' && handleOdinConfig(finalConfig)
   darkMode()
   localStorage.setItem('fuseDesignThemeConfig', JSON.stringify(finalConfig))
   message.success('保存成功')
@@ -93,8 +178,11 @@ const save = () => {
 }
 
 const reset = () => {
+  const defaultColor = '#0079FF'
+  setPrimaryThemeSeries(defaultColor)
   const defaultConfig = JSON.stringify({
-    colorPrimary: '#0079FF',
+    ...formToken,
+    colorPrimary: defaultColor,
     fontSize: 14,
     borderRadius: 6,
     theme: 0
@@ -181,7 +269,7 @@ onBeforeMount(() => {
           <div class="color-title">圆角</div>
           <div class="flex-align-center">
             <Slider
-              style="width: 154px"
+              style="width: 170px"
               v-model:value="formToken.borderRadius"
               :min="1"
               :max="20"
@@ -195,6 +283,31 @@ onBeforeMount(() => {
             />
           </div>
         </div>
+        <div v-if="props.options.systemName === 'odin'" class="token-panel-pro-token-item-seed">
+          <div class="flex-align-center">
+            <div class="color-title">Header隐藏</div>
+            <Switch v-model:checked="formToken.hideHeader"></Switch>
+          </div>
+        </div>
+        <div class="token-panel-pro-token-item-seed">
+          <div class="color-title">间距</div>
+          <div class="flex-align-center">
+            <Slider
+              style="width: 170px"
+              v-model:value="formToken.sizeStep"
+              :min="1"
+              :max="10"
+            ></Slider>
+            <!-- <InputNumber v-model:value="formToken.borderRadius" prefix="px" /> -->
+            <Input
+              v-model:value="formToken.sizeStep"
+              placeholder=""
+              class="size-input"
+              suffix="px"
+            />
+          </div>
+        </div>
+
         <div class="token-panel-pro-token-item-seed">
           <div class="color-title">字体大小</div>
           <div class="flex-align-center">
@@ -269,12 +382,12 @@ body {
 .theme-content {
   text-align: center;
   .theme {
-    width: 58px;
-    height: 44px;
+    width: 77px;
+    display: block;
     object-fit: cover;
   }
   > h5 {
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 305;
     line-height: 1.4;
     margin-top: 4px;
@@ -286,8 +399,6 @@ body {
     transform: none !important;
   }
   .theme-border {
-    width: 58px;
-    height: 44px;
     transition: all 0.3s;
     cursor: pointer !important;
   }
@@ -310,7 +421,7 @@ body {
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  margin-right: 12px;
+  margin-right: 18px;
   transition: all 0.1s;
 }
 .color-bg-active::before {
@@ -347,6 +458,7 @@ body {
   margin-left: 8px;
 }
 .ant-radio-wrapper {
+  padding-right: 6px !important;
   margin-inline-end: 0 !important;
 }
 .button-reset {
@@ -373,7 +485,7 @@ body {
   padding-top: 26px !important;
 }
 .skin-panel-wrap .ant-drawer-content-wrapper {
-  width: 282px !important;
+  width: 302px !important;
 }
 .panel-wrap .ant-slider .ant-slider-track {
   background-color: #7fccff !important;

@@ -201,7 +201,6 @@ const data = [
             <Space>
               <Select
                 v-model:value="value3"
-                :options="options"
                 mode="tags"
                 :size="size"
                 placeholder="Please select"
@@ -295,7 +294,7 @@ const data = [
                 <p>{{ description }}</p>
               </a-collapse-panel>
             </a-collapse>
-            <a-rate value="4" />
+            <a-rate :value="4" />
           </Space>
         </div>
       </div>

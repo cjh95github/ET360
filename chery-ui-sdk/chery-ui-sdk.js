@@ -7,7 +7,7 @@ function initSDK(cb, options = { top: '15%' }) {
 
   if (options.domElement) {
     const parent = document.querySelector(options.domElement)
-    parent.prepend(mountDiv)
+    parent?.prepend(mountDiv)
   } else {
     document.body.appendChild(mountDiv)
   }

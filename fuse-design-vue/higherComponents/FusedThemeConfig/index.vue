@@ -27,7 +27,7 @@ const defineTheme = (theme = {}) => {
   console.log('defineTheme', theme)
   // 初始化主题，外部执行改方法，将会触发chery特定主题，或者使用传入的主题
   if (theme.token) {
-    currentTheme.token = { ...currentTheme.token, ...theme.token }
+    currentTheme.token = { ...defaultToken, ...theme.token }
   }
   if (theme.components) {
     currentTheme.components = { ...currentTheme.components, ...theme.components }
