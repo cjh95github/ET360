@@ -82,7 +82,7 @@
 
 .VPSidebarItem.level-1.is-link > .item > a > p:hover {
     transition: none;
-    background: #eff2f3;
+    background: #F0F6FC;
 }
 
 .dark .VPSidebarItem.level-1.is-link > .item > a > p:hover {
@@ -91,7 +91,7 @@
 }
 
 .VPSidebarItem.level-1.is-link.is-active.has-active > .item > a > p {
-    background: #eff2f3;
+    background: #F0F6FC;
     color: #176bf8;
 }
 
@@ -199,12 +199,13 @@
 /*}*/
 @media (min-width: 960px) {
     .VPSidebar {
+        padding-left: 20px !important;
         padding-top: 0 !important;
         margin-top: 60px;
     }
 
     .group {
-        width: calc(var(--vp-sidebar-width) - 48px) !important;
+        width: calc(var(--vp-sidebar-width) - 40px) !important;
     }
 
     .VPNavBarTitle.has-sidebar a.title {
@@ -218,7 +219,7 @@
 
 @media (min-width: 1440px) {
     .VPSidebar {
-        padding-left: 24px !important;
+
         padding-top: 0 !important;
         width: var(--vp-sidebar-width) !important;
     }
@@ -236,12 +237,12 @@
     }
 
     .VPNavBar.has-sidebar .content {
-        padding-right: 32px !important;
+        padding-right: 20px !important;
     }
 
     div .VPNavBar.has-sidebar div.title {
 
-        padding-left: 24px !important;
+        padding-left: 20px !important;
         width: var(--vp-sidebar-width) !important;
     }
 
