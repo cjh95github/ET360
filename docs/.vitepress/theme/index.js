@@ -7,6 +7,12 @@ import './styles/miSans-Bold.css'
 import Antd from 'ant-design-vue'
 import 'ant-design-vue/dist/reset.css'
 import CustomNav from './components/CustomNav.vue'
+function detectOS() {
+  const userAgent = navigator.userAgent
+  if (!userAgent.includes('Mac')) {
+    document.documentElement.classList.add('not-mac')
+  }
+}
 
 export default {
   ...DefaultTheme,
@@ -15,6 +21,7 @@ export default {
     // Override the default Navbar component
     if (typeof window !== 'undefined') {
       window.addEventListener('load', () => {
+        detectOS()
         const logo = document.querySelector('.VPNavBarTitle a')
 
         if (logo) {
