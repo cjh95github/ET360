@@ -73,7 +73,7 @@
 
 .VPSidebarItem.level-1.is-link > .item > a > p {
     transition: background-color 0.35s;
-    padding-left: 16px;
+    padding-left: 20px;
     padding-bottom: 8px;
     padding-top: 8px;
     border-radius: 2px;
@@ -84,6 +84,7 @@
     transition: none;
     background: #F0F6FC;
 }
+
 
 .dark .VPSidebarItem.level-1.is-link > .item > a > p:hover {
     transition: none;
@@ -199,13 +200,17 @@
 /*}*/
 @media (min-width: 960px) {
     .VPSidebar {
-        padding-left: 20px !important;
+        padding-left: 10px !important;
         padding-top: 0 !important;
         margin-top: 60px;
     }
+    .VPSidebar .item[role='button']{
+      padding-left: 10px;
+      padding-right: 10px;
+    }
 
     .group {
-        width: calc(var(--vp-sidebar-width) - 40px) !important;
+        width: calc(var(--vp-sidebar-width) - 20px) !important;
     }
 
     .VPNavBarTitle.has-sidebar a.title {
@@ -214,6 +219,10 @@
 
     .VPNavBar.has-sidebar .divider {
         padding-left: 0 !important;
+    }
+
+    .group + .group{
+        border-top: none!important;
     }
 }
 
