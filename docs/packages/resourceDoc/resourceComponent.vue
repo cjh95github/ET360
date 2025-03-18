@@ -1,7 +1,12 @@
 <script setup>
 import { Button } from 'ant-design-vue'
 const openResource = (index) => {
-  const url = ['', '', '']
+  //资源
+  const url = [
+    'https://mastergo.com/goto/GF1GGVtw?page_id=2565:147804&file=137376088182701',
+    'https://mastergo.com/goto/GF1FQ73g?page_id=0:92&file=119802558162705',
+    'https://mastergo.com/goto/GF1Hkx5G?page_id=1:4723&file=150236202454308'
+  ]
   window.open(url[index], '_blank')
 }
 </script>
@@ -14,7 +19,7 @@ const openResource = (index) => {
         <img src="/assets/resourceDoc/4.png" class="item-icon" alt="" />
         <span class="item-title">Web组件库 MasterGo资源</span>
       </div>
-      <Button class="open-btn" onclick="openResource(1)" type="primary">打开</Button>
+      <Button class="open-btn" @click="openResource(1)" type="primary">打开</Button>
     </div>
     <div class="resource-item">
       <img class="item-img" src="/assets/resourceDoc/2.png" alt="" />
@@ -22,7 +27,7 @@ const openResource = (index) => {
         <img src="/assets/resourceDoc/4.png" class="item-icon" alt="" />
         <span class="item-title">Web组件库 MasterGo资源</span>
       </div>
-      <Button class="open-btn" onclick="openResource(2)" type="primary">打开</Button>
+      <Button class="open-btn" @click="openResource(2)" type="primary">打开</Button>
     </div>
     <div class="resource-item">
       <img class="item-img" src="/assets/resourceDoc/3.png" alt="" />
@@ -30,7 +35,7 @@ const openResource = (index) => {
         <img src="/assets/resourceDoc/4.png" class="item-icon" alt="" />
         <span class="item-title">Web组件库 MasterGo资源</span>
       </div>
-      <Button class="open-btn" onclick="openResource(3)" type="primary">打开</Button>
+      <Button class="open-btn" @click="openResource(3)" type="primary">打开</Button>
     </div>
   </div>
 </template>
