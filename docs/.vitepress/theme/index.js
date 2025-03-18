@@ -1,6 +1,7 @@
 import DefaultTheme from 'vitepress/theme'
 import CustomLayout from './components/CustomLayout.vue'
 import CustomNavbar from './components/Navbar.vue'
+import DesignDoc from './components/DesignDoc.vue'
 import './styles/index.css'
 import './styles/miSans-Regular.css'
 import './styles/miSans-Bold.css'
@@ -50,6 +51,7 @@ export default {
     }
     app.component('CustomLayout', CustomLayout)
     app.component('Navbar', CustomNavbar)
+    app.component('DesignDoc', DesignDoc)
     app.use(Antd)
   }
 }

@@ -1,0 +1,96 @@
+<script setup>
+import { Button } from 'ant-design-vue'
+const openResource = (index) => {
+  const url = ['', '', '']
+  window.open(url[index], '_blank')
+}
+</script>
+
+<template>
+  <div class="resource-container">
+    <div class="resource-item">
+      <img class="item-img" src="/assets/resourceDoc/1.png" alt="" />
+      <div class="item-main-text">
+        <img src="/assets/resourceDoc/4.png" class="item-icon" alt="" />
+        <span class="item-title">Web组件库 MasterGo资源</span>
+      </div>
+      <Button class="open-btn" onclick="openResource(1)" type="primary">打开</Button>
+    </div>
+    <div class="resource-item">
+      <img class="item-img" src="/assets/resourceDoc/2.png" alt="" />
+      <div class="item-main-text">
+        <img src="/assets/resourceDoc/4.png" class="item-icon" alt="" />
+        <span class="item-title">Web组件库 MasterGo资源</span>
+      </div>
+      <Button class="open-btn" onclick="openResource(2)" type="primary">打开</Button>
+    </div>
+    <div class="resource-item">
+      <img class="item-img" src="/assets/resourceDoc/3.png" alt="" />
+      <div class="item-main-text">
+        <img src="/assets/resourceDoc/4.png" class="item-icon" alt="" />
+        <span class="item-title">Web组件库 MasterGo资源</span>
+      </div>
+      <Button class="open-btn" onclick="openResource(3)" type="primary">打开</Button>
+    </div>
+  </div>
+</template>
+
+<style scoped>
+.open-btn {
+  width: 100%;
+  height: 32px;
+}
+.resource-container {
+  width: 100%;
+  max-width: 920px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.resource-item {
+  max-width: 296px;
+  width: 32.5%;
+  padding: 16px;
+  border-radius: 8px;
+  background: #ffffff;
+  box-sizing: border-box;
+  border: 1px solid #e8eaec;
+}
+.item-img {
+  display: block;
+  width: 100%;
+  margin-bottom: 20px;
+}
+.item-main-text {
+  display: flex;
+  width: 100%;
+  margin-bottom: 20px;
+  align-items: center;
+}
+.item-icon {
+  width: 32px;
+  height: 32px;
+  margin-right: 8px;
+}
+.item-title {
+  font-size: 14px;
+  font-weight: 520;
+  line-height: 24px;
+}
+
+:deep(.VPDoc .container) {
+  max-width: 1440px !important;
+}
+</style>
+<style>
+.VPDoc.has-aside:not(.has-sidebar) .content {
+  max-width: 920px !important;
+  padding: 0 !important;
+}
+.VPDoc.has-aside:not(.has-sidebar) .aside {
+  display: none !important;
+}
+.VPDoc .has-aside .content {
+  max-width: 1440px !important;
+}
+</style>

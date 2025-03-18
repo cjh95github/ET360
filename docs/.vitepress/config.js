@@ -35,8 +35,12 @@ export default defineConfig(({ mode }) => {
       //   alt: ''
       // },
       nav: [
-        { text: '设计', link: `/designDoc/`, activeMatch: '/designDoc/' },
-        { text: '研发', link: '/developDoc/', activeMatch: '/developDoc/' },
+        // { text: '设计', link: `/designDoc/`, activeMatch: '/designDoc/' },
+        {
+          component: 'DesignDoc'
+        },
+        { text: '研发组件', link: '/developDoc/', activeMatch: '/developDoc/' },
+        { text: '资源', link: '/resourceDoc/resource', activeMatch: '/resourceDoc/' },
         // { text: ' ', link: hostUrl, target: '_self' },
         {
           component: 'CustomNav'

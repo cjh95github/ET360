@@ -87,6 +87,38 @@
       ]
     }
   ],
+  "/mobileDoc/": [
+    {
+      "text": "视觉语言",
+      "collapsed": false,
+      "items": [
+        {
+          "text": "颜色",
+          "link": "/mobileDoc/"
+        },
+        {
+          "text": "价值观",
+          "link": "/mobileDoc/text"
+        }
+        ]
+    }
+  ],
+  "/screenDoc/": [
+    {
+      "text": "瞭望台大屏规范",
+      "collapsed": false,
+      "items": [
+        {
+          "text": "颜色",
+          "link": "/screenDoc/"
+        },
+        {
+          "text": "页面",
+          "link": "/screenDoc/page"
+        }
+      ]
+    }
+  ],
   "/designDoc/": [
     {
       "text": "设计指南",
@@ -172,7 +204,7 @@
     },
     {
       "text": "数据录入",
-      "collapsed": false,
+      "collapsed": true,
       "items": [
         {
           "text": "单选框",
@@ -234,7 +266,7 @@
     },
     {
       "text": "反馈提醒",
-      "collapsed": false,
+      "collapsed": true,
       "items": [
         {
           "text": "对话框",
@@ -276,7 +308,7 @@
     },
     {
       "text": "数据展示",
-      "collapsed": false,
+      "collapsed": true,
       "items": [
         {
           "text": "徽标",

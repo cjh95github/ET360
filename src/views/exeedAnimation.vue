@@ -12,10 +12,10 @@ export default {
   },
   computed: {
     fontSizeStyle() {
-      return `font-size: ${(this.scale * 100) ** 2 + 32}px;`
+      return `transform: scale(${this.scale ** 2 + 1 + this.scale * 50});`
     },
     filledTextStyle() {
-      return `transform: scale(${this.scale ** 2 + 1});`
+      return `transform: scale(${this.scale ** 2 + 1 + this.scale * 10});`
     },
     maskTextStyle() {
       return this.scale ** 13 * l + 1
@@ -44,7 +44,7 @@ export default {
         : t < i * -1
           ? (this.scale = 1)
           : (this.scale = (t / i / (s / 100)) * -1)
-      console.log(this.scale, 'this.scale')
+      console.log((t * -1) / i, this.scale, 'this.scale')
     }
   }
 }
@@ -89,11 +89,11 @@ export default {
                   <rect width="100%" height="100%" fill="white" />
                   <text
                     x="240"
+                    class="qwe"
                     :style="fontSizeStyle"
-                    :transform="`scale(${maskTextStyle})`"
                     transform-origin="240 480"
                     fill="black"
-                    y="580"
+                    y="480"
                     text-anchor="middle"
                     font-family="Arial, sans-serif"
                   >
@@ -486,5 +486,8 @@ export default {
 }
 .brandhub-scroll-cross-fade__video video {
   object-fit: cover;
+}
+.qwe {
+  transform-origin: 50% 49.9%;
 }
 </style>

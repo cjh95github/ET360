@@ -216,7 +216,9 @@
     .VPNavBarTitle.has-sidebar a.title {
         border-bottom-color: transparent !important;
     }
-
+    .VPNavBar:not(.has-sidebar) .wrapper{
+        padding:0 20px!important;
+    }
     .VPNavBar.has-sidebar .divider {
         padding-left: 0 !important;
     }
