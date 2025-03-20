@@ -120,21 +120,58 @@
     },
     {
       "text": "基础组件",
+      "items": [
+        {
+          "text": "导航",
+          "items:": [
+            {
+              "text": "h5导航栏",
+              "link": "/mobileDoc/h5Navigation"
+            },
+            {
+              "text": "小程序导航栏",
+              "link": "/mobileDoc/miniNavigation"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "业务组件",
       "collapsed": false,
       "items": [
         {
-          "text": "Button",
-          "link": "/mobileDoc/button"
+          "text": "指标卡",
+          "link": "/mobileDoc/indicatorCard"
         },
         {
-          "text": "Menu",
-          "link": "/mobileDoc/menu"
+          "text": "折线图",
+          "link": "/mobileDoc/lineChart"
         },
         {
-          "text": "Form",
-          "link": "/mobileDoc/form"
+          "text": "柱状图",
+          "link": "/mobileDoc/barChart"
         },
-        {}
+        {
+          "text": "条形图",
+          "link": "/mobileDoc/tiaoChart"
+        },
+        {
+          "text": "饼图",
+          "link": "/mobileDoc/pieChart"
+        },
+        {
+          "text": "雷达图",
+          "link": "/mobileDoc/radarChart"
+        },
+        {
+          "text": "热力图",
+          "link": "/mobileDoc/heatMap"
+        },
+        {
+          "text": "表格",
+          "link": "/mobileDoc/sheet"
+        }
       ]
     }
   ],
