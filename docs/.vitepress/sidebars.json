@@ -103,13 +103,16 @@
         {
           "text": "框架结构",
           "link": "/mobileDoc/structure"
-        }, {
+        },
+        {
           "text": "栅格间距",
           "link": "/mobileDoc/space"
-        },{
+        },
+        {
           "text": "卡片",
           "link": "/mobileDoc/cards"
-        },{
+        },
+        {
           "text": "图标",
           "link": "/mobileDoc/icon"
         }
@@ -131,9 +134,8 @@
           "text": "Form",
           "link": "/mobileDoc/form"
         },
-        {
-
-        }
+        {}
+      ]
     }
   ],
   "/screenDoc/": [
