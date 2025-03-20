@@ -97,10 +97,43 @@
           "link": "/mobileDoc/"
         },
         {
-          "text": "价值观",
+          "text": "文字",
           "link": "/mobileDoc/text"
+        },
+        {
+          "text": "框架结构",
+          "link": "/mobileDoc/structure"
+        }, {
+          "text": "栅格间距",
+          "link": "/mobileDoc/space"
+        },{
+          "text": "卡片",
+          "link": "/mobileDoc/cards"
+        },{
+          "text": "图标",
+          "link": "/mobileDoc/icon"
         }
-        ]
+      ]
+    },
+    {
+      "text": "基础组件",
+      "collapsed": false,
+      "items": [
+        {
+          "text": "Button",
+          "link": "/mobileDoc/button"
+        },
+        {
+          "text": "Menu",
+          "link": "/mobileDoc/menu"
+        },
+        {
+          "text": "Form",
+          "link": "/mobileDoc/form"
+        },
+        {
+
+        }
     }
   ],
   "/screenDoc/": [
@@ -109,12 +142,36 @@
       "collapsed": false,
       "items": [
         {
-          "text": "颜色",
+          "text": "规范说明",
           "link": "/screenDoc/"
         },
         {
-          "text": "页面",
-          "link": "/screenDoc/page"
+          "text": "设计原则",
+          "link": "/screenDoc/principle"
+        },
+        {
+          "text": "字体",
+          "link": "/screenDoc/font"
+        },
+        {
+          "text": "颜色",
+          "link": "/screenDoc/color"
+        },
+        {
+          "text": "布局",
+          "link": "/screenDoc/layout"
+        },
+        {
+          "text": "组件",
+          "link": "/screenDoc/component"
+        },
+        {
+          "text": "图表",
+          "link": "/screenDoc/charts"
+        },
+        {
+          "text": "案例",
+          "link": "/screenDoc/examples"
         }
       ]
     }
