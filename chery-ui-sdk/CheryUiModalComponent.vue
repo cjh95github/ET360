@@ -6,19 +6,127 @@ import {
   Popover,
   Slider,
   Switch,
-  message
+  message,
+  Input,
+  Radio,
+  FusedThemeConfig
 } from '@design-middle-center/fuse-design-vue'
-import { reactive, ref, watch } from 'vue'
+import { reactive, ref, watch, onBeforeMount } from 'vue'
 import { Sketch } from '@ckpack/vue-color'
+import { generate } from '@ant-design/colors'
 import 'vue3-colorpicker/style.css'
 import { disable, enable } from 'darkreader'
-
+import DraggableImage from './components/DraggableImage.vue'
+const props = defineProps({
+  options: {
+    type: Object,
+    default: () => {}
+  }
+})
+console.log(props.top, 'props')
 const isShowModal = ref(false)
 const showDarkModel = ref(false)
-const formToken = reactive({ colorPrimary: '#ff0000', fontSize: 14 })
+const formToken = reactive({
+  colorPrimary: '',
+  fontSize: 14,
+  borderRadius: 6,
+  theme: 0,
+  sizeStep: 4,
+  sizeUnit: 4,
+  hideHeader: false
+})
 const showModal = (val) => {
   isShowModal.value = val
 }
+const theme = [
+  {
+    img: 'https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/lightTheme222.png',
+    title: '默认'
+  },
+  {
+    img: 'https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/darkTheme.png',
+    title: '暗黑'
+  }
+]
+const themeIndex = ref(0)
+const colors = ['#0079FF', '#5B54FF', '#AC27A4', '#FF2894', '#F4001F', '#FF7800']
+const skinColor = ref('#0079FF')
+const setRadioSize = () => {
+  formToken.fontSize = +radiofontSize.value
+}
+const setPrimaryThemeSeries = (color) => {
+  const colorPlatte = generate(color)
+  const list = [
+    {
+      title: '主色浅色背景色',
+      key: 'colorPrimaryBg'
+    },
+    {
+      title: '主色浅色背景悬浮态',
+      key: 'colorPrimaryBgHover'
+    },
+    {
+      title: '主色描边色',
+      key: 'colorPrimaryBorder'
+    },
+    {
+      title: '主色描边色悬浮态',
+      key: 'colorPrimaryBorderHover'
+    },
+    {
+      title: '主色悬浮态',
+      key: 'colorPrimaryHover'
+    },
+    {
+      title: '主色激活态',
+      key: 'colorPrimaryActive'
+    },
+    {
+      title: '主色文本悬浮态',
+      key: 'colorPrimaryTextHover'
+    },
+    {
+      title: '主色文本',
+      key: 'colorPrimaryText'
+    },
+    {
+      title: '主色文本激活态',
+      key: 'colorPrimaryTextActive'
+    }
+  ]
+  const indexMap = {
+    5: 6,
+    6: 4,
+    7: 5,
+    8: 6
+  }
+  list.map(({ key }, index) => {
+    const target = index < 5 ? colorPlatte[index] : colorPlatte[indexMap[index] || index]
+    formToken[key] = target
+  })
+  console.log(formToken, 'hhhhhhh')
+}
+const changeColor = (color: string) => {
+  skinColor.value = color
+  formToken.colorPrimary = color
+  setPrimaryThemeSeries(color)
+}
+const genSizeMapToken2 = (token2) => {
+  const { sizeUnit, sizeStep } = token2
+  const compactSizeStep = sizeStep - 2
+  return {
+    sizeXXL: sizeUnit * (compactSizeStep + 10),
+    sizeXL: sizeUnit * (compactSizeStep + 6),
+    sizeLG: sizeUnit * (compactSizeStep + 2),
+    sizeMD: sizeUnit * (compactSizeStep + 2),
+    sizeMS: sizeUnit * (compactSizeStep + 1),
+    size: sizeUnit * compactSizeStep,
+    sizeSM: sizeUnit * compactSizeStep,
+    sizeXS: sizeUnit * (compactSizeStep - 1),
+    sizeXXS: sizeUnit * (compactSizeStep - 1)
+  }
+}
+const radiofontSize = ref<string>('14')
 watch(
   () => formToken.colorPrimary,
   (newVal) => {
@@ -26,148 +134,224 @@ watch(
   },
   { deep: true, immediate: true }
 )
+// 0 默认 1 暗黑模式
 const toogleDarkMode = (e) => {
-  if (!e) {
-    disable()
+  if (e == 0) {
+    themeIndex.value = 0
+    formToken.theme = 0
   } else {
+    themeIndex.value = 1
+    formToken.theme = 1
+  }
+}
+
+const darkMode = () => {
+  if (themeIndex.value === 1) {
     enable({
       brightness: 200,
       contrast: 100,
       sepia: 0
     })
+  } else {
+    disable()
   }
 }
-// 定义按钮的 top 值
-const buttonTop = ref(20)
-// 标记是否正在拖拽
-const isDragging = ref(false)
-// 记录鼠标按下时的初始位置
-const initialMouseY = ref(0)
-// 记录鼠标按下时按钮的初始 top 值
-const initialTop = ref(0)
-
-// 鼠标按下事件处理函数
-const handleMouseDown = (event: MouseEvent) => {
-  isDragging.value = true
-  console.log('handleMouseDown', isDragging.value)
-  initialMouseY.value = event.clientY
-  initialTop.value = buttonTop.value
-  // 阻止默认行为和事件冒泡
-  event.preventDefault()
-  event.stopPropagation()
-}
-
-// 鼠标移动事件处理函数
-const handleMouseMove = (event: MouseEvent) => {
-  console.log('move')
-  if (isDragging.value) {
-    const offsetY = event.clientY - initialMouseY.value
-    console.log(event.clientY, initialMouseY.value, initialTop.value, offsetY)
-    buttonTop.value = initialTop.value - offsetY
+const handleOdinConfig = (config) => {
+  const { hideHeader } = config
+  if (hideHeader) {
   }
-}
-
-// 鼠标松开事件处理函数
-const handleMouseUp = () => {
-  isDragging.value = false
-  console.log('handleMouseUp', isDragging.value)
 }
 const save = () => {
   const { colorPrimary } = formToken
+  setPrimaryThemeSeries(colorPrimary)
+  const sizeConfig = genSizeMapToken2(formToken)
   const finalConfig = {
     ...formToken,
+    ...sizeConfig,
     colorPrimary: typeof colorPrimary === 'object' ? colorPrimary.hex8 : colorPrimary
   }
+  props.options.systemName === 'odin' && handleOdinConfig(finalConfig)
+  darkMode()
   localStorage.setItem('fuseDesignThemeConfig', JSON.stringify(finalConfig))
   message.success('保存成功')
   showModal(false)
 }
+
+const reset = () => {
+  const defaultColor = '#0079FF'
+  setPrimaryThemeSeries(defaultColor)
+  const defaultConfig = JSON.stringify({
+    ...formToken,
+    colorPrimary: defaultColor,
+    fontSize: 14,
+    borderRadius: 6,
+    theme: 0
+  })
+  setSkinConfig(defaultConfig, false)
+}
+
+const setSkinConfig = (configObj, isPublish) => {
+  if (configObj) {
+    const getThemeConfig = JSON.parse(configObj)
+    if (isPublish) {
+      toogleDarkMode(getThemeConfig.theme)
+      darkMode()
+    } else {
+      toogleDarkMode(getThemeConfig.theme)
+    }
+    skinColor.value = getThemeConfig.colorPrimary
+    radiofontSize.value = `${getThemeConfig.fontSize}`
+    formToken.borderRadius = getThemeConfig.borderRadius
+    formToken.fontSize = getThemeConfig.fontSize
+    formToken.colorPrimary = getThemeConfig.colorPrimary
+  }
+}
+
+onBeforeMount(() => {
+  const configObj = localStorage.getItem('fuseDesignThemeConfig')
+  setSkinConfig(configObj, true)
+})
 </script>
 
 <template>
-  <div>
-    <div
-      @mousedown="handleMouseDown"
-      @mouseup="handleMouseUp"
-      @mousemove="handleMouseMove"
-      :style="{ bottom: buttonTop + 'px' }"
-      class="fuse-theme-editor-enter-btn"
-      @click="showModal(true)"
-    ></div>
-    <Drawer v-model:open="isShowModal" @close="showModal(false)" title="主题配置">
-      <div class="token-panel-pro-token-item-seed">
-        <div class="color-title">暗黑主题</div>
-        <div class="token-panel-pro-token-list-seed-block">
-          <Switch v-model:checked="showDarkModel" @change="toogleDarkMode"></Switch>
-        </div>
-      </div>
-      <div class="token-panel-pro-token-item-seed">
-        <div class="color-title">主题色</div>
-        <div class="token-panel-pro-token-list-seed-block">
-          <Popover placement="bottomRight" trigger="click">
-            <template #content>
-              <Sketch v-model="formToken.colorPrimary" />
-            </template>
-            <div class="flex-align-center">
-              <span class="theme-config-color-text">{{ formToken.colorPrimary.hex8 }}</span>
-              <div
-                :style="{ backgroundColor: formToken.colorPrimary.hex8 }"
-                class="theme-config-color-container"
-              ></div>
+  <FusedThemeConfig :theme="{ cssVar: { key: 'themeConfig' } }">
+    <div>
+      <DraggableImage :options="props.options" @showModal="showModal(true)"></DraggableImage>
+      <Drawer
+        zIndex="1001"
+        v-model:open="isShowModal"
+        @close="showModal(false)"
+        title="主题配置"
+        class="panel-wrap"
+        rootClassName="skin-panel-wrap"
+      >
+        <div class="token-panel-pro-token-item-seed">
+          <div class="color-title">主题色</div>
+          <div class="token-panel-pro-token-list-seed-block">
+            <div
+              class="theme-content"
+              @click="toogleDarkMode(index)"
+              v-for="(item, index) in theme"
+              :key="index"
+            >
+              <div :class="{ themeActive: themeIndex == index }" class="theme-border">
+                <img :src="item.img" alt="" class="theme" />
+              </div>
+              <h5>{{ item.title }}</h5>
             </div>
-          </Popover>
+          </div>
         </div>
-      </div>
-      <div class="token-panel-pro-token-item-seed">
-        <div class="color-title">字体大小</div>
-        <div class="flex-align-center">
-          <InputNumber v-model:value="formToken.fontSize" />
+        <div class="token-panel-pro-token-item-seed">
+          <div class="color-title">主色</div>
+          <div class="">
+            <div class="color-content">
+              <div
+                class="color-bg"
+                :class="{ 'color-bg-active': skinColor === color }"
+                v-for="color in colors"
+                :key="color"
+                :style="{ background: color }"
+                @click="changeColor(color)"
+              ></div>
+              <Popover placement="bottomRight" trigger="click">
+                <template #content>
+                  <Sketch v-model="formToken.colorPrimary" />
+                </template>
+                <div @click.stop="changeColor('')" :class="{ 'color-bg-active': skinColor == '' }">
+                  <img src="./images/colorPanel.png" alt="" class="color-panel" />
+                </div>
+              </Popover>
+            </div>
+            <Input v-model:value="skinColor" placeholder="" class="mt-12 color-input" />
+          </div>
         </div>
-      </div>
-      <div class="token-panel-pro-token-item-seed">
-        <div class="color-title">圆角</div>
-        <div class="flex-align-center">
-          <Slider
-            style="width: 120px"
-            v-model:value="formToken.borderRadius"
-            :min="1"
-            :max="20"
-          ></Slider>
-          <InputNumber v-model:value="formToken.borderRadius" />
+        <div class="token-panel-pro-token-item-seed">
+          <div class="color-title">圆角</div>
+          <div class="flex-align-center">
+            <Slider
+              style="width: 170px"
+              v-model:value="formToken.borderRadius"
+              :min="1"
+              :max="20"
+            ></Slider>
+            <!-- <InputNumber v-model:value="formToken.borderRadius" prefix="px" /> -->
+            <Input
+              v-model:value="formToken.borderRadius"
+              placeholder=""
+              class="size-input"
+              suffix="px"
+            />
+          </div>
         </div>
-      </div>
-      <template v-slot:footer>
-        <Button @click="save">发布</Button>
-      </template>
-    </Drawer>
-  </div>
+        <div v-if="props.options.systemName === 'odin'" class="token-panel-pro-token-item-seed">
+          <div class="flex-align-center">
+            <div class="color-title">Header隐藏</div>
+            <Switch v-model:checked="formToken.hideHeader"></Switch>
+          </div>
+        </div>
+        <div class="token-panel-pro-token-item-seed">
+          <div class="color-title">间距</div>
+          <div class="flex-align-center">
+            <Slider
+              style="width: 170px"
+              v-model:value="formToken.sizeStep"
+              :min="1"
+              :max="10"
+            ></Slider>
+            <!-- <InputNumber v-model:value="formToken.borderRadius" prefix="px" /> -->
+            <Input
+              v-model:value="formToken.sizeStep"
+              placeholder=""
+              class="size-input"
+              suffix="px"
+            />
+          </div>
+        </div>
+
+        <div class="token-panel-pro-token-item-seed">
+          <div class="color-title">字体大小</div>
+          <div class="flex-align-center">
+            <Radio.Group v-model:value="radiofontSize" name="radioGroup" @change="setRadioSize">
+              <Radio value="14">默认</Radio>
+              <Radio value="24">大号</Radio>
+              <Radio value="12">小号</Radio>
+            </Radio.Group>
+            <Input
+              v-model:value.number="formToken.fontSize"
+              placeholder=""
+              class="size-input"
+              suffix="px"
+            />
+          </div>
+        </div>
+        <template v-slot:footer>
+          <Button @click="save" type="primary">发布</Button>
+          <Button @click="reset" class="button-reset">重置</Button>
+        </template>
+      </Drawer>
+    </div>
+  </FusedThemeConfig>
 </template>
 
 <style scoped>
-.fuse-theme-editor-enter-btn {
-  background-color: rgba(0, 0, 0, 0.4);
-  position: fixed;
-  bottom: 20px;
-  right: 20px;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  border: 2px solid #ffffff;
-}
-
 .token-panel-pro-token-item-seed {
-  display: flex;
-  margin-bottom: 10px;
-  align-content: center;
+  padding-top:;
+  /* display: flex; */
+  margin-bottom: 24px;
+  /* align-content: center;
   width: 100%;
-  justify-content: space-between;
+  justify-content: space-between; */
 }
 .color-title {
   line-height: 32px;
+  font-size: 16px;
+  font-weight: 380;
+  color: #3d3d3d;
 }
 .flex-align-center {
   display: flex;
   align-items: center;
+  margin-top: 20px;
 }
 .theme-config-color-container {
   width: 32px;
@@ -190,5 +374,135 @@ body {
 
 .btn {
   background-color: var(--parimary-color);
+}
+.token-panel-pro-token-list-seed-block {
+  display: flex;
+  margin-top: 12px;
+}
+.theme-content {
+  text-align: center;
+  .theme {
+    width: 77px;
+    display: block;
+    object-fit: cover;
+  }
+  > h5 {
+    font-size: 14px;
+    font-weight: 305;
+    line-height: 1.4;
+    margin-top: 4px;
+  }
+  .themeActive {
+    box-shadow: 0 0 0 2px #1677ff;
+    /* border: 2px solid #1677ff; */
+    border-radius: 2px;
+    transform: none !important;
+  }
+  .theme-border {
+    transition: all 0.3s;
+    cursor: pointer !important;
+  }
+  .theme-border:hover {
+    transform: scale(1.1);
+  }
+}
+.theme-content:first-child {
+  margin-right: 16px;
+}
+.color-content {
+  margin-top: 12px;
+  display: flex;
+  margin-left: 6px;
+}
+.color-bg {
+  position: relative;
+  cursor: pointer;
+  background: #0079ff;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  margin-right: 18px;
+  transition: all 0.1s;
+}
+.color-bg-active::before {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 2px #fff,
+    0 0 0 6px #0079ff;
+}
+.color-panel {
+  width: 20px;
+  height: 20px;
+  position: relative;
+}
+.mt-12 {
+  margin-top: 12px;
+}
+.color-input {
+  height: 28px;
+  font-size: 14px;
+  font-family: MiSans-normal;
+  width: 100%;
+  border: 1px solid #d9d9d9;
+  text-align: center;
+}
+.size-input {
+  width: 64px;
+  height: 28px;
+  border: 1px solid #d9d9d9;
+  font-size: 14px;
+  margin-left: 8px;
+}
+.ant-radio-wrapper {
+  padding-right: 6px !important;
+  margin-inline-end: 0 !important;
+}
+.button-reset {
+  margin-left: 12px;
+}
+</style>
+<style>
+.panel-wrap {
+  font-family: MiSans-normal;
+}
+.panel-wrap .ant-drawer-header {
+  align-items: end;
+  padding-bottom: 10px;
+}
+.panel-wrap .ant-drawer-title {
+  font-size: 14px;
+  font-weight: 520;
+}
+.panel-wrap .ant-drawer-close {
+  color: #a8a6b2;
+  padding: 0 !important;
+}
+.panel-wrap .ant-drawer-body {
+  padding-top: 26px !important;
+}
+.skin-panel-wrap .ant-drawer-content-wrapper {
+  width: 302px !important;
+}
+.panel-wrap .ant-slider .ant-slider-track {
+  background-color: #7fccff !important;
+}
+.panel-wrap .ant-slider .ant-slider-handle::after {
+  box-shadow: 0 0 0 2px #91c5ff !important;
+  width: 9px !important;
+  height: 9px !important;
+}
+.panel-wrap .ant-slider-horizontal .ant-slider-track {
+  height: 3px !important;
+}
+.panel-wrap .ant-radio-wrapper span.ant-radio + * {
+  font-size: 12px;
+  font-weight: 305;
+}
+.panel-wrap .ant-radio-wrapper span.ant-radio + * {
+  padding-inline-start: 6px !important;
 }
 </style>

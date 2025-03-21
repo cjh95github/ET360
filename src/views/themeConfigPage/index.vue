@@ -36,7 +36,6 @@ import exampleComponent from './exampleComponent.vue'
 import { ref, onMounted, watch, reactive } from 'vue'
 const HOST_URL = import.meta.env.VITE_HOST_URL
 const { useToken, defaultAlgorithm, defaultSeed } = antdTheme
-// const { token } = useToken();
 const mapToken = defaultAlgorithm(defaultSeed)
 const editCategory = ref([
   {
@@ -227,9 +226,29 @@ const setNewEnv = (val) => {
   handleGetOdinThemeInfo()
   console.log(val, 'val')
 }
-
+const genSizeMapToken2 = (token2) => {
+  const { sizeUnit, sizeStep } = token2
+  const compactSizeStep = sizeStep - 2
+  return {
+    sizeXXL: sizeUnit * (compactSizeStep + 10),
+    sizeXL: sizeUnit * (compactSizeStep + 6),
+    sizeLG: sizeUnit * (compactSizeStep + 2),
+    sizeMD: sizeUnit * (compactSizeStep + 2),
+    sizeMS: sizeUnit * (compactSizeStep + 1),
+    size: sizeUnit * compactSizeStep,
+    sizeSM: sizeUnit * compactSizeStep,
+    sizeXS: sizeUnit * (compactSizeStep - 1),
+    sizeXXS: sizeUnit * (compactSizeStep - 1)
+  }
+}
 const setSize = (key, val) => {
   formToken[key] = val
+  if (key === 'sizeStep' || key === 'sizeUnit') {
+    let newToken = genSizeMapToken2(formToken)
+    for (let key in newToken) {
+      formToken[key] = newToken[key]
+    }
+  }
   editFormToken[key] = val
   editedMap.add(key)
 }
@@ -495,9 +514,9 @@ const clickCategory = (idx, index) => {
         </div>
       </div>
       <div class="preview-container" :style="{ height: 'calc(100vh - 94px)' }">
-        <FusedThemeConfig :theme="{ cssVar: { key: 'themeConfig' }, token: { ...formToken } }">
+        <ConfigProvider :theme="{ cssVar: { key: 'themeConfig' }, token: { ...formToken } }">
           <exampleComponent></exampleComponent>
-        </FusedThemeConfig>
+        </ConfigProvider>
       </div>
       <div className="appList" v-if="false">
         <div v-for="(item, index) in appList" :key="index">

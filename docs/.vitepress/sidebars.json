@@ -15,7 +15,8 @@
         {
           "text": "Fuse主题",
           "link": "/developDoc/themeSetting"
-        }, {
+        },
+        {
           "text": "字体特色",
           "link": "/developDoc/font"
         }
@@ -86,6 +87,282 @@
       ]
     }
   ],
+  "/mobileDoc/": [
+    {
+      "text": "视觉语言",
+      "collapsed": false,
+      "items": [
+        {
+          "text": "颜色",
+          "link": "/mobileDoc/"
+        },
+        {
+          "text": "文字",
+          "link": "/mobileDoc/text"
+        },
+        {
+          "text": "框架结构",
+          "link": "/mobileDoc/structure"
+        },
+        {
+          "text": "栅格间距",
+          "link": "/mobileDoc/space"
+        },
+        {
+          "text": "卡片",
+          "link": "/mobileDoc/cards"
+        },
+        {
+          "text": "图标",
+          "link": "/mobileDoc/icon"
+        }
+      ]
+    },
+    {
+      "text": "基础组件",
+      "collapsed": false,
+      "items": [
+        {
+          "text": "导航",
+          "collapsed": false,
+          "items": [
+            {
+              "text": "H5导航栏",
+              "link": "/mobileDoc/h5Navigation"
+            },
+            {
+              "text": "小程序导航栏",
+              "link": "/mobileDoc/miniNavigation"
+            },
+            {
+              "text": "底部菜单",
+              "link": "/mobileDoc/bottomMenu"
+            },
+            {
+              "text": "搜索栏",
+              "link": "/mobileDoc/search"
+            },
+            {
+              "text": "筛选",
+              "link": "/mobileDoc/filter"
+            },
+            {
+              "text": "分段控件",
+              "link": "/mobileDoc/segmentedControl"
+            },
+            {
+              "text": "标签栏",
+              "link": "/mobileDoc/tabBar"
+            },
+            {
+              "text": "加载刷新",
+              "link": "/mobileDoc/refresh"
+            }
+          ]
+        },
+        {
+          "text": "录入内容",
+          "collapsed": false,
+          "items": [
+            {
+              "text": "按钮",
+              "link": "/mobileDoc/button"
+            },
+            {
+              "text": "输入框",
+              "link": "/mobileDoc/input"
+            },
+            {
+              "text": "文本输入",
+              "link": "/mobileDoc/textInput"
+            },
+            {
+              "text": "选择",
+              "link": "/mobileDoc/selection"
+            },
+            {
+              "text": "键盘",
+              "link": "/mobileDoc/keyboard"
+            },
+            {
+              "text": "单选",
+              "link": "/mobileDoc/radio"
+            },
+            {
+              "text": "多选",
+              "link": "/mobileDoc/checkbox"
+            },
+            {
+              "text": "滑动开关",
+              "link": "/mobileDoc/switch"
+            },
+            {
+              "text": "步进器",
+              "link": "/mobileDoc/stepper"
+            },
+            {
+              "text": "评分",
+              "link": "/mobileDoc/rate"
+            },
+            {
+              "text": "时间选择器",
+              "link": "/mobileDoc/picker"
+            },
+            {
+              "text": "日历选择器",
+              "link": "/mobileDoc/calendar"
+            },
+            {
+              "text": "图片上传",
+              "link": "/mobileDoc/upload"
+            }
+          ]
+        },
+        {
+          "text": "信息展示",
+          "collapsed": false,
+          "items": [
+            {
+              "text": "列表",
+              "link": "/mobileDoc/list"
+            },
+            {
+              "text": "结果",
+              "link": "/mobileDoc/result"
+            },
+            {
+              "text": "进度条",
+              "link": "/mobileDoc/progressBar"
+            },
+            {
+              "text": "步骤条",
+              "link": "/mobileDoc/stepBar"
+            },
+            {
+              "text": "标签",
+              "link": "/mobileDoc/tag"
+            }
+          ]
+        },
+        {
+          "text": "反馈提醒",
+          "collapsed": false,
+          "items": [
+            {
+              "text": "轻提示",
+              "link": "/mobileDoc/toast"
+            },
+            {
+              "text": "红点",
+              "link": "/mobileDoc/badge"
+            },
+            {
+              "text": "气泡",
+              "link": "/mobileDoc/popover"
+            },
+            {
+              "text": "对话框",
+              "link": "/mobileDoc/dialog"
+            },
+            {
+              "text": "触达类对话框",
+              "link": "/mobileDoc/reachableDialog"
+            },
+            {
+              "text": "动作面板",
+              "link": "/mobileDoc/actionSheet"
+            },
+            {
+              "text": "半屏弹窗",
+              "link": "/mobileDoc/halfScreenSheet"
+            },
+            {
+              "text": "异常页面",
+              "link": "/mobileDoc/abnormal"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "text": "业务组件",
+      "collapsed": false,
+      "items": [
+        {
+          "text": "指标卡",
+          "link": "/mobileDoc/indicatorCard"
+        },
+        {
+          "text": "折线图",
+          "link": "/mobileDoc/lineChart"
+        },
+        {
+          "text": "柱状图",
+          "link": "/mobileDoc/barChart"
+        },
+        {
+          "text": "条形图",
+          "link": "/mobileDoc/tiaoChart"
+        },
+        {
+          "text": "饼图",
+          "link": "/mobileDoc/pieChart"
+        },
+        {
+          "text": "雷达图",
+          "link": "/mobileDoc/radarChart"
+        },
+        {
+          "text": "热力图",
+          "link": "/mobileDoc/heatMap"
+        },
+        {
+          "text": "表格",
+          "link": "/mobileDoc/sheet"
+        }
+      ]
+    }
+  ],
+  "/screenDoc/": [
+    {
+      "text": "瞭望台大屏规范",
+      "collapsed": false,
+      "items": [
+        {
+          "text": "规范说明",
+          "link": "/screenDoc/"
+        },
+        {
+          "text": "设计原则",
+          "link": "/screenDoc/principle"
+        },
+        {
+          "text": "字体",
+          "link": "/screenDoc/font"
+        },
+        {
+          "text": "颜色",
+          "link": "/screenDoc/color"
+        },
+        {
+          "text": "布局",
+          "link": "/screenDoc/layout"
+        },
+        {
+          "text": "组件",
+          "link": "/screenDoc/component"
+        },
+        {
+          "text": "图表",
+          "link": "/screenDoc/charts"
+        },
+        {
+          "text": "案例",
+          "link": "/screenDoc/examples"
+        }
+      ]
+    }
+  ],
   "/designDoc/": [
     {
       "text": "设计指南",
@@ -106,7 +383,7 @@
       ]
     },
     {
-      "text": "设计原则",
+      "text": "全局",
       "collapsed": false,
       "items": [
         {
@@ -137,7 +414,223 @@
           "text": "栅格",
           "link": "/designDoc/gridSystem"
         }
-        ]
+      ]
+    },
+    {
+      "text": "导航",
+      "collapsed": false,
+      "items": [
+        {
+          "text": "导航菜单",
+          "link": "/designDoc/menu"
+        },
+        {
+          "text": "面包屑",
+          "link": "/designDoc/breadCrumb"
+        },
+        {
+          "text": "分页",
+          "link": "/designDoc/pagination"
+        },
+        {
+          "text": "步骤条",
+          "link": "/designDoc/steps"
+        },
+        {
+          "text": "标签页",
+          "link": "/designDoc/tag"
+        },
+        {
+          "text": "锚点",
+          "link": "/designDoc/anchor"
+        }
+      ]
+    },
+    {
+      "text": "数据录入",
+      "collapsed": true,
+      "items": [
+        {
+          "text": "单选框",
+          "link": "/designDoc/dataOperate/radio"
+        },
+        {
+          "text": "多选框",
+          "link": "/designDoc/dataOperate/checkbox"
+        },
+        {
+          "text": "输入框",
+          "link": "/designDoc/dataOperate/input"
+        },
+        {
+          "text": "数字输入框",
+          "link": "/designDoc/dataOperate/numberInput"
+        },
+        {
+          "text": "滑动输入条",
+          "link": "/designDoc/dataOperate/slider"
+        },
+        {
+          "text": "日期选择器",
+          "link": "/designDoc/dataOperate/datePicker"
+        },
+        {
+          "text": "时间选择器",
+          "link": "/designDoc/dataOperate/timePicker"
+        },
+        {
+          "text": "选择器",
+          "link": "/designDoc/dataOperate/select"
+        },
+        {
+          "text": "开关",
+          "link": "/designDoc/dataOperate/switch"
+        },
+        {
+          "text": "表单",
+          "link": "/designDoc/dataOperate/form"
+        },
+        {
+          "text": "穿梭框",
+          "link": "/designDoc/dataOperate/transfer"
+        },
+        {
+          "text": "级联选择",
+          "link": "/designDoc/dataOperate/dropdown"
+        },
+        {
+          "text": "树选择",
+          "link": "/designDoc/dataOperate/treeSelect"
+        },
+        {
+          "text": "评分",
+          "link": "/designDoc/dataOperate/rate"
+        }
+      ]
+    },
+    {
+      "text": "反馈提醒",
+      "collapsed": true,
+      "items": [
+        {
+          "text": "对话框",
+          "link": "/designDoc/feedback/dialog"
+        },
+        {
+          "text": "通知提醒框",
+          "link": "/designDoc/feedback/notification"
+        },
+        {
+          "text": "气泡确认框",
+          "link": "/designDoc/feedback/bubble"
+        },
+        {
+          "text": "警告提示",
+          "link": "/designDoc/feedback/warning"
+        },
+        {
+          "text": "全局提示",
+          "link": "/designDoc/feedback/global"
+        },
+        {
+          "text": "进度条",
+          "link": "/designDoc/feedback/progress"
+        },
+        {
+          "text": "结果页",
+          "link": "/designDoc/feedback/result"
+        },
+        {
+          "text": "抽屉",
+          "link": "/designDoc/feedback/drawer"
+        },
+        {
+          "text": "骨架屏",
+          "link": "/designDoc/feedback/skeleton"
+        }
+      ]
+    },
+    {
+      "text": "数据展示",
+      "collapsed": true,
+      "items": [
+        {
+          "text": "徽标",
+          "link": "/designDoc/dataDisplay/logo"
+        },
+        {
+          "text": "分段控制器",
+          "link": "/designDoc/dataDisplay/segment"
+        },
+        {
+          "text": "描述列表",
+          "link": "/designDoc/dataDisplay/description"
+        },
+        {
+          "text": "头像",
+          "link": "/designDoc/dataDisplay/avatar"
+        },
+        {
+          "text": "日历选择器",
+          "link": "/designDoc/dataDisplay/calendar"
+        },
+        {
+          "text": "走马灯",
+          "link": "/designDoc/dataDisplay/lantern"
+        },
+        {
+          "text": "漫游式引导",
+          "link": "/designDoc/dataDisplay/roamingGuidance"
+        },
+        {
+          "text": "树形控件",
+          "link": "/designDoc/dataDisplay/tree"
+        },
+        {
+          "text": "按钮",
+          "link": "/designDoc/dataDisplay/button"
+        },
+        {
+          "text": "悬浮按钮",
+          "link": "/designDoc/dataDisplay/floatButton"
+        },
+        {
+          "text": "标签",
+          "link": "/designDoc/dataDisplay/label"
+        },
+        {
+          "text": "气泡提示",
+          "link": "/designDoc/dataDisplay/bubbleTips"
+        },
+        {
+          "text": "气泡卡片",
+          "link": "/designDoc/dataDisplay/bubbleCard"
+        },
+        {
+          "text": "空状态",
+          "link": "/designDoc/dataDisplay/empty"
+        },
+        {
+          "text": "表格",
+          "link": "/designDoc/dataDisplay/sheet"
+        },
+        {
+          "text": "列表",
+          "link": "/designDoc/dataDisplay/list"
+        },
+        {
+          "text": "折叠面板",
+          "link": "/designDoc/dataDisplay/collapse"
+        },
+        {
+          "text": "时间轴",
+          "link": "/designDoc/dataDisplay/timeline"
+        },
+        {
+          "text": "卡片",
+          "link": "/designDoc/dataDisplay/card"
+        }
+      ]
     }
   ]
 }

@@ -45,6 +45,9 @@ console.log('hostUrl', hostUrl, import.meta.env.MODE)
 .home-menu:hover {
   background-color: #f0f3f4;
 }
+.dark .home-menu:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
 .home-menu img {
   width: 18px;
   height: 18px;

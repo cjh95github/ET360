@@ -18,7 +18,7 @@ import { message } from 'ant-design-vue'
 import { UploadOutlined } from '@ant-design/icons-vue'
 import type { UploadChangeParam } from 'ant-design-vue'
 const API_HOST = import.meta.env.VITE_API_URL
-const apiUrl = ref(`${API_HOST}/uploadImg`)
+const apiUrl = ref(`${API_HOST}/api/uploadImg`)
 
 const handleChange = (info: UploadChangeParam) => {
   if (info.file.status !== 'uploading') {
