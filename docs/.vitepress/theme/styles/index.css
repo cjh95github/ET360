@@ -73,6 +73,11 @@ body {
   padding-top: 48px !important;
 }
 
+.VPSidebarItem .item,
+.VPSidebarItem .items .VPSidebarItem {
+  margin-bottom: 4px;
+}
+
 .VPSidebarItem.level-1 {
   padding-left: 10px;
   padding-right: 10px;
@@ -87,7 +92,8 @@ body {
   margin-bottom: 2px;
 }
 
-.VPSidebarItem.level-1.is-link > .item > a > p:hover {
+.VPSidebarItem.level-1.is-link > .item > a > p:hover,
+.VPSidebarItem.level-2.is-link > .item > a > p:hover {
   transition: none;
   background: #f0f6fc;
 }
@@ -105,6 +111,14 @@ body {
 .dark .VPSidebarItem.level-1.is-link.is-active.has-active > .item > a > p {
   background: rgba(255, 255, 255, 0.08);
   color: #176bf8;
+}
+
+.VPSidebarItem.level-0.is-link > .item > a > p,
+.VPSidebarItem.level-1.is-link > .item > a > p,
+.VPSidebarItem.level-2.is-link > .item > a > p {
+  transition: background-color 0.35s;
+  display: flex;
+  align-items: center;
 }
 
 .VPSidebarItem.level-0 .items,
@@ -129,6 +143,7 @@ body {
   height: 40px;
   padding-top: 8px;
   padding-bottom: 8px;
+  margin-bottom: 4px;
 }
 
 .VPSidebarItem.level-0.collapsible > .item > .caret {
@@ -166,7 +181,8 @@ body {
 .VPSidebarItem.level-1.is-link > .item > a > p {
   margin-bottom: 0;
   padding-left: 30px;
-  padding-right: 9px;
+  padding-right: 10px;
+  height: 40px;
 }
 
 .VPSidebarItem.level-1 .text {
