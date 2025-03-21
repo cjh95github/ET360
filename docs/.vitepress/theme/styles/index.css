@@ -107,6 +107,24 @@ body {
   color: #176bf8;
 }
 
+.VPSidebarItem.level-0 .items,
+.VPSidebarItem.level-1 .items,
+.VPSidebarItem.level-2 .items,
+.VPSidebarItem.level-3 .items,
+.VPSidebarItem.level-4 .items,
+.VPSidebarItem.level-5 .items {
+  padding-left: 0 !important;
+}
+
+.VPSidebarItem.level-0.has-active > .item > .text,
+.VPSidebarItem.level-1.has-active > .item > .text,
+.VPSidebarItem.level-2.has-active > .item > .text,
+.VPSidebarItem.level-3.has-active > .item > .text,
+.VPSidebarItem.level-4.has-active > .item > .text,
+.VPSidebarItem.level-5.has-active > .item > .text {
+  color: #176bf8 !important;
+}
+
 .VPSidebarItem.level-0.collapsible > .item {
   height: 40px;
   padding-top: 8px;
@@ -126,8 +144,8 @@ body {
 }
 
 .VPSidebarItem.level-1 {
-  padding-left: 20px;
-  padding-right: 20px;
+  padding-left: 0;
+  padding-right: 0;
 }
 
 .VPSidebarItem.level-1 > .item {
@@ -147,6 +165,8 @@ body {
 
 .VPSidebarItem.level-1.is-link > .item > a > p {
   margin-bottom: 0;
+  padding-left: 30px;
+  padding-right: 9px;
 }
 
 .VPSidebarItem.level-1 .text {
@@ -156,6 +176,7 @@ body {
   font-family: MiSans;
   font-size: 14px;
   font-weight: 330 !important;
+  padding-left: 20px;
 }
 
 .VPSidebarItem.level-2 {
@@ -178,11 +199,11 @@ body {
 }
 .VPSidebarItem.level-2.is-link.is-active > .item .link > .text {
   background-color: #f0f6fc;
-  color: var(--vp-c-brand-1);
+  color: #176bf8;
 }
 .VPSidebarItem.level-2.is-link.is-active > .item > a > p {
   background-color: #f0f6fc;
-  color: var(--vp-c-brand-1);
+  color: #176bf8;
 }
 .VPSidebarItem.level-2 .text {
   height: 40px;
@@ -193,7 +214,7 @@ body {
   font-family: MiSans;
   font-size: 14px;
   font-weight: 330 !important;
-  padding-left: 20px;
+  padding-left: 40px;
   padding-right: 20px;
 }
 
