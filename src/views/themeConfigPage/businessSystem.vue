@@ -269,7 +269,6 @@ const clickCategory = (idx, index) => {
           </div>
         </div>
         <Select
-          size="small"
           style="width: 120px"
           @change="setNewEnv"
           v-model:value="envValue"
