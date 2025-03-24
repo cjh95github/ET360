@@ -21,7 +21,8 @@ export default defineConfig(({ mode }) => {
       prev: false,
       next: false,
       outline: {
-        label: '页面导航'
+        label: '页面导航',
+        level: [2, 3, 4] // 显示 h2、h3 和 h4
       },
       logo: {
         light: '/Fuse-Design-logo-black.png',

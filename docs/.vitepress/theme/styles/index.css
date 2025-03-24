@@ -1,191 +1,321 @@
 /* Add any global styles or overrides here */
 
 @media (min-width: 640px) {
-    .vp-doc div[class*='language-'],
-    .vp-block {
-        margin: 24px 0;
-    }
+  .vp-doc div[class*='language-'],
+  .vp-block {
+    margin: 24px 0;
+  }
 }
 
 @font-face {
-    font-family: MiSans-Medium;
-    src: url('./MiSans-Medium.otf') format('opentype');
+  font-family: MiSans-Medium;
+  src: url('./MiSans-Medium.otf') format('opentype');
 }
-body{
-    font-size: 14px;
+body {
+  font-size: 14px;
 }
 :root {
-    --vp-home-hero-name-background: -webkit-linear-gradient(120deg, #bd34fe 30%, #41d1ff);
-    --vp-home-hero-image-background-image: linear-gradient(-45deg, #bd34fe 50%, #47caff 50%);
-    --vp-home-hero-name-color: transparent;
-    --vp-home-hero-image-filter: blur(68px);
-    --vp-nav-logo-height: 28px;
-    --vp-c-indigo-1: #176bf8;
-    --vp-layout-max-width: 1440px;
-    --vp-font-family-base: MiSans-Regular;
-    --vp-sidebar-bg-color: #ffffff;
-    --vp-sidebar-width: 280px;
-    --vp-nav-height: 60px;
+  --vp-home-hero-name-background: -webkit-linear-gradient(120deg, #bd34fe 30%, #41d1ff);
+  --vp-home-hero-image-background-image: linear-gradient(-45deg, #bd34fe 50%, #47caff 50%);
+  --vp-home-hero-name-color: transparent;
+  --vp-home-hero-image-filter: blur(68px);
+  --vp-nav-logo-height: 28px;
+  --vp-c-indigo-1: #176bf8;
+  --vp-layout-max-width: 1440px;
+  --vp-font-family-base: MiSans-Regular;
+  --vp-sidebar-bg-color: #ffffff;
+  --vp-sidebar-width: 280px;
+  --vp-nav-height: 60px;
 }
 
 .dark {
-    --vp-sidebar-bg-color: #161618;
+  --vp-sidebar-bg-color: #161618;
 }
 
 .VPDoc.has-aside .content-container {
-    max-width: 100% !important;
+  max-width: 100% !important;
 }
 
 .gray-list,
 .gray-text {
-    color: gray;
-    font-size: 14px;
+  color: gray;
+  font-size: 14px;
 }
 
 .mb-10 {
-    margin-bottom: 16px;
+  margin-bottom: 16px;
 }
 
 .vp-doc h1 {
-    margin-top: 0 !important;
-    font-family: MiSans-Bold;
-    margin-bottom: 0 !important;
+  margin-top: 0 !important;
+  font-family: MiSans-Bold;
+  margin-bottom: 0 !important;
 }
 
 .vp-doc h2 {
-    font-family: MiSans-Medium;
+  font-family: MiSans-Medium;
 }
 
 .vp-doc h2 {
-    padding-top: 0 !important;
-    border-top: none !important;
+  padding-top: 0 !important;
+  border-top: none !important;
 }
 
 .vp-doc h3 {
-    margin-top: 24px;
+  margin-top: 24px;
 }
 
 .VPDocFooter {
-    margin-top: 48px !important;
+  margin-top: 48px !important;
 }
 
 .prev-next {
-    padding-top: 48px !important;
+  padding-top: 48px !important;
+}
+
+.VPSidebarItem .item,
+.VPSidebarItem .items .VPSidebarItem {
+  margin-bottom: 4px;
+}
+
+.VPSidebarItem.level-1 {
+  padding-left: 10px;
+  padding-right: 10px;
 }
 
 .VPSidebarItem.level-1.is-link > .item > a > p {
-    transition: background-color 0.35s;
-    padding-left: 20px;
-    padding-bottom: 8px;
-    padding-top: 8px;
-    border-radius: 2px;
-    margin-bottom: 2px;
+  transition: background-color 0.35s;
+  padding-left: 20px;
+  padding-bottom: 8px;
+  padding-top: 8px;
+  border-radius: 2px;
+  margin-bottom: 2px;
 }
 
-.VPSidebarItem.level-1.is-link > .item > a > p:hover {
-    transition: none;
-    background: #F0F6FC;
+.VPSidebarItem.level-1.is-link > .item > a > p:hover,
+.VPSidebarItem.level-2.is-link > .item > a > p:hover {
+  transition: none;
+  background: #f0f6fc;
 }
-
 
 .dark .VPSidebarItem.level-1.is-link > .item > a > p:hover {
-    transition: none;
-    background: rgba(255, 255, 255, 0.08);
+  transition: none;
+  background: rgba(255, 255, 255, 0.08);
 }
 
 .VPSidebarItem.level-1.is-link.is-active.has-active > .item > a > p {
-    background: #F0F6FC;
-    color: #176bf8;
+  background: #f0f6fc;
+  color: #176bf8;
 }
 
 .dark .VPSidebarItem.level-1.is-link.is-active.has-active > .item > a > p {
-    background: rgba(255, 255, 255, 0.08);
-    color: #176bf8;
+  background: rgba(255, 255, 255, 0.08);
+  color: #176bf8;
+}
+
+.VPSidebarItem.level-0.is-link > .item > a > p,
+.VPSidebarItem.level-1.is-link > .item > a > p,
+.VPSidebarItem.level-2.is-link > .item > a > p {
+  transition: background-color 0.35s;
+  display: flex;
+  align-items: center;
+}
+
+.VPSidebarItem.level-0 .items,
+.VPSidebarItem.level-1 .items,
+.VPSidebarItem.level-2 .items,
+.VPSidebarItem.level-3 .items,
+.VPSidebarItem.level-4 .items,
+.VPSidebarItem.level-5 .items {
+  padding-left: 0 !important;
+}
+
+.VPSidebarItem.level-0.has-active > .item > .text,
+.VPSidebarItem.level-1.has-active > .item > .text,
+.VPSidebarItem.level-2.has-active > .item > .text,
+.VPSidebarItem.level-3.has-active > .item > .text,
+.VPSidebarItem.level-4.has-active > .item > .text,
+.VPSidebarItem.level-5.has-active > .item > .text {
+  color: #176bf8 !important;
+}
+
+.VPSidebarItem.level-0.collapsible > .item {
+  height: 40px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  margin-bottom: 4px;
+}
+
+.VPSidebarItem.level-0.collapsible > .item > .caret {
+  width: 24px;
+  height: 24px;
+}
+
+.VPSidebarItem.level-0 .text {
+  padding: 0;
+  font-family: MiSans;
+  font-size: 16px;
+  font-weight: 380 !important;
+}
+
+.VPSidebarItem.level-1 {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.VPSidebarItem.level-1 > .item {
+  height: 40px;
+  padding-top: 9px;
+  padding-bottom: 9px;
+}
+
+.VPSidebarItem.level-1.collapsible > .item > .caret {
+  width: 22px;
+  height: 22px;
+}
+
+.VPSidebarItem.level-1.collapsible > .items {
+  border: none;
+}
+
+.VPSidebarItem.level-1.is-link > .item > a > p {
+  margin-bottom: 0;
+  padding-left: 30px;
+  padding-right: 10px;
+  height: 40px;
+}
+
+.VPSidebarItem.level-1 .text {
+  padding: 0;
+  margin-bottom: 0;
+  line-height: 22px;
+  font-family: MiSans;
+  font-size: 14px;
+  font-weight: 330 !important;
+  padding-left: 20px;
+}
+
+.VPSidebarItem.level-2 {
+  &:hover {
+    background-color: #f0f6fc;
+    color: var(--vp-c-brand-1);
+  }
+}
+
+.VPSidebarItem.level-2 > .item {
+  height: 40px;
+  .indicator {
+    display: none;
+  }
+}
+
+.VPSidebarItem.level-2.collapsible > .item > .caret {
+  width: 22px;
+  height: 22px;
+}
+.VPSidebarItem.level-2.is-link.is-active > .item .link > .text {
+  background-color: #f0f6fc;
+  color: #176bf8;
+}
+.VPSidebarItem.level-2.is-link.is-active > .item > a > p {
+  background-color: #f0f6fc;
+  color: #176bf8;
+}
+.VPSidebarItem.level-2 .text {
+  height: 40px;
+  padding-top: 9px;
+  padding-bottom: 9px;
+  margin-bottom: 0;
+  line-height: 22px;
+  font-family: MiSans;
+  font-size: 14px;
+  font-weight: 330 !important;
+  padding-left: 40px;
+  padding-right: 20px;
 }
 
 .VPSidebarItem.level-0 {
-    padding-bottom: 2px !important;
+  padding-bottom: 2px !important;
 }
-.VPSidebarItem.level-0 .item[role="button"]>.text {
-    font-size: 16px;
+.VPSidebarItem.level-0 .item[role='button'] > .text {
+  font-size: 16px;
 }
 .VPSidebarItem.level-0 .items {
-    transition: height 0.1s linear;
-    overflow: hidden;
+  transition: height 0.1s linear;
+  overflow: hidden;
 }
 
 .VPSidebarItem.collapsed .items {
-    height: 0 !important;
-    display: block !important;
-    overflow: hidden;
+  height: 0 !important;
+  display: block !important;
+  overflow: hidden;
 }
 
 .VPSidebarItem.level-0 > .item > .text {
-    margin-bottom: 0px !important;
+  margin-bottom: 0px !important;
 }
 
 .VPImage .logo {
-    color: #000000;
+  color: #000000;
 }
 
 .dark .VPImage .logo {
-    color: #ffffff;
+  color: #ffffff;
 }
 
 :root:not(.dark) .vp-doc blockquote > p:not(:where(.vp-raw, .vp-raw *)) {
-    font-size: 20px;
-    font-weight: bold;
-    color: #000;
+  font-size: 20px;
+  font-weight: bold;
+  color: #000;
 }
 
-:is(.vp-external-link-icon, .vp-doc a[href*='://'], .vp-doc a[target='_blank']):not(:where(.vp-raw, .vp-raw *)):not(.no-icon)::after {
-    display: none;
+:is(.vp-external-link-icon, .vp-doc a[href*='://'], .vp-doc a[target='_blank']):not(:where(.vp-raw, .vp-raw *)):not(.no-icon)::after
+{
+  display: none;
 }
 
 /* 定义滚动条的宽度和颜色 */
 .not-mac ::-webkit-scrollbar {
-    width: 8px;
+  width: 8px;
 }
 
 /* 定义滚动条轨道的颜色 */
 .not-mac ::-webkit-scrollbar-track {
-    background: transparent;
+  background: transparent;
 }
 
 /* 定义滚动条滑块的颜色 */
 .not-mac ::-webkit-scrollbar-thumb {
-    background: #eaeaea;
-    border-radius: 8px;
+  background: #eaeaea;
+  border-radius: 8px;
 }
 
 /* 定义滚动条滑块在悬停时的颜色 */
 .not-mac ::-webkit-scrollbar-thumb:hover {
-    background: #e5e5e5;
+  background: #e5e5e5;
 }
 
 .not-mac :root.dark ::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.1);
-    border-radius: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
 }
 
 .not-mac :root.dark ::-webkit-scrollbar-thumb:hover {
-    background: rgba(255, 255, 255, 0.3)
+  background: rgba(255, 255, 255, 0.3);
 }
 
-
 .logo {
-    width: 218.5px;
-    height: 19px !important;
+  width: 218.5px;
+  height: 19px !important;
 }
 
 .VPNavBarAppearance .appearance {
-    display: none !important;
+  display: none !important;
 }
 
 .VPSidebar {
-    border-right: 1px solid var(--vp-c-divider);
+  border-right: 1px solid var(--vp-c-divider);
 }
-
 
 /*.VPLocalNav .has-sidebar{*/
 /*  display: none !important;*/
@@ -202,67 +332,65 @@ body{
 /*  }*/
 /*}*/
 @media (min-width: 960px) {
-    .VPSidebar {
-        padding-top: 12px !important;
-        padding-left: 10px !important;
-        margin-top: 60px;
-    }
-    .VPSidebar .item[role='button']{
-      padding-left: 10px;
-      padding-right: 10px;
-    }
+  .VPSidebar {
+    padding-top: 12px !important;
+    padding-left: 10px !important;
+    margin-top: 60px;
+  }
+  .VPSidebar .item[role='button'] {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
 
-    .group {
-        width: calc(var(--vp-sidebar-width) - 20px) !important;
-    }
+  .group {
+    width: calc(var(--vp-sidebar-width) - 20px) !important;
+  }
 
-    .VPNavBarTitle.has-sidebar a.title {
-        border-bottom-color: transparent !important;
-    }
-    .VPNavBar:not(.has-sidebar) .wrapper{
-        padding:0 20px!important;
-    }
-    .VPNavBar:not(.has-sidebar) .container{
-       max-width: 100% !important;
-    }
-    .VPNavBar.has-sidebar .divider {
-        padding-left: 0 !important;
-    }
+  .VPNavBarTitle.has-sidebar a.title {
+    border-bottom-color: transparent !important;
+  }
+  .VPNavBar:not(.has-sidebar) .wrapper {
+    padding: 0 20px !important;
+  }
+  .VPNavBar:not(.has-sidebar) .container {
+    max-width: 100% !important;
+  }
+  .VPNavBar.has-sidebar .divider {
+    padding-left: 0 !important;
+  }
 
-    .group + .group{
-        border-top: none!important;
-    }
+  .group + .group {
+    border-top: none !important;
+  }
 }
 
 @media (min-width: 1440px) {
-    .VPSidebar {
-        width: var(--vp-sidebar-width) !important;
-    }
+  .VPSidebar {
+    width: var(--vp-sidebar-width) !important;
+  }
 
-    .VPContent.has-sidebar {
-        padding-right: 0px !important;
-    }
+  .VPContent.has-sidebar {
+    padding-right: 0px !important;
+  }
 
-    .VPDoc > .container > .content {
-        padding-right: calc((100vw - var(--vp-layout-max-width)) / 2);
-    }
+  .VPDoc > .container > .content {
+    padding-right: calc((100vw - var(--vp-layout-max-width)) / 2);
+  }
 
-    .VPNavBar.has-sidebar .divider {
-        padding-left: 0 !important;
-    }
+  .VPNavBar.has-sidebar .divider {
+    padding-left: 0 !important;
+  }
 
-    .VPNavBar.has-sidebar .content {
-        padding-right: 20px !important;
-    }
+  .VPNavBar.has-sidebar .content {
+    padding-right: 20px !important;
+  }
 
-    div .VPNavBar.has-sidebar div.title {
+  div .VPNavBar.has-sidebar div.title {
+    padding-left: 20px !important;
+    width: var(--vp-sidebar-width) !important;
+  }
 
-        padding-left: 20px !important;
-        width: var(--vp-sidebar-width) !important;
-    }
-
-    .VPNavBarTitle.has-sidebar a.title {
-        border-bottom-color: transparent !important;
-    }
-
+  .VPNavBarTitle.has-sidebar a.title {
+    border-bottom-color: transparent !important;
+  }
 }
