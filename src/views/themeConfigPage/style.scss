@@ -72,13 +72,20 @@
       }
     }
 
-    &>div:nth-child(1) {
+    .actived {
       background-color: #176BF8;
       &:hover{
         background-color: #4096ff;
       }
       color: #ffffff
     }
+    // &>div {
+    //   background-color: #176BF8;
+    //   &:hover{
+    //     background-color: #4096ff;
+    //   }
+    //   color: #ffffff
+    // }
 
   }
 
@@ -111,20 +118,26 @@
     justify-content: space-between;
 
     .left-btn-container {
-      padding: 2px;
       display: flex;
-      background-color: rgb(240, 243, 244);
-      border-radius: 2px;
-
-      .btn-child {
-        cursor: pointer;
+      gap: 20px;
+      align-items: center;
+      .btn-toggle {
+        padding: 2px;
+        display: flex;
+        background-color: rgb(240, 243, 244);
         border-radius: 2px;
-        padding: 8px 12px;
+  
+        .btn-child {
+          cursor: pointer;
+          border-radius: 2px;
+          padding: 8px 12px;
+        }
+  
+        .active {
+          background-color: #ffffff;
+        }
       }
 
-      .active {
-        background-color: #ffffff;
-      }
     }
     .edit-count {
       margin: 0 4px;

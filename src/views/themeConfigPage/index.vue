@@ -24,6 +24,8 @@ import { Sketch } from '@ckpack/vue-color'
 import api from '@/api/index.js'
 import { getOdinTheme, setOdinTheme } from '@/api/themeConfig.js'
 import colorPickerComponent from './colorPickerComponent.vue'
+import businessSystem from './businessSystem.vue'
+import appConfig from './appConfig.vue'
 // import LogoURL from '@/assets/images/Fuse-black.png'
 import LogoURL from '@/assets/images/Fuse-Skin.png'
 import HomeURL from '@/assets/images/web-home.png'
@@ -33,7 +35,7 @@ import CollpaseBtn from '@/assets/images/collapse-icon.png'
 import CollpaseBtnHidden from '@/assets/images/collapse-icon-hidden.png'
 import { colorRenderList, sizeList, styleList, appList } from './colorRenderList.js'
 import exampleComponent from './exampleComponent.vue'
-import { ref, onMounted, watch, reactive } from 'vue'
+import { ref, onMounted, watch, reactive, shallowRef, computed } from 'vue'
 const HOST_URL = import.meta.env.VITE_HOST_URL
 const { useToken, defaultAlgorithm, defaultSeed } = antdTheme
 const mapToken = defaultAlgorithm(defaultSeed)
@@ -72,6 +74,14 @@ const EnvOption = [
     value: 'prod'
   }
 ]
+
+const tabComponentMap = {
+  2: businessSystem,
+  3: appConfig
+}
+const activeTab = ref(2)
+
+// const curComponent = tabComponentMap[activeTab.value]
 const envValue = ref('sit')
 const editCount = ref(0)
 const showCollpaseBtn = ref(false)
@@ -99,10 +109,15 @@ onMounted(() => {
   console.log('themeConfigPage')
   handleGetOdinThemeInfo()
 })
+
+// 根据按钮切换动态组件
+const curComponent = computed(() => tabComponentMap[activeTab.value] || null)
+
 const checkCategory = (index) => {
   if (index < 2) {
     message.info('敬请期待')
   }
+  activeTab.value = index
 }
 
 const handleClose = (isPublish) => {
@@ -271,28 +286,28 @@ const clickCategory = (idx, index) => {
       </div>
 
       <div class="nav-btn-list">
-        <div @click="checkCategory(2)">B端系统</div>
-        <!-- <div @click="checkCategory(0)">App应用</div>
-        <div @click="checkCategory(1)">官网</div> -->
-        <div class="disabled">App应用</div>
+        <div @click="checkCategory(2)" :class="{ actived: activeTab === 2 }">B端系统</div>
+        <div @click="checkCategory(3)" :class="{ actived: activeTab === 3 }">App应用</div>
         <div class="disabled">官网</div>
       </div>
       <div class="user-info-box">
         <Space>
           <div>
-            <Select
+            <!-- 移动下面的维度 -->
+            <!-- <Select
               size="small"
               style="width: 120px"
               @change="setNewEnv"
               v-model:value="envValue"
               :options="EnvOption"
-            ></Select>
+            ></Select> -->
           </div>
           <img class="home-icon" :src="HomeURL" @click="goHome" />
         </Space>
       </div>
     </div>
-    <div class="top-bar-container">
+    <component :is="curComponent"></component>
+    <!-- <div class="top-bar-container">
       <div class="left-btn-container">
         <div :class="['btn-child', { active: leftBtnActive === 0 }]">界面换肤</div>
         <div @click="checkCategory(0)" :class="['btn-child', { active: leftBtnActive === 1 }]">
@@ -550,7 +565,7 @@ const clickCategory = (idx, index) => {
           <Input v-model:value="formState.password" />
         </Form.Item>
       </Form>
-    </Modal>
+    </Modal> -->
   </div>
 </template>
 
