@@ -30,7 +30,7 @@
       background-image: url('https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/logo_black_pc.png');
     }
   }
-  
+
   .menuList {
     font-family: MiSans-Normal;
     font-size: 14px;
@@ -50,7 +50,7 @@
           background-size: 100% 2px;
         }
       }
-      &:nth-child(n+4){
+      &:nth-of-type(4){
         cursor: not-allowed;
       }
       .line{

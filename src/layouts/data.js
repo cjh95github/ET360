@@ -23,12 +23,12 @@ const headerList = [
   {
     title: '运营推广',
     url: isDev ? '' : '',
-    // disable: true,
+    disable: true,
     alertInfo: '敬请期待'
   },
   {
     title: '创意生成',
-    url: isDev ? `${VITE_HOST_URL}/bannerEditor/#` : `${VITE_HOST_URL}/bannerEditor/#`,
+    url: isDev ? `${VITE_HOST_URL}/fuseEditor/#` : `${VITE_HOST_URL}/fuseEditor/#`,
     // disable: true,
     alertInfo: '敬请期待'
   }
