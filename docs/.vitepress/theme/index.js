@@ -42,19 +42,19 @@ export default {
         // }, 200)
       })
       // 获取侧边栏高度，以增加侧边栏的折叠/展开动画
-      setTimeout(() => {
-        const items = Array.from(document.querySelectorAll('.VPSidebarItem > .items'))
-        items.forEach((item) => {
-          const subItems = item.querySelectorAll('.items')
-          if (subItems.length > 0) {
-            subItems.forEach((sitem) => {
-              sitem.style.height = sitem.clientHeight + 'px'
-            })
-          } else {
-            item.style.height = item.clientHeight + 'px'
-          }
-        })
-      }, 400)
+      // setTimeout(() => {
+      //   const items = Array.from(document.querySelectorAll('.VPSidebarItem > .items'))
+      //   items.forEach((item) => {
+      //     const subItems = item.querySelectorAll('.items')
+      //     if (subItems.length > 0) {
+      //       subItems.forEach((sitem) => {
+      //         sitem.style.height = sitem.clientHeight + 'px'
+      //       })
+      //     } else {
+      //       item.style.height = item.clientHeight + 'px'
+      //     }
+      //   })
+      // }, 400)
     }
     app.component('CustomLayout', CustomLayout)
     app.component('Navbar', CustomNavbar)

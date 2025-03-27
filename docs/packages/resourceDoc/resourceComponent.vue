@@ -14,7 +14,7 @@ const openResource = (index) => {
 <template>
   <div class="resource-container">
     <div class="resource-item">
-      <img class="item-img" src="/assets/resourceDoc/1.png" alt="" />
+      <img class="item-img" src="/assets/resourceDoc/5.png" alt="" />
       <div class="item-main-text">
         <img src="/assets/resourceDoc/4.png" class="item-icon" alt="" />
         <span class="item-title">Web组件库 MasterGo资源</span>
@@ -22,7 +22,7 @@ const openResource = (index) => {
       <Button class="open-btn" @click="openResource(1)" type="primary">打开</Button>
     </div>
     <div class="resource-item">
-      <img class="item-img" src="/assets/resourceDoc/2.png" alt="" />
+      <img class="item-img" src="/assets/resourceDoc/6.png" alt="" />
       <div class="item-main-text">
         <img src="/assets/resourceDoc/4.png" class="item-icon" alt="" />
         <span class="item-title">Web组件库 MasterGo资源</span>
@@ -30,7 +30,7 @@ const openResource = (index) => {
       <Button class="open-btn" @click="openResource(2)" type="primary">打开</Button>
     </div>
     <div class="resource-item">
-      <img class="item-img" src="/assets/resourceDoc/3.png" alt="" />
+      <img class="item-img" src="/assets/resourceDoc/7.png" alt="" />
       <div class="item-main-text">
         <img src="/assets/resourceDoc/4.png" class="item-icon" alt="" />
         <span class="item-title">Web组件库 MasterGo资源</span>
@@ -81,6 +81,7 @@ const openResource = (index) => {
   font-size: 14px;
   font-weight: 520;
   line-height: 24px;
+  color: #000000;
 }
 
 :deep(.VPDoc .container) {

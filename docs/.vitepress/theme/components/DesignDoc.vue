@@ -5,17 +5,17 @@ import { computed } from 'vue'
 
 const items = [
   {
-    label: 'PC端组件',
+    label: 'PC端规范',
     key: '1',
     url: '/designDoc/'
   },
   {
-    label: '移动端组件',
+    label: '移动端规范',
     key: '2',
     url: '/mobileDoc/'
   },
   {
-    label: '大屏组件',
+    label: '大屏规范',
     key: '3',
     url: '/screenDoc/'
   }
@@ -31,7 +31,7 @@ const matched = computed(() => {
 })
 const title = computed(() => {
   const matchedItem = items.find((item) => route.path.includes(item.url.replace(/\/$/, '')))
-  return matchedItem ? matchedItem.label : 'PC端组件'
+  return matchedItem ? matchedItem.label : 'PC端规范'
 })
 </script>
 
