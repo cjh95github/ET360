@@ -2,7 +2,7 @@
  * @Author: panchen panchen1@mychery.com
  * @Date: 2025-03-24 09:08:57
  * @LastEditors: panchen panchen1@mychery.com
- * @LastEditTime: 2025-03-24 19:33:51
+ * @LastEditTime: 2025-03-28 16:14:19
  * @FilePath: /fused-design/src/views/themeConfigPage/appConfig.vue
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
 -->
@@ -30,96 +30,113 @@
           <img :src="item.icon" class="logo-item" />
         </div>
       </div>
-      <div class="app-theme">
-        <div class="theme-header">
-          <div class="header-left">
-            <div class="theme-title">{{ brandName }}汽车APP</div>
-            <div class="theme-count">（共10款皮肤）</div>
+      <ConfigProvider :locale="zhCN" :theme="{ cssVar: { key: 'appConfig' } }">
+        <div class="app-theme-list">
+          <div class="theme-header">
+            <div class="header-left">
+              <div class="theme-title">{{ brandName }}汽车APP</div>
+              <div class="theme-count">（共{{ dataSource.length }}款皮肤）</div>
+            </div>
+            <div class="env-select">
+              <Select
+                style="width: 120px"
+                @change="setNewEnv"
+                v-model:value="envValue"
+                :options="EnvOption"
+              ></Select>
+            </div>
           </div>
-          <div class="env-select">
-            <Select
-              style="width: 120px"
-              @change="setNewEnv"
-              v-model:value="envValue"
-              :options="EnvOption"
-            ></Select>
+          <div class="theme-content">
+            <div class="theme-operation">
+              <Button @click="addTheme" type="primary">新增皮肤</Button>
+              <Input v-model:value="keyWords" style="width: 240px" placeholder="请输入皮肤名称查询">
+                <template #prefix> <SearchOutlined /> </template>
+              </Input>
+            </div>
+            <div class="theme-list" ref="modalContainer">
+              <Table
+                :columns="columns"
+                :data-source="filteredData"
+                :pagination="false"
+                :scroll="{ y: 'calc(100vh - 300px)' }"
+              >
+                <template #bodyCell="{ column, record }">
+                  <template v-if="column.key === 'status'">
+                    <div class="status-name" :class="{ 'in-use': record.status === '1' }">
+                      {{ getStatusName(record.status) }}
+                    </div>
+                  </template>
+                  <template v-if="column.key === 'timePeriod'">
+                    <div class="time-period">
+                      {{ formatPeriod(record.timePeriod) }}
+                    </div>
+                  </template>
+                  <template v-if="column.key === 'actions'">
+                    <Button type="link" v-if="record.status === '1'" @click="stopUse(record)">
+                      停用
+                    </Button>
+                    <Button type="link" v-else @click="startUse(record)">启用</Button>
+                    <Button type="link" @click="view(record)">查看</Button>
+                    <Button type="link" @click="edit(record)">编辑</Button>
+                    <Button type="link" @click="preview(record)">预览</Button>
+                  </template>
+                </template>
+              </Table>
+            </div>
           </div>
+          <edit-theme :actionName="actionName" @goback="goback" v-if="showDetail"></edit-theme>
         </div>
-        <div class="theme-content">
-          <div class="theme-operation">
-            <Button @click="addTheme" type="primary">新增皮肤</Button>
-            <Input v-model:value="keyWords" style="width: 240px" placeholder="请输入皮肤名称查询">
-              <template #prefix> <SearchOutlined /> </template>
-            </Input>
-          </div>
-          <div class="theme-list" ref="tableWrapper">
-            <Table
-              :columns="columns"
-              :data-source="dataSource"
-              :pagination="false"
-            >
-              <template #bodyCell="{ column, record }">
-                <template v-if="column.key === 'status'">
-                  <div class="status-name" :class="{ 'in-use': record.status === '1' }">
-                    {{ getStatusName(record.status) }}
-                  </div>
-                </template>
-                <template v-if="column.key === 'timePeriod'">
-                  <div class="time-period">
-                    {{ formatPeriod(record.timePeriod) }}
-                  </div>
-                </template>
-                <template v-if="column.key === 'actions'">
-                  <Button type="link" @click="edit(record)">编辑</Button>
-                  <Button type="link" v-if="record.status === '1'" @click="stopUse(record)">
-                    停用
-                  </Button>
-                  <Button type="link" v-else @click="startUse(record)">上架</Button>
-                  <Button type="link" danger @click="remove(record)">删除</Button>
-                </template>
-              </template>
-            </Table>
-          </div>
-        </div>
-      </div>
+      </ConfigProvider>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onMounted, watch, shallowRef } from 'vue'
+import { ref, computed, onMounted, watch, shallowRef, createVNode, h } from 'vue'
 import { getAssetsFile } from '@/utils/util.js'
 import { SearchOutlined } from '@ant-design/icons-vue'
-import { Space, Button, Input, Select, Table } from '@design-middle-center/fuse-design-vue'
+import {
+  Modal,
+  Button,
+  Input,
+  Select,
+  Table,
+  ConfigProvider
+} from '@design-middle-center/fuse-design-vue'
+import EditTheme from './editTheme.vue'
+import infoIcon from '@/assets/svg/info.svg'
+import 'dayjs/locale/zh-cn'
+import zhCN from 'ant-design-vue/es/locale/zh_CN'
 
 // 国内1 国际2
 const interEnv = ref('1')
 const activeLogoIndex = ref(0)
 const envValue = ref('sit')
 const keyWords = ref('')
+const showDetail = ref(false)
+const actionName = ref('')
+const modalContainer = ref<HTMLElement | null>(null)
 
-const tableWrapper = shallowRef()
-const tableScrollY = ref(0)
 const appList = ref([
   {
     label: '奇瑞',
     key: 'chery',
-    icon: getAssetsFile('webp/chery.webp')
+    icon: getAssetsFile('svg/chery.svg')
   },
   {
     label: 'icar',
     key: 'icar',
-    icon: getAssetsFile('webp/icar.webp')
+    icon: getAssetsFile('svg/icar.svg')
   },
   {
     label: '星图',
     key: 'exeed',
-    icon: getAssetsFile('webp/exeed.webp')
+    icon: getAssetsFile('svg/exeed.svg')
   },
   {
     label: '捷途',
-    key: 'jt',
-    icon: getAssetsFile('webp/jt.webp')
+    key: 'jietu',
+    icon: getAssetsFile('svg/jietu.svg')
   }
 ])
 
@@ -157,17 +174,20 @@ const columns = [
   {
     title: '皮肤类型',
     dataIndex: 'type',
-    key: 'type'
+    key: 'type',
+    width: 150
   },
   {
     title: '状态',
     dataIndex: 'status',
-    key: 'status'
+    key: 'status',
+    width: 150
   },
   {
     title: '生效时间',
     dataIndex: 'timePeriod',
-    key: 'timePeriod'
+    key: 'timePeriod',
+    width: 360
   },
   {
     title: '创建时间',
@@ -177,11 +197,13 @@ const columns = [
   {
     title: '操作',
     dataIndex: 'actions',
-    key: 'actions'
+    key: 'actions',
+    align: 'center',
+    width: 300
   }
 ]
 
-const dataSource = [
+const dataSource = shallowRef([
   {
     name: '皮肤1',
     type: '节日皮肤',
@@ -245,7 +267,28 @@ const dataSource = [
     timePeriod: ['2022-01-04  00:00:00', '2022-02-04  23:59:59'],
     createTime: '2022-01-04  00:00:00'
   },
-]
+  {
+    name: '皮肤1',
+    type: '节日皮肤',
+    status: '1',
+    timePeriod: ['2022-01-04  00:00:00', '2022-02-04  23:59:59'],
+    createTime: '2022-01-04  00:00:00'
+  },
+  {
+    name: '皮肤2',
+    type: '节日皮肤',
+    status: '2',
+    timePeriod: ['2022-01-04  00:00:00', '2022-02-04  23:59:59'],
+    createTime: '2022-01-04  00:00:00'
+  },
+  {
+    name: '皮肤3',
+    type: '节日皮肤',
+    status: '1',
+    timePeriod: ['2022-01-04  00:00:00', '2022-02-04  23:59:59'],
+    createTime: '2022-01-04  00:00:00'
+  }
+])
 
 const toggleEnv = (envCode) => {
   interEnv.value = envCode
@@ -278,40 +321,92 @@ const formatPeriod = (period) => {
   return period
 }
 
+const view = (record) => {
+  showDetail.value = true
+  actionName.value = '查看'
+  console.log(record)
+}
+
 const edit = (record) => {
+  showDetail.value = true
+  actionName.value = '编辑'
   console.log(record)
 }
 
 const stopUse = (record) => {
-  console.log(record)
+  Modal.confirm({
+    title: '确认停用？',
+    icon: () =>
+      h('img', { src: infoIcon, style: 'width: 18px; height: 18px; margin-right: 10px;' }),
+    content: createVNode(
+      'div',
+      { style: 'color: rgba(0, 0, 0, 0.65);' },
+      '停用后该皮肤将不在奇瑞app展示'
+    ),
+    cancelText: '取消',
+    okText: '确认',
+    onOk() {
+      // TODO 调用接口后刷新列表数据
+      console.log(record)
+    },
+    onCancel() {
+      console.log('Cancel')
+    },
+    class: 'app-config-confirm'
+  })
 }
 
 const startUse = (record) => {
   console.log(record)
+  Modal.confirm({
+    title: '确认启用？',
+    icon: () =>
+      h('img', { src: infoIcon, style: 'width: 18px; height: 18px; margin-right: 10px;' }),
+    content: createVNode(
+      'div',
+      { style: 'color: rgba(0, 0, 0, 0.65);' },
+      '启用后该皮肤将在奇瑞app展示'
+    ),
+    cancelText: '取消',
+    okText: '确认',
+    onOk() {
+      // TODO 调用接口后刷新列表数据
+      console.log(record)
+    },
+    onCancel() {
+      console.log('Cancel')
+    },
+    class: 'app-config-confirm'
+  })
 }
 
-const remove = (record) => {
+const preview = (record) => {
   console.log(record)
 }
 
-// 计算可用高度
-const calculateHeight = () => {
-  if (!tableWrapper.value) return
-  const wrapperHeight = tableWrapper.value.offsetHeight
-  tableScrollY.value = wrapperHeight - 40 // 减去表头固定高度
+const goback = () => {
+  showDetail.value = false
 }
 
 onMounted(() => {
   console.log('qidong')
-  calculateHeight()
-  window.addEventListener('resize', calculateHeight)
 })
 
 // 监听文字过滤
-watch(keyWords, () => {
-  console.log(keyWords.value)
+const filteredData = computed(() => {
+  if (!keyWords.value.trim()) return dataSource.value // 关键词为空时返回全部数据
+
+  return dataSource.value.filter((item) => item.name.includes(keyWords.value))
 })
 </script>
+
+<style lang="scss">
+.app-config-confirm {
+  .ant-modal-confirm-title {
+    flex: auto !important;
+  }
+}
+</style>
 
 <style scoped lang="scss">
 .app-config {
@@ -370,7 +465,8 @@ watch(keyWords, () => {
         }
       }
     }
-    .app-theme {
+    .app-theme-list {
+      position: relative;
       flex: 1;
       padding: 16px;
       background-color: #f5f5f5;
@@ -402,8 +498,9 @@ watch(keyWords, () => {
       }
       .theme-content {
         padding: 16px;
-        height: calc(100% - 48px);
-        background-color: #ffffff;
+        height: calc(100% - 60px);
+        border-radius: 8px;
+        background: #ffffff;
         .theme-operation {
           display: flex;
           align-items: center;

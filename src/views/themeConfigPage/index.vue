@@ -79,7 +79,9 @@ const tabComponentMap = {
   2: businessSystem,
   3: appConfig
 }
-const activeTab = ref(2)
+
+// TODO 临时改配置
+const activeTab = ref(3)
 
 // const curComponent = tabComponentMap[activeTab.value]
 const envValue = ref('sit')
@@ -288,7 +290,7 @@ const clickCategory = (idx, index) => {
       <div class="nav-btn-list">
         <div @click="checkCategory(2)" :class="{ actived: activeTab === 2 }">B端系统</div>
         <div @click="checkCategory(3)" :class="{ actived: activeTab === 3 }">App应用</div>
-        <div class="disabled">官网</div>
+        <!-- <div class="disabled">官网</div> -->
       </div>
       <div class="user-info-box">
         <Space>
