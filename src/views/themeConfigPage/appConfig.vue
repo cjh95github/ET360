@@ -2,7 +2,7 @@
  * @Author: panchen panchen1@mychery.com
  * @Date: 2025-03-24 09:08:57
  * @LastEditors: panchen panchen1@mychery.com
- * @LastEditTime: 2025-03-28 16:14:19
+ * @LastEditTime: 2025-03-29 06:59:05
  * @FilePath: /fused-design/src/views/themeConfigPage/appConfig.vue
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
 -->
@@ -468,7 +468,7 @@ const filteredData = computed(() => {
     .app-theme-list {
       position: relative;
       flex: 1;
-      padding: 16px;
+      padding: 16px 16px 32px 16px;
       background-color: #f5f5f5;
       .theme-header {
         display: flex;

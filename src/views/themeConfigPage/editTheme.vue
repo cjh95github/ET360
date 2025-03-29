@@ -2,7 +2,7 @@
  * @Author: panchen panchen1@mychery.com
  * @Date: 2025-03-25 10:54:24
  * @LastEditors: panchen panchen1@mychery.com
- * @LastEditTime: 2025-03-28 19:57:41
+ * @LastEditTime: 2025-03-29 11:54:06
  * @FilePath: /fused-design/src/views/themeConfigPage/editTheme.vue
  * @Description: 
 -->
@@ -13,7 +13,7 @@
       <span>{{ actionName }}皮肤</span>
     </div>
     <div class="edit-form">
-      <Form :model="formData">
+      <Form :model="formData" labelAlign="right" :label-col="{ style: 'width: 160px' }">
         <FormItem label="皮肤名称">
           <Input
             v-model:value="formData.name"
@@ -31,9 +31,9 @@
               list-type="picture-card"
               class="avatar-uploader"
               :action="apiUrl"
-              :before-upload="beforeUpload"
+              :before-upload="(file) => beforeUpload(file, 1)"
               :maxCount="1"
-              @change="(info) => handleChange(info, formData.iconList)"
+              @change="(info) => handleChange(info, 'iconList')"
               @preview="handlePreview"
             >
               <div v-if="formData.iconList.length < 1">
@@ -77,15 +77,20 @@
         </FormItem>
         <FormItem label="底部icon">
           <div class="icon-list">
-            <div class="icon-type" :class="type.key" v-for="type in bottomIconType" :key="type.key">
+            <div
+              class="icon-type"
+              :class="key"
+              v-for="(type, key) in formData.bottomIconList"
+              :key="key"
+            >
               <div class="title">
-                <div class="name">{{ type.name }}</div>
-                <div class="text">{{ type.text }}</div>
+                <div class="name">{{ bottomIconMap[key].name }}</div>
+                <div class="text">{{ bottomIconMap[key].text }}</div>
               </div>
               <div class="list">
-                <div class="icon-item" v-for="(icon, index) in type.list" :key="icon.key">
+                <div class="icon-item" v-for="(icon, index) in type" :key="icon.key">
                   <Upload
-                    v-model:file-list="formData.bottomIconList[type.key][index]"
+                    v-model:file-list="formData.bottomIconList[key][index].url"
                     name="avatar"
                     :headers="headers"
                     list-type="picture-card"
@@ -93,10 +98,10 @@
                     :action="apiUrl"
                     :before-upload="(file) => beforeUpload(file, 1)"
                     :maxCount="1"
-                    @change="(info) => handleChange(info, formData.bottomIconList[type.key])"
+                    @change="(info) => handleChange(info, `bottomIconList-${key}-${index}-url`)"
                     @preview="handlePreview"
                   >
-                    <div v-if="formData.iconList.length < 1">
+                    <div v-if="formData.bottomIconList[key][index].url.length < 1">
                       <plus-outlined style="color: #999999" />
                       <div class="upload-text">上传图片</div>
                     </div>
@@ -107,7 +112,32 @@
             </div>
           </div>
         </FormItem>
+        <FormItem :label="image.name" v-for="image in bgImages" :key="image.key">
+          <div class="icon-form">
+            <Upload
+              v-model:file-list="formData[image.key]"
+              :headers="headers"
+              list-type="picture-card"
+              class="avatar-uploader"
+              :action="apiUrl"
+              :before-upload="beforeUpload"
+              :maxCount="1"
+              @change="(info) => handleChange(info, image.key)"
+              @preview="handlePreview"
+            >
+              <div v-if="formData[image.key].length < 1">
+                <plus-outlined style="color: #999999" />
+                <div class="upload-text">上传图片</div>
+              </div>
+            </Upload>
+            <label class="form-item-label">图片尺寸：60*60px，大小不超过1M</label>
+          </div>
+        </FormItem>
       </Form>
+    </div>
+    <div class="edit-footer">
+      <Button>取消</Button>
+      <Button type="primary">保存</Button>
     </div>
     <Modal :open="previewVisible" title="图片预览" :footer="null" @cancel="handleCancel">
       <img alt="preview" style="width: 100%" :src="previewImage" />
@@ -120,6 +150,7 @@ import { getAssetsFile } from '@/utils/util.js'
 import { ref, reactive } from 'vue'
 import { PlusOutlined, QuestionCircleOutlined } from '@ant-design/icons-vue'
 import {
+  Button,
   Form,
   FormItem,
   Input,
@@ -145,71 +176,48 @@ const dynamicImageTypes = ['image/gif', 'image/jpeg', 'image/png']
 const previewVisible = ref(false)
 const previewImage = ref('')
 
-const bottomIconType = [
-  {
-    key: 'default',
+const bottomIconMap = {
+  default: {
     name: '默认icon',
-    text: '图片尺寸：72*72px，大小不超过1M',
-    list: [
-      {
-        key: 'index-default',
-        text: '首页'
-      },
-      {
-        key: 'student-default',
-        text: '同学'
-      },
-      {
-        key: 'myCar-default',
-        text: '爱车'
-      },
-      {
-        key: 'buyCar-default',
-        text: '购车'
-      },
-      {
-        key: 'mall-default',
-        text: '商城'
-      },
-      {
-        key: 'mine-default',
-        text: '我的'
-      }
-    ]
+    text: '图片尺寸：72*72px，大小不超过1M'
+  },
+  actived: {
+    name: '选中icon',
+    text: '图片尺寸：120*120px，大小不超过1M，支持图片、GIF'
+  }
+}
+
+const iconNameMap = {
+  index: '首页',
+  student: '同学',
+  myCar: '爱车',
+  buyCar: '购车',
+  mall: '商城',
+  my: '我的'
+}
+
+const bgImages = [
+  {
+    name: '首页顶部背景',
+    key: 'indexTopBgImage',
+    label: '图片尺寸：1125*650px，大小不超过3M，支持图片、GIF'
   },
   {
-    key: 'actived',
-    name: '选中icon',
-    text: '图片尺寸：120*120px，大小不超过1M，支持图片、GIF',
-    list: [
-      {
-        key: 'index-actived',
-        text: '首页'
-      },
-      {
-        key: 'student-actived',
-        text: '同学'
-      },
-      {
-        key: 'myCar-actived',
-        text: '爱车'
-      },
-      {
-        key: 'buyCar-actived',
-        text: '购车'
-      },
-      {
-        key: 'mall-actived',
-        text: '商城'
-      },
-      {
-        key: 'mine-actived',
-        text: '我的'
-      }
-    ]
+    name: '同学顶部背景',
+    key: 'studentTopBgImage',
+    label: '图片尺寸：1125*480px，大小不超过3M，支持图片、GIF'
+  },
+  {
+    name: '商城顶部背景',
+    key: 'mallTopBgImage',
+    label: '图片尺寸：1125*384px，大小不超过3M，支持图片、GIF'
+  },
+  {
+    name: '我的顶部背景',
+    key: 'myTopBgImage',
+    label: '图片尺寸：1125*1125px，大小不超过3M，支持图片、GIF'
   }
 ]
-
 const formData = reactive({
   name: '',
   iconList: [],
@@ -217,9 +225,17 @@ const formData = reactive({
   timePeriod: [],
   themeType: '1',
   bottomIconList: {
-    default: [],
-    actived: []
-  }
+    default: Object.entries(iconNameMap).map(([key, text]) => {
+      return { key: `${key}-default`, text, url: [] }
+    }),
+    actived: Object.entries(iconNameMap).map(([key, text]) => {
+      return { key: `${key}-actived`, text, url: [] }
+    })
+  },
+  indexTopBgImage: [],
+  studentTopBgImage: [],
+  mallTopBgImage: [],
+  myTopBgImage: []
 })
 
 const headers = {
@@ -244,10 +260,18 @@ const handleChange = (info: UploadChangeParam, key) => {
     return
   }
   if (info.file.status === 'done') {
-    formData[key] = info.fileList.map((item) => ({
-      ...item,
-      url: item.response?.data?.url || item.url
-    }))
+    if (key.includes('-')) {
+      const [key1, type, index, key2] = key.split('-')
+      formData[key1][type][index][key2] = info.fileList.map((item) => ({
+        ...item,
+        url: item.response?.data?.url || item.url
+      }))
+    } else {
+      formData[key] = info.fileList.map((item) => ({
+        ...item,
+        url: item.response?.data?.url || item.url
+      }))
+    }
   }
   if (info.file.status === 'error') {
     message.error('当前服务异常，请稍后再试！')
@@ -285,7 +309,7 @@ const returnBack = () => emit('goback')
   top: 16px;
   left: 16px;
   right: 16px;
-  bottom: 16px;
+  bottom: 48px;
   border-radius: 8px;
   background: #ffffff;
   .edit-header {
@@ -295,8 +319,21 @@ const returnBack = () => emit('goback')
     gap: 8px;
     cursor: pointer;
   }
+  .edit-footer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 12px 24px;
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    border-top: 1px solid #f0f0f0;
+  }
   .edit-form {
     padding: 16px;
+    overflow: auto;
+    max-height: calc(100% - 105px);
     ::v-deep(.avatar-uploader) {
       .ant-upload.ant-upload-select {
         width: 80px;
