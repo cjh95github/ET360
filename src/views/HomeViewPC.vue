@@ -1,16 +1,17 @@
 <template>
   <div class="videoContainer">
     <div class="videoBg" :style="{ visibility: isVideoReady ? 'visible' : 'hidden' }"></div>
-    <video
-      poster="https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/poster.png"
-      src="https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/home.mp4"
-      class="homeVideo"
-      autoplay
-      muted
-      preload="metadata"
-      loop
-      @canplay="onVideoReady"
-    />
+    <exeedAnimation></exeedAnimation>
+    <!--    <video-->
+    <!--      poster="https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/poster.png"-->
+    <!--      src="https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/home.mp4"-->
+    <!--      class="homeVideo"-->
+    <!--      autoplay-->
+    <!--      muted-->
+    <!--      preload="metadata"-->
+    <!--      loop-->
+    <!--      @canplay="onVideoReady"-->
+    <!--    />-->
   </div>
   <div class="content">
     <div class="introduce">
@@ -96,6 +97,7 @@ import { toolsList as _toolsList, fuseFunctionWords, explainWords } from './data
 import { onMounted, ref } from 'vue'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import exeedAnimation from './exeedAnimation.vue'
 
 // 注册 ScrollTrigger 插件
 gsap.registerPlugin(ScrollTrigger)
@@ -261,9 +263,7 @@ const onVideoReady = () => {
 <style scoped>
 .videoContainer {
   width: 100%;
-  height: 100vh;
   opacity: 1;
-  overflow: hidden;
   position: relative;
 
   .videoBg {
