@@ -45,23 +45,23 @@ const toolsList = [
       animationDarkUrl: getAssetsFile('webp/skin_dark.webp')
     }
   },
-  {
-    header: {
-      main: 'Fuse.Promote',
-      sub: '活动运营平台',
-      divide: true,
-      text: '智能便捷的模板体系，一键精准投放运营目标人群，降本增效。',
-      experience: {
-        btnText: '敬请期待'
-        // iconUrl: getAssetsFile('images/arrow_white.png'),
-        // iconBlackUrl: getAssetsFile('images/arrow_black.png')
-      }
-    },
-    footer: {
-      animationUrl: getAssetsFile('webp/promote.webp'),
-      animationDarkUrl: getAssetsFile('webp/promote_dark.webp')
-    }
-  },
+  // {
+  //   header: {
+  //     main: 'Fuse.Promote',
+  //     sub: '活动运营平台',
+  //     divide: true,
+  //     text: '智能便捷的模板体系，一键精准投放运营目标人群，降本增效。',
+  //     experience: {
+  //       btnText: '敬请期待'
+  //       // iconUrl: getAssetsFile('images/arrow_white.png'),
+  //       // iconBlackUrl: getAssetsFile('images/arrow_black.png')
+  //     }
+  //   },
+  //   footer: {
+  //     animationUrl: getAssetsFile('webp/promote.webp'),
+  //     animationDarkUrl: getAssetsFile('webp/promote_dark.webp')
+  //   }
+  // },
   {
     header: {
       main: 'Fuse.Editor',

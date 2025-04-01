@@ -1,91 +1,93 @@
 <template>
-  <div class="videoContainer">
-    <div class="videoBg" :style="{ visibility: isVideoReady ? 'visible' : 'hidden' }"></div>
-    <exeedAnimation></exeedAnimation>
-    <!--    <video-->
-    <!--      poster="https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/poster.png"-->
-    <!--      src="https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/home.mp4"-->
-    <!--      class="homeVideo"-->
-    <!--      autoplay-->
-    <!--      muted-->
-    <!--      preload="metadata"-->
-    <!--      loop-->
-    <!--      @canplay="onVideoReady"-->
-    <!--    />-->
-  </div>
-  <div class="content">
-    <div class="introduce">
-      <div class="swiper">
-        <div class="designContainer">
-          <div class="prefix">Fuse.</div>
-          <div class="design" ref="designRef">
-            <span class="fused">{{ currentWord }}</span>
-            <span class="mouse"></span>
+  <div class="home-page-container">
+    <div class="videoContainer">
+      <div class="videoBg" :style="{ visibility: isVideoReady ? 'visible' : 'hidden' }"></div>
+      <exeedAnimation></exeedAnimation>
+      <!--    <video-->
+      <!--      poster="https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/poster.png"-->
+      <!--      src="https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/home.mp4"-->
+      <!--      class="homeVideo"-->
+      <!--      autoplay-->
+      <!--      muted-->
+      <!--      preload="metadata"-->
+      <!--      loop-->
+      <!--      @canplay="onVideoReady"-->
+      <!--    />-->
+    </div>
+    <div class="content">
+      <div class="introduce">
+        <div class="swiper">
+          <div class="designContainer">
+            <div class="prefix">Fuse.</div>
+            <div class="design" ref="designRef">
+              <span class="fused">{{ currentWord }}</span>
+              <span class="mouse"></span>
+            </div>
           </div>
         </div>
-      </div>
-      <div class="bottom">
-        <span class="explain">
-          <span v-for="(item, index) in explainArr" :key="index" class="word" ref="wordRefs">{{
-            item
-          }}</span>
-        </span>
-        <span class="fuseFunction">
-          <span
-            class="word"
-            v-for="(item, index) in fuseFunctionArr"
-            :key="index"
-            ref="fuseFunctionRefs"
-            >{{ item }}</span
-          >
-        </span>
-      </div>
-    </div>
-    <div class="toolsContainer" @mouseover="changeHoverIndex" @mouseleave="removeHoverIndex">
-      <div
-        class="toolsItem"
-        v-for="(item, index) in toolsList"
-        :key="index"
-        :data-index="index"
-        :class="{ focus: hoverIndex == index }"
-        ref="toolsRefs"
-      >
-        <div class="header" v-if="item.header">
-          <p class="main" v-if="item.header.main">{{ item.header.main }}</p>
-          <p class="sub" v-if="item.header.sub">{{ item.header.sub }}</p>
-          <p class="divide" v-if="item.header.divide"></p>
-          <p class="text" v-if="item.header.text">{{ item.header.text }}</p>
-          <p class="experience" v-if="item.header.experience">
-            <a class="experienceBtn" :href="item.header.experience.pcUrl">{{
-              item.header.experience.btnText
-            }}</a>
-            <img
-              v-show="item.header.experience.iconUrl"
-              :src="item.header.experience.iconUrl"
-              alt="icon"
-              class="arrow_white_right"
-            />
-            <img
-              v-show="item.header.experience.iconBlackUrl"
-              :src="item.header.experience.iconBlackUrl"
-              alt="icon"
-              class="arrow_black_right"
-            />
-          </p>
+        <div class="bottom">
+          <span class="explain">
+            <span v-for="(item, index) in explainArr" :key="index" class="word" ref="wordRefs">{{
+              item
+            }}</span>
+          </span>
+          <span class="fuseFunction">
+            <span
+              class="word"
+              v-for="(item, index) in fuseFunctionArr"
+              :key="index"
+              ref="fuseFunctionRefs"
+              >{{ item }}</span
+            >
+          </span>
         </div>
-        <div class="footer" v-if="item.footer">
-          <img
-            :src="item.footer.animationUrl"
-            class="animation"
-            :class="{ circle: index === 2 }"
-            :style="{ display: hoverIndex == index ? 'none' : 'block' }"
-          />
-          <img
-            :src="item.footer.animationDarkUrl"
-            class="animation"
-            :class="{ circle: index === 2 }"
-            :style="{ display: hoverIndex == index ? 'block' : 'none' }"
-          />
+      </div>
+      <div class="toolsContainer" @mouseover="changeHoverIndex" @mouseleave="removeHoverIndex">
+        <div
+          class="toolsItem"
+          v-for="(item, index) in toolsList"
+          :key="index"
+          :data-index="index"
+          :class="{ focus: hoverIndex == index }"
+          ref="toolsRefs"
+        >
+          <div class="header" v-if="item.header">
+            <p class="main" v-if="item.header.main">{{ item.header.main }}</p>
+            <p class="sub" v-if="item.header.sub">{{ item.header.sub }}</p>
+            <p class="divide" v-if="item.header.divide"></p>
+            <p class="text" v-if="item.header.text">{{ item.header.text }}</p>
+            <p class="experience" v-if="item.header.experience">
+              <a class="experienceBtn" :href="item.header.experience.pcUrl">{{
+                item.header.experience.btnText
+              }}</a>
+              <img
+                v-show="item.header.experience.iconUrl"
+                :src="item.header.experience.iconUrl"
+                alt="icon"
+                class="arrow_white_right"
+              />
+              <img
+                v-show="item.header.experience.iconBlackUrl"
+                :src="item.header.experience.iconBlackUrl"
+                alt="icon"
+                class="arrow_black_right"
+              />
+            </p>
+          </div>
+          <div class="footer" v-if="item.footer">
+            <img
+              :src="item.footer.animationUrl"
+              class="animation"
+              :class="{ circle: index === 2 }"
+              :style="{ display: hoverIndex == index ? 'none' : 'block' }"
+            />
+            <img
+              :src="item.footer.animationDarkUrl"
+              class="animation"
+              :class="{ circle: index === 2 }"
+              :style="{ display: hoverIndex == index ? 'block' : 'none' }"
+            />
+          </div>
         </div>
       </div>
     </div>
@@ -261,6 +263,9 @@ const onVideoReady = () => {
 }
 </script>
 <style scoped>
+.home-page-container {
+  background: #fafafa;
+}
 .videoContainer {
   width: 100%;
   opacity: 1;
@@ -289,9 +294,10 @@ const onVideoReady = () => {
 
 .content {
   width: 100%;
+  max-width: 1920px;
+  margin: 0 auto;
   height: auto;
   padding: 6.25rem 3.5rem;
-  background: #fafafa;
 
   .introduce {
     .swiper {
@@ -419,7 +425,7 @@ const onVideoReady = () => {
     min-height: 31.25rem;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(16.0938rem, 1fr));
-    gap: 0.875rem;
+    gap: 1.75rem;
 
     .toolsItem {
       display: flex;
