@@ -2,7 +2,7 @@
  * @Author: panchen panchen1@mychery.com
  * @Date: 2025-03-24 09:08:57
  * @LastEditors: panchen panchen1@mychery.com
- * @LastEditTime: 2025-03-29 06:59:05
+ * @LastEditTime: 2025-04-01 13:46:48
  * @FilePath: /fused-design/src/views/themeConfigPage/appConfig.vue
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
 -->
@@ -84,7 +84,8 @@
               </Table>
             </div>
           </div>
-          <edit-theme :actionName="actionName" @goback="goback" v-if="showDetail"></edit-theme>
+          <!-- <edit-theme :actionType="actionType" @goback="goback" v-if="showDetail"></edit-theme> -->
+           <component :is="curComponent" :actionType="actionType" @goback="goback"></component>
         </div>
       </ConfigProvider>
     </div>
@@ -104,6 +105,7 @@ import {
   ConfigProvider
 } from '@design-middle-center/fuse-design-vue'
 import EditTheme from './editTheme.vue'
+import PreviewTheme from './PreviewTheme.vue'
 import infoIcon from '@/assets/svg/info.svg'
 import 'dayjs/locale/zh-cn'
 import zhCN from 'ant-design-vue/es/locale/zh_CN'
@@ -113,9 +115,12 @@ const interEnv = ref('1')
 const activeLogoIndex = ref(0)
 const envValue = ref('sit')
 const keyWords = ref('')
-const showDetail = ref(false)
-const actionName = ref('')
+// const showDetail = ref(false)
+// 1新增 2编辑 3查看
+const actionType = ref('')
 const modalContainer = ref<HTMLElement | null>(null)
+// 默认不显示动态组件
+const curComponent = ref(null)
 
 const appList = ref([
   {
@@ -306,7 +311,9 @@ const setNewEnv = (val) => {
 }
 
 const addTheme = () => {
-  console.log('addTheme>>>')
+  // showDetail.value = true
+  curComponent.value = EditTheme
+  actionType.value = '1'
 }
 
 const getStatusName = (status = '2') => {
@@ -322,14 +329,14 @@ const formatPeriod = (period) => {
 }
 
 const view = (record) => {
-  showDetail.value = true
-  actionName.value = '查看'
+  curComponent.value = EditTheme
+  actionType.value = '3'
   console.log(record)
 }
 
 const edit = (record) => {
-  showDetail.value = true
-  actionName.value = '编辑'
+  curComponent.value = EditTheme
+  actionType.value = '2'
   console.log(record)
 }
 
@@ -382,10 +389,12 @@ const startUse = (record) => {
 
 const preview = (record) => {
   console.log(record)
+  curComponent.value = PreviewTheme
 }
 
 const goback = () => {
-  showDetail.value = false
+  // showDetail.value = false
+  curComponent.value = null
 }
 
 onMounted(() => {
@@ -456,7 +465,7 @@ const filteredData = computed(() => {
         text-align: center;
         padding: 2px;
         &.active {
-          border: 1.5px solid #000000;
+          border: 1.5px solid #176BF8;
         }
         .logo-item {
           width: 40px;

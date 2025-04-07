@@ -2,7 +2,7 @@
  * @Author: panchen panchen1@mychery.com
  * @Date: 2025-03-25 10:54:24
  * @LastEditors: panchen panchen1@mychery.com
- * @LastEditTime: 2025-03-29 11:54:06
+ * @LastEditTime: 2025-04-01 16:13:44
  * @FilePath: /fused-design/src/views/themeConfigPage/editTheme.vue
  * @Description: 
 -->
@@ -13,7 +13,12 @@
       <span>{{ actionName }}皮肤</span>
     </div>
     <div class="edit-form">
-      <Form :model="formData" labelAlign="right" :label-col="{ style: 'width: 160px' }">
+      <Form
+        :model="formData"
+        labelAlign="right"
+        :disabled="actionType === '3'"
+        :label-col="{ style: 'width: 160px' }"
+      >
         <FormItem label="皮肤名称">
           <Input
             v-model:value="formData.name"
@@ -45,14 +50,15 @@
           </div>
         </FormItem>
         <FormItem label="生效时间">
-          <RadioGroup v-model:value="formData.timePeriodType">
+          <RadioGroup v-model:value="formData.timePeriodType" @change="changeTimePeriodType">
             <Radio value="1">
               <span style="margin-right: 12px">时间区间</span>
               <RangePicker
                 v-model:value="formData.timePeriod"
-                :disabled="formData.timePeriodType === '2'"
+                :disabled="actionType === '3' || formData.timePeriodType === '2'"
                 :placeholder="['开始时间', '结束时间']"
                 separator="至"
+                valueFormat="YYYY-MM-DD"
               />
             </Radio>
             <Radio value="2">永久</Radio>
@@ -120,7 +126,7 @@
               list-type="picture-card"
               class="avatar-uploader"
               :action="apiUrl"
-              :before-upload="beforeUpload"
+              :before-upload="(file) => beforeUpload(file, 3)"
               :maxCount="1"
               @change="(info) => handleChange(info, image.key)"
               @preview="handlePreview"
@@ -130,14 +136,59 @@
                 <div class="upload-text">上传图片</div>
               </div>
             </Upload>
-            <label class="form-item-label">图片尺寸：60*60px，大小不超过1M</label>
+            <label class="form-item-label">{{ image.text }}</label>
+          </div>
+        </FormItem>
+        <FormItem label="首页金刚位">
+          <div class="list">
+            <div class="icon-item" v-for="(icon, index) in formData.jinGangIconList" :key="index">
+              <Upload
+                v-model:file-list="formData.jinGangIconList[index].url"
+                name="avatar"
+                :headers="headers"
+                list-type="picture-card"
+                class="avatar-uploader"
+                :action="apiUrl"
+                :before-upload="(file) => beforeUpload(file, 3)"
+                :maxCount="1"
+                @change="(info) => handleChange(info, `jinGangIconList-${index}-url`)"
+                @preview="handlePreview"
+              >
+                <div v-if="formData.jinGangIconList[index].url.length < 1">
+                  <plus-outlined style="color: #999999" />
+                  <div class="upload-text">上传图片</div>
+                </div>
+              </Upload>
+            </div>
+          </div>
+          <div class="icon-item-label">图片尺寸：320*240px，大小不超过3M，支持图片、GIF</div>
+        </FormItem>
+        <FormItem label="首页第一个轮播图">
+          <div class="icon-form">
+            <Upload
+              v-model:file-list="formData.indexFirstCarousel"
+              :headers="headers"
+              list-type="picture-card"
+              class="avatar-uploader"
+              :action="apiUrl"
+              :before-upload="(file) => beforeUpload(file, 3)"
+              :maxCount="1"
+              @change="(info) => handleChange(info, 'indexFirstCarousel')"
+              @preview="handlePreview"
+            >
+              <div v-if="formData.indexFirstCarousel.length < 1">
+                <plus-outlined style="color: #999999" />
+                <div class="upload-text">上传图片</div>
+              </div>
+            </Upload>
+            <label class="form-item-label">图片尺寸：1080*834px，大小不超过3M，支持图片、GIF</label>
           </div>
         </FormItem>
       </Form>
     </div>
     <div class="edit-footer">
-      <Button>取消</Button>
-      <Button type="primary">保存</Button>
+      <Button @click="returnBack">取消</Button>
+      <Button type="primary" @click="submit">保存</Button>
     </div>
     <Modal :open="previewVisible" title="图片预览" :footer="null" @cancel="handleCancel">
       <img alt="preview" style="width: 100%" :src="previewImage" />
@@ -147,7 +198,7 @@
 
 <script setup lang="ts">
 import { getAssetsFile } from '@/utils/util.js'
-import { ref, reactive } from 'vue'
+import { ref, reactive, toRaw, onBeforeMount, computed } from 'vue'
 import { PlusOutlined, QuestionCircleOutlined } from '@ant-design/icons-vue'
 import {
   Button,
@@ -164,10 +215,10 @@ import {
 } from '@design-middle-center/fuse-design-vue'
 import type { UploadProps, UploadChangeParam } from '@design-middle-center/fuse-design-vue'
 const API_HOST = import.meta.env.VITE_API_URL
-const apiUrl = ref(`${API_HOST}/api/uploadImg`)
+const apiUrl = `${API_HOST}/api/aliUpload`
 
 const props = defineProps<{
-  actionName: string
+  actionType: string
 }>()
 
 const staticImageTypes = ['image/jpeg', 'image/png']
@@ -187,6 +238,8 @@ const bottomIconMap = {
   }
 }
 
+const actionNameMap = { 1: '新增', 2: '编辑', 3: '查看' }
+
 const iconNameMap = {
   index: '首页',
   student: '同学',
@@ -200,25 +253,27 @@ const bgImages = [
   {
     name: '首页顶部背景',
     key: 'indexTopBgImage',
-    label: '图片尺寸：1125*650px，大小不超过3M，支持图片、GIF'
+    text: '图片尺寸：1125*650px，大小不超过3M，支持图片、GIF'
   },
   {
     name: '同学顶部背景',
     key: 'studentTopBgImage',
-    label: '图片尺寸：1125*480px，大小不超过3M，支持图片、GIF'
+    text: '图片尺寸：1125*480px，大小不超过3M，支持图片、GIF'
   },
   {
     name: '商城顶部背景',
     key: 'mallTopBgImage',
-    label: '图片尺寸：1125*384px，大小不超过3M，支持图片、GIF'
+    text: '图片尺寸：1125*384px，大小不超过3M，支持图片、GIF'
   },
   {
     name: '我的顶部背景',
     key: 'myTopBgImage',
-    label: '图片尺寸：1125*1125px，大小不超过3M，支持图片、GIF'
+    text: '图片尺寸：1125*1125px，大小不超过3M，支持图片、GIF'
   }
 ]
-const formData = reactive({
+
+// 表单默认数据
+const initFormData = JSON.stringify({
   name: '',
   iconList: [],
   timePeriodType: '1',
@@ -235,8 +290,24 @@ const formData = reactive({
   indexTopBgImage: [],
   studentTopBgImage: [],
   mallTopBgImage: [],
-  myTopBgImage: []
+  myTopBgImage: [],
+  jinGangIconList: [
+    {
+      url: []
+    },
+    {
+      url: []
+    },
+    {
+      url: []
+    }
+  ],
+  indexFirstCarousel: []
 })
+
+const formData = reactive(JSON.parse(initFormData))
+
+const actionName = computed(() => actionNameMap[props.actionType])
 
 const headers = {
   authorization: 'authorization-text'
@@ -262,15 +333,13 @@ const handleChange = (info: UploadChangeParam, key) => {
   if (info.file.status === 'done') {
     if (key.includes('-')) {
       const [key1, type, index, key2] = key.split('-')
-      formData[key1][type][index][key2] = info.fileList.map((item) => ({
-        ...item,
-        url: item.response?.data?.url || item.url
-      }))
+      formData[key1][type][index][key2] = info.fileList.map((item) => {
+        return { url: item.response?.data?.url || item.url }
+      })
     } else {
-      formData[key] = info.fileList.map((item) => ({
-        ...item,
-        url: item.response?.data?.url || item.url
-      }))
+      formData[key] = info.fileList.map((item) => {
+        return { url: item.response?.data?.url || item.url }
+      })
     }
   }
   if (info.file.status === 'error') {
@@ -300,7 +369,64 @@ const handlePreview = async (file: UploadProps['fileList'][number]) => {
 }
 
 const emit = defineEmits(['goback'])
-const returnBack = () => emit('goback')
+const returnBack = () => {
+  // 数据初始化
+  Object.assign(formData, JSON.parse(initFormData))
+  emit('goback')
+}
+
+// 切换生效时间为永久时的处理逻辑
+const changeTimePeriodType = () => {
+  if (formData.timePeriodType === '2') {
+    formData.timePeriod = []
+  }
+}
+
+const submit = () => {
+  const rawData = {
+    ...toRaw(formData),
+    timePeriod: formData.timePeriod.map((item) => toRaw(item))
+  }
+  console.log('formData>>>', rawData)
+}
+
+onBeforeMount(() => {
+  console.log('actionType>>>', props.actionType)
+  if (props.actionType !== '1') {
+    Object.assign(formData, {
+      name: '666',
+      timePeriod: ['2025-01-01', '2025-02-01'],
+      themeType: '1',
+      iconList: [
+        {
+          url: 'https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/test1.png'
+        }
+      ],
+      bottomIconList: {
+        default: [
+          {
+            key: `index-default`,
+            text: '首页',
+            url: [
+              {
+                url: 'https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/test1.png'
+              }
+            ]
+          },
+          {
+            key: `student-default`,
+            text: '同学',
+            url: [
+              {
+                url: 'https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/test1.png'
+              }
+            ]
+          }
+        ]
+      }
+    })
+  }
+})
 </script>
 
 <style scoped lang="scss">
@@ -318,6 +444,7 @@ const returnBack = () => emit('goback')
     align-items: center;
     gap: 8px;
     cursor: pointer;
+    border-bottom: 1px solid #f0f0f0;
   }
   .edit-footer {
     position: absolute;
@@ -339,6 +466,8 @@ const returnBack = () => emit('goback')
         width: 80px;
         height: 80px;
         margin-right: 0;
+        border-radius: 4px;
+        background-color: #fff;
       }
       .ant-upload-list.ant-upload-list-picture-card {
         .ant-upload-list-item-container {
@@ -361,6 +490,7 @@ const returnBack = () => emit('goback')
       border-radius: 4px;
       background: #f9f9f9;
       padding: 16px 24px;
+      display: inline-block;
       .icon-type {
         &:nth-child(2) {
           margin-top: 24px;
@@ -392,6 +522,16 @@ const returnBack = () => emit('goback')
           }
         }
       }
+    }
+    .list {
+      display: flex;
+      gap: 20px;
+    }
+    .icon-item-label {
+      font-size: 14px;
+      font-weight: 330;
+      letter-spacing: normal;
+      color: rgba(0, 0, 0, 0.45);
     }
   }
 }
