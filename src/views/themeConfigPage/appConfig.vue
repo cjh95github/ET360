@@ -2,7 +2,7 @@
  * @Author: panchen panchen1@mychery.com
  * @Date: 2025-03-24 09:08:57
  * @LastEditors: panchen panchen1@mychery.com
- * @LastEditTime: 2025-04-01 13:46:48
+ * @LastEditTime: 2025-04-07 14:05:30
  * @FilePath: /fused-design/src/views/themeConfigPage/appConfig.vue
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
 -->
@@ -53,12 +53,12 @@
                 <template #prefix> <SearchOutlined /> </template>
               </Input>
             </div>
-            <div class="theme-list" ref="modalContainer">
+            <div class="theme-list" ref="tableContainer">
               <Table
                 :columns="columns"
                 :data-source="filteredData"
                 :pagination="false"
-                :scroll="{ y: 'calc(100vh - 300px)' }"
+                :scroll="{ y: 'calc(100vh - 332px)' }"
               >
                 <template #bodyCell="{ column, record }">
                   <template v-if="column.key === 'status'">
@@ -85,7 +85,7 @@
             </div>
           </div>
           <!-- <edit-theme :actionType="actionType" @goback="goback" v-if="showDetail"></edit-theme> -->
-           <component :is="curComponent" :actionType="actionType" @goback="goback"></component>
+          <component :is="curComponent" :actionType="actionType" @goback="goback"></component>
         </div>
       </ConfigProvider>
     </div>
@@ -109,6 +109,7 @@ import PreviewTheme from './PreviewTheme.vue'
 import infoIcon from '@/assets/svg/info.svg'
 import 'dayjs/locale/zh-cn'
 import zhCN from 'ant-design-vue/es/locale/zh_CN'
+import mockData from './mockData'
 
 // 国内1 国际2
 const interEnv = ref('1')
@@ -118,7 +119,8 @@ const keyWords = ref('')
 // const showDetail = ref(false)
 // 1新增 2编辑 3查看
 const actionType = ref('')
-const modalContainer = ref<HTMLElement | null>(null)
+const tableContainer = ref<HTMLElement | null>(null)
+// const tableScrollHeight = ref(null)
 // 默认不显示动态组件
 const curComponent = ref(null)
 
@@ -208,92 +210,7 @@ const columns = [
   }
 ]
 
-const dataSource = shallowRef([
-  {
-    name: '皮肤1',
-    type: '节日皮肤',
-    status: '1',
-    timePeriod: ['2022-01-04  00:00:00', '2022-02-04  23:59:59'],
-    createTime: '2022-01-04  00:00:00'
-  },
-  {
-    name: '皮肤2',
-    type: '节日皮肤',
-    status: '2',
-    timePeriod: ['2022-01-04  00:00:00', '2022-02-04  23:59:59'],
-    createTime: '2022-01-04  00:00:00'
-  },
-  {
-    name: '皮肤3',
-    type: '节日皮肤',
-    status: '1',
-    timePeriod: ['2022-01-04  00:00:00', '2022-02-04  23:59:59'],
-    createTime: '2022-01-04  00:00:00'
-  },
-  {
-    name: '皮肤1',
-    type: '节日皮肤',
-    status: '1',
-    timePeriod: ['2022-01-04  00:00:00', '2022-02-04  23:59:59'],
-    createTime: '2022-01-04  00:00:00'
-  },
-  {
-    name: '皮肤2',
-    type: '节日皮肤',
-    status: '2',
-    timePeriod: ['2022-01-04  00:00:00', '2022-02-04  23:59:59'],
-    createTime: '2022-01-04  00:00:00'
-  },
-  {
-    name: '皮肤3',
-    type: '节日皮肤',
-    status: '1',
-    timePeriod: ['2022-01-04  00:00:00', '2022-02-04  23:59:59'],
-    createTime: '2022-01-04  00:00:00'
-  },
-  {
-    name: '皮肤1',
-    type: '节日皮肤',
-    status: '1',
-    timePeriod: ['2022-01-04  00:00:00', '2022-02-04  23:59:59'],
-    createTime: '2022-01-04  00:00:00'
-  },
-  {
-    name: '皮肤2',
-    type: '节日皮肤',
-    status: '2',
-    timePeriod: ['2022-01-04  00:00:00', '2022-02-04  23:59:59'],
-    createTime: '2022-01-04  00:00:00'
-  },
-  {
-    name: '皮肤3',
-    type: '节日皮肤',
-    status: '1',
-    timePeriod: ['2022-01-04  00:00:00', '2022-02-04  23:59:59'],
-    createTime: '2022-01-04  00:00:00'
-  },
-  {
-    name: '皮肤1',
-    type: '节日皮肤',
-    status: '1',
-    timePeriod: ['2022-01-04  00:00:00', '2022-02-04  23:59:59'],
-    createTime: '2022-01-04  00:00:00'
-  },
-  {
-    name: '皮肤2',
-    type: '节日皮肤',
-    status: '2',
-    timePeriod: ['2022-01-04  00:00:00', '2022-02-04  23:59:59'],
-    createTime: '2022-01-04  00:00:00'
-  },
-  {
-    name: '皮肤3',
-    type: '节日皮肤',
-    status: '1',
-    timePeriod: ['2022-01-04  00:00:00', '2022-02-04  23:59:59'],
-    createTime: '2022-01-04  00:00:00'
-  }
-])
+const dataSource = shallowRef(mockData.themeList)
 
 const toggleEnv = (envCode) => {
   interEnv.value = envCode
@@ -397,9 +314,20 @@ const goback = () => {
   curComponent.value = null
 }
 
-onMounted(() => {
-  console.log('qidong')
-})
+// const calculateHeight = () => {
+//   if (!tableContainer.value) return;
+
+//   const containerRect = tableContainer.value.getBoundingClientRect();
+//   const maxHeight = window.innerHeight - containerRect.top - 10; // 预留边距
+
+//   tableScrollHeight.value = containerRect.height > maxHeight ? 'calc(100vh - 300px)' : undefined;
+// };
+
+// onMounted(() => {
+//   calculateHeight();
+//   window.addEventListener('resize', calculateHeight);
+//   console.log('qidong')
+// })
 
 // 监听文字过滤
 const filteredData = computed(() => {
@@ -465,7 +393,7 @@ const filteredData = computed(() => {
         text-align: center;
         padding: 2px;
         &.active {
-          border: 1.5px solid #176BF8;
+          border: 1.5px solid #176bf8;
         }
         .logo-item {
           width: 40px;
@@ -507,7 +435,7 @@ const filteredData = computed(() => {
       }
       .theme-content {
         padding: 16px;
-        height: calc(100% - 60px);
+        height: calc(100% - 32px);
         border-radius: 8px;
         background: #ffffff;
         .theme-operation {

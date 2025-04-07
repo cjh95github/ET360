@@ -2,7 +2,7 @@
  * @Author: panchen panchen1@mychery.com
  * @Date: 2025-03-25 10:54:24
  * @LastEditors: panchen panchen1@mychery.com
- * @LastEditTime: 2025-04-01 16:13:44
+ * @LastEditTime: 2025-04-07 16:20:47
  * @FilePath: /fused-design/src/views/themeConfigPage/editTheme.vue
  * @Description: 
 -->
@@ -19,7 +19,7 @@
         :disabled="actionType === '3'"
         :label-col="{ style: 'width: 160px' }"
       >
-        <FormItem label="皮肤名称">
+        <FormItem label="皮肤名称" v-bind="validateInfos.name">
           <Input
             v-model:value="formData.name"
             show-count
@@ -28,7 +28,7 @@
             style="width: 372px"
           />
         </FormItem>
-        <FormItem label="皮肤icon">
+        <FormItem label="皮肤icon" v-bind="validateInfos.iconList">
           <div class="icon-form">
             <Upload
               v-model:file-list="formData.iconList"
@@ -49,7 +49,7 @@
             <label class="form-item-label">图片尺寸：60*60px，大小不超过1M</label>
           </div>
         </FormItem>
-        <FormItem label="生效时间">
+        <FormItem label="生效时间" v-bind="validateInfos.timePeriodType">
           <RadioGroup v-model:value="formData.timePeriodType" @change="changeTimePeriodType">
             <Radio value="1">
               <span style="margin-right: 12px">时间区间</span>
@@ -64,7 +64,7 @@
             <Radio value="2">永久</Radio>
           </RadioGroup>
         </FormItem>
-        <FormItem>
+        <FormItem v-bind="validateInfos.themeType">
           <template #label>
             <span color="orange" style="margin-right: 2px">皮肤类型</span>
             <Tooltip placement="topLeft">
@@ -81,7 +81,7 @@
             <Radio value="2">全局应用</Radio>
           </RadioGroup>
         </FormItem>
-        <FormItem label="底部icon">
+        <FormItem label="底部icon" v-bind="validateInfos.bottomIconList" required>
           <div class="icon-list">
             <div
               class="icon-type"
@@ -118,7 +118,12 @@
             </div>
           </div>
         </FormItem>
-        <FormItem :label="image.name" v-for="image in bgImages" :key="image.key">
+        <FormItem
+          :label="image.name"
+          v-for="image in bgImages"
+          :key="image.key"
+          v-bind="validateInfos[image.key]"
+        >
           <div class="icon-form">
             <Upload
               v-model:file-list="formData[image.key]"
@@ -214,8 +219,12 @@ import {
   message
 } from '@design-middle-center/fuse-design-vue'
 import type { UploadProps, UploadChangeParam } from '@design-middle-center/fuse-design-vue'
+import mockData from './mockData'
+
 const API_HOST = import.meta.env.VITE_API_URL
 const apiUrl = `${API_HOST}/api/aliUpload`
+
+const useForm = Form.useForm
 
 const props = defineProps<{
   actionType: string
@@ -307,6 +316,57 @@ const initFormData = JSON.stringify({
 
 const formData = reactive(JSON.parse(initFormData))
 
+const validateBottomIconList = (value) => {
+  // 校验默认icon
+  const defaultLost = value.default.find((item) => {
+    return !item.url[0]?.url
+  })
+
+  if (defaultLost) return Promise.reject(`请上传${defaultLost.text}的默认icon`)
+
+  // 校验选中icon
+  const activedLost = value.actived.find((item) => {
+    return !item.url[0]?.url
+  })
+
+  if (activedLost) return Promise.reject(`请上传${activedLost.text}的选中icon`)
+  return Promise.resolve()
+}
+
+const validateTimePeriod = (value) => {
+  console.log('validateTimePeriod>>>', value)
+  console.log('timePeriod>>>', formData.timePeriod)
+  if(value === '1' && !toRaw(formData).timePeriod?.length) {
+    return Promise.reject('请输入生效时间区间')
+  }
+  return Promise.resolve()
+}
+
+const formRules = reactive({
+  name: [{ required: true, message: '请输入皮肤名称' }],
+  iconList: [{ required: true, message: '请上传皮肤icon' }],
+  timePeriodType: [
+    { required: true, message: '请选择生效时间' },
+    {
+      validator: (_, value) => validateTimePeriod(value),
+      trigger: 'blur'
+    }
+  ],
+  themeType: [{ required: true, message: '请选择皮肤类型' }],
+  bottomIconList: [
+    {
+      validator: (_, value) => validateBottomIconList(value),
+      trigger: 'blur'
+    }
+  ],
+  indexTopBgImage: [{ required: true, message: '请上传首页顶部背景' }],
+  studentTopBgImage: [{ required: true, message: '请上传同学顶部背景' }],
+  mallTopBgImage: [{ required: true, message: '请上传商城顶部背景' }],
+  myTopBgImage: [{ required: true, message: '请上传我的顶部背景' }]
+})
+
+const { resetFields, validate, validateInfos, mergeValidateInfo } = useForm(formData, formRules)
+
 const actionName = computed(() => actionNameMap[props.actionType])
 
 const headers = {
@@ -383,48 +443,23 @@ const changeTimePeriodType = () => {
 }
 
 const submit = () => {
-  const rawData = {
-    ...toRaw(formData),
-    timePeriod: formData.timePeriod.map((item) => toRaw(item))
-  }
-  console.log('formData>>>', rawData)
+  validate()
+    .then(() => {
+      const rawData = {
+        ...toRaw(formData),
+        timePeriod: formData.timePeriod.map((item) => toRaw(item))
+      }
+      console.log('formData>>>', rawData)
+    })
+    .catch((err) => {
+      console.log('error', err)
+    })
 }
 
 onBeforeMount(() => {
   console.log('actionType>>>', props.actionType)
   if (props.actionType !== '1') {
-    Object.assign(formData, {
-      name: '666',
-      timePeriod: ['2025-01-01', '2025-02-01'],
-      themeType: '1',
-      iconList: [
-        {
-          url: 'https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/test1.png'
-        }
-      ],
-      bottomIconList: {
-        default: [
-          {
-            key: `index-default`,
-            text: '首页',
-            url: [
-              {
-                url: 'https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/test1.png'
-              }
-            ]
-          },
-          {
-            key: `student-default`,
-            text: '同学',
-            url: [
-              {
-                url: 'https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/test1.png'
-              }
-            ]
-          }
-        ]
-      }
-    })
+    Object.assign(formData, mockData.themeData)
   }
 })
 </script>
