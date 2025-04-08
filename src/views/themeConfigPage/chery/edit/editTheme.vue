@@ -2,7 +2,7 @@
  * @Author: panchen panchen1@mychery.com
  * @Date: 2025-03-25 10:54:24
  * @LastEditors: panchen panchen1@mychery.com
- * @LastEditTime: 2025-04-08 19:53:35
+ * @LastEditTime: 2025-04-08 20:16:00
  * @FilePath: /fused-design/src/views/themeConfigPage/editTheme.vue
  * @Description: 
 -->
@@ -228,8 +228,8 @@ import {
   message
 } from '@design-middle-center/fuse-design-vue'
 import type { UploadProps, UploadChangeParam } from '@design-middle-center/fuse-design-vue'
-import PageContainer from './common/pageContainer.vue'
-import mockData from './mockData'
+import PageContainer from '../../common/pageContainer.vue'
+import mockData from '../mockData'
 
 const API_HOST = import.meta.env.VITE_API_URL
 const apiUrl = `${API_HOST}/api/aliUpload`

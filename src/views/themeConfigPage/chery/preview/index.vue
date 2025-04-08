@@ -2,7 +2,7 @@
  * @Author: panchen panchen1@mychery.com
  * @Date: 2025-04-01 17:06:58
  * @LastEditors: panchen panchen1@mychery.com
- * @LastEditTime: 2025-04-08 20:04:04
+ * @LastEditTime: 2025-04-08 20:18:37
  * @Description: 
 -->
 <template>
@@ -26,7 +26,7 @@
           </div>
         </div>
         <div class="default-img">
-          <img class="foreground-image" :src="getAssetsFile('images/preview/index-middle.png')" />
+          <img class="foreground-image" :src="getAssetsFile('images/preview/chery/index-middle.png')" />
         </div>
       </div>
       <app-bottom actived="index" :bottomIconList="dataSource.bottomIconList"></app-bottom>
@@ -38,7 +38,7 @@
 import { defineProps, onBeforeMount } from 'vue'
 import { getAssetsFile } from '@/utils/util.js'
 import AppBottom from './appBottom.vue'
-import PreviewContainer from '../common/previewContainer.vue'
+import PreviewContainer from '../../common/previewContainer.vue'
 
 const props = defineProps<{
   dataSource: object

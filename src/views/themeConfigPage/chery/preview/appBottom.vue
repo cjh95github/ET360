@@ -2,7 +2,7 @@
  * @Author: panchen panchen1@mychery.com
  * @Date: 2025-04-02 08:50:30
  * @LastEditors: panchen panchen1@mychery.com
- * @LastEditTime: 2025-04-08 20:00:08
+ * @LastEditTime: 2025-04-08 20:18:03
  * @Description: 
 -->
 <template>
@@ -13,7 +13,7 @@
         <span class="icon-name"> {{ icon.text }}</span>
       </div>
     </div>
-    <img class="foreground-image" :src="getAssetsFile('images/preview/navigator.png')" />
+    <img class="foreground-image" :src="getAssetsFile('images/preview/chery/navigator.png')" />
   </div>
 </template>
 
