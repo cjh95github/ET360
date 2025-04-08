@@ -2,7 +2,6 @@
 import {
   Button,
   Drawer,
-  InputNumber,
   Modal,
   Popover,
   Slider,
@@ -324,7 +323,7 @@ onBeforeMount(() => {
             <Slider
               style="width: 170px"
               v-model:value="formToken.sizeStep"
-              :min="1"
+              :min="3"
               :max="10"
             ></Slider>
             <!-- <InputNumber v-model:value="formToken.borderRadius" prefix="px" /> -->
@@ -342,7 +341,7 @@ onBeforeMount(() => {
           <div class="flex-align-center">
             <Radio.Group v-model:value="radiofontSize" name="radioGroup" @change="setRadioSize">
               <Radio value="14">默认</Radio>
-              <Radio value="24">大号</Radio>
+              <Radio value="16">大号</Radio>
               <Radio value="12">小号</Radio>
             </Radio.Group>
             <Input
