@@ -105,7 +105,7 @@ import {
   ConfigProvider
 } from '@design-middle-center/fuse-design-vue'
 import EditTheme from './editTheme.vue'
-import PreviewTheme from './PreviewTheme.vue'
+import PreviewTheme from './previewTheme.vue'
 import infoIcon from '@/assets/svg/info.svg'
 import 'dayjs/locale/zh-cn'
 import zhCN from 'ant-design-vue/es/locale/zh_CN'
