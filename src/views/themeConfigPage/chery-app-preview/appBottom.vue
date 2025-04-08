@@ -1,0 +1,146 @@
+<!--
+ * @Author: panchen panchen1@mychery.com
+ * @Date: 2025-04-02 08:50:30
+ * @LastEditors: panchen panchen1@mychery.com
+ * @LastEditTime: 2025-04-02 13:57:33
+ * @Description: 
+-->
+<template>
+  <div class="bottom">
+    <div class="bottom-icons">
+      <div class="icon-item" v-for="(icon, index) in bottomIcons.default" :key="icon.key">
+        <img class="icom-image" :src="getIconSrc(index)" />
+        <span class="icon-name"> {{ icon.text }}</span>
+      </div>
+    </div>
+    <img class="foreground-image" :src="getAssetsFile('images/preview/navigator.png')" />
+  </div>
+</template>
+
+<script setup lang="ts">
+import { getAssetsFile } from '@/utils/util.js'
+import { onBeforeMount } from 'vue'
+
+const props = defineProps<{
+  actived: string
+  icons?: object
+}>()
+
+const bottomIcons = {
+  default: [
+    {
+      key: 'index-default',
+      text: '首页',
+      url: [{ url: getAssetsFile('images/preview/icon/icon-index.png') }]
+    },
+    {
+      key: 'student-default',
+      text: '同学',
+      url: [{ url: getAssetsFile('images/preview/icon/icon-student.png') }]
+    },
+    {
+      key: 'myCar-default',
+      text: '爱车',
+      url: [{ url: getAssetsFile('images/preview/icon/icon-myCar.png') }]
+    },
+    {
+      key: 'mall-default',
+      text: '商城',
+      url: [{ url: getAssetsFile('images/preview/icon/icon-mall.png') }]
+    },
+    {
+      key: 'my-default',
+      text: '我的',
+      url: [{ url: getAssetsFile('images/preview/icon/icon-my.png') }]
+    }
+  ],
+  actived: [
+    {
+      key: 'index-actived',
+      text: '首页',
+      url: [{ url: getAssetsFile('images/preview/icon/icon-index-actived.png') }]
+    },
+    {
+      key: 'student-actived',
+      text: '同学',
+      url: [{ url: getAssetsFile('images/preview/icon/icon-student-actived.png') }]
+    },
+    {
+      key: 'myCar-actived',
+      text: '爱车',
+      url: [{ url: getAssetsFile('images/preview/icon/icon-myCar-actived.png') }]
+    },
+    {
+      key: 'mall-actived',
+      text: '商城',
+      url: [{ url: getAssetsFile('images/preview/icon/icon-mall-actived.png') }]
+    },
+    {
+      key: 'my-actived',
+      text: '我的',
+      url: [{ url: getAssetsFile('images/preview/icon/icon-my-actived.png') }]
+    }
+  ]
+}
+
+const getIconSrc = (index) => {
+  const key = bottomIcons.default[index].key
+  if (!key.includes(props.actived)) {
+    return bottomIcons.default[index].url[0]?.url
+  }
+  return bottomIcons.actived[index].url[0]?.url
+}
+
+onBeforeMount(() => {
+  console.log('props>>>', props)
+
+  if (props.actived === 'buyCar') {
+    bottomIcons.default.splice(2, 1, {
+      key: 'buyCar-default',
+      text: '购车',
+      url: [{ url: getAssetsFile('images/preview/icon/icon-buyCar.png') }]
+    })
+    bottomIcons.actived.splice(2, 1, {
+      key: 'buyCar-actived',
+      text: '购车',
+      url: [{ url: getAssetsFile('images/preview/icon/icon-buyCar-actived.png') }]
+    })
+
+    console.log('bottomIcons>>>', bottomIcons)
+  }
+})
+</script>
+
+<style lang="scss" scoped>
+.bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  .bottom-icons {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 20px;
+    display: flex;
+    padding: 8px 20px;
+    justify-content: space-between;
+    .icon-item {
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      .icom-image {
+        width: 24px;
+      }
+      .icon-name {
+        font-size: 12px;
+        transform: scale(0.9);
+      }
+    }
+  }
+  .foreground-image {
+    width: 100%;
+  }
+}
+</style>

@@ -1,0 +1,44 @@
+<!--
+ * @Author: panchen panchen1@mychery.com
+ * @Date: 2025-04-02 13:20:17
+ * @LastEditors: panchen panchen1@mychery.com
+ * @LastEditTime: 2025-04-02 14:17:30
+ * @Description: 
+-->
+<template>
+  <preview-container name="爱车">
+    <div class="app-page-index">
+      <div class="content">
+        <div class="default-img">
+          <img class="foreground-image" :src="getAssetsFile('images/preview/myCar.png')" />
+        </div>
+      </div>
+      <app-bottom actived="myCar"></app-bottom>
+    </div>
+  </preview-container>
+</template>
+
+<script setup lang="ts">
+import { defineProps } from 'vue'
+import { getAssetsFile } from '@/utils/util.js'
+import AppBottom from './appBottom.vue'
+import PreviewContainer from './previewContainer.vue'
+
+const props = defineProps<{
+  dataSource: object
+}>()
+</script>
+
+<style lang="scss" scoped>
+.app-page-index {
+  position: relative;
+  height: 100%;
+  .content {
+    overflow-y: hidden;
+    height: 100%;
+  }
+  .foreground-image {
+    width: 100%;
+  }
+}
+</style>
