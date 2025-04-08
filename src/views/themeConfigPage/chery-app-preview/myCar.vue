@@ -2,7 +2,7 @@
  * @Author: panchen panchen1@mychery.com
  * @Date: 2025-04-02 13:20:17
  * @LastEditors: panchen panchen1@mychery.com
- * @LastEditTime: 2025-04-02 14:17:30
+ * @LastEditTime: 2025-04-08 16:00:47
  * @Description: 
 -->
 <template>
@@ -36,6 +36,7 @@ const props = defineProps<{
   .content {
     overflow-y: hidden;
     height: 100%;
+    border-radius: 6px;
   }
   .foreground-image {
     width: 100%;

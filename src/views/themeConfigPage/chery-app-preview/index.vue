@@ -2,7 +2,7 @@
  * @Author: panchen panchen1@mychery.com
  * @Date: 2025-04-01 17:06:58
  * @LastEditors: panchen panchen1@mychery.com
- * @LastEditTime: 2025-04-02 16:35:39
+ * @LastEditTime: 2025-04-08 16:33:33
  * @Description: 
 -->
 <template>
@@ -18,7 +18,7 @@
         <div class="jin-gang">
           <div
             class="jin-gang-item"
-            v-for="(item, index) in defaultTheme.jinGangIconList"
+            v-for="(item, index) in dataSource.jinGangIconList"
             :key="index"
             :style="{ 'background-image': `url(${item.url[0].url})` }"
           >
@@ -44,71 +44,6 @@ const props = defineProps<{
   dataSource: object
 }>()
 
-const defaultTheme = {
-  name: '',
-  iconList: [],
-  timePeriodType: '1',
-  timePeriod: [],
-  themeType: '1',
-  bottomIconList: {
-    default: [
-      {
-        key: 'index-default',
-        text: '首页',
-        url: [{ url: '' }]
-      },
-      {
-        key: 'index-default',
-        text: '同学',
-        url: [{ url: '' }]
-      },
-      {
-        key: 'index-default',
-        text: '爱车',
-        url: [{ url: '' }]
-      },
-      {
-        key: 'index-default',
-        text: '购车',
-        url: [{ url: '' }]
-      },
-      {
-        key: 'index-default',
-        text: '商城',
-        url: [{ url: '' }]
-      },
-      {
-        key: 'index-default',
-        text: '我的',
-        url: [{ url: '' }]
-      }
-    ],
-    actived: [
-      {
-        key: 'index-actived',
-        text: '首页',
-        url: [{ url: '' }]
-      }
-    ]
-  },
-  indexTopBgImage: [],
-  studentTopBgImage: [],
-  mallTopBgImage: [],
-  myTopBgImage: [],
-  jinGangIconList: [
-    {
-      url: [{ url: getAssetsFile('images/preview/jinGangIcon1.png') }]
-    },
-    {
-      url: [{ url: getAssetsFile('images/preview/jinGangIcon2.png') }]
-    },
-    {
-      url: [{ url: getAssetsFile('images/preview/jinGangIcon3.png') }]
-    }
-  ],
-  indexFirstCarousel: []
-}
-
 const iconNames = ['热门话题', '奇瑞风云', '推荐汇聚']
 </script>
 
@@ -118,6 +53,8 @@ const iconNames = ['热门话题', '奇瑞风云', '推荐汇聚']
   height: 100%;
   .header {
     background-size: 100% 100%;
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
   }
 
   .content {
