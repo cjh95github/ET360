@@ -35,7 +35,7 @@ const formToken = reactive({
   colorPrimary: '',
   theme: 0,
   sizeStep: 4,
-  sizeUint: 4,
+  sizeUnit: 4,
   fontSize: 14,
   borderRadius: 6,
   hideHeader: false
@@ -122,7 +122,7 @@ const changeColor = (color: string) => {
 }
 const genSizeMapToken2 = (token2) => {
   const { sizeUnit, sizeStep } = token2
-  const compactSizeStep = sizeStep - 2
+  const compactSizeStep = Math.max(sizeStep - 2, 0)
   return {
     sizeXXL: sizeUnit * (compactSizeStep + 10),
     sizeXL: sizeUnit * (compactSizeStep + 6),
@@ -194,7 +194,7 @@ const save = () => {
   }
   if (!showBorderOption.value) {
     delete finalConfig.sizeStep
-    delete finalConfig.sizeUint
+    delete finalConfig.sizeUnit
   }
   props.options.systemName === 'odin' && handleOdinConfig(finalConfig)
   darkMode()
