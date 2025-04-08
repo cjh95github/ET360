@@ -2,7 +2,7 @@
  * @Author: panchen panchen1@mychery.com
  * @Date: 2025-04-02 08:50:30
  * @LastEditors: panchen panchen1@mychery.com
- * @LastEditTime: 2025-04-02 13:57:33
+ * @LastEditTime: 2025-04-08 15:53:55
  * @Description: 
 -->
 <template>
@@ -85,10 +85,11 @@ const bottomIcons = {
 
 const getIconSrc = (index) => {
   const key = bottomIcons.default[index].key
-  if (!key.includes(props.actived)) {
-    return bottomIcons.default[index].url[0]?.url
+  const keyPage = key.split('-')[0]
+  if (keyPage === props.actived) {
+    return bottomIcons.actived[index].url[0]?.url
   }
-  return bottomIcons.actived[index].url[0]?.url
+  return bottomIcons.default[index].url[0]?.url
 }
 
 onBeforeMount(() => {
@@ -141,6 +142,8 @@ onBeforeMount(() => {
   }
   .foreground-image {
     width: 100%;
+    border-bottom-left-radius: 6px;
+    border-bottom-right-radius: 6px;
   }
 }
 </style>

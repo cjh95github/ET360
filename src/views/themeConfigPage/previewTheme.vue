@@ -1,41 +1,46 @@
 <!--
- * @Author: panchen panchen1@mychery.com
+ * @Author:
+  components: { pageContainer }, panchen panchen1@mychery.com
  * @Date: 2025-03-31 14:25:21
  * @LastEditors: panchen panchen1@mychery.com
- * @LastEditTime: 2025-04-02 16:56:03
+ * @LastEditTime: 2025-04-08 15:24:45
  * @Description: 
 -->
 <template>
-  <div class="preview-theme">
-    <div class="preview-header">
-      <img :src="getAssetsFile('svg/arrow.svg')" @click="returnBack" />
-      <span>预览</span>
-    </div>
-    <div class="preview-content">
-      <div class="prev-btn" :class="{ disabled: currentIndex === 0 }" @click="prevPage">
-        <LeftOutlined />
-      </div>
-
-      <div class="viewport">
-        <div class="slides-container" :style="containerStyle">
-          <div class="slider-page first">
-            <index-preview :data-source="dataSource"></index-preview>
-            <student-preview :data-source="dataSource"></student-preview>
-            <mycar-preview></mycar-preview>
-          </div>
-          <div class="slider-page second">
-            <buycar-preview></buycar-preview>
-            <mall-preview :data-source="dataSource"></mall-preview>
-            <my-preview :data-source="dataSource"></my-preview>
-          </div>
+  <page-container>
+    <div class="preview-theme">
+      <div class="preview-header">
+        <div class="left" @click="returnBack">
+          <img :src="getAssetsFile('svg/arrow.svg')" />
+          <span>预览</span>
         </div>
       </div>
+      <div class="preview-content">
+        <div class="prev-btn" :class="{ disabled: currentIndex === 0 }" @click="prevPage">
+          <LeftOutlined />
+        </div>
 
-      <div class="next-btn" :class="{ disabled: currentIndex === 1 }" @click="nextPage">
-        <RightOutlined />
+        <div class="viewport">
+          <div class="slides-container" :style="containerStyle">
+            <div class="slider-page first">
+              <index-preview :data-source="dataSource"></index-preview>
+              <student-preview :data-source="dataSource"></student-preview>
+              <mycar-preview></mycar-preview>
+            </div>
+            <div class="slider-page second">
+              <buycar-preview></buycar-preview>
+              <mall-preview :data-source="dataSource"></mall-preview>
+              <my-preview :data-source="dataSource"></my-preview>
+            </div>
+          </div>
+        </div>
+
+        <div class="next-btn" :class="{ disabled: currentIndex === 1 }" @click="nextPage">
+          <RightOutlined />
+        </div>
       </div>
     </div>
-  </div>
+  </page-container>
 </template>
 
 <script setup lang="ts">
@@ -43,12 +48,14 @@ import { defineEmits, ref, computed, onBeforeMount } from 'vue'
 import { getAssetsFile } from '@/utils/util.js'
 import mockData from './mockData'
 import { LeftOutlined, RightOutlined } from '@ant-design/icons-vue'
+import PageContainer from './pageContainer.vue'
 import IndexPreview from './chery-app-preview/index.vue'
 import StudentPreview from './chery-app-preview/student.vue'
 import MycarPreview from './chery-app-preview/myCar.vue'
 import BuycarPreview from './chery-app-preview/buyCar.vue'
 import MallPreview from './chery-app-preview/mall.vue'
 import MyPreview from './chery-app-preview/my.vue'
+import pageContainer from './pageContainer.vue'
 
 // 轮播数据
 const pageCount = ref(2)
@@ -100,16 +107,18 @@ const returnBack = () => {
   top: 16px;
   left: 16px;
   right: 16px;
-  bottom: 48px;
+  bottom: 16px;
   border-radius: 8px;
   background: #ffffff;
   .preview-header {
     padding: 16px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    cursor: pointer;
     border-bottom: 1px solid #f0f0f0;
+    .left {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
   }
   .preview-content {
     height: calc(100% - 50px);

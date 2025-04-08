@@ -2,7 +2,7 @@
  * @Author: panchen panchen1@mychery.com
  * @Date: 2025-04-02 13:20:17
  * @LastEditors: panchen panchen1@mychery.com
- * @LastEditTime: 2025-04-02 16:45:59
+ * @LastEditTime: 2025-04-08 16:35:20
  * @Description: 
 -->
 <template>
@@ -10,7 +10,7 @@
     <div class="app-page-index">
       <div
         class="content"
-        :style="{ 'background-image': `url(${dataSource.indexTopBgImage[0].url})` }"
+        :style="{ 'background-image': `url(${dataSource.myTopBgImage[0].url})` }"
       >
         <div class="default-img">
           <img class="foreground-image" :src="getAssetsFile('images/preview/my.png')" />
@@ -41,6 +41,7 @@ const props = defineProps<{
     height: 100%;
     background-size: contain;
     background-repeat: no-repeat;
+    border-radius: 6px;
   }
   .foreground-image {
     width: 100%;

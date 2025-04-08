@@ -36,8 +36,9 @@
         border: none;
         text-align: center;
         padding: 2px;
+        border: 1.5px solid #ffffff;
         &.active {
-          border: 1.5px solid #176bf8;
+          border-color: #176bf8;
         }
         .logo-item {
           width: 40px;
@@ -58,7 +59,7 @@
       .span-divider {
         border: 1px solid #f0f0f0;
         height: 24px;
-        margin: 0 10px
+        margin: 0 10px;
       }
     }
   }

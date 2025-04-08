@@ -2,7 +2,7 @@
  * @Author: panchen panchen1@mychery.com
  * @Date: 2025-03-24 09:08:57
  * @LastEditors: panchen panchen1@mychery.com
- * @LastEditTime: 2025-04-07 14:05:30
+ * @LastEditTime: 2025-04-08 16:21:59
  * @FilePath: /fused-design/src/views/themeConfigPage/appConfig.vue
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
 -->
@@ -30,7 +30,15 @@
           <img :src="item.icon" class="logo-item" />
         </div>
       </div>
-      <ConfigProvider :locale="zhCN" :theme="{ cssVar: { key: 'appConfig' } }">
+      <ConfigProvider
+        :locale="zhCN"
+        :theme="{
+          cssVar: { key: 'appConfig' },
+          token: {
+            borderRadius: 4
+          }
+        }"
+      >
         <div class="app-theme-list">
           <div class="theme-header">
             <div class="header-left">
@@ -50,7 +58,7 @@
             <div class="theme-operation">
               <Button @click="addTheme" type="primary">新增皮肤</Button>
               <Input v-model:value="keyWords" style="width: 240px" placeholder="请输入皮肤名称查询">
-                <template #prefix> <SearchOutlined /> </template>
+                <template #prefix> <SearchOutlined style="color: #ccc" /> </template>
               </Input>
             </div>
             <div class="theme-list" ref="tableContainer">
@@ -131,7 +139,7 @@ const appList = ref([
     icon: getAssetsFile('svg/chery.svg')
   },
   {
-    label: 'icar',
+    label: 'iCAR',
     key: 'icar',
     icon: getAssetsFile('svg/icar.svg')
   },
@@ -205,8 +213,7 @@ const columns = [
     title: '操作',
     dataIndex: 'actions',
     key: 'actions',
-    align: 'center',
-    width: 300
+    width: 240
   }
 ]
 
@@ -352,9 +359,9 @@ const filteredData = computed(() => {
   background-color: #ffffff;
   width: 100%;
   height: 100%;
+  font-family: MiSans;
   .app-header {
     padding: 8px 16px;
-    border-top: 1px solid #f0f0f0;
     border-bottom: 1px solid #f0f0f0;
     .btn-toggle {
       padding: 2px;
@@ -362,6 +369,7 @@ const filteredData = computed(() => {
       background-color: rgb(240, 243, 244);
       border-radius: 2px;
       .btn-child {
+        font-size: 14px;
         cursor: pointer;
         border-radius: 2px;
         padding: 8px 12px;
@@ -392,8 +400,9 @@ const filteredData = computed(() => {
         border: none;
         text-align: center;
         padding: 2px;
+        border: 1.5px solid #ffffff;
         &.active {
-          border: 1.5px solid #176bf8;
+          border-color: #176bf8;
         }
         .logo-item {
           width: 40px;
@@ -405,13 +414,13 @@ const filteredData = computed(() => {
     .app-theme-list {
       position: relative;
       flex: 1;
-      padding: 16px 16px 32px 16px;
+      padding: 12px 16px 32px 16px;
       background-color: #f5f5f5;
       .theme-header {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        padding-bottom: 16px;
+        padding-bottom: 12px;
         .header-left {
           display: flex;
           align-items: center;
@@ -419,7 +428,6 @@ const filteredData = computed(() => {
             font-size: 16px;
             font-weight: 520;
             line-height: 24px;
-            text-transform: uppercase;
             letter-spacing: normal;
             color: #081225;
           }
@@ -427,7 +435,6 @@ const filteredData = computed(() => {
             font-size: 14px;
             font-weight: 330;
             line-height: 22px;
-            text-transform: capitalize;
             letter-spacing: normal;
             color: #999999;
           }
@@ -445,6 +452,9 @@ const filteredData = computed(() => {
           padding-bottom: 16px;
         }
         .theme-list {
+          .ant-btn {
+            padding: 4px 8px;
+          }
           .status-name {
             position: relative;
             &::after {

@@ -2,13 +2,13 @@
  * @Author: panchen panchen1@mychery.com
  * @Date: 2025-04-02 13:20:17
  * @LastEditors: panchen panchen1@mychery.com
- * @LastEditTime: 2025-04-02 16:38:49
+ * @LastEditTime: 2025-04-08 16:34:40
  * @Description: 
 -->
 <template>
     <preview-container name="同学">
       <div class="app-page-index">
-        <div class="content" :style="{ 'background-image': `url(${dataSource.indexTopBgImage[0].url})` }">
+        <div class="content" :style="{ 'background-image': `url(${dataSource.studentTopBgImage[0].url})` }">
           <div class="default-img">
             <img class="foreground-image" :src="getAssetsFile('images/preview/student.png')" />
           </div>
@@ -38,6 +38,7 @@
       height: 100%;
       background-size: contain;
       background-repeat: no-repeat;
+      border-radius: 6px;
     }
     .foreground-image {
       width: 100%;
