@@ -3,7 +3,7 @@
   components: { pageContainer }, panchen panchen1@mychery.com
  * @Date: 2025-03-31 14:25:21
  * @LastEditors: panchen panchen1@mychery.com
- * @LastEditTime: 2025-04-08 15:24:45
+ * @LastEditTime: 2025-04-08 19:53:31
  * @Description: 
 -->
 <template>
@@ -25,10 +25,10 @@
             <div class="slider-page first">
               <index-preview :data-source="dataSource"></index-preview>
               <student-preview :data-source="dataSource"></student-preview>
-              <mycar-preview></mycar-preview>
+              <mycar-preview :data-source="dataSource"></mycar-preview>
             </div>
             <div class="slider-page second">
-              <buycar-preview></buycar-preview>
+              <buycar-preview :data-source="dataSource"></buycar-preview>
               <mall-preview :data-source="dataSource"></mall-preview>
               <my-preview :data-source="dataSource"></my-preview>
             </div>
@@ -48,14 +48,14 @@ import { defineEmits, ref, computed, onBeforeMount } from 'vue'
 import { getAssetsFile } from '@/utils/util.js'
 import mockData from './mockData'
 import { LeftOutlined, RightOutlined } from '@ant-design/icons-vue'
-import PageContainer from './pageContainer.vue'
+import PageContainer from './common/pageContainer.vue'
 import IndexPreview from './chery-app-preview/index.vue'
 import StudentPreview from './chery-app-preview/student.vue'
 import MycarPreview from './chery-app-preview/myCar.vue'
 import BuycarPreview from './chery-app-preview/buyCar.vue'
 import MallPreview from './chery-app-preview/mall.vue'
 import MyPreview from './chery-app-preview/my.vue'
-import pageContainer from './pageContainer.vue'
+import pageContainer from './common/pageContainer.vue'
 
 // 轮播数据
 const pageCount = ref(2)

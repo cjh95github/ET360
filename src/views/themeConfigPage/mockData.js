@@ -2,7 +2,7 @@
  * @Author: panchen panchen1@mychery.com
  * @Date: 2025-04-01 18:13:52
  * @LastEditors: panchen panchen1@mychery.com
- * @LastEditTime: 2025-04-08 14:26:01
+ * @LastEditTime: 2025-04-08 19:10:44
  * @Description:
  */
 export default {

@@ -2,7 +2,7 @@
  * @Author: panchen panchen1@mychery.com
  * @Date: 2025-04-02 08:50:30
  * @LastEditors: panchen panchen1@mychery.com
- * @LastEditTime: 2025-04-08 15:53:55
+ * @LastEditTime: 2025-04-08 20:00:08
  * @Description: 
 -->
 <template>
@@ -22,63 +22,75 @@ import { getAssetsFile } from '@/utils/util.js'
 import { onBeforeMount } from 'vue'
 
 const props = defineProps<{
+  bottomIconList: object
   actived: string
   icons?: object
 }>()
 
+// 底部默认图标
 const bottomIcons = {
   default: [
     {
       key: 'index-default',
       text: '首页',
-      url: [{ url: getAssetsFile('images/preview/icon/icon-index.png') }]
+      url: [{ url: getAssetsFile('images/preview/chery/icon/icon-index.png') }]
     },
     {
       key: 'student-default',
       text: '同学',
-      url: [{ url: getAssetsFile('images/preview/icon/icon-student.png') }]
+      url: [{ url: getAssetsFile('images/preview/chery/icon/icon-student.png') }]
     },
     {
       key: 'myCar-default',
       text: '爱车',
-      url: [{ url: getAssetsFile('images/preview/icon/icon-myCar.png') }]
+      url: [{ url: getAssetsFile('images/preview/chery/icon/icon-myCar.png') }]
+    },
+    {
+      key: 'buyCar-default',
+      text: '购车',
+      url: [{ url: getAssetsFile('images/preview/chery/icon/icon-buyCar.png') }]
     },
     {
       key: 'mall-default',
       text: '商城',
-      url: [{ url: getAssetsFile('images/preview/icon/icon-mall.png') }]
+      url: [{ url: getAssetsFile('images/preview/chery/icon/icon-mall.png') }]
     },
     {
       key: 'my-default',
       text: '我的',
-      url: [{ url: getAssetsFile('images/preview/icon/icon-my.png') }]
+      url: [{ url: getAssetsFile('images/preview/chery/icon/icon-my.png') }]
     }
   ],
   actived: [
     {
       key: 'index-actived',
       text: '首页',
-      url: [{ url: getAssetsFile('images/preview/icon/icon-index-actived.png') }]
+      url: [{ url: getAssetsFile('images/preview/chery/icon/icon-index-actived.png') }]
     },
     {
       key: 'student-actived',
       text: '同学',
-      url: [{ url: getAssetsFile('images/preview/icon/icon-student-actived.png') }]
+      url: [{ url: getAssetsFile('images/preview/chery/icon/icon-student-actived.png') }]
     },
     {
       key: 'myCar-actived',
       text: '爱车',
-      url: [{ url: getAssetsFile('images/preview/icon/icon-myCar-actived.png') }]
+      url: [{ url: getAssetsFile('images/preview/chery/icon/icon-myCar-actived.png') }]
+    },
+    {
+      key: 'buyCar-actived',
+      text: '购车',
+      url: [{ url: getAssetsFile('images/preview/chery/icon/icon-buyCar-actived.png') }]
     },
     {
       key: 'mall-actived',
       text: '商城',
-      url: [{ url: getAssetsFile('images/preview/icon/icon-mall-actived.png') }]
+      url: [{ url: getAssetsFile('images/preview/chery/icon/icon-mall-actived.png') }]
     },
     {
       key: 'my-actived',
       text: '我的',
-      url: [{ url: getAssetsFile('images/preview/icon/icon-my-actived.png') }]
+      url: [{ url: getAssetsFile('images/preview/chery/icon/icon-my-actived.png') }]
     }
   ]
 }
@@ -93,21 +105,19 @@ const getIconSrc = (index) => {
 }
 
 onBeforeMount(() => {
-  console.log('props>>>', props)
+  if (props.bottomIconList) {
+    // 本地调试时使用深拷贝避免数据污染 实际场景每次都从接口查数据的话 应该没有这个问题
+    const bottomIconList = JSON.parse(JSON.stringify(props.bottomIconList))
+    Object.assign(bottomIcons, bottomIconList)
+  }
 
+  // 爱车和购车图标2选1
   if (props.actived === 'buyCar') {
-    bottomIcons.default.splice(2, 1, {
-      key: 'buyCar-default',
-      text: '购车',
-      url: [{ url: getAssetsFile('images/preview/icon/icon-buyCar.png') }]
-    })
-    bottomIcons.actived.splice(2, 1, {
-      key: 'buyCar-actived',
-      text: '购车',
-      url: [{ url: getAssetsFile('images/preview/icon/icon-buyCar-actived.png') }]
-    })
-
-    console.log('bottomIcons>>>', bottomIcons)
+    bottomIcons.default.splice(2, 1)
+    bottomIcons.actived.splice(2, 1)
+  } else {
+    bottomIcons.default.splice(3, 1)
+    bottomIcons.actived.splice(3, 1)
   }
 })
 </script>

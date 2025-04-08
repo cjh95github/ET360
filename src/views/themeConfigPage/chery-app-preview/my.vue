@@ -2,7 +2,7 @@
  * @Author: panchen panchen1@mychery.com
  * @Date: 2025-04-02 13:20:17
  * @LastEditors: panchen panchen1@mychery.com
- * @LastEditTime: 2025-04-08 16:35:20
+ * @LastEditTime: 2025-04-08 20:03:56
  * @Description: 
 -->
 <template>
@@ -13,10 +13,10 @@
         :style="{ 'background-image': `url(${dataSource.myTopBgImage[0].url})` }"
       >
         <div class="default-img">
-          <img class="foreground-image" :src="getAssetsFile('images/preview/my.png')" />
+          <img class="foreground-image" :src="getAssetsFile('images/preview/chery/my.png')" />
         </div>
       </div>
-      <app-bottom actived="my"></app-bottom>
+      <app-bottom actived="my" :bottomIconList="dataSource.bottomIconList"></app-bottom>
     </div>
   </preview-container>
 </template>
@@ -25,7 +25,7 @@
 import { defineProps } from 'vue'
 import { getAssetsFile } from '@/utils/util.js'
 import AppBottom from './appBottom.vue'
-import PreviewContainer from './previewContainer.vue'
+import PreviewContainer from '../common/previewContainer.vue'
 
 const props = defineProps<{
   dataSource: object
