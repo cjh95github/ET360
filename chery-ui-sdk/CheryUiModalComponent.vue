@@ -3,6 +3,7 @@ import {
   Button,
   Drawer,
   InputNumber,
+  Modal,
   Popover,
   Slider,
   Switch,
@@ -11,7 +12,7 @@ import {
   Radio,
   FusedThemeConfig
 } from '@design-middle-center/fuse-design-vue'
-import { reactive, ref, watch, onBeforeMount } from 'vue'
+import { reactive, ref, watch, onBeforeMount, computed } from 'vue'
 import { Sketch } from '@ckpack/vue-color'
 import { generate } from '@ant-design/colors'
 import 'vue3-colorpicker/style.css'
@@ -25,14 +26,18 @@ const props = defineProps({
 })
 console.log(props.top, 'props')
 const isShowModal = ref(false)
-const showDarkModel = ref(false)
+const openConfirmModal = ref(false)
+const showDarkModel = ref(!props.options.closeDarkMode)
+const showSizeOption = ref(!props.options.closeSizeOption)
+const showFontOption = ref(!props.options.closeFontOption)
+const showBorderOption = ref(!props.options.closeBorderOption)
 const formToken = reactive({
   colorPrimary: '',
-  fontSize: 14,
-  borderRadius: 6,
   theme: 0,
   sizeStep: 4,
-  sizeUnit: 4,
+  sizeUint: 4,
+  fontSize: 14,
+  borderRadius: 6,
   hideHeader: false
 })
 const showModal = (val) => {
@@ -51,6 +56,10 @@ const theme = [
 const themeIndex = ref(0)
 const colors = ['#0079FF', '#5B54FF', '#AC27A4', '#FF2894', '#F4001F', '#FF7800']
 const skinColor = ref('#0079FF')
+const colorComputed = computed(() => {
+  const { colorPrimary } = formToken
+  return typeof colorPrimary === 'object' ? colorPrimary.hex8 : colorPrimary
+})
 const setRadioSize = () => {
   formToken.fontSize = +radiofontSize.value
 }
@@ -144,7 +153,9 @@ const toogleDarkMode = (e) => {
     formToken.theme = 1
   }
 }
-
+const saveConfirm = () => {
+  openConfirmModal.value = true
+}
 const darkMode = () => {
   if (themeIndex.value === 1) {
     enable({
@@ -163,17 +174,33 @@ const handleOdinConfig = (config) => {
 }
 const save = () => {
   const { colorPrimary } = formToken
-  setPrimaryThemeSeries(colorPrimary)
-  const sizeConfig = genSizeMapToken2(formToken)
+  const transformColor = typeof colorPrimary === 'object' ? colorPrimary.hex8 : colorPrimary
+  setPrimaryThemeSeries(transformColor)
+  let sizeConfig = {}
+  if (showSizeOption.value) {
+    sizeConfig = genSizeMapToken2(formToken)
+  }
+
   const finalConfig = {
     ...formToken,
     ...sizeConfig,
-    colorPrimary: typeof colorPrimary === 'object' ? colorPrimary.hex8 : colorPrimary
+    colorPrimary: transformColor
+  }
+  if (!showFontOption.value) {
+    delete finalConfig.fontSize
+  }
+  if (!showBorderOption.value) {
+    delete finalConfig.borderRadius
+  }
+  if (!showBorderOption.value) {
+    delete finalConfig.sizeStep
+    delete finalConfig.sizeUint
   }
   props.options.systemName === 'odin' && handleOdinConfig(finalConfig)
   darkMode()
   localStorage.setItem('fuseDesignThemeConfig', JSON.stringify(finalConfig))
   message.success('保存成功')
+  openConfirmModal.value = false
   showModal(false)
 }
 
@@ -199,7 +226,9 @@ const setSkinConfig = (configObj, isPublish) => {
     } else {
       toogleDarkMode(getThemeConfig.theme)
     }
-    skinColor.value = getThemeConfig.colorPrimary
+    skinColor.value = colors.includes(getThemeConfig.colorPrimary)
+      ? getThemeConfig.colorPrimary
+      : ''
     radiofontSize.value = `${getThemeConfig.fontSize}`
     formToken.borderRadius = getThemeConfig.borderRadius
     formToken.fontSize = getThemeConfig.fontSize
@@ -215,7 +244,7 @@ onBeforeMount(() => {
 
 <template>
   <FusedThemeConfig :theme="{ cssVar: { key: 'themeConfig' } }">
-    <div>
+    <div class="fuse-theme-config-sdk-container">
       <DraggableImage :options="props.options" @showModal="showModal(true)"></DraggableImage>
       <Drawer
         zIndex="1001"
@@ -225,7 +254,7 @@ onBeforeMount(() => {
         class="panel-wrap"
         rootClassName="skin-panel-wrap"
       >
-        <div class="token-panel-pro-token-item-seed">
+        <div class="token-panel-pro-token-item-seed" v-if="showDarkModel">
           <div class="color-title">主题色</div>
           <div class="token-panel-pro-token-list-seed-block">
             <div
@@ -262,10 +291,10 @@ onBeforeMount(() => {
                 </div>
               </Popover>
             </div>
-            <Input v-model:value="skinColor" placeholder="" class="mt-12 color-input" />
+            <Input v-model:value="colorComputed" placeholder="" class="mt-12 color-input" />
           </div>
         </div>
-        <div class="token-panel-pro-token-item-seed">
+        <div v-if="showBorderOption" class="token-panel-pro-token-item-seed">
           <div class="color-title">圆角</div>
           <div class="flex-align-center">
             <Slider
@@ -289,7 +318,7 @@ onBeforeMount(() => {
             <Switch v-model:checked="formToken.hideHeader"></Switch>
           </div>
         </div>
-        <div class="token-panel-pro-token-item-seed">
+        <div class="token-panel-pro-token-item-seed" v-if="showSizeOption">
           <div class="color-title">间距</div>
           <div class="flex-align-center">
             <Slider
@@ -308,7 +337,7 @@ onBeforeMount(() => {
           </div>
         </div>
 
-        <div class="token-panel-pro-token-item-seed">
+        <div class="token-panel-pro-token-item-seed" v-if="showFontOption">
           <div class="color-title">字体大小</div>
           <div class="flex-align-center">
             <Radio.Group v-model:value="radiofontSize" name="radioGroup" @change="setRadioSize">
@@ -325,10 +354,24 @@ onBeforeMount(() => {
           </div>
         </div>
         <template v-slot:footer>
-          <Button @click="save" type="primary">发布</Button>
+          <Button @click="saveConfirm" type="primary">保存</Button>
           <Button @click="reset" class="button-reset">重置</Button>
         </template>
       </Drawer>
+      <Modal
+        okText="确认"
+        cancelText="取消"
+        v-model:open="openConfirmModal"
+        title="保存配置"
+        @ok="save"
+        @cancel="
+          () => {
+            openConfirmModal.value = false
+          }
+        "
+      >
+        <p>是否确认保存配置？</p>
+      </Modal>
     </div>
   </FusedThemeConfig>
 </template>

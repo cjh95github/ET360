@@ -438,6 +438,7 @@ const onVideoReady = () => {
       padding: 2rem;
 
       .header {
+        width: 100%;
         .main {
           font-family: Helvetica;
           font-size: 1.25rem;
@@ -460,7 +461,7 @@ const onVideoReady = () => {
         }
 
         .divide {
-          width: 16.125rem;
+          width: 100%;
           height: 1px;
           background: #35353b;
           margin-top: 0.75rem;
