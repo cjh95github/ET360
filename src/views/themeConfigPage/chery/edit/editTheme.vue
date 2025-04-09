@@ -2,7 +2,7 @@
  * @Author: panchen panchen1@mychery.com
  * @Date: 2025-03-25 10:54:24
  * @LastEditors: panchen panchen1@mychery.com
- * @LastEditTime: 2025-04-09 15:16:30
+ * @LastEditTime: 2025-04-09 15:41:28
  * @FilePath: /fused-design/src/views/themeConfigPage/editTheme.vue
  * @Description: 
 -->
@@ -201,7 +201,6 @@
 </template>
 
 <script setup lang="ts">
-import { getAssetsFile } from '@/utils/util.js'
 import { ref, reactive, toRaw, onBeforeMount, computed } from 'vue'
 import { PlusOutlined, QuestionCircleOutlined } from '@ant-design/icons-vue'
 import {
@@ -476,7 +475,7 @@ onBeforeMount(() => {
   background-color: #ffffff;
 }
 .edit-form {
-  padding: 16px;
+  padding: 24px;
   overflow: auto;
   max-height: calc(100% - 105px);
   ::v-deep(.ant-form-item .ant-form-item-label > label::after) {

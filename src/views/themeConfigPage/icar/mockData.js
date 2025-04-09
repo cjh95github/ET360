@@ -2,7 +2,7 @@
  * @Author: panchen panchen1@mychery.com
  * @Date: 2025-04-01 18:13:52
  * @LastEditors: panchen panchen1@mychery.com
- * @LastEditTime: 2025-04-09 13:42:17
+ * @LastEditTime: 2025-04-09 15:39:48
  * @Description:
  */
 export default {
@@ -160,12 +160,12 @@ export default {
     },
     indexTopBgImage: [
       {
-        url: 'https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/春节顶部.png'
+        url: 'https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/index-top.png'
       }
     ],
     myTopBgImage: [
       {
-        url: 'https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/春节顶部.png'
+        url: 'https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/my-top.png'
       }
     ],
   }
