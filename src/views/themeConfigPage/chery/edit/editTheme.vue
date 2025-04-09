@@ -2,211 +2,201 @@
  * @Author: panchen panchen1@mychery.com
  * @Date: 2025-03-25 10:54:24
  * @LastEditors: panchen panchen1@mychery.com
- * @LastEditTime: 2025-04-08 20:16:00
+ * @LastEditTime: 2025-04-09 15:16:30
  * @FilePath: /fused-design/src/views/themeConfigPage/editTheme.vue
  * @Description: 
 -->
 <template>
-  <page-container>
-    <div class="edit-theme">
-      <div class="edit-header">
-        <div class="left" @click="returnBack">
-          <img :src="getAssetsFile('svg/arrow.svg')" />
-          <span>{{ actionName }}皮肤</span>
-        </div>
-      </div>
-      <div class="edit-form">
-        <Form
-          :model="formData"
-          :colon="false"
-          labelAlign="right"
-          :disabled="actionType === '3'"
-          :label-col="{ style: 'width: 200px' }"
+  <page-container :title="`${actionName}皮肤`" @goback="returnBack(false)">
+    <div class="edit-form">
+      <Form
+        :model="formData"
+        :colon="false"
+        labelAlign="right"
+        :disabled="actionType === '3'"
+        :label-col="{ style: 'width: 200px' }"
+      >
+        <FormItem label="皮肤名称" v-bind="validateInfos.name">
+          <Input
+            v-model:value="formData.name"
+            show-count
+            :maxlength="8"
+            placeholder="请输入皮肤名称"
+            style="width: 372px"
+          />
+        </FormItem>
+        <FormItem label="皮肤icon" v-bind="validateInfos.iconList">
+          <div class="icon-form">
+            <Upload
+              v-model:file-list="formData.iconList"
+              :headers="headers"
+              list-type="picture-card"
+              class="avatar-uploader"
+              :action="apiUrl"
+              :before-upload="(file) => beforeUpload(file, 1)"
+              :maxCount="1"
+              @change="(info) => handleChange(info, 'iconList')"
+              @preview="handlePreview"
+            >
+              <div v-if="formData.iconList.length < 1">
+                <plus-outlined style="color: #999999" />
+                <div class="upload-text">上传图片</div>
+              </div>
+            </Upload>
+            <label class="form-item-label">图片尺寸：60*60px，大小不超过1M</label>
+          </div>
+        </FormItem>
+        <FormItem label="生效时间" v-bind="validateInfos.timePeriodType">
+          <RadioGroup v-model:value="formData.timePeriodType" @change="changeTimePeriodType">
+            <Radio value="1">
+              <span style="margin-right: 12px">时间区间</span>
+              <RangePicker
+                v-model:value="formData.timePeriod"
+                :disabled="actionType === '3' || formData.timePeriodType === '2'"
+                :placeholder="['开始时间', '结束时间']"
+                separator="至"
+                show-time
+                format="YYYY-MM-DD HH:mm:ss	"
+                valueFormat="YYYY-MM-DD HH:mm:ss"
+              />
+            </Radio>
+            <Radio value="2">永久</Radio>
+          </RadioGroup>
+        </FormItem>
+        <FormItem v-bind="validateInfos.themeType">
+          <template #label>
+            <span color="orange" style="margin-right: 2px">皮肤类型</span>
+            <Tooltip placement="topLeft">
+              <template #title>
+                <span>
+                  温馨提示：通用类型，生效后会在用户的皮肤列表中露出，需要用户自主切换该皮肤；全局应用类型，在生效期内，用户打开APP时，直接展示该皮肤
+                </span>
+              </template>
+              <QuestionCircleOutlined style="color: #999999" />
+            </Tooltip>
+          </template>
+          <RadioGroup v-model:value="formData.themeType">
+            <Radio value="1">通用</Radio>
+            <Radio value="2">全局应用</Radio>
+          </RadioGroup>
+        </FormItem>
+        <FormItem label="底部icon" v-bind="validateInfos.bottomIconList" required>
+          <div class="icon-list">
+            <div
+              class="icon-type"
+              :class="key"
+              v-for="(type, key) in formData.bottomIconList"
+              :key="key"
+            >
+              <div class="title">
+                <div class="name">{{ bottomIconMap[key].name }}</div>
+                <div class="text">{{ bottomIconMap[key].text }}</div>
+              </div>
+              <div class="list">
+                <div class="icon-item" v-for="(icon, index) in type" :key="icon.key">
+                  <Upload
+                    v-model:file-list="formData.bottomIconList[key][index].url"
+                    name="avatar"
+                    :headers="headers"
+                    list-type="picture-card"
+                    class="avatar-uploader"
+                    :action="apiUrl"
+                    :before-upload="(file) => beforeUpload(file, 1)"
+                    :maxCount="1"
+                    @change="(info) => handleChange(info, `bottomIconList-${key}-${index}-url`)"
+                    @preview="handlePreview"
+                  >
+                    <div v-if="formData.bottomIconList[key][index].url.length < 1">
+                      <plus-outlined style="color: #999999" />
+                      <div class="upload-text">上传图片</div>
+                    </div>
+                  </Upload>
+                  <div class="icon-item-label">{{ icon.text }}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </FormItem>
+        <FormItem
+          :label="image.name"
+          v-for="image in bgImages"
+          :key="image.key"
+          v-bind="validateInfos[image.key]"
         >
-          <FormItem label="皮肤名称" v-bind="validateInfos.name">
-            <Input
-              v-model:value="formData.name"
-              show-count
-              :maxlength="8"
-              placeholder="请输入皮肤名称"
-              style="width: 372px"
-            />
-          </FormItem>
-          <FormItem label="皮肤icon" v-bind="validateInfos.iconList">
-            <div class="icon-form">
-              <Upload
-                v-model:file-list="formData.iconList"
-                :headers="headers"
-                list-type="picture-card"
-                class="avatar-uploader"
-                :action="apiUrl"
-                :before-upload="(file) => beforeUpload(file, 1)"
-                :maxCount="1"
-                @change="(info) => handleChange(info, 'iconList')"
-                @preview="handlePreview"
-              >
-                <div v-if="formData.iconList.length < 1">
-                  <plus-outlined style="color: #999999" />
-                  <div class="upload-text">上传图片</div>
-                </div>
-              </Upload>
-              <label class="form-item-label">图片尺寸：60*60px，大小不超过1M</label>
-            </div>
-          </FormItem>
-          <FormItem label="生效时间" v-bind="validateInfos.timePeriodType">
-            <RadioGroup v-model:value="formData.timePeriodType" @change="changeTimePeriodType">
-              <Radio value="1">
-                <span style="margin-right: 12px">时间区间</span>
-                <RangePicker
-                  v-model:value="formData.timePeriod"
-                  :disabled="actionType === '3' || formData.timePeriodType === '2'"
-                  :placeholder="['开始时间', '结束时间']"
-                  separator="至"
-                  show-time
-                  format="YYYY-MM-DD HH:mm:ss	"
-                  valueFormat="YYYY-MM-DD HH:mm:ss"
-                />
-              </Radio>
-              <Radio value="2">永久</Radio>
-            </RadioGroup>
-          </FormItem>
-          <FormItem v-bind="validateInfos.themeType">
-            <template #label>
-              <span color="orange" style="margin-right: 2px">皮肤类型</span>
-              <Tooltip placement="topLeft">
-                <template #title>
-                  <span>
-                    温馨提示：通用类型，生效后会在用户的皮肤列表中露出，需要用户自主切换该皮肤；全局应用类型，在生效期内，用户打开APP时，直接展示该皮肤
-                  </span>
-                </template>
-                <QuestionCircleOutlined style="color: #999999" />
-              </Tooltip>
-            </template>
-            <RadioGroup v-model:value="formData.themeType">
-              <Radio value="1">通用</Radio>
-              <Radio value="2">全局应用</Radio>
-            </RadioGroup>
-          </FormItem>
-          <FormItem label="底部icon" v-bind="validateInfos.bottomIconList" required>
-            <div class="icon-list">
-              <div
-                class="icon-type"
-                :class="key"
-                v-for="(type, key) in formData.bottomIconList"
-                :key="key"
-              >
-                <div class="title">
-                  <div class="name">{{ bottomIconMap[key].name }}</div>
-                  <div class="text">{{ bottomIconMap[key].text }}</div>
-                </div>
-                <div class="list">
-                  <div class="icon-item" v-for="(icon, index) in type" :key="icon.key">
-                    <Upload
-                      v-model:file-list="formData.bottomIconList[key][index].url"
-                      name="avatar"
-                      :headers="headers"
-                      list-type="picture-card"
-                      class="avatar-uploader"
-                      :action="apiUrl"
-                      :before-upload="(file) => beforeUpload(file, 1)"
-                      :maxCount="1"
-                      @change="(info) => handleChange(info, `bottomIconList-${key}-${index}-url`)"
-                      @preview="handlePreview"
-                    >
-                      <div v-if="formData.bottomIconList[key][index].url.length < 1">
-                        <plus-outlined style="color: #999999" />
-                        <div class="upload-text">上传图片</div>
-                      </div>
-                    </Upload>
-                    <div class="icon-item-label">{{ icon.text }}</div>
-                  </div>
-                </div>
+          <div class="icon-form">
+            <Upload
+              v-model:file-list="formData[image.key]"
+              :headers="headers"
+              list-type="picture-card"
+              class="avatar-uploader"
+              :action="apiUrl"
+              :before-upload="(file) => beforeUpload(file, 3)"
+              :maxCount="1"
+              @change="(info) => handleChange(info, image.key)"
+              @preview="handlePreview"
+            >
+              <div v-if="formData[image.key].length < 1">
+                <plus-outlined style="color: #999999" />
+                <div class="upload-text">上传图片</div>
               </div>
-            </div>
-          </FormItem>
-          <FormItem
-            :label="image.name"
-            v-for="image in bgImages"
-            :key="image.key"
-            v-bind="validateInfos[image.key]"
-          >
-            <div class="icon-form">
+            </Upload>
+            <label class="form-item-label">{{ image.text }}</label>
+          </div>
+        </FormItem>
+        <FormItem label="首页金刚位">
+          <div class="list">
+            <div class="icon-item" v-for="(icon, index) in formData.jinGangIconList" :key="index">
               <Upload
-                v-model:file-list="formData[image.key]"
+                v-model:file-list="formData.jinGangIconList[index].url"
+                name="avatar"
                 :headers="headers"
                 list-type="picture-card"
                 class="avatar-uploader"
                 :action="apiUrl"
                 :before-upload="(file) => beforeUpload(file, 3)"
                 :maxCount="1"
-                @change="(info) => handleChange(info, image.key)"
+                @change="(info) => handleChange(info, `jinGangIconList-${index}-url`)"
                 @preview="handlePreview"
               >
-                <div v-if="formData[image.key].length < 1">
+                <div v-if="formData.jinGangIconList[index].url.length < 1">
                   <plus-outlined style="color: #999999" />
                   <div class="upload-text">上传图片</div>
                 </div>
               </Upload>
-              <label class="form-item-label">{{ image.text }}</label>
             </div>
-          </FormItem>
-          <FormItem label="首页金刚位">
-            <div class="list">
-              <div class="icon-item" v-for="(icon, index) in formData.jinGangIconList" :key="index">
-                <Upload
-                  v-model:file-list="formData.jinGangIconList[index].url"
-                  name="avatar"
-                  :headers="headers"
-                  list-type="picture-card"
-                  class="avatar-uploader"
-                  :action="apiUrl"
-                  :before-upload="(file) => beforeUpload(file, 3)"
-                  :maxCount="1"
-                  @change="(info) => handleChange(info, `jinGangIconList-${index}-url`)"
-                  @preview="handlePreview"
-                >
-                  <div v-if="formData.jinGangIconList[index].url.length < 1">
-                    <plus-outlined style="color: #999999" />
-                    <div class="upload-text">上传图片</div>
-                  </div>
-                </Upload>
+          </div>
+          <div class="icon-item-label">图片尺寸：320*240px，大小不超过3M，支持图片、GIF</div>
+        </FormItem>
+        <FormItem label="首页第一个轮播图">
+          <div class="icon-form">
+            <Upload
+              v-model:file-list="formData.indexFirstCarousel"
+              :headers="headers"
+              list-type="picture-card"
+              class="avatar-uploader"
+              :action="apiUrl"
+              :before-upload="(file) => beforeUpload(file, 3)"
+              :maxCount="1"
+              @change="(info) => handleChange(info, 'indexFirstCarousel')"
+              @preview="handlePreview"
+            >
+              <div v-if="formData.indexFirstCarousel.length < 1">
+                <plus-outlined style="color: #999999" />
+                <div class="upload-text">上传图片</div>
               </div>
-            </div>
-            <div class="icon-item-label">图片尺寸：320*240px，大小不超过3M，支持图片、GIF</div>
-          </FormItem>
-          <FormItem label="首页第一个轮播图">
-            <div class="icon-form">
-              <Upload
-                v-model:file-list="formData.indexFirstCarousel"
-                :headers="headers"
-                list-type="picture-card"
-                class="avatar-uploader"
-                :action="apiUrl"
-                :before-upload="(file) => beforeUpload(file, 3)"
-                :maxCount="1"
-                @change="(info) => handleChange(info, 'indexFirstCarousel')"
-                @preview="handlePreview"
-              >
-                <div v-if="formData.indexFirstCarousel.length < 1">
-                  <plus-outlined style="color: #999999" />
-                  <div class="upload-text">上传图片</div>
-                </div>
-              </Upload>
-              <label class="form-item-label"
-                >图片尺寸：1080*834px，大小不超过3M，支持图片、GIF</label
-              >
-            </div>
-          </FormItem>
-        </Form>
-      </div>
-      <div class="edit-footer">
-        <Button @click="returnBack">取消</Button>
-        <Button type="primary" @click="submit">保存</Button>
-      </div>
-      <Modal :open="previewVisible" title="图片预览" :footer="null" @cancel="handleCancel">
-        <img alt="preview" style="width: 100%" :src="previewImage" />
-      </Modal>
+            </Upload>
+            <label class="form-item-label">图片尺寸：1080*834px，大小不超过3M，支持图片、GIF</label>
+          </div>
+        </FormItem>
+      </Form>
     </div>
+    <div class="edit-footer">
+      <Button @click="returnBack">取消</Button>
+      <Button type="primary" @click="submit">保存</Button>
+    </div>
+    <Modal :open="previewVisible" title="图片预览" :footer="null" @cancel="handleCancel">
+      <img alt="preview" style="width: 100%" :src="previewImage" />
+    </Modal>
   </page-container>
 </template>
 
@@ -473,119 +463,100 @@ onBeforeMount(() => {
 </script>
 
 <style scoped lang="scss">
-.edit-theme {
+.edit-footer {
   position: absolute;
-  top: 16px;
-  left: 16px;
-  right: 16px;
-  bottom: 16px;
-  border-radius: 8px;
-  background: #ffffff;
-  .edit-header {
-    padding: 16px;
-    border-bottom: 1px solid #f0f0f0;
-    .left {
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 12px 24px;
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  border-top: 1px solid #f0f0f0;
+  background-color: #ffffff;
+}
+.edit-form {
+  padding: 16px;
+  overflow: auto;
+  max-height: calc(100% - 105px);
+  ::v-deep(.ant-form-item .ant-form-item-label > label::after) {
+    margin-inline-end: 16px;
   }
-  .edit-footer {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    padding: 12px 24px;
-    display: flex;
-    gap: 12px;
-    justify-content: flex-end;
-    border-top: 1px solid #f0f0f0;
-    background-color: #ffffff;
+  ::v-deep(.ant-input-show-count-suffix) {
+    font-size: 12px;
   }
-  .edit-form {
-    padding: 16px;
-    overflow: auto;
-    max-height: calc(100% - 105px);
-    ::v-deep(.ant-form-item .ant-form-item-label > label::after) {
-      margin-inline-end: 16px;
+  ::v-deep(.avatar-uploader) {
+    .ant-upload.ant-upload-select {
+      width: 80px;
+      height: 80px;
+      margin-right: 0;
+      border-radius: 4px;
+      background-color: #fff;
     }
-    ::v-deep(.ant-input-show-count-suffix) {
-      font-size: 12px;
-    }
-    ::v-deep(.avatar-uploader) {
-      .ant-upload.ant-upload-select {
+    .ant-upload-list.ant-upload-list-picture-card {
+      .ant-upload-list-item-container {
         width: 80px;
         height: 80px;
-        margin-right: 0;
-        border-radius: 4px;
-        background-color: #fff;
-      }
-      .ant-upload-list.ant-upload-list-picture-card {
-        .ant-upload-list-item-container {
-          width: 80px;
-          height: 80px;
-          margin-inline: 0;
-        }
+        margin-inline: 0;
       }
     }
+  }
 
-    .upload-text {
-      font-size: 12px;
-      font-weight: 330;
-      color: #999999;
-    }
-    .form-item-label {
-      font-size: 14px;
-      color: rgba(0, 0, 0, 0.45);
-    }
-    .icon-list {
-      border-radius: 4px;
-      background: #f9f9f9;
-      padding: 16px 24px;
-      display: inline-block;
-      .icon-type {
-        &:nth-child(2) {
-          margin-top: 24px;
+  .upload-text {
+    font-size: 12px;
+    font-weight: 330;
+    color: #999999;
+  }
+  .form-item-label {
+    font-size: 14px;
+    color: rgba(0, 0, 0, 0.45);
+  }
+  .icon-list {
+    border-radius: 4px;
+    background: #f9f9f9;
+    padding: 16px 24px;
+    display: inline-block;
+    .icon-type {
+      &:nth-child(2) {
+        margin-top: 24px;
+      }
+      .title {
+        display: flex;
+        gap: 8px;
+        .name {
+          font-size: 14px;
+          font-weight: 380;
+          color: #081225;
         }
-        .title {
-          display: flex;
-          gap: 8px;
-          .name {
-            font-size: 14px;
-            font-weight: 380;
-            color: #081225;
-          }
-          .text {
-            font-size: 14px;
-            font-weight: 330;
-            color: rgba(0, 0, 0, 0.45);
-          }
+        .text {
+          font-size: 14px;
+          font-weight: 330;
+          color: rgba(0, 0, 0, 0.45);
         }
-        .list {
-          margin-top: 16px;
-          display: flex;
-          gap: 24px;
-          .icon-item-label {
-            font-size: 14px;
-            font-weight: 330;
-            text-align: center;
-            letter-spacing: normal;
-            color: #666666;
-          }
+      }
+      .list {
+        margin-top: 16px;
+        display: flex;
+        gap: 24px;
+        .icon-item-label {
+          font-size: 14px;
+          font-weight: 330;
+          text-align: center;
+          letter-spacing: normal;
+          color: #666666;
         }
       }
     }
-    .list {
-      display: flex;
-      gap: 20px;
-    }
-    .icon-item-label {
-      font-size: 14px;
-      font-weight: 330;
-      letter-spacing: normal;
-      color: rgba(0, 0, 0, 0.45);
-    }
+  }
+  .list {
+    display: flex;
+    gap: 20px;
+  }
+  .icon-item-label {
+    font-size: 14px;
+    font-weight: 330;
+    letter-spacing: normal;
+    color: rgba(0, 0, 0, 0.45);
   }
 }
 </style>

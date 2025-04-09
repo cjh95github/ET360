@@ -3,41 +3,33 @@
   components: { pageContainer }, panchen panchen1@mychery.com
  * @Date: 2025-03-31 14:25:21
  * @LastEditors: panchen panchen1@mychery.com
- * @LastEditTime: 2025-04-08 20:17:35
+ * @LastEditTime: 2025-04-09 15:18:48
  * @Description: 
 -->
 <template>
-  <page-container>
-    <div class="preview-theme">
-      <div class="preview-header">
-        <div class="left" @click="returnBack">
-          <img :src="getAssetsFile('svg/arrow.svg')" />
-          <span>预览</span>
-        </div>
+  <page-container title="预览" @goback="returnBack">
+    <div class="preview-content">
+      <div class="prev-btn" :class="{ disabled: currentIndex === 0 }" @click="prevPage">
+        <LeftOutlined />
       </div>
-      <div class="preview-content">
-        <div class="prev-btn" :class="{ disabled: currentIndex === 0 }" @click="prevPage">
-          <LeftOutlined />
-        </div>
 
-        <div class="viewport">
-          <div class="slides-container" :style="containerStyle">
-            <div class="slider-page first">
-              <index-preview :data-source="dataSource"></index-preview>
-              <student-preview :data-source="dataSource"></student-preview>
-              <mycar-preview :data-source="dataSource"></mycar-preview>
-            </div>
-            <div class="slider-page second">
-              <buycar-preview :data-source="dataSource"></buycar-preview>
-              <mall-preview :data-source="dataSource"></mall-preview>
-              <my-preview :data-source="dataSource"></my-preview>
-            </div>
+      <div class="viewport">
+        <div class="slides-container" :style="containerStyle">
+          <div class="slider-page first">
+            <index-preview :data-source="dataSource"></index-preview>
+            <student-preview :data-source="dataSource"></student-preview>
+            <mycar-preview :data-source="dataSource"></mycar-preview>
+          </div>
+          <div class="slider-page second">
+            <buycar-preview :data-source="dataSource"></buycar-preview>
+            <mall-preview :data-source="dataSource"></mall-preview>
+            <my-preview :data-source="dataSource"></my-preview>
           </div>
         </div>
+      </div>
 
-        <div class="next-btn" :class="{ disabled: currentIndex === 1 }" @click="nextPage">
-          <RightOutlined />
-        </div>
+      <div class="next-btn" :class="{ disabled: currentIndex === 1 }" @click="nextPage">
+        <RightOutlined />
       </div>
     </div>
   </page-container>
@@ -45,7 +37,6 @@
 
 <script setup lang="ts">
 import { defineEmits, ref, computed, onBeforeMount } from 'vue'
-import { getAssetsFile } from '@/utils/util.js'
 import mockData from '../mockData'
 import { LeftOutlined, RightOutlined } from '@ant-design/icons-vue'
 import PageContainer from '../../common/pageContainer.vue'
@@ -101,75 +92,56 @@ const returnBack = () => {
 </script>
 
 <style scoped lang="scss">
-.preview-theme {
-  position: absolute;
-  top: 16px;
-  left: 16px;
-  right: 16px;
-  bottom: 16px;
-  border-radius: 8px;
-  background: #ffffff;
-  .preview-header {
-    padding: 16px;
-    border-bottom: 1px solid #f0f0f0;
-    .left {
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
+.preview-content {
+  height: calc(100% - 50px);
+  position: relative;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  .viewport {
+    position: relative;
+    flex: 1;
+    height: 100%;
+    overflow: hidden;
+    margin: 0 60px;
+    /* 滑动容器 */
+    .slides-container {
+      display: flex;
+      height: 100%;
+      width: 100%;
+      /* 单页样式 */
+      .slider-page {
+        flex: 0 0 100%;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 24px;
+      }
     }
   }
-  .preview-content {
-    height: calc(100% - 50px);
-    position: relative;
-    padding: 12px;
+  .prev-btn,
+  .next-btn {
+    width: 32px;
+    height: 32px;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    .viewport {
-      position: relative;
-      flex: 1;
-      height: 100%;
-      overflow: hidden;
-      margin: 0 60px;
-      /* 滑动容器 */
-      .slides-container {
-        display: flex;
-        height: 100%;
-        width: 100%;
-        /* 单页样式 */
-        .slider-page {
-          flex: 0 0 100%;
-          width: 100%;
-          height: 100%;
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          font-size: 24px;
-        }
-      }
+    justify-content: center;
+    cursor: pointer;
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 50%;
+    color: #fff;
+    transition: background-color 0.3s;
+    &:hover {
+      background: rgba(0, 0, 0, 0.7);
     }
-    .prev-btn,
-    .next-btn {
-      width: 32px;
-      height: 32px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      background: rgba(0, 0, 0, 0.5);
-      border-radius: 50%;
-      color: #fff;
-      transition: background-color 0.3s;
+    &.disabled {
+      cursor: not-allowed;
+      background: rgba(0, 0, 0, 0.3);
       &:hover {
-        background: rgba(0, 0, 0, 0.7);
-      }
-      &.disabled {
-        cursor: not-allowed;
         background: rgba(0, 0, 0, 0.3);
-        &:hover {
-          background: rgba(0, 0, 0, 0.3);
-        }
       }
     }
   }
