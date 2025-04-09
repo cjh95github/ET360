@@ -2,7 +2,7 @@
  * @Author: panchen panchen1@mychery.com
  * @Date: 2025-03-24 09:08:57
  * @LastEditors: panchen panchen1@mychery.com
- * @LastEditTime: 2025-04-08 20:17:34
+ * @LastEditTime: 2025-04-09 08:58:21
  * @FilePath: /fused-design/src/views/themeConfigPage/appConfig.vue
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
 -->
@@ -42,7 +42,7 @@
         <div class="app-theme-list">
           <div class="theme-header">
             <div class="header-left">
-              <div class="theme-title">{{ brandName }}汽车APP</div>
+              <div class="theme-title">{{ curApp.label }}汽车APP</div>
               <div class="theme-count">（共{{ dataSource.length }}款皮肤）</div>
             </div>
             <div class="env-select">
@@ -112,8 +112,8 @@ import {
   Table,
   ConfigProvider
 } from '@design-middle-center/fuse-design-vue'
-import EditTheme from './chery/edit/editTheme.vue'
-import PreviewTheme from './chery/preview/previewTheme.vue'
+import CheryEditTheme from './chery/edit/editTheme.vue'
+import CheryPreviewTheme from './chery/preview/previewTheme.vue'
 import infoIcon from '@/assets/svg/info.svg'
 import 'dayjs/locale/zh-cn'
 import zhCN from 'ant-design-vue/es/locale/zh_CN'
@@ -127,10 +127,8 @@ const keyWords = ref('')
 // const showDetail = ref(false)
 // 1新增 2编辑 3查看
 const actionType = ref('')
+const actionComponentType = ref('')
 const tableContainer = ref<HTMLElement | null>(null)
-// const tableScrollHeight = ref(null)
-// 默认不显示动态组件
-const curComponent = ref(null)
 
 const appList = ref([
   {
@@ -150,10 +148,15 @@ const appList = ref([
   },
   {
     label: '捷途',
-    key: 'jietu',
-    icon: getAssetsFile('svg/jietu.svg')
+    key: 'jetour',
+    icon: getAssetsFile('svg/jetour.svg')
   }
 ])
+
+const dynamicComponentMap = {
+  cheryedit: CheryEditTheme,
+  cherypreview: CheryPreviewTheme
+}
 
 const statusMap = {
   1: '启用',
@@ -227,7 +230,12 @@ const toggleIcon = (index) => {
   activeLogoIndex.value = index
 }
 
-const brandName = computed(() => appList.value[activeLogoIndex.value].label)
+const curApp = computed(() => appList.value[activeLogoIndex.value])
+// 默认不显示动态组件
+const curComponent = computed(() => {
+  const key = `${curApp.value.key}${actionComponentType.value}`
+  return dynamicComponentMap[key] || null
+})
 
 const setNewEnv = (val) => {
   envValue.value = val
@@ -235,9 +243,8 @@ const setNewEnv = (val) => {
 }
 
 const addTheme = () => {
-  // showDetail.value = true
-  curComponent.value = EditTheme
   actionType.value = '1'
+  actionComponentType.value = 'edit'
 }
 
 const getStatusName = (status = '2') => {
@@ -253,14 +260,16 @@ const formatPeriod = (period) => {
 }
 
 const view = (record) => {
-  curComponent.value = EditTheme
+  // curComponent.value = CheryEditTheme
   actionType.value = '3'
+  actionComponentType.value = 'edit'
   console.log(record)
 }
 
 const edit = (record) => {
-  curComponent.value = EditTheme
+  // curComponent.value = CheryEditTheme
   actionType.value = '2'
+  actionComponentType.value = 'edit'
   console.log(record)
 }
 
@@ -313,28 +322,15 @@ const startUse = (record) => {
 
 const preview = (record) => {
   console.log(record)
-  curComponent.value = PreviewTheme
+  actionType.value = ''
+  actionComponentType.value = 'preview'
 }
 
 const goback = () => {
   // showDetail.value = false
-  curComponent.value = null
+  actionType.value = ''
+  actionComponentType.value = ''
 }
-
-// const calculateHeight = () => {
-//   if (!tableContainer.value) return;
-
-//   const containerRect = tableContainer.value.getBoundingClientRect();
-//   const maxHeight = window.innerHeight - containerRect.top - 10; // 预留边距
-
-//   tableScrollHeight.value = containerRect.height > maxHeight ? 'calc(100vh - 300px)' : undefined;
-// };
-
-// onMounted(() => {
-//   calculateHeight();
-//   window.addEventListener('resize', calculateHeight);
-//   console.log('qidong')
-// })
 
 // 监听文字过滤
 const filteredData = computed(() => {
