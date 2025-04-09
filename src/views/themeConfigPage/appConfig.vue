@@ -2,7 +2,7 @@
  * @Author: panchen panchen1@mychery.com
  * @Date: 2025-03-24 09:08:57
  * @LastEditors: panchen panchen1@mychery.com
- * @LastEditTime: 2025-04-09 08:58:21
+ * @LastEditTime: 2025-04-09 10:12:32
  * @FilePath: /fused-design/src/views/themeConfigPage/appConfig.vue
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
 -->
@@ -114,10 +114,13 @@ import {
 } from '@design-middle-center/fuse-design-vue'
 import CheryEditTheme from './chery/edit/editTheme.vue'
 import CheryPreviewTheme from './chery/preview/previewTheme.vue'
+import IcarEditTheme from './icar/edit/editTheme.vue'
+import IcarPreviewTheme from './icar/preview/previewTheme.vue'
 import infoIcon from '@/assets/svg/info.svg'
 import 'dayjs/locale/zh-cn'
 import zhCN from 'ant-design-vue/es/locale/zh_CN'
-import mockData from './chery/mockData'
+import cherymockData from './chery/mockData'
+import icarmockData from './icar/mockData'
 
 // 国内1 国际2
 const interEnv = ref('1')
@@ -155,7 +158,9 @@ const appList = ref([
 
 const dynamicComponentMap = {
   cheryedit: CheryEditTheme,
-  cherypreview: CheryPreviewTheme
+  cherypreview: CheryPreviewTheme,
+  icaredit: IcarEditTheme,
+  icarpreview: IcarPreviewTheme,
 }
 
 const statusMap = {
@@ -220,7 +225,12 @@ const columns = [
   }
 ]
 
-const dataSource = shallowRef(mockData.themeList)
+let dataSource = shallowRef([])
+
+onMounted(() => {
+  // 调用接口获取数据
+  dataSource.value = cherymockData.themeList
+})
 
 const toggleEnv = (envCode) => {
   interEnv.value = envCode
@@ -228,6 +238,8 @@ const toggleEnv = (envCode) => {
 
 const toggleIcon = (index) => {
   activeLogoIndex.value = index
+  goback()
+  // TODO 根据品牌拉取最新的列表数据
 }
 
 const curApp = computed(() => appList.value[activeLogoIndex.value])
@@ -326,10 +338,13 @@ const preview = (record) => {
   actionComponentType.value = 'preview'
 }
 
-const goback = () => {
-  // showDetail.value = false
+const goback = (update = false) => {
+  // 不显示动态组件
   actionType.value = ''
   actionComponentType.value = ''
+  if(update) {
+    // 调用接口重新获取列表数据
+  }
 }
 
 // 监听文字过滤
