@@ -2,18 +2,18 @@
  * @Author: panchen panchen1@mychery.com
  * @Date: 2025-04-01 17:06:58
  * @LastEditors: panchen panchen1@mychery.com
- * @LastEditTime: 2025-04-08 16:33:33
+ * @LastEditTime: 2025-04-08 20:18:37
  * @Description: 
 -->
 <template>
   <preview-container name="首页">
     <div class="app-page-index">
       <div class="header" :style="{ 'background-image': `url(${dataSource.indexTopBgImage[0].url})` }">
-        <img class="foreground-image" :src="getAssetsFile('images/preview/index-top.png')" />
+        <img class="foreground-image" :src="getAssetsFile('images/preview/chery/index-top.png')" />
       </div>
       <div class="content">
         <div class="first-carousel">
-          <img class="foreground-image" :src="getAssetsFile('images/preview/carousel.png')" />
+          <img class="foreground-image" :src="getAssetsFile('images/preview/chery/carousel.png')" />
         </div>
         <div class="jin-gang">
           <div
@@ -26,10 +26,10 @@
           </div>
         </div>
         <div class="default-img">
-          <img class="foreground-image" :src="getAssetsFile('images/preview/index-middle.png')" />
+          <img class="foreground-image" :src="getAssetsFile('images/preview/chery/index-middle.png')" />
         </div>
       </div>
-      <app-bottom actived="index"></app-bottom>
+      <app-bottom actived="index" :bottomIconList="dataSource.bottomIconList"></app-bottom>
     </div>
   </preview-container>
 </template>
@@ -38,7 +38,7 @@
 import { defineProps, onBeforeMount } from 'vue'
 import { getAssetsFile } from '@/utils/util.js'
 import AppBottom from './appBottom.vue'
-import PreviewContainer from './previewContainer.vue'
+import PreviewContainer from '../../common/previewContainer.vue'
 
 const props = defineProps<{
   dataSource: object

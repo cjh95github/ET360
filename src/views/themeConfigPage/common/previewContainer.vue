@@ -1,3 +1,10 @@
+<!--
+ * @Author: panchen panchen1@mychery.com
+ * @Date: 2025-04-02 10:59:39
+ * @LastEditors: panchen panchen1@mychery.com
+ * @LastEditTime: 2025-04-08 19:54:09
+ * @Description: 
+-->
 <template>
   <div class="preview-container">
     <div class="page-name">{{ name }}</div>

@@ -2,18 +2,18 @@
  * @Author: panchen panchen1@mychery.com
  * @Date: 2025-04-02 13:20:17
  * @LastEditors: panchen panchen1@mychery.com
- * @LastEditTime: 2025-04-08 16:00:47
+ * @LastEditTime: 2025-04-09 13:44:30
  * @Description: 
 -->
 <template>
-  <preview-container name="爱车">
+  <preview-container name="服务">
     <div class="app-page-index">
       <div class="content">
         <div class="default-img">
-          <img class="foreground-image" :src="getAssetsFile('images/preview/myCar.png')" />
+          <img class="foreground-image" :src="getAssetsFile('images/preview/icar/service.png')" />
         </div>
       </div>
-      <app-bottom actived="myCar"></app-bottom>
+      <app-bottom actived="service" :bottomIconList="dataSource.bottomIconList"></app-bottom>
     </div>
   </preview-container>
 </template>
@@ -22,7 +22,7 @@
 import { defineProps } from 'vue'
 import { getAssetsFile } from '@/utils/util.js'
 import AppBottom from './appBottom.vue'
-import PreviewContainer from './previewContainer.vue'
+import PreviewContainer from '../../common/previewContainer.vue'
 
 const props = defineProps<{
   dataSource: object
@@ -36,6 +36,8 @@ const props = defineProps<{
   .content {
     overflow-y: hidden;
     height: 100%;
+    background-size: contain;
+    background-repeat: no-repeat;
     border-radius: 6px;
   }
   .foreground-image {

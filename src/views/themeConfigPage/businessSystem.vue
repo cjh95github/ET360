@@ -105,7 +105,6 @@ const resetForm = {
 console.log(formToken, 'formToken')
 onMounted(() => {
   getThemeConfigFromDB()
-  console.log('themeConfigPage')
   handleGetOdinThemeInfo()
 })
 const checkCategory = (index) => {
