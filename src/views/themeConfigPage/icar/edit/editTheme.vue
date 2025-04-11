@@ -2,7 +2,7 @@
  * @Author: panchen panchen1@mychery.com
  * @Date: 2025-03-25 10:54:24
  * @LastEditors: panchen panchen1@mychery.com
- * @LastEditTime: 2025-04-09 15:40:55
+ * @LastEditTime: 2025-04-11 13:17:39
  * @FilePath: /fused-design/src/views/themeConfigPage/editTheme.vue
  * @Description: 
 -->
@@ -63,6 +63,7 @@
             <Radio value="2">永久</Radio>
           </RadioGroup>
         </FormItem>
+        <!-- icar只支持全局应用型皮肤
         <FormItem v-bind="validateInfos.themeType">
           <template #label>
             <span color="orange" style="margin-right: 2px">皮肤类型</span>
@@ -79,7 +80,7 @@
             <Radio value="1">通用</Radio>
             <Radio value="2">全局应用</Radio>
           </RadioGroup>
-        </FormItem>
+        </FormItem> -->
         <FormItem label="底部icon" v-bind="validateInfos.bottomIconList" required>
           <div class="icon-list">
             <div
@@ -232,7 +233,7 @@ const initFormData = JSON.stringify({
   iconList: [],
   timePeriodType: '1',
   timePeriod: [],
-  themeType: '1',
+  themeType: '2',
   bottomIconList: {
     default: Object.entries(iconNameMap).map(([key, text]) => {
       return { key: `${key}-default`, text, url: [] }

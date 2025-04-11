@@ -58,8 +58,18 @@ const logoList = ref([
     label: 'ODIN',
     key: 'odin',
     icon: getAssetsFile('svg/ODIN.svg')
-  }
+  },
+  {
+    label: 'DMS',
+    key: 'dms',
+    icon: getAssetsFile('svg/chery.svg')
+  },
 ])
+
+const toggleIcon = (index) => {
+  if (index >= 1) return
+  activeLogoIndex.value = index
+}
 
 const brandName = computed(() => logoList.value[activeLogoIndex.value].label)
 // TODO 可能需要移下来
@@ -272,7 +282,7 @@ const clickCategory = (idx, index) => {
     <div class="app-logos">
       <div
         class="app-logo"
-        :class="{ active: activeLogoIndex === index }"
+        :class="{ active: activeLogoIndex === index, disabled: index >= 1 }"
         v-for="(item, index) in logoList"
         :key="index"
         @click="toggleIcon(index)"

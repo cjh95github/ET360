@@ -37,6 +37,10 @@
         text-align: center;
         padding: 2px;
         border: 1.5px solid #ffffff;
+        &.disabled {
+          opacity: 0.3;
+          cursor: not-allowed;
+        }
         &.active {
           border-color: #176bf8;
         }
