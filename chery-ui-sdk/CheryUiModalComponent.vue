@@ -33,9 +33,12 @@ const showBorderOption = ref(!props.options.closeBorderOption)
 const formToken = reactive({
   colorPrimary: '',
   theme: 0,
-  sizeStep: 4,
+  paddingSizeStep: 4,
+  marginSizeStep: 4,
   sizeUnit: 4,
+  tableLineHeight: 42,
   fontSize: 14,
+  tableFontSize: 14,
   borderRadius: 6,
   hideHeader: false
 })
@@ -120,18 +123,28 @@ const changeColor = (color: string) => {
   setPrimaryThemeSeries(color)
 }
 const genSizeMapToken2 = (token2) => {
-  const { sizeUnit, sizeStep } = token2
-  const compactSizeStep = Math.max(sizeStep - 2, 0)
+  const { sizeUnit, marginSizeStep, paddingSizeStep } = token2
+  const compactMarginSizeStep = Math.max(marginSizeStep - 2, 0)
+  const compactPaddingSizeStep = Math.max(paddingSizeStep - 2, 0)
   return {
-    sizeXXL: sizeUnit * (compactSizeStep + 10),
-    sizeXL: sizeUnit * (compactSizeStep + 6),
-    sizeLG: sizeUnit * (compactSizeStep + 2),
-    sizeMD: sizeUnit * (compactSizeStep + 2),
-    sizeMS: sizeUnit * (compactSizeStep + 1),
-    size: sizeUnit * compactSizeStep,
-    sizeSM: sizeUnit * compactSizeStep,
-    sizeXS: sizeUnit * (compactSizeStep - 1),
-    sizeXXS: sizeUnit * (compactSizeStep - 1)
+    marginXXL: sizeUnit * (compactMarginSizeStep + 10),
+    marginXL: sizeUnit * (compactMarginSizeStep + 6),
+    marginLG: sizeUnit * (compactMarginSizeStep + 2),
+    marginMD: sizeUnit * (compactMarginSizeStep + 2),
+    marginMS: sizeUnit * (compactMarginSizeStep + 1),
+    margin: sizeUnit * compactMarginSizeStep,
+    marginSM: sizeUnit * compactMarginSizeStep,
+    marginXS: sizeUnit * (compactMarginSizeStep - 1),
+    marginXXS: sizeUnit * (compactMarginSizeStep - 1),
+    paddingXXL: sizeUnit * (compactPaddingSizeStep + 10),
+    paddingXL: sizeUnit * (compactPaddingSizeStep + 6),
+    paddingLG: sizeUnit * (compactPaddingSizeStep + 2),
+    paddingMD: sizeUnit * (compactPaddingSizeStep + 2),
+    paddingMS: sizeUnit * (compactPaddingSizeStep + 1),
+    padding: sizeUnit * compactPaddingSizeStep,
+    paddingSM: sizeUnit * compactPaddingSizeStep,
+    paddingXS: sizeUnit * (compactPaddingSizeStep - 1),
+    paddingXXS: sizeUnit * (compactPaddingSizeStep - 1)
   }
 }
 const radiofontSize = ref<string>('14')
@@ -312,30 +325,75 @@ onBeforeMount(() => {
           </div>
         </div>
         <div v-if="props.options.systemName === 'odin'" class="token-panel-pro-token-item-seed">
-          <div class="flex-align-center">
-            <div class="color-title">Header隐藏</div>
-            <Switch v-model:checked="formToken.hideHeader"></Switch>
-          </div>
-        </div>
-        <div class="token-panel-pro-token-item-seed" v-if="showSizeOption">
-          <div class="color-title">间距</div>
+          <div class="color-title">表格行高</div>
           <div class="flex-align-center">
             <Slider
               style="width: 170px"
-              v-model:value="formToken.sizeStep"
-              :min="3"
-              :max="10"
+              v-model:value="formToken.tableLineHeight"
+              :min="10"
+              :max="50"
             ></Slider>
-            <!-- <InputNumber v-model:value="formToken.borderRadius" prefix="px" /> -->
             <Input
-              v-model:value="formToken.sizeStep"
+              v-model:value="formToken.tableLineHeight"
               placeholder=""
               class="size-input"
               suffix="px"
             />
           </div>
         </div>
-
+        <div v-if="props.options.systemName === 'odin'" class="token-panel-pro-token-item-seed">
+          <div class="color-title">表格字体大小</div>
+          <div class="flex-align-center">
+            <Slider
+              style="width: 170px"
+              v-model:value="formToken.tableFontSize"
+              :min="12"
+              :max="18"
+            ></Slider>
+            <Input
+              v-model:value="formToken.tableFontSize"
+              placeholder=""
+              class="size-input"
+              suffix="px"
+            />
+          </div>
+        </div>
+        <div class="token-panel-pro-token-item-seed" v-if="showSizeOption">
+          <div class="color-title">内间距</div>
+          <div class="flex-align-center">
+            <Slider
+              style="width: 170px"
+              v-model:value="formToken.paddingSizeStep"
+              :min="3"
+              :max="10"
+            ></Slider>
+            <!-- <InputNumber v-model:value="formToken.borderRadius" prefix="px" /> -->
+            <Input
+              v-model:value="formToken.paddingSizeStep"
+              placeholder=""
+              class="size-input"
+              suffix="px"
+            />
+          </div>
+        </div>
+        <div class="token-panel-pro-token-item-seed" v-if="showSizeOption">
+          <div class="color-title">外间距</div>
+          <div class="flex-align-center">
+            <Slider
+              style="width: 170px"
+              v-model:value="formToken.marginSizeStep"
+              :min="3"
+              :max="10"
+            ></Slider>
+            <!-- <InputNumber v-model:value="formToken.borderRadius" prefix="px" /> -->
+            <Input
+              v-model:value="formToken.marginSizeStep"
+              placeholder=""
+              class="size-input"
+              suffix="px"
+            />
+          </div>
+        </div>
         <div class="token-panel-pro-token-item-seed" v-if="showFontOption">
           <div class="color-title">字体大小</div>
           <div class="flex-align-center">
@@ -388,7 +446,6 @@ onBeforeMount(() => {
   line-height: 32px;
   font-size: 16px;
   font-weight: 380;
-  color: #3d3d3d;
 }
 .flex-align-center {
   display: flex;
