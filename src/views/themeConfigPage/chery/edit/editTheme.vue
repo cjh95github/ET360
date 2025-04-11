@@ -2,7 +2,7 @@
  * @Author: panchen panchen1@mychery.com
  * @Date: 2025-03-25 10:54:24
  * @LastEditors: panchen panchen1@mychery.com
- * @LastEditTime: 2025-04-09 15:41:28
+ * @LastEditTime: 2025-04-10 15:09:35
  * @FilePath: /fused-design/src/views/themeConfigPage/editTheme.vue
  * @Description: 
 -->
@@ -227,6 +227,9 @@ const useForm = Form.useForm
 
 const props = defineProps<{
   actionType: string
+  appId: string
+  marketEnv: string
+  developmentEnv: string
 }>()
 
 const staticImageTypes = ['image/jpeg', 'image/png']
@@ -442,11 +445,34 @@ const changeTimePeriodType = () => {
 const submit = () => {
   validate()
     .then(() => {
-      const rawData = {
-        ...toRaw(formData),
-        timePeriod: formData.timePeriod.map((item) => toRaw(item))
+      const rawData = toRaw(formData)
+      const [timeStart, timeEnd] = rawData.timePeriod.map((item) => toRaw(item))
+      const imagesStr = JSON.stringify({
+        iconList: rawData.iconList,
+        bottomIconList: rawData.bottomIconList,
+        indexTopBgImage: rawData.indexTopBgImage,
+        studentTopBgImage: rawData.studentTopBgImage,
+        mallTopBgImage: rawData.mallTopBgImage,
+        myTopBgImage: rawData.myTopBgImage,
+        jinGangIconList: rawData.jinGangIconList,
+        indexFirstCarousel: rawData.indexFirstCarousel
+      })
+      const data = {
+        id: rawData.id,
+        status: '2',
+        name: rawData.name,
+        marketEnv: '1',
+        developmentEnv: 'dev',
+        appId: 'chery',
+        timeStart,
+        timeEnd,
+        timePeriodType: rawData.timePeriodType,
+        themeType: rawData.themeType,
+        imagesStr
       }
-      console.log('formData>>>', rawData)
+      console.log('formData>>>', JSON.stringify(data))
+
+      // 根据id是否存在选择调用新增还是更新接口
     })
     .catch((err) => {
       console.log('error', err)

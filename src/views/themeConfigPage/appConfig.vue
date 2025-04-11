@@ -2,7 +2,7 @@
  * @Author: panchen panchen1@mychery.com
  * @Date: 2025-03-24 09:08:57
  * @LastEditors: panchen panchen1@mychery.com
- * @LastEditTime: 2025-04-09 10:12:32
+ * @LastEditTime: 2025-04-11 13:09:12
  * @FilePath: /fused-design/src/views/themeConfigPage/appConfig.vue
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
 -->
@@ -10,10 +10,13 @@
   <div class="app-config">
     <div class="app-header">
       <div class="btn-toggle">
-        <div @click="toggleEnv('1')" :class="['btn-child', { active: interEnv === '1' }]">
+        <div @click="toggleEnv('1')" :class="['btn-child', { active: marketEnv === '1' }]">
           国内APP
         </div>
-        <div @click="toggleEnv('2')" :class="['btn-child', { active: interEnv === '2' }]">
+        <div
+          @click="toggleEnv('2')"
+          :class="['btn-child', 'disabled', { active: marketEnv === '2' }]"
+        >
           国际APP
         </div>
       </div>
@@ -22,7 +25,7 @@
       <div class="app-logos">
         <div
           class="app-logo"
-          :class="{ active: activeLogoIndex === index }"
+          :class="{ active: activeLogoIndex === index, disabled: index >= 2 }"
           v-for="(item, index) in appList"
           :key="index"
           @click="toggleIcon(index)"
@@ -49,7 +52,7 @@
               <Select
                 style="width: 120px"
                 @change="setNewEnv"
-                v-model:value="envValue"
+                v-model:value="developmentEnv"
                 :options="EnvOption"
               ></Select>
             </div>
@@ -66,6 +69,7 @@
                 :columns="columns"
                 :data-source="filteredData"
                 :pagination="false"
+                :loading="loading"
                 :scroll="{ y: 'calc(100vh - 332px)' }"
               >
                 <template #bodyCell="{ column, record }">
@@ -93,7 +97,14 @@
             </div>
           </div>
           <!-- <edit-theme :actionType="actionType" @goback="goback" v-if="showDetail"></edit-theme> -->
-          <component :is="curComponent" :actionType="actionType" @goback="goback"></component>
+          <component
+            :is="curComponent"
+            :actionType="actionType"
+            :appId="curApp.key"
+            :marketEnv="marketEnv"
+            :developmentEnv="developmentEnv"
+            @goback="goback"
+          ></component>
         </div>
       </ConfigProvider>
     </div>
@@ -123,10 +134,11 @@ import cherymockData from './chery/mockData'
 import icarmockData from './icar/mockData'
 
 // 国内1 国际2
-const interEnv = ref('1')
+const marketEnv = ref('1')
 const activeLogoIndex = ref(0)
-const envValue = ref('sit')
+const developmentEnv = ref('sit')
 const keyWords = ref('')
+const loading = ref(false)
 // const showDetail = ref(false)
 // 1新增 2编辑 3查看
 const actionType = ref('')
@@ -145,22 +157,27 @@ const appList = ref([
     icon: getAssetsFile('svg/icar.svg')
   },
   {
-    label: '星图',
-    key: 'exeed',
-    icon: getAssetsFile('svg/exeed.svg')
-  },
-  {
-    label: '捷途',
-    key: 'jetour',
-    icon: getAssetsFile('svg/jetour.svg')
+    label: 'nextAI',
+    key: 'nextai',
+    icon: getAssetsFile('svg/nextai.svg')
   }
+  // {
+  //   label: '星图',
+  //   key: 'exeed',
+  //   icon: getAssetsFile('svg/exeed.svg')
+  // },
+  // {
+  //   label: '捷途',
+  //   key: 'jetour',
+  //   icon: getAssetsFile('svg/jetour.svg')
+  // }
 ])
 
 const dynamicComponentMap = {
   cheryedit: CheryEditTheme,
   cherypreview: CheryPreviewTheme,
   icaredit: IcarEditTheme,
-  icarpreview: IcarPreviewTheme,
+  icarpreview: IcarPreviewTheme
 }
 
 const statusMap = {
@@ -228,18 +245,21 @@ const columns = [
 let dataSource = shallowRef([])
 
 onMounted(() => {
-  // 调用接口获取数据
-  dataSource.value = cherymockData.themeList
+  getThemeList()
 })
 
 const toggleEnv = (envCode) => {
-  interEnv.value = envCode
+  // 暂时不支持切换
+  if (envCode === '2') return
+  marketEnv.value = envCode
 }
 
 const toggleIcon = (index) => {
+  if (index >= 2) return
   activeLogoIndex.value = index
   goback()
   // TODO 根据品牌拉取最新的列表数据
+  getThemeList()
 }
 
 const curApp = computed(() => appList.value[activeLogoIndex.value])
@@ -250,8 +270,20 @@ const curComponent = computed(() => {
 })
 
 const setNewEnv = (val) => {
-  envValue.value = val
+  developmentEnv.value = val
   //   TODO 调用接口重新获取列表数据
+}
+
+/**
+ * 查询皮肤列表数据
+ */
+const getThemeList = () => {
+  loading.value = true
+  setTimeout(() => {
+    // 调用接口获取数据
+    dataSource.value = cherymockData.themeList
+    loading.value = false
+  }, 300)
 }
 
 const addTheme = () => {
@@ -342,7 +374,7 @@ const goback = (update = false) => {
   // 不显示动态组件
   actionType.value = ''
   actionComponentType.value = ''
-  if(update) {
+  if (update) {
     // 调用接口重新获取列表数据
   }
 }
@@ -384,6 +416,10 @@ const filteredData = computed(() => {
         cursor: pointer;
         border-radius: 2px;
         padding: 8px 12px;
+        &.disabled {
+          opacity: 0.3;
+          cursor: not-allowed;
+        }
         &.active {
           background-color: #ffffff;
         }
@@ -412,6 +448,10 @@ const filteredData = computed(() => {
         text-align: center;
         padding: 2px;
         border: 1.5px solid #ffffff;
+        &.disabled {
+          opacity: 0.3;
+          cursor: not-allowed;
+        }
         &.active {
           border-color: #176bf8;
         }
