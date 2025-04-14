@@ -2,17 +2,17 @@
   <div class="home-page-container">
     <div class="videoContainer">
       <div class="videoBg" :style="{ visibility: isVideoReady ? 'visible' : 'hidden' }"></div>
-      <exeedAnimation></exeedAnimation>
-      <!--    <video-->
-      <!--      poster="https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/poster.png"-->
-      <!--      src="https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/home.mp4"-->
-      <!--      class="homeVideo"-->
-      <!--      autoplay-->
-      <!--      muted-->
-      <!--      preload="metadata"-->
-      <!--      loop-->
-      <!--      @canplay="onVideoReady"-->
-      <!--    />-->
+      <!--      <exeedAnimation></exeedAnimation>-->
+      <video
+        poster="https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/poster.png"
+        src="https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/home.mp4"
+        class="homeVideo"
+        autoplay
+        muted
+        preload="metadata"
+        loop
+        @canplay="onVideoReady"
+      />
     </div>
     <div class="content">
       <div class="introduce">

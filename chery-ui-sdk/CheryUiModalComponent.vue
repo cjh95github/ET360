@@ -31,7 +31,7 @@ const showSizeOption = ref(!props.options.closeSizeOption)
 const showFontOption = ref(!props.options.closeFontOption)
 const showBorderOption = ref(!props.options.closeBorderOption)
 const formToken = reactive({
-  colorPrimary: '',
+  colorPrimary: '#0079FF',
   theme: 0,
   paddingSizeStep: 4,
   marginSizeStep: 4,
@@ -39,7 +39,7 @@ const formToken = reactive({
   tableLineHeight: 42,
   fontSize: 14,
   tableFontSize: 14,
-  borderRadius: 6,
+  borderRadius: 2,
   hideHeader: false
 })
 const showModal = (val) => {
@@ -245,6 +245,10 @@ const setSkinConfig = (configObj, isPublish) => {
     formToken.borderRadius = getThemeConfig.borderRadius
     formToken.fontSize = getThemeConfig.fontSize
     formToken.colorPrimary = getThemeConfig.colorPrimary
+    formToken.tableLineHeight = getThemeConfig.tableLineHeight
+    formToken.tableFontSize = getThemeConfig.tableFontSize
+    formToken.paddingSizeStep = getThemeConfig.paddingSizeStep
+    formToken.marginSizeStep = getThemeConfig.marginSizeStep
   }
 }
 
