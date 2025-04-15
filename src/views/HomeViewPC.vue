@@ -254,7 +254,7 @@ const startToolsAnimation = () => {
 }
 const startThreeJsAnimation = () => {
   const container = document.getElementById('container')
-  glassBall.value = new GlassBall(container, '/public/homePageThreeJs/')
+  glassBall.value = new GlassBall(container, '/homePageThreeJs/')
   glassBall.value.onGestureLibReady(() => {
     console.log('手势库加载完成，可以开始使用了！')
 
