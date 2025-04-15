@@ -262,6 +262,7 @@ const startThreeJsAnimation = () => {
   })
 
   onBeforeUnmount(() => {
+    console.log('destroy')
     glassBall.value.dispose()
     glassBall.value = null
   })
