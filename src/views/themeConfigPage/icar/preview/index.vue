@@ -2,7 +2,7 @@
  * @Author: panchen panchen1@mychery.com
  * @Date: 2025-04-01 17:06:58
  * @LastEditors: panchen panchen1@mychery.com
- * @LastEditTime: 2025-04-09 10:56:18
+ * @LastEditTime: 2025-04-15 09:18:06
  * @Description: 
 -->
 <template>
@@ -22,7 +22,7 @@
 </template>
 
 <script setup lang="ts">
-import { defineProps, onBeforeMount } from 'vue'
+import { defineProps, onMounted, watchEffect } from 'vue'
 import { getAssetsFile } from '@/utils/util.js'
 import AppBottom from './appBottom.vue'
 import PreviewContainer from '../../common/previewContainer.vue'
