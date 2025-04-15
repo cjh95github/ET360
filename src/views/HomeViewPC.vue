@@ -1,19 +1,21 @@
 <template>
   <div class="home-page-container">
-    <div class="videoContainer">
-      <div class="videoBg" :style="{ visibility: isVideoReady ? 'visible' : 'hidden' }"></div>
-      <!--      <exeedAnimation></exeedAnimation>-->
-      <video
-        poster="https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/poster.png"
-        src="https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/home.mp4"
-        class="homeVideo"
-        autoplay
-        muted
-        preload="metadata"
-        loop
-        @canplay="onVideoReady"
-      />
+    <div class="container" id="container">
+      <!--      <div class="videoBg" :style="{ visibility: isVideoReady ? 'visible' : 'hidden' }"></div>-->
+      <!--      <video-->
+      <!--        poster="https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/poster.png"-->
+      <!--        src="https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/home.mp4"-->
+      <!--        class="homeVideo"-->
+      <!--        autoplay-->
+      <!--        muted-->
+      <!--        preload="metadata"-->
+      <!--        loop-->
+      <!--        @canplay="onVideoReady"-->
+      <!--      />-->
     </div>
+    <Button style="display: none" type="primary" @click="handleCamera" class="camera-toggle">
+      {{ cameraEnabled ? '关闭' : '开启' }}相机
+    </Button>
     <div class="content">
       <div class="introduce">
         <div class="swiper">
@@ -96,11 +98,11 @@
 
 <script setup>
 import { toolsList as _toolsList, fuseFunctionWords, explainWords } from './data.js'
-import { onMounted, ref } from 'vue'
+import { onMounted, ref, onBeforeUnmount } from 'vue'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import exeedAnimation from './exeedAnimation.vue'
-
+import { GlassBall } from '../../public/homePageThreeJs/3dBundle.js'
+import { Button } from '@design-middle-center/fuse-design-vue'
 // 注册 ScrollTrigger 插件
 gsap.registerPlugin(ScrollTrigger)
 
@@ -112,7 +114,8 @@ const fuseFunctionArr = ref(fuseFunctionWords.split(''))
 const fuseFunctionRefs = ref([])
 const toolsList = ref(_toolsList)
 const hoverIndex = ref(null)
-
+const glassBall = ref(null)
+const cameraEnabled = ref(false)
 const changeHoverIndex = (e) => {
   if (e.target && e.target.classList.contains('toolsItem')) {
     hoverIndex.value = e.target?.dataset?.index || null
@@ -249,12 +252,37 @@ const startToolsAnimation = () => {
   })
   createScrollTrigger(document.getElementsByClassName('toolsContainer'), tl, { start: 'top 90%' })
 }
+const startThreeJsAnimation = () => {
+  const container = document.getElementById('container')
+  glassBall.value = new GlassBall(container, '/public/homePageThreeJs/')
+  glassBall.value.onGestureLibReady(() => {
+    console.log('手势库加载完成，可以开始使用了！')
 
+    // 在这里执行需要等待手势库加载完成的操作
+  })
+
+  onBeforeUnmount(() => {
+    glassBall.value.dispose()
+    glassBall.value = null
+  })
+}
+const handleCamera = () => {
+  if (!cameraEnabled.value) {
+    //3 调用打开相机接口
+    glassBall.value.enableCamera()
+    cameraEnabled.value = true
+  } else {
+    //4 调用关闭相机接口
+    glassBall.value.disableCamera()
+    cameraEnabled.value = false
+  }
+}
 const mounted = async () => {
   typeEffect() // 开始动画
   startExplainAnimation()
   startFuseFunctionAnimation()
   startToolsAnimation()
+  startThreeJsAnimation()
 }
 onMounted(mounted)
 
@@ -266,8 +294,10 @@ const onVideoReady = () => {
 .home-page-container {
   background: #fafafa;
 }
-.videoContainer {
+.container {
   width: 100%;
+  height: 100vh;
+  background: #000000;
   opacity: 1;
   position: relative;
 
