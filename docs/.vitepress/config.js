@@ -37,14 +37,14 @@ export default defineConfig(({ mode }) => {
       // },
       nav: [
         // { text: '设计', link: `/designDoc/`, activeMatch: '/designDoc/' },
-        // {
-        //   component: 'DesignDoc'
-        // },
-        { text: 'PC端规范', link: '/designDoc/', activeMatch: '/designDoc/' },
-        { text: '移动端规范', link: '/mobileDoc/', activeMatch: '/mobileDoc/' },
-        { text: '大屏规范', link: '/screenDoc/', activeMatch: '/screenDoc/' },
-        { text: '研发组件', link: '/developDoc/', activeMatch: '/developDoc/' },
-        { text: '资源', link: '/resourceDoc/resource', activeMatch: '/resourceDoc/' },
+        {
+          component: 'DesignDoc'
+        },
+        // { text: 'PC端规范', link: '/designDoc/', activeMatch: '/designDoc/' },
+        // { text: '移动端规范', link: '/mobileDoc/', activeMatch: '/mobileDoc/' },
+        // { text: '大屏规范', link: '/screenDoc/', activeMatch: '/screenDoc/' },
+        // { text: '研发组件', link: '/developDoc/', activeMatch: '/developDoc/' },
+        { text: '工具资源', link: '/resourceDoc/resource', activeMatch: '/resourceDoc/' },
         // { text: ' ', link: hostUrl, target: '_self' },
         {
           component: 'CustomNav'
