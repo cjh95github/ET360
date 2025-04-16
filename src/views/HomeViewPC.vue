@@ -12,6 +12,10 @@
       <!--        loop-->
       <!--        @canplay="onVideoReady"-->
       <!--      />-->
+      <div class="camera-switch">
+        <Switch v-model:checked="cameraEnabled" @change="handleCamera" class="camera-switch-item">
+        </Switch>
+      </div>
     </div>
     <Button style="display: none" type="primary" @click="handleCamera" class="camera-toggle">
       {{ cameraEnabled ? '关闭' : '开启' }}相机
@@ -44,52 +48,71 @@
           </span>
         </div>
       </div>
-      <div class="toolsContainer" @mouseover="changeHoverIndex" @mouseleave="removeHoverIndex">
+      <div class="slider-wrapper">
         <div
-          class="toolsItem"
-          v-for="(item, index) in toolsList"
-          :key="index"
-          :data-index="index"
-          :class="{ focus: hoverIndex == index }"
-          ref="toolsRefs"
+          class="toolsContainer"
+          @mouseover="changeHoverIndex"
+          @mouseleave="removeHoverIndex"
+          :style="containerStyle"
         >
-          <div class="header" v-if="item.header">
-            <p class="main" v-if="item.header.main">{{ item.header.main }}</p>
-            <p class="sub" v-if="item.header.sub">{{ item.header.sub }}</p>
-            <p class="divide" v-if="item.header.divide"></p>
-            <p class="text" v-if="item.header.text">{{ item.header.text }}</p>
-            <p class="experience" v-if="item.header.experience">
-              <a class="experienceBtn" :href="item.header.experience.pcUrl">{{
-                item.header.experience.btnText
-              }}</a>
+          <div
+            class="toolsItem"
+            v-for="(item, index) in toolsList"
+            :key="index"
+            :data-index="index"
+            :class="{ focus: hoverIndex == index }"
+            ref="toolsRefs"
+          >
+            <div class="header" v-if="item.header">
+              <p class="main" v-if="item.header.main">{{ item.header.main }}</p>
+              <p class="sub" v-if="item.header.sub">{{ item.header.sub }}</p>
+              <p class="divide" v-if="item.header.divide"></p>
+              <p class="text" v-if="item.header.text">{{ item.header.text }}</p>
+              <p
+                class="experience"
+                :class="{ disabled: !item.header.experience.pcUrl }"
+                v-if="item.header.experience"
+              >
+                <a class="experienceBtn" :href="item.header.experience.pcUrl">
+                  {{ item.header.experience.btnText }}
+                </a>
+                <img
+                  v-show="item.header.experience.iconUrl"
+                  :src="item.header.experience.iconUrl"
+                  alt="icon"
+                  class="arrow_white_right"
+                />
+                <img
+                  v-show="item.header.experience.iconBlackUrl"
+                  :src="item.header.experience.iconBlackUrl"
+                  alt="icon"
+                  class="arrow_black_right"
+                />
+              </p>
+            </div>
+            <div class="footer" v-if="item.footer">
               <img
-                v-show="item.header.experience.iconUrl"
-                :src="item.header.experience.iconUrl"
-                alt="icon"
-                class="arrow_white_right"
+                :src="item.footer.animationUrl"
+                class="animation"
+                :class="{ circle: index === 2 }"
+                :style="{ display: hoverIndex == index ? 'none' : 'block' }"
               />
               <img
-                v-show="item.header.experience.iconBlackUrl"
-                :src="item.header.experience.iconBlackUrl"
-                alt="icon"
-                class="arrow_black_right"
+                :src="item.footer.animationDarkUrl"
+                class="animation"
+                :class="{ circle: index === 2 }"
+                :style="{ display: hoverIndex == index ? 'block' : 'none' }"
               />
-            </p>
+            </div>
           </div>
-          <div class="footer" v-if="item.footer">
-            <img
-              :src="item.footer.animationUrl"
-              class="animation"
-              :class="{ circle: index === 2 }"
-              :style="{ display: hoverIndex == index ? 'none' : 'block' }"
-            />
-            <img
-              :src="item.footer.animationDarkUrl"
-              class="animation"
-              :class="{ circle: index === 2 }"
-              :style="{ display: hoverIndex == index ? 'block' : 'none' }"
-            />
-          </div>
+        </div>
+      </div>
+      <div class="slider-btns">
+        <div class="prev-btn" :class="{ disabled: currentIndex === 0 }" @click="prevPage">
+          <LeftOutlined />
+        </div>
+        <div class="next-btn" :class="{ disabled: currentIndex === 1 }" @click="nextPage">
+          <RightOutlined />
         </div>
       </div>
     </div>
@@ -98,11 +121,12 @@
 
 <script setup>
 import { toolsList as _toolsList, fuseFunctionWords, explainWords } from './data.js'
-import { onMounted, ref, onBeforeUnmount } from 'vue'
+import { onMounted, ref, onBeforeUnmount, computed } from 'vue'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { GlassBall } from '../../public/homePageThreeJs/3dBundle.js'
-import { Button } from '@design-middle-center/fuse-design-vue'
+import { Button, Switch } from '@design-middle-center/fuse-design-vue'
+import { LeftOutlined, RightOutlined } from '@ant-design/icons-vue'
 // 注册 ScrollTrigger 插件
 gsap.registerPlugin(ScrollTrigger)
 
@@ -128,6 +152,17 @@ const changeHoverIndex = (e) => {
 const removeHoverIndex = () => {
   hoverIndex.value = null
 }
+
+const currentIndex = ref(0)
+const isAnimating = ref(false)
+const pageCount = ref(2)
+
+// 容器样式计算
+const containerStyle = computed(() => ({
+  // 这边写75而不是100 是因为第一页4条 第二页3条 每次只能移动3/4页  才能保证到每一页都显示4条
+  transform: `translateX(-${currentIndex.value * 75}%)`,
+  transition: 'transform 0.3s ease-in-out'
+}))
 
 // 行业领先的设计解决方案提供者 动画
 const startExplainAnimation = () => {
@@ -267,17 +302,38 @@ const startThreeJsAnimation = () => {
     glassBall.value = null
   })
 }
-const handleCamera = () => {
-  if (!cameraEnabled.value) {
+const handleCamera = (checked) => {
+  if (checked) {
     //3 调用打开相机接口
     glassBall.value.enableCamera()
-    cameraEnabled.value = true
+    // cameraEnabled.value = true
   } else {
     //4 调用关闭相机接口
     glassBall.value.disableCamera()
-    cameraEnabled.value = false
+    // cameraEnabled.value = false
   }
 }
+
+const nextPage = () => {
+  if (isAnimating.value) return
+  if (currentIndex.value === 1) return
+  isAnimating.value = true
+  currentIndex.value = (currentIndex.value + 1) % pageCount.value
+  setTimeout(() => {
+    isAnimating.value = false
+  }, 300)
+}
+
+const prevPage = () => {
+  if (isAnimating.value) return
+  if (currentIndex.value === 0) return
+  isAnimating.value = true
+  currentIndex.value = (currentIndex.value - 1 + pageCount.value) % pageCount.value
+  setTimeout(() => {
+    isAnimating.value = false
+  }, 300)
+}
+
 const mounted = async () => {
   typeEffect() // 开始动画
   startExplainAnimation()
@@ -291,7 +347,8 @@ const onVideoReady = () => {
   isVideoReady.value = true
 }
 </script>
-<style scoped>
+
+<style scoped lang="scss">
 .home-page-container {
   background: #fafafa;
 }
@@ -301,7 +358,35 @@ const onVideoReady = () => {
   background: #000000;
   opacity: 1;
   position: relative;
-
+  .camera-switch {
+    position: absolute;
+    right: 56px;
+    bottom: 40px;
+    background: #fff;
+    border-radius: 20px;
+    ::v-deep(.camera-switch-item) {
+      width: 64px;
+      height: 36px;
+      .ant-switch-handle {
+        height: 32px;
+        &::before {
+          border-radius: 20px;
+          inset-inline-end: -22px;
+          background-repeat: no-repeat;
+          background-position: center center;
+          background-image: url('../assets/svg/camera-off.svg');
+        }
+      }
+      &.ant-switch-checked {
+        .ant-switch-handle {
+          inset-inline-start: calc(100% - 42px);
+          &::before {
+            background-image: url('../assets/svg/camera-on.svg');
+          }
+        }
+      }
+    }
+  }
   .videoBg {
     width: 100%;
     height: 31.25rem;
@@ -448,17 +533,22 @@ const onVideoReady = () => {
       }
     }
   }
-
+  .slider-wrapper {
+    position: relative;
+    overflow: hidden;
+  }
   .toolsContainer {
     margin-top: 8.9375rem;
     width: 100%;
     height: auto;
     min-height: 31.25rem;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(16.0938rem, 1fr));
-    gap: 1.75rem;
-
+    grid-template-columns: repeat(8, calc(25% - 21px));
+    gap: 28px;
+    grid-auto-flow: column;
+    // overflow: hidden;
     .toolsItem {
+      width: 100%;
       display: flex;
       flex-direction: column;
       align-items: flex-start;
@@ -531,7 +621,9 @@ const onVideoReady = () => {
           opacity: 0;
           transition: opacity 0.6s ease-in;
           cursor: pointer;
-
+          &.disabled {
+            opacity: 0.5;
+          }
           .experienceBtn {
             font-family: MiSans-normal;
             font-size: 14px;
@@ -639,6 +731,37 @@ const onVideoReady = () => {
             height: 0.625rem;
             display: block;
           }
+        }
+      }
+    }
+  }
+
+  .slider-btns {
+    margin-top: 24px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 28px;
+    .prev-btn,
+    .next-btn {
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      background: rgba(0, 0, 0, 0.5);
+      border-radius: 50%;
+      color: #fff;
+      transition: background-color 0.3s;
+      &:hover {
+        background: rgba(0, 0, 0, 0.7);
+      }
+      &.disabled {
+        cursor: not-allowed;
+        background: rgba(0, 0, 0, 0.3);
+        &:hover {
+          background: rgba(0, 0, 0, 0.3);
         }
       }
     }

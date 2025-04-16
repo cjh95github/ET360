@@ -47,7 +47,11 @@
           <p class="sub" v-if="item.header.sub">{{ item.header.sub }}</p>
           <p class="divide" v-if="item.header.divide"></p>
           <p class="text" v-if="item.header.text">{{ item.header.text }}</p>
-          <p class="experience" v-if="item.header.experience">
+          <p
+            class="experience"
+            :class="{ disabled: !item.header.experience.pcUrl }"
+            v-if="item.header.experience"
+          >
             <a
               class="experienceBtn"
               :href="item.header.experience.mobileUrl"
@@ -235,7 +239,8 @@ const mounted = async () => {
 }
 onMounted(mounted)
 </script>
-<style scoped>
+
+<style scoped lang="scss">
 .videoContainer {
   width: 100%;
   height: 100vh;
@@ -451,7 +456,9 @@ onMounted(mounted)
           border-radius: 6.25rem;
           border: 1px solid #16161a;
           margin-top: 1rem;
-
+          &.disabled {
+            opacity: 0.5;
+          }
           .experienceBtn {
             font-family: MiSans-normal;
             font-size: 14px;
