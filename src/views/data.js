@@ -95,8 +95,8 @@ const toolsList = [
       }
     },
     footer: {
-      animationUrl: getAssetsFile('webp/design.webp'),
-      animationDarkUrl: getAssetsFile('webp/design_dark.webp')
+      animationUrl: getAssetsFile('webp/55_000_iSpt.webp'),
+      animationDarkUrl: getAssetsFile('webp/5_000_iSpt.webp')
     }
   },
   {
@@ -113,8 +113,8 @@ const toolsList = [
       }
     },
     footer: {
-      animationUrl: getAssetsFile('webp/skin.webp'),
-      animationDarkUrl: getAssetsFile('webp/skin_dark.webp')
+      animationUrl: getAssetsFile('webp/66_000_iSpt.webp'),
+      animationDarkUrl: getAssetsFile('webp/6_000_iSpt.webp')
     }
   },
   {
@@ -131,8 +131,8 @@ const toolsList = [
       }
     },
     footer: {
-      animationUrl: getAssetsFile('webp/promote.webp'),
-      animationDarkUrl: getAssetsFile('webp/promote.webp')
+      animationUrl: getAssetsFile('webp/77_000_iSpt.webp'),
+      animationDarkUrl: getAssetsFile('webp/7_000_iSpt.webp')
     }
   }
 ]
