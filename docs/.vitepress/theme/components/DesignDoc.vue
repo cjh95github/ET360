@@ -18,8 +18,7 @@ const items = [
     label: '大屏设计规范',
     key: 2,
     url: '/screenDoc/'
-  },
-  { label: '资源', key: 3, url: '/resourceDoc/resource' }
+  }
 ]
 const developItems = [
   {
