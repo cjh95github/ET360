@@ -5,17 +5,17 @@ import { computed } from 'vue'
 
 const items = [
   {
-    label: 'PC端设计规范',
+    label: 'PC端规范',
     key: 0,
     url: '/designDoc/'
   },
   {
-    label: '移动端设计规范',
+    label: '移动端规范',
     key: 1,
     url: '/mobileDoc/'
   },
   {
-    label: '大屏设计规范',
+    label: '大屏规范',
     key: 2,
     url: '/screenDoc/'
   }
