@@ -160,7 +160,7 @@ const pageCount = ref(2)
 // 容器样式计算
 const containerStyle = computed(() => ({
   // 这边写75而不是100 是因为第一页4条 第二页3条 每次只能移动3/4页  才能保证到每一页都显示4条
-  transform: `translateX(-${currentIndex.value * 75}%)`,
+  transform: `translateX(calc(-${currentIndex.value * 75}% - ${currentIndex.value * 22}px))`,
   transition: 'transform 0.3s ease-in-out'
 }))
 

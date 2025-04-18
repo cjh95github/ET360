@@ -60,7 +60,7 @@ const toolsList = [
     },
     footer: {
       animationUrl: getAssetsFile('webp/promote.webp'),
-      animationDarkUrl: getAssetsFile('webp/promote.webp')
+      animationDarkUrl: getAssetsFile('webp/promote_dark.webp')
     }
   },
   {
