@@ -1,5 +1,5 @@
 <script setup>
-import { Button } from 'ant-design-vue'
+import { Button } from '@design-middle-center/fuse-design-vue'
 const openResource = (index) => {
   //资源
   const url = [
