@@ -41,8 +41,14 @@ const openResource = (index) => {
 
 <style scoped>
 .open-btn {
+  color: #fff;
+  background-color: #1677ff;
+  box-shadow: 0 2px 0 rgba(5, 145, 255, 0.1);
   width: 100%;
   height: 32px;
+}
+.open-btn:hover {
+  background-color: #4096ff;
 }
 .resource-container {
   width: 100%;
