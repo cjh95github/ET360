@@ -7,11 +7,7 @@
 > [!TIP]
 > 组件仍然支持传入项目需要的主题配置，并且优先级 **高于** 组件内部的主题配置。
 
-## 组件演示
-<FusedThemeConfig />
-<script setup>
-import FusedThemeConfig from './examples/fusedThemeConfig.vue'
-</script>
+
 
 
 ## 代码演示
