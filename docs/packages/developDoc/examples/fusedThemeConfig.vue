@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue'
-import FusedThemeConfig from '../../../../fuse-design-vue/higherComponents/FusedThemeConfig/index.vue'
+import { FusedThemeConfig } from '@design-middle-center/fuse-design-vue'
 import Button from './button/baseButton.vue'
 </script>
 

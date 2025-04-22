@@ -1,5 +1,5 @@
 <script setup>
-import { Dropdown, Menu } from 'ant-design-vue'
+import { Dropdown, Menu } from '@design-middle-center/fuse-design-vue'
 import { useRoute, useRouter, withBase } from 'vitepress'
 import { computed } from 'vue'
 

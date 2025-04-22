@@ -5,8 +5,8 @@ import DesignDoc from './components/DesignDoc.vue'
 import './styles/index.css'
 import './styles/miSans-Regular.css'
 import './styles/miSans-Bold.css'
-import Antd from 'ant-design-vue'
-import 'ant-design-vue/dist/reset.css'
+import Fused from '@design-middle-center/fuse-design-vue'
+import '@design-middle-center/fuse-design-vue/dist/style.css'
 import CustomNav from './components/CustomNav.vue'
 function detectOS() {
   const userAgent = navigator.userAgent
@@ -59,6 +59,6 @@ export default {
     app.component('CustomLayout', CustomLayout)
     app.component('Navbar', CustomNavbar)
     app.component('DesignDoc', DesignDoc)
-    app.use(Antd)
+    app.use(Fused)
   }
 }

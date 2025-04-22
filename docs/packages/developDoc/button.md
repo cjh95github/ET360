@@ -109,7 +109,7 @@ import { SearchOutlined } from '@ant-design/icons-vue'
 </template>
 <script lang="ts" setup>
 import { DownOutlined } from '@ant-design/icons-vue'
-import type { MenuProps } from 'ant-design-vue'
+import type { MenuProps } from '@design-middle-center/fuse-design-vue'
 const handleMenuClick: MenuProps['onClick'] = (e) => {
   console.log('click', e)
 }

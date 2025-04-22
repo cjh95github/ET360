@@ -8,18 +8,18 @@
   />
 </template>
 <script lang="ts" setup>
-import type { TableColumnsType } from 'ant-design-vue';
+import type { TableColumnsType } from '@design-middle-center/fuse-design-vue'
 type TableDataType = {
-  key: number;
-  name: string;
-  age: number;
-  street: string;
-  building: string;
-  number: number;
-  companyAddress: string;
-  companyName: string;
-  gender: string;
-};
+  key: number
+  name: string
+  age: number
+  street: string
+  building: string
+  number: number
+  companyAddress: string
+  companyName: string
+  gender: string
+}
 const columns: TableColumnsType = [
   {
     title: 'Name',
@@ -30,14 +30,15 @@ const columns: TableColumnsType = [
     filters: [
       {
         text: 'Joe',
-        value: 'Joe',
+        value: 'Joe'
       },
       {
         text: 'John',
-        value: 'John',
-      },
+        value: 'John'
+      }
     ],
-    onFilter: (value: string|number|boolean, record: TableDataType) => record.name.indexOf(value as string) === 0,
+    onFilter: (value: string | number | boolean, record: TableDataType) =>
+      record.name.indexOf(value as string) === 0
   },
   {
     title: 'Other',
@@ -47,7 +48,7 @@ const columns: TableColumnsType = [
         dataIndex: 'age',
         key: 'age',
         width: 200,
-        sorter: (a: TableDataType, b: TableDataType) => a.age - b.age,
+        sorter: (a: TableDataType, b: TableDataType) => a.age - b.age
       },
       {
         title: 'Address',
@@ -56,7 +57,7 @@ const columns: TableColumnsType = [
             title: 'Street',
             dataIndex: 'street',
             key: 'street',
-            width: 200,
+            width: 200
           },
           {
             title: 'Block',
@@ -65,19 +66,19 @@ const columns: TableColumnsType = [
                 title: 'Building',
                 dataIndex: 'building',
                 key: 'building',
-                width: 100,
+                width: 100
               },
               {
                 title: 'Door No.',
                 dataIndex: 'number',
                 key: 'number',
-                width: 100,
-              },
-            ],
-          },
-        ],
-      },
-    ],
+                width: 100
+              }
+            ]
+          }
+        ]
+      }
+    ]
   },
   {
     title: 'Company',
@@ -86,23 +87,23 @@ const columns: TableColumnsType = [
         title: 'Company Address',
         dataIndex: 'companyAddress',
         key: 'companyAddress',
-        width: 200,
+        width: 200
       },
       {
         title: 'Company Name',
         dataIndex: 'companyName',
-        key: 'companyName',
-      },
-    ],
+        key: 'companyName'
+      }
+    ]
   },
   {
     title: 'Gender',
     dataIndex: 'gender',
     key: 'gender',
     width: 80,
-    fixed: 'right',
-  },
-];
+    fixed: 'right'
+  }
+]
 const data = [...Array(100)].map((_, i) => ({
   key: i,
   name: 'John Brown',
@@ -112,7 +113,6 @@ const data = [...Array(100)].map((_, i) => ({
   number: 2035,
   companyAddress: 'Lake Street 42',
   companyName: 'SoftLake Co',
-  gender: 'M',
-}));
+  gender: 'M'
+}))
 </script>
-
