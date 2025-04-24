@@ -2,7 +2,7 @@
  * @Author: panchen panchen1@mychery.com
  * @Date: 2025-04-14 14:45:22
  * @LastEditors: panchen panchen1@mychery.com
- * @LastEditTime: 2025-04-15 08:51:18
+ * @LastEditTime: 2025-04-24 15:24:15
  * @Description: http拦截器
  */
 import axios from 'axios'
@@ -36,6 +36,7 @@ service.interceptors.response.use(
   },
   (error) => {
     console.log('fetch error')
+    message.error(error?.response?.data?.message || error.message)
     return Promise.reject(error)
   }
 )

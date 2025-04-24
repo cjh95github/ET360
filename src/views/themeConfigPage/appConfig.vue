@@ -2,7 +2,7 @@
  * @Author: panchen panchen1@mychery.com
  * @Date: 2025-03-24 09:08:57
  * @LastEditors: panchen panchen1@mychery.com
- * @LastEditTime: 2025-04-15 10:40:53
+ * @LastEditTime: 2025-04-24 15:38:20
  * @FilePath: /fused-design/src/views/themeConfigPage/appConfig.vue
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
 -->
@@ -121,6 +121,7 @@ import { ref, computed, onMounted, watch, shallowRef, createVNode, h } from 'vue
 import { getAssetsFile } from '@/utils/util.js'
 import { SearchOutlined } from '@ant-design/icons-vue'
 import {
+  message,
   Modal,
   Button,
   Input,
@@ -345,8 +346,9 @@ const modalConfirm = (record, title, content, status) => {
     cancelText: '取消',
     okText: '确认',
     onOk() {
-      const data = { id: record.id, status }
+      const data = { id: record.id, status, appId: curApp.value.key }
       ThemeApi.editTheme(data).then(() => {
+        message.success('操作成功');
         getThemeList()
       })
     },
@@ -362,7 +364,7 @@ const stopUse = (record) => {
 }
 
 const startUse = (record) => {
-  modalConfirm(record, '确认停用？', `停用后该皮肤将不在${curApp.value.label} app展示`, '1')
+  modalConfirm(record, '确认启用？', `启用后该皮肤将在${curApp.value.label} app展示`, '1')
 }
 
 const preview = (record) => {
