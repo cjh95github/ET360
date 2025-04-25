@@ -3,7 +3,7 @@
   components: panchen panchen1@mychery.com
  * @Date: 2025-03-31 14:25:21
  * @LastEditors: panchen panchen1@mychery.com
- * @LastEditTime: 2025-04-09 15:19:35
+ * @LastEditTime: 2025-04-15 09:19:17
  * @Description: 
 -->
 <template>
@@ -14,7 +14,7 @@
       </div>
 
       <div class="viewport">
-        <div class="slides-container" :style="containerStyle">
+        <div class="slides-container" :style="containerStyle" v-if="previewReady">
           <div class="slider-page first">
             <index-preview :data-source="dataSource"></index-preview>
             <mall-preview :data-source="dataSource"></mall-preview>
@@ -37,7 +37,7 @@
 
 <script setup lang="ts">
 import { defineEmits, ref, computed, onBeforeMount } from 'vue'
-import mockData from '../mockData'
+import ThemeApi from '@/api/theme'
 import { LeftOutlined, RightOutlined } from '@ant-design/icons-vue'
 import PageContainer from '../../common/pageContainer.vue'
 import IndexPreview from './index.vue'
@@ -47,13 +47,18 @@ import BuycarPreview from './buyCar.vue'
 import MallPreview from './mall.vue'
 import MyPreview from './my.vue'
 
+const props = defineProps<{
+  themeId: number
+}>()
+
 // 轮播数据
 const pageCount = ref(2)
 
 const currentIndex = ref(0)
 const isAnimating = ref(false)
 
-const dataSource = {}
+let dataSource = {}
+const previewReady = ref(false)
 
 // 容器样式计算
 const containerStyle = computed(() => ({
@@ -81,8 +86,10 @@ const prevPage = () => {
   }, 300)
 }
 
-onBeforeMount(() => {
-  Object.assign(dataSource, mockData.themeData)
+onBeforeMount(async () => {
+  const res = await ThemeApi.getThemeConfig({ id: props.themeId })
+  dataSource = JSON.parse(res.imagesStr)
+  previewReady.value = true
 })
 
 const emit = defineEmits(['goback'])

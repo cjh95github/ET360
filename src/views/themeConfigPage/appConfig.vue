@@ -2,7 +2,7 @@
  * @Author: panchen panchen1@mychery.com
  * @Date: 2025-03-24 09:08:57
  * @LastEditors: panchen panchen1@mychery.com
- * @LastEditTime: 2025-04-11 13:09:12
+ * @LastEditTime: 2025-04-24 15:38:20
  * @FilePath: /fused-design/src/views/themeConfigPage/appConfig.vue
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
 -->
@@ -78,10 +78,14 @@
                       {{ getStatusName(record.status) }}
                     </div>
                   </template>
+                  <template v-if="column.key === 'themeType'">
+                    {{ getTypeName(record.themeType) }}
+                  </template>
                   <template v-if="column.key === 'timePeriod'">
-                    <div class="time-period">
-                      {{ formatPeriod(record.timePeriod) }}
-                    </div>
+                    {{ getTimePeriod(record) }}
+                  </template>
+                  <template v-if="column.key === 'createTime'">
+                    {{ formatTime(record.createdAt) }}
                   </template>
                   <template v-if="column.key === 'actions'">
                     <Button type="link" v-if="record.status === '1'" @click="stopUse(record)">
@@ -100,6 +104,7 @@
           <component
             :is="curComponent"
             :actionType="actionType"
+            :themeId="themeId"
             :appId="curApp.key"
             :marketEnv="marketEnv"
             :developmentEnv="developmentEnv"
@@ -116,6 +121,7 @@ import { ref, computed, onMounted, watch, shallowRef, createVNode, h } from 'vue
 import { getAssetsFile } from '@/utils/util.js'
 import { SearchOutlined } from '@ant-design/icons-vue'
 import {
+  message,
   Modal,
   Button,
   Input,
@@ -130,6 +136,7 @@ import IcarPreviewTheme from './icar/preview/previewTheme.vue'
 import infoIcon from '@/assets/svg/info.svg'
 import 'dayjs/locale/zh-cn'
 import zhCN from 'ant-design-vue/es/locale/zh_CN'
+import ThemeApi from '@/api/theme'
 import cherymockData from './chery/mockData'
 import icarmockData from './icar/mockData'
 
@@ -144,6 +151,7 @@ const loading = ref(false)
 const actionType = ref('')
 const actionComponentType = ref('')
 const tableContainer = ref<HTMLElement | null>(null)
+const themeId = ref(0)
 
 const appList = ref([
   {
@@ -185,6 +193,11 @@ const statusMap = {
   2: '停用'
 }
 
+const typeMap = {
+  1: '通用',
+  2: '全局应用'
+}
+
 // TODO 测试数据 需要从后端获取
 const EnvOption = [
   {
@@ -213,8 +226,8 @@ const columns = [
   },
   {
     title: '皮肤类型',
-    dataIndex: 'type',
-    key: 'type',
+    dataIndex: 'themeType',
+    key: 'themeType',
     width: 150
   },
   {
@@ -277,13 +290,15 @@ const setNewEnv = (val) => {
 /**
  * 查询皮肤列表数据
  */
-const getThemeList = () => {
+const getThemeList = async () => {
   loading.value = true
-  setTimeout(() => {
-    // 调用接口获取数据
-    dataSource.value = cherymockData.themeList
-    loading.value = false
-  }, 300)
+  const params = {
+    marketEnv: marketEnv.value,
+    developmentEnv: developmentEnv.value,
+    appId: curApp.value.key
+  }
+  dataSource.value = await ThemeApi.getThemeList(params)
+  loading.value = false
 }
 
 const addTheme = () => {
@@ -295,79 +310,68 @@ const getStatusName = (status = '2') => {
   return statusMap[status]
 }
 
-const formatPeriod = (period) => {
-  if (Array.isArray(period)) {
-    return period.join(' - ')
-  }
+const getTypeName = (status = '2') => {
+  return typeMap[status]
+}
 
-  return period
+const getTimePeriod = (record) => {
+  if (record.timePeriodType === '2') {
+    return '永久'
+  }
+  return `${record.timeStart} - ${record.timeEnd}`
+}
+
+const formatTime = (utcTimeStr) => {
+  return new Date(utcTimeStr).toLocaleString().replace(/\//g, '-')
 }
 
 const view = (record) => {
-  // curComponent.value = CheryEditTheme
   actionType.value = '3'
   actionComponentType.value = 'edit'
-  console.log(record)
+  themeId.value = record.id
 }
 
 const edit = (record) => {
-  // curComponent.value = CheryEditTheme
   actionType.value = '2'
   actionComponentType.value = 'edit'
-  console.log(record)
+  themeId.value = record.id
+}
+
+const modalConfirm = (record, title, content, status) => {
+  Modal.confirm({
+    title,
+    icon: () =>
+      h('img', { src: infoIcon, style: 'width: 18px; height: 18px; margin-right: 10px;' }),
+    content: createVNode('div', { style: 'color: rgba(0, 0, 0, 0.65);' }, content),
+    cancelText: '取消',
+    okText: '确认',
+    onOk() {
+      const data = { id: record.id, status, appId: curApp.value.key }
+      ThemeApi.editTheme(data).then(() => {
+        message.success('操作成功');
+        getThemeList()
+      })
+    },
+    onCancel() {
+      console.log('Cancel')
+    },
+    class: 'app-config-confirm'
+  })
 }
 
 const stopUse = (record) => {
-  Modal.confirm({
-    title: '确认停用？',
-    icon: () =>
-      h('img', { src: infoIcon, style: 'width: 18px; height: 18px; margin-right: 10px;' }),
-    content: createVNode(
-      'div',
-      { style: 'color: rgba(0, 0, 0, 0.65);' },
-      '停用后该皮肤将不在奇瑞app展示'
-    ),
-    cancelText: '取消',
-    okText: '确认',
-    onOk() {
-      // TODO 调用接口后刷新列表数据
-      console.log(record)
-    },
-    onCancel() {
-      console.log('Cancel')
-    },
-    class: 'app-config-confirm'
-  })
+  modalConfirm(record, '确认停用？', `停用后该皮肤将不在${curApp.value.label} app展示`, '2')
 }
 
 const startUse = (record) => {
-  console.log(record)
-  Modal.confirm({
-    title: '确认启用？',
-    icon: () =>
-      h('img', { src: infoIcon, style: 'width: 18px; height: 18px; margin-right: 10px;' }),
-    content: createVNode(
-      'div',
-      { style: 'color: rgba(0, 0, 0, 0.65);' },
-      '启用后该皮肤将在奇瑞app展示'
-    ),
-    cancelText: '取消',
-    okText: '确认',
-    onOk() {
-      // TODO 调用接口后刷新列表数据
-      console.log(record)
-    },
-    onCancel() {
-      console.log('Cancel')
-    },
-    class: 'app-config-confirm'
-  })
+  modalConfirm(record, '确认启用？', `启用后该皮肤将在${curApp.value.label} app展示`, '1')
 }
 
 const preview = (record) => {
   console.log(record)
   actionType.value = ''
   actionComponentType.value = 'preview'
+  themeId.value = record.id
 }
 
 const goback = (update = false) => {
@@ -375,7 +379,7 @@ const goback = (update = false) => {
   actionType.value = ''
   actionComponentType.value = ''
   if (update) {
-    // 调用接口重新获取列表数据
+    getThemeList()
   }
 }
 

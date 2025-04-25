@@ -2,7 +2,7 @@
  * @Author: panchen panchen1@mychery.com
  * @Date: 2025-03-25 10:54:24
  * @LastEditors: panchen panchen1@mychery.com
- * @LastEditTime: 2025-04-11 13:17:39
+ * @LastEditTime: 2025-04-15 10:34:04
  * @FilePath: /fused-design/src/views/themeConfigPage/editTheme.vue
  * @Description: 
 -->
@@ -63,24 +63,6 @@
             <Radio value="2">永久</Radio>
           </RadioGroup>
         </FormItem>
-        <!-- icar只支持全局应用型皮肤
-        <FormItem v-bind="validateInfos.themeType">
-          <template #label>
-            <span color="orange" style="margin-right: 2px">皮肤类型</span>
-            <Tooltip placement="topLeft">
-              <template #title>
-                <span>
-                  温馨提示：通用类型，生效后会在用户的皮肤列表中露出，需要用户自主切换该皮肤；全局应用类型，在生效期内，用户打开APP时，直接展示该皮肤
-                </span>
-              </template>
-              <QuestionCircleOutlined style="color: #999999" />
-            </Tooltip>
-          </template>
-          <RadioGroup v-model:value="formData.themeType">
-            <Radio value="1">通用</Radio>
-            <Radio value="2">全局应用</Radio>
-          </RadioGroup>
-        </FormItem> -->
         <FormItem label="底部icon" v-bind="validateInfos.bottomIconList" required>
           <div class="icon-list">
             <div
@@ -153,12 +135,21 @@
     <Modal :open="previewVisible" title="图片预览" :footer="null" @cancel="handleCancel">
       <img alt="preview" style="width: 100%" :src="previewImage" />
     </Modal>
+    <Modal
+      :model="formState"
+      title="请输入操作秘钥"
+      :visible="tokenVisible"
+      @ok="setToken"
+      @cancel="tokenVisible = false"
+    >
+      <Input v-model:value="formState.token" />
+    </Modal>
   </page-container>
 </template>
 
 <script setup lang="ts">
 import { ref, reactive, toRaw, onBeforeMount, computed } from 'vue'
-import { PlusOutlined, QuestionCircleOutlined } from '@ant-design/icons-vue'
+import { PlusOutlined } from '@ant-design/icons-vue'
 import {
   Button,
   Form,
@@ -169,12 +160,11 @@ import {
   RadioGroup,
   Radio,
   RangePicker,
-  Tooltip,
   message
 } from '@design-middle-center/fuse-design-vue'
 import type { UploadProps, UploadChangeParam } from '@design-middle-center/fuse-design-vue'
 import PageContainer from '../../common/pageContainer.vue'
-import mockData from '../mockData'
+import ThemeApi from '@/api/theme'
 
 const API_HOST = import.meta.env.VITE_API_URL
 // icar用的是华为云
@@ -183,7 +173,11 @@ const apiUrl = `${API_HOST}/api/uploadImg`
 const useForm = Form.useForm
 
 const props = defineProps<{
+  themeId: number
   actionType: string
+  appId: string
+  marketEnv: string
+  developmentEnv: string
 }>()
 
 const staticImageTypes = ['image/jpeg', 'image/png']
@@ -191,6 +185,10 @@ const dynamicImageTypes = ['image/gif', 'image/jpeg', 'image/png']
 
 const previewVisible = ref(false)
 const previewImage = ref('')
+
+const tokenVisible = ref(false)
+
+const formState = reactive({ token: '' })
 
 const bottomIconMap = {
   default: {
@@ -370,15 +368,44 @@ const changeTimePeriodType = () => {
   }
 }
 
+const submitData = async (token?: string) => {
+  const rawData = toRaw(formData)
+  const [timeStart = '', timeEnd = ''] = rawData.timePeriod.map((item) => toRaw(item))
+  const imagesStr = JSON.stringify({
+    iconList: rawData.iconList,
+    bottomIconList: rawData.bottomIconList,
+    indexTopBgImage: rawData.indexTopBgImage,
+    myTopBgImage: rawData.myTopBgImage
+  })
+  const { developmentEnv, marketEnv, appId } = props
+  const data = {
+    id: rawData.id,
+    // 编辑的时候取原先的状态值
+    // 新增默认停用状态 需要到列表页面点击启用
+    status: rawData.status || '2',
+    name: rawData.name,
+    marketEnv,
+    developmentEnv,
+    appId,
+    timeStart,
+    timeEnd,
+    timePeriodType: rawData.timePeriodType,
+    themeType: rawData.themeType,
+    imagesStr,
+    token: token || undefined
+  }
+  const api = rawData.id ? 'editTheme' : 'addTheme'
+  await ThemeApi[api](data)
+}
+
 const submit = () => {
   validate()
-    .then(() => {
-      const rawData = {
-        ...toRaw(formData),
-        timePeriod: formData.timePeriod.map((item) => toRaw(item))
+    .then(async () => {
+      if (!sessionStorage.getItem('token')) {
+        tokenVisible.value = true
+        return
       }
-      console.log('formData>>>', rawData)
-      // TODO 调用接口保存数据
+      await submitData()
       returnBack(true)
     })
     .catch((err) => {
@@ -386,10 +413,24 @@ const submit = () => {
     })
 }
 
-onBeforeMount(() => {
-  console.log('actionType>>>', props.actionType)
+const setToken = async () => {
+  await submitData(formState.token)
+  tokenVisible.value = false
+  // 请求成功之后将token写入sessionStorage中 后续操作不需要再次输入
+  sessionStorage.setItem('token', formState.token)
+  returnBack(true)
+}
+
+onBeforeMount(async () => {
+  // 编辑和查看的时候要先查详情
   if (props.actionType !== '1') {
-    Object.assign(formData, mockData.themeData)
+    const res = await ThemeApi.getThemeConfig({ id: props.themeId })
+    const detail = {
+      ...res,
+      timePeriod: [res.timeStart, res.timeEnd],
+      ...JSON.parse(res.imagesStr)
+    }
+    Object.assign(formData, detail)
   }
 })
 </script>
