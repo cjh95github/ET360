@@ -3,13 +3,13 @@ const HOST_URL = import.meta.env.VITE_HOST_URL
 const isDev = process.env.NODE_ENV === 'development'
 const designUrl = isDev ? `${HOST_URL}/vitePress/developDoc` : `${HOST_URL}/vitePress/developDoc`
 const skinUrl = isDev ? `${HOST_URL}/themeConfigPage` : `${HOST_URL}/themeConfigPage`
-const editorUrl = isDev ? `${HOST_URL}/bannerEditor/#` : `${HOST_URL}/bannerEditor/#`
+const editorUrl = isDev ? `https://fuse.omodaglobal.com/fuseEditor/#/` : `${HOST_URL}/fuseEditor/#/`
 
 const toolsList = [
   {
     header: {
       main: 'Fuse.Design',
-      sub: '设计研发组件',
+      sub: '设计组件',
       divide: true,
       text: '为前端研发人员提供工具与组件，加速产品开发，提升效能。',
       experience: {
@@ -28,7 +28,7 @@ const toolsList = [
   {
     header: {
       main: 'Fuse.Skin',
-      sub: '一键换肤平台',
+      sub: '换肤平台',
       divide: true,
       text: '千人千面一键换肤工具，体验强大风格配置与代码生成，无缝衔接。',
       experience: {
@@ -45,29 +45,30 @@ const toolsList = [
       animationDarkUrl: getAssetsFile('webp/skin_dark.webp')
     }
   },
-  // {
-  //   header: {
-  //     main: 'Fuse.Promote',
-  //     sub: '活动运营平台',
-  //     divide: true,
-  //     text: '智能便捷的模板体系，一键精准投放运营目标人群，降本增效。',
-  //     experience: {
-  //       btnText: '敬请期待'
-  //       // iconUrl: getAssetsFile('images/arrow_white.png'),
-  //       // iconBlackUrl: getAssetsFile('images/arrow_black.png')
-  //     }
-  //   },
-  //   footer: {
-  //     animationUrl: getAssetsFile('webp/promote.webp'),
-  //     animationDarkUrl: getAssetsFile('webp/promote_dark.webp')
-  //   }
-  // },
   {
     header: {
       main: 'Fuse.Editor',
-      sub: '创意素材生成器',
+      sub: '创意设计',
       divide: true,
       text: '利用CHERY AI，快速生成专业Banner，创意速成。',
+      experience: {
+        btnText: '立即体验',
+        iconUrl: getAssetsFile('images/arrow_white.png'),
+        iconBlackUrl: getAssetsFile('images/arrow_black.png'),
+        pcUrl: editorUrl
+      }
+    },
+    footer: {
+      animationUrl: getAssetsFile('webp/promote.webp'),
+      animationDarkUrl: getAssetsFile('webp/promote_dark.webp')
+    }
+  },
+  {
+    header: {
+      main: 'Fuse.Web',
+      sub: '智能网页',
+      divide: true,
+      text: '精品网站模板随心选，一键套用即刻上线，专业、智能、快捷。',
       experience: {
         btnText: '敬请期待'
         // iconUrl: getAssetsFile('images/arrow_white.png'),
@@ -78,6 +79,60 @@ const toolsList = [
     footer: {
       animationUrl: getAssetsFile('webp/editor.webp'),
       animationDarkUrl: getAssetsFile('webp/editor_dark.webp')
+    }
+  },
+  {
+    header: {
+      main: 'Fuse.Inspiration',
+      sub: '创意素材',
+      divide: true,
+      text: '集团全品牌设计素材库，分类清晰一键调用，提升创作效率与品质。',
+      experience: {
+        btnText: '敬请期待'
+        // iconUrl: getAssetsFile('images/arrow_white.png'),
+        // iconBlackUrl: getAssetsFile('images/arrow_black.png'),
+        // pcUrl: editorUrl
+      }
+    },
+    footer: {
+      animationUrl: getAssetsFile('webp/55_000_iSpt.webp'),
+      animationDarkUrl: getAssetsFile('webp/5_000_iSpt.webp')
+    }
+  },
+  {
+    header: {
+      main: 'Fuse.Research',
+      sub: '用户调研',
+      divide: true,
+      text: '专业用户研究平台，深度挖掘需求，为设计决策提供依据。',
+      experience: {
+        btnText: '敬请期待'
+        // iconUrl: getAssetsFile('images/arrow_white.png'),
+        // iconBlackUrl: getAssetsFile('images/arrow_black.png'),
+        // pcUrl: editorUrl
+      }
+    },
+    footer: {
+      animationUrl: getAssetsFile('webp/66_000_iSpt.webp'),
+      animationDarkUrl: getAssetsFile('webp/6_000_iSpt.webp')
+    }
+  },
+  {
+    header: {
+      main: 'Fuse.Vision',
+      sub: '3D设计技术',
+      divide: true,
+      text: '3D AR虚拟试驾体验，真实还原驾驶感受，随时随地畅享沉浸式看车。',
+      experience: {
+        btnText: '敬请期待'
+        // iconUrl: getAssetsFile('images/arrow_white.png'),
+        // iconBlackUrl: getAssetsFile('images/arrow_black.png'),
+        // pcUrl: editorUrl
+      }
+    },
+    footer: {
+      animationUrl: getAssetsFile('webp/77_000_iSpt.webp'),
+      animationDarkUrl: getAssetsFile('webp/7_000_iSpt.webp')
     }
   }
 ]

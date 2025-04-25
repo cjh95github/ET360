@@ -1,5 +1,4 @@
 <script setup>
-import { Button } from 'ant-design-vue'
 const openResource = (index) => {
   //资源
   const url = [
@@ -19,7 +18,7 @@ const openResource = (index) => {
         <img src="/assets/resourceDoc/4.png" class="item-icon" alt="" />
         <span class="item-title">Web组件库 MasterGo资源</span>
       </div>
-      <Button class="open-btn" @click="openResource(1)" type="primary">打开</Button>
+      <a-button type="primary" class="open-btn" @click="openResource(1)">打开</a-button>
     </div>
     <div class="resource-item">
       <img class="item-img" src="/assets/resourceDoc/6.png" alt="" />
@@ -27,7 +26,7 @@ const openResource = (index) => {
         <img src="/assets/resourceDoc/4.png" class="item-icon" alt="" />
         <span class="item-title">Web组件库 MasterGo资源</span>
       </div>
-      <Button class="open-btn" @click="openResource(2)" type="primary">打开</Button>
+      <a-button type="primary" class="open-btn" @click="openResource(2)">打开</a-button>
     </div>
     <div class="resource-item">
       <img class="item-img" src="/assets/resourceDoc/7.png" alt="" />
@@ -35,15 +34,21 @@ const openResource = (index) => {
         <img src="/assets/resourceDoc/4.png" class="item-icon" alt="" />
         <span class="item-title">Web组件库 MasterGo资源</span>
       </div>
-      <Button class="open-btn" @click="openResource(3)" type="primary">打开</Button>
+      <a-button type="primary" class="open-btn" @click="openResource(3)">打开</a-button>
     </div>
   </div>
 </template>
 
 <style scoped>
 .open-btn {
+  color: #fff;
+  background-color: #1677ff;
+  box-shadow: 0 2px 0 rgba(5, 145, 255, 0.1);
   width: 100%;
   height: 32px;
+}
+.open-btn:hover {
+  background-color: #4096ff;
 }
 .resource-container {
   width: 100%;

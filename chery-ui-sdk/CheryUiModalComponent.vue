@@ -2,7 +2,7 @@
 import {
   Button,
   Drawer,
-  InputNumber,
+  Modal,
   Popover,
   Slider,
   Switch,
@@ -11,7 +11,7 @@ import {
   Radio,
   FusedThemeConfig
 } from '@design-middle-center/fuse-design-vue'
-import { reactive, ref, watch, onBeforeMount } from 'vue'
+import { reactive, ref, watch, onBeforeMount, computed } from 'vue'
 import { Sketch } from '@ckpack/vue-color'
 import { generate } from '@ant-design/colors'
 import 'vue3-colorpicker/style.css'
@@ -25,14 +25,21 @@ const props = defineProps({
 })
 console.log(props.top, 'props')
 const isShowModal = ref(false)
-const showDarkModel = ref(false)
+const openConfirmModal = ref(false)
+const showDarkModel = ref(!props.options.closeDarkMode)
+const showSizeOption = ref(!props.options.closeSizeOption)
+const showFontOption = ref(!props.options.closeFontOption)
+const showBorderOption = ref(!props.options.closeBorderOption)
 const formToken = reactive({
-  colorPrimary: '',
-  fontSize: 14,
-  borderRadius: 6,
+  colorPrimary: '#0079FF',
   theme: 0,
-  sizeStep: 4,
+  paddingSizeStep: 4,
+  marginSizeStep: 4,
   sizeUnit: 4,
+  tableLineHeight: 42,
+  fontSize: 14,
+  tableFontSize: 14,
+  borderRadius: 2,
   hideHeader: false
 })
 const showModal = (val) => {
@@ -51,6 +58,10 @@ const theme = [
 const themeIndex = ref(0)
 const colors = ['#0079FF', '#5B54FF', '#AC27A4', '#FF2894', '#F4001F', '#FF7800']
 const skinColor = ref('#0079FF')
+const colorComputed = computed(() => {
+  const { colorPrimary } = formToken
+  return typeof colorPrimary === 'object' ? colorPrimary.hex8 : colorPrimary
+})
 const setRadioSize = () => {
   formToken.fontSize = +radiofontSize.value
 }
@@ -112,18 +123,28 @@ const changeColor = (color: string) => {
   setPrimaryThemeSeries(color)
 }
 const genSizeMapToken2 = (token2) => {
-  const { sizeUnit, sizeStep } = token2
-  const compactSizeStep = sizeStep - 2
+  const { sizeUnit, marginSizeStep, paddingSizeStep } = token2
+  const compactMarginSizeStep = Math.max(marginSizeStep - 2, 0)
+  const compactPaddingSizeStep = Math.max(paddingSizeStep - 2, 0)
   return {
-    sizeXXL: sizeUnit * (compactSizeStep + 10),
-    sizeXL: sizeUnit * (compactSizeStep + 6),
-    sizeLG: sizeUnit * (compactSizeStep + 2),
-    sizeMD: sizeUnit * (compactSizeStep + 2),
-    sizeMS: sizeUnit * (compactSizeStep + 1),
-    size: sizeUnit * compactSizeStep,
-    sizeSM: sizeUnit * compactSizeStep,
-    sizeXS: sizeUnit * (compactSizeStep - 1),
-    sizeXXS: sizeUnit * (compactSizeStep - 1)
+    marginXXL: sizeUnit * (compactMarginSizeStep + 10),
+    marginXL: sizeUnit * (compactMarginSizeStep + 6),
+    marginLG: sizeUnit * (compactMarginSizeStep + 2),
+    marginMD: sizeUnit * (compactMarginSizeStep + 2),
+    marginMS: sizeUnit * (compactMarginSizeStep + 1),
+    margin: sizeUnit * compactMarginSizeStep,
+    marginSM: sizeUnit * compactMarginSizeStep,
+    marginXS: sizeUnit * (compactMarginSizeStep - 1),
+    marginXXS: sizeUnit * (compactMarginSizeStep - 1),
+    paddingXXL: sizeUnit * (compactPaddingSizeStep + 10),
+    paddingXL: sizeUnit * (compactPaddingSizeStep + 6),
+    paddingLG: sizeUnit * (compactPaddingSizeStep + 2),
+    paddingMD: sizeUnit * (compactPaddingSizeStep + 2),
+    paddingMS: sizeUnit * (compactPaddingSizeStep + 1),
+    padding: sizeUnit * compactPaddingSizeStep,
+    paddingSM: sizeUnit * compactPaddingSizeStep,
+    paddingXS: sizeUnit * (compactPaddingSizeStep - 1),
+    paddingXXS: sizeUnit * (compactPaddingSizeStep - 1)
   }
 }
 const radiofontSize = ref<string>('14')
@@ -144,7 +165,9 @@ const toogleDarkMode = (e) => {
     formToken.theme = 1
   }
 }
-
+const saveConfirm = () => {
+  openConfirmModal.value = true
+}
 const darkMode = () => {
   if (themeIndex.value === 1) {
     enable({
@@ -163,17 +186,33 @@ const handleOdinConfig = (config) => {
 }
 const save = () => {
   const { colorPrimary } = formToken
-  setPrimaryThemeSeries(colorPrimary)
-  const sizeConfig = genSizeMapToken2(formToken)
+  const transformColor = typeof colorPrimary === 'object' ? colorPrimary.hex8 : colorPrimary
+  setPrimaryThemeSeries(transformColor)
+  let sizeConfig = {}
+  if (showSizeOption.value) {
+    sizeConfig = genSizeMapToken2(formToken)
+  }
+
   const finalConfig = {
     ...formToken,
     ...sizeConfig,
-    colorPrimary: typeof colorPrimary === 'object' ? colorPrimary.hex8 : colorPrimary
+    colorPrimary: transformColor
+  }
+  if (!showFontOption.value) {
+    delete finalConfig.fontSize
+  }
+  if (!showBorderOption.value) {
+    delete finalConfig.borderRadius
+  }
+  if (!showBorderOption.value) {
+    delete finalConfig.sizeStep
+    delete finalConfig.sizeUnit
   }
   props.options.systemName === 'odin' && handleOdinConfig(finalConfig)
   darkMode()
   localStorage.setItem('fuseDesignThemeConfig', JSON.stringify(finalConfig))
   message.success('保存成功')
+  openConfirmModal.value = false
   showModal(false)
 }
 
@@ -199,11 +238,17 @@ const setSkinConfig = (configObj, isPublish) => {
     } else {
       toogleDarkMode(getThemeConfig.theme)
     }
-    skinColor.value = getThemeConfig.colorPrimary
+    skinColor.value = colors.includes(getThemeConfig.colorPrimary)
+      ? getThemeConfig.colorPrimary
+      : ''
     radiofontSize.value = `${getThemeConfig.fontSize}`
     formToken.borderRadius = getThemeConfig.borderRadius
     formToken.fontSize = getThemeConfig.fontSize
     formToken.colorPrimary = getThemeConfig.colorPrimary
+    formToken.tableLineHeight = getThemeConfig.tableLineHeight
+    formToken.tableFontSize = getThemeConfig.tableFontSize
+    formToken.paddingSizeStep = getThemeConfig.paddingSizeStep
+    formToken.marginSizeStep = getThemeConfig.marginSizeStep
   }
 }
 
@@ -215,7 +260,7 @@ onBeforeMount(() => {
 
 <template>
   <FusedThemeConfig :theme="{ cssVar: { key: 'themeConfig' } }">
-    <div>
+    <div class="fuse-theme-config-sdk-container">
       <DraggableImage :options="props.options" @showModal="showModal(true)"></DraggableImage>
       <Drawer
         zIndex="1001"
@@ -225,7 +270,7 @@ onBeforeMount(() => {
         class="panel-wrap"
         rootClassName="skin-panel-wrap"
       >
-        <div class="token-panel-pro-token-item-seed">
+        <div class="token-panel-pro-token-item-seed" v-if="showDarkModel">
           <div class="color-title">主题色</div>
           <div class="token-panel-pro-token-list-seed-block">
             <div
@@ -262,10 +307,10 @@ onBeforeMount(() => {
                 </div>
               </Popover>
             </div>
-            <Input v-model:value="skinColor" placeholder="" class="mt-12 color-input" />
+            <Input v-model:value="colorComputed" placeholder="" class="mt-12 color-input" />
           </div>
         </div>
-        <div class="token-panel-pro-token-item-seed">
+        <div v-if="showBorderOption" class="token-panel-pro-token-item-seed">
           <div class="color-title">圆角</div>
           <div class="flex-align-center">
             <Slider
@@ -284,36 +329,81 @@ onBeforeMount(() => {
           </div>
         </div>
         <div v-if="props.options.systemName === 'odin'" class="token-panel-pro-token-item-seed">
-          <div class="flex-align-center">
-            <div class="color-title">Header隐藏</div>
-            <Switch v-model:checked="formToken.hideHeader"></Switch>
-          </div>
-        </div>
-        <div class="token-panel-pro-token-item-seed">
-          <div class="color-title">间距</div>
+          <div class="color-title">表格行高</div>
           <div class="flex-align-center">
             <Slider
               style="width: 170px"
-              v-model:value="formToken.sizeStep"
-              :min="1"
-              :max="10"
+              v-model:value="formToken.tableLineHeight"
+              :min="10"
+              :max="50"
             ></Slider>
-            <!-- <InputNumber v-model:value="formToken.borderRadius" prefix="px" /> -->
             <Input
-              v-model:value="formToken.sizeStep"
+              v-model:value="formToken.tableLineHeight"
               placeholder=""
               class="size-input"
               suffix="px"
             />
           </div>
         </div>
-
-        <div class="token-panel-pro-token-item-seed">
+        <div v-if="props.options.systemName === 'odin'" class="token-panel-pro-token-item-seed">
+          <div class="color-title">表格字体大小</div>
+          <div class="flex-align-center">
+            <Slider
+              style="width: 170px"
+              v-model:value="formToken.tableFontSize"
+              :min="12"
+              :max="18"
+            ></Slider>
+            <Input
+              v-model:value="formToken.tableFontSize"
+              placeholder=""
+              class="size-input"
+              suffix="px"
+            />
+          </div>
+        </div>
+        <div class="token-panel-pro-token-item-seed" v-if="showSizeOption">
+          <div class="color-title">内间距</div>
+          <div class="flex-align-center">
+            <Slider
+              style="width: 170px"
+              v-model:value="formToken.paddingSizeStep"
+              :min="3"
+              :max="10"
+            ></Slider>
+            <!-- <InputNumber v-model:value="formToken.borderRadius" prefix="px" /> -->
+            <Input
+              v-model:value="formToken.paddingSizeStep"
+              placeholder=""
+              class="size-input"
+              suffix="px"
+            />
+          </div>
+        </div>
+        <div class="token-panel-pro-token-item-seed" v-if="showSizeOption">
+          <div class="color-title">外间距</div>
+          <div class="flex-align-center">
+            <Slider
+              style="width: 170px"
+              v-model:value="formToken.marginSizeStep"
+              :min="3"
+              :max="10"
+            ></Slider>
+            <!-- <InputNumber v-model:value="formToken.borderRadius" prefix="px" /> -->
+            <Input
+              v-model:value="formToken.marginSizeStep"
+              placeholder=""
+              class="size-input"
+              suffix="px"
+            />
+          </div>
+        </div>
+        <div class="token-panel-pro-token-item-seed" v-if="showFontOption">
           <div class="color-title">字体大小</div>
           <div class="flex-align-center">
             <Radio.Group v-model:value="radiofontSize" name="radioGroup" @change="setRadioSize">
               <Radio value="14">默认</Radio>
-              <Radio value="24">大号</Radio>
+              <Radio value="16">大号</Radio>
               <Radio value="12">小号</Radio>
             </Radio.Group>
             <Input
@@ -325,10 +415,24 @@ onBeforeMount(() => {
           </div>
         </div>
         <template v-slot:footer>
-          <Button @click="save" type="primary">发布</Button>
+          <Button @click="saveConfirm" type="primary">保存</Button>
           <Button @click="reset" class="button-reset">重置</Button>
         </template>
       </Drawer>
+      <Modal
+        okText="确认"
+        cancelText="取消"
+        v-model:open="openConfirmModal"
+        title="保存配置"
+        @ok="save"
+        @cancel="
+          () => {
+            openConfirmModal.value = false
+          }
+        "
+      >
+        <p>是否确认保存配置？</p>
+      </Modal>
     </div>
   </FusedThemeConfig>
 </template>
@@ -346,7 +450,6 @@ onBeforeMount(() => {
   line-height: 32px;
   font-size: 16px;
   font-weight: 380;
-  color: #3d3d3d;
 }
 .flex-align-center {
   display: flex;

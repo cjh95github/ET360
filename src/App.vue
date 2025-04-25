@@ -11,13 +11,17 @@ import { initSDK } from '/chery-ui-sdk/chery-ui-sdk'
 const theme = ref({})
 onMounted(async () => {
   // initSDK(
-  //   (val) => {
-  //     console.log(val, 'initSDK回调=============')
-  //     if (val) {
-  //       theme.value = { ...theme.value, ...val }
+  //   (val, isInit) => {
+  //     if (isInit) {
+  //       console.log(val, 'initSDK初始化回调=============')
+  //       if (val) {
+  //         theme.value = { ...theme.value, ...val }
+  //       } else {
+  //         const configObj = JSON.parse(localStorage.getItem('fuseDesignThemeConfig'))
+  //         theme.value = { ...theme.value, ...{ token: configObj } }
+  //       }
   //     } else {
-  //       const configObj = JSON.parse(localStorage.getItem('fuseDesignThemeConfig'))
-  //       theme.value = { ...theme.value, ...{ token: configObj } }
+  //       window.location.reload()
   //     }
   //   },
   //   {
@@ -25,6 +29,10 @@ onMounted(async () => {
   //     allowDrag: false,
   //     domElement: '.leftContainer',
   //     left: '50%',
+  //     closeDarkMode: true,
+  //     closeBorderOption: true,
+  //     closeFontOption: true,
+  //     closeSizeOption: true,
   //     style: {
   //       marginRight: '10px'
   //     }

@@ -62,7 +62,7 @@
       <a-upload action="/upload.do" list-type="picture-card">
         <div>
           <PlusOutlined />
-          <div style="margin-top: 8px;">Upload</div>
+          <div style="margin-top: 8px">Upload</div>
         </div>
       </a-upload>
     </a-form-item>
@@ -76,7 +76,7 @@
 <script lang="ts" setup>
 import { ref, reactive } from 'vue'
 import { PlusOutlined } from '@ant-design/icons-vue'
-import type { TreeSelectProps, CascaderProps } from 'ant-design-vue'
+import type { TreeSelectProps, CascaderProps } from '@design-middle-center/fuse-design-vue'
 
 const componentDisabled = ref(true)
 const labelCol = { style: { width: '150px' } }

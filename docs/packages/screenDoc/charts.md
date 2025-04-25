@@ -4,4 +4,4 @@
 
 <img src="/assets/screenDoc/charts/1.png" alt="">
 <br />
-<img src="/assets/screenDoc/charts/2.png" alt="">
+<img src="/assets/screenDoc/charts/2-new.png" alt="">

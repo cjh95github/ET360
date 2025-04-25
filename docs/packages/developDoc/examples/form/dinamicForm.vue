@@ -46,7 +46,7 @@
 <script lang="ts" setup>
 import { reactive, ref } from 'vue'
 import { MinusCircleOutlined, PlusOutlined } from '@ant-design/icons-vue'
-import type { FormInstance } from 'ant-design-vue'
+import type { FormInstance } from '@design-middle-center/fuse-design-vue'
 
 interface Domain {
   value: string

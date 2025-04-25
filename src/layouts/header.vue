@@ -4,7 +4,12 @@
       <div class="front" :class="{ black: blackHeader }"></div>
     </div>
     <div class="menuList">
-      <a class="menuItem" @click="goPage(item)" v-for="(item, index) in headerList" :key="index"
+      <a
+        class="menuItem"
+        :class="{ disabled: item.disable }"
+        @click="goPage(item)"
+        v-for="(item, index) in headerList"
+        :key="index"
         >{{ item.title }}
         <div class="line"></div>
       </a>
@@ -36,7 +41,9 @@ const goPage = (item) => {
     // })
     return
   }
-  location.href = item?.url
+  // location.href = item?.url
+  // 切换方式改成打开新窗口
+  window.open(item?.url)
 }
 
 onMounted(() => {

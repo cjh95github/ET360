@@ -1,16 +1,71 @@
 @keyframes slideUp {
-  0%{
+  0% {
     opacity: 0;
   }
-  100%{
+  100% {
     opacity: 1;
   }
 }
 
 .themeConfig-container {
   font-family: 'MiSans-Regular';
-  .breadcrumb-container{
+  .breadcrumb-container {
     // display: none!important;
+  }
+  .business-system {
+    display: flex;
+    position: relative;
+    .app-logos {
+      z-index: 1000;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      position: absolute;
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      background: rgba(255, 255, 255, 0.9);
+      border-right: 1px solid #f0f0f0;
+      .app-logo {
+        cursor: pointer;
+        width: 48px;
+        height: 48px;
+        border-radius: 8px;
+        box-sizing: border-box;
+        border: none;
+        text-align: center;
+        padding: 2px;
+        border: 1.5px solid #ffffff;
+        &.disabled {
+          opacity: 0.3;
+          cursor: not-allowed;
+        }
+        &.active {
+          border-color: #176bf8;
+        }
+        .logo-item {
+          width: 40px;
+          height: 40px;
+          line-height: 48px;
+        }
+      }
+    }
+    .system-content {
+      margin-left: 88px;
+      width: 100%;
+      .logo-name {
+        font-size: 16px;
+        font-weight: 520;
+        color: #081225;
+        position: relative;
+      }
+      .span-divider {
+        border: 1px solid #f0f0f0;
+        height: 24px;
+        margin: 0 10px;
+      }
+    }
   }
   position: fixed;
   line-height: 16px;
@@ -30,6 +85,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    border-bottom: 1px solid #f0f0f0;
     .logo-wrap {
       display: flex;
       justify-content: space-between;
@@ -56,7 +112,7 @@
   .nav-logo {
     // cursor: pointer;
     // width: 54px;
-    height: 19px;
+    height: 22px;
   }
 
   .nav-btn-list {
@@ -72,20 +128,26 @@
       }
     }
 
-    &>div:nth-child(1) {
-      background-color: #176BF8;
-      &:hover{
+    .actived {
+      background-color: #176bf8;
+      &:hover {
         background-color: #4096ff;
       }
-      color: #ffffff
+      color: #ffffff;
     }
-
+    // &>div {
+    //   background-color: #176BF8;
+    //   &:hover{
+    //     background-color: #4096ff;
+    //   }
+    //   color: #ffffff
+    // }
   }
 
   .user-info-box {
     height: 24px;
     width: auto;
-    transition: .3s ease-in-out;
+    transition: 0.3s ease-in-out;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -94,41 +156,45 @@
       cursor: pointer;
     }
     &:hover {
-      background-color: #F0F3F4;
+      background-color: #f0f3f4;
       border-radius: 4px;
     }
   }
 
   .top-bar-container {
-    position:relative;
+    position: relative;
     z-index: 10;
     background-color: #ffffff;
     width: 100%;
     padding: 8px 16px;
-    border-top: 1px solid #F0F0F0;
-    border-bottom: 1px solid #F0F0F0;
+    border-bottom: 1px solid #f0f0f0;
     display: flex;
     justify-content: space-between;
 
     .left-btn-container {
-      padding: 2px;
       display: flex;
-      background-color: rgb(240, 243, 244);
-      border-radius: 2px;
-
-      .btn-child {
-        cursor: pointer;
+      gap: 20px;
+      align-items: center;
+      .btn-toggle {
+        padding: 2px;
+        display: flex;
+        background-color: rgb(240, 243, 244);
         border-radius: 2px;
-        padding: 8px 12px;
-      }
 
-      .active {
-        background-color: #ffffff;
+        .btn-child {
+          cursor: pointer;
+          border-radius: 2px;
+          padding: 8px 12px;
+        }
+
+        .active {
+          background-color: #ffffff;
+        }
       }
     }
     .edit-count {
       margin: 0 4px;
-      color:rgb(255,85,0)
+      color: rgb(255, 85, 0);
     }
     .edit-count-text {
       margin-right: 10px;
@@ -136,14 +202,13 @@
   }
 
   .antd-global-token-editor {
-
     flex: 1;
     width: 100%;
     height: calc(100vh - 94px);
     display: flex;
 
     .token-panel-pro {
-      .collapse-btn{
+      .collapse-btn {
         position: fixed;
         transition: width 0.4s;
         display: flex;
@@ -157,14 +222,13 @@
         background-color: #ebebeb;
         border-radius: 0 4px 4px 0;
         top: 300px;
-        &:hover{
-          border:1px solid #dedede;
+        &:hover {
+          border: 1px solid #dedede;
           border-left: none;
         }
-        img{
-          width:16px
+        img {
+          width: 16px;
         }
-
       }
 
       // /* 设置滚动条的整体样式 */
@@ -203,110 +267,106 @@
       //     /* 滑块颜色过渡效果 */
       // }
 
-
       // box-shadow: 0px 20px 20px rgba(0, 0, 0, 0.1);
       transition: width 0.3s ease 0.2s;
       position: relative;
       top: -1px;
       z-index: 1;
-      width:480px;
-      background-color: rgba(0,0,0,0.05);
+      width: 480px;
+      background-color: rgba(0, 0, 0, 0.05);
       // flex: 0 0 480px;
       height: 100%;
-      border:1px solid #f0f0f0;
 
       .token-panel-pro-content {
         transition: transform 0.5s;
-        background-color: rgb(250,250,255);
+        background-color: rgb(250, 250, 255);
         box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
-        width:480px;
+        width: 480px;
         overflow: auto;
         overflow-x: hidden;
-        height:100%;
-        .top-anchor{
+        height: 100%;
+        .top-anchor {
           width: 100%;
           margin-left: 6px;
           height: auto;
           position: sticky;
-          z-index:5;
-          top:0;
+          z-index: 5;
+          top: 0;
           background-color: #ffffff;
         }
         ::v-deep .ant-anchor {
           padding: 10px;
         }
-
       }
-      .token-panel-pro-token-collapse-map{
-        border:1px solid rgba(0,0,0,0.03);
-        &:not(:last-child){
-          border-bottom:none
+      .token-panel-pro-token-collapse-map {
+        border: 1px solid rgba(0, 0, 0, 0.03);
+        &:not(:last-child) {
+          border-bottom: none;
         }
       }
-      .content-hidden{
-        transform:translateX(-100%)
+      .content-hidden {
+        transform: translateX(-100%);
       }
     }
-    .token-panel-pro-hidden{
+    .token-panel-pro-hidden {
       width: 0;
       // transform: translateX(-100%);
     }
-
   }
-  .color-text{
+  .color-text {
     white-space: nowrap;
     text-overflow: ellipsis;
     overflow: hidden;
   }
   @keyframes appListMoveIn {
-    0%{
-      right:-100px;
+    0% {
+      right: -100px;
     }
-    100%{
-      right:0;
+    100% {
+      right: 0;
     }
   }
-  .appList{
+  .appList {
     padding: 24px;
     height: 100%;
     overflow: auto;
     position: fixed;
-    animation:appListMoveIn .5s ease-in 1s;
+    animation: appListMoveIn 0.5s ease-in 1s;
     animation-fill-mode: forwards;
     top: 91px;
     right: -100px;
     z-index: 1;
     background-color: #ffffff;
-    box-shadow:0 8px 20px rgba(0, 0, 0, 0.2);
-    .app-category{
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    .app-category {
       margin-bottom: 24px;
       text-align: center;
       &:nth-child(1) {
-        border-bottom:1px solid rgba(0,0,0,0.2);
+        border-bottom: 1px solid rgba(0, 0, 0, 0.2);
         padding-bottom: 8px;
-        .app-item:not(.disabled):nth-child(2){
+        .app-item:not(.disabled):nth-child(2) {
           border: 1px solid #000000;
           padding: 3px;
         }
       }
-      .app-category-title{
+      .app-category-title {
         margin-bottom: 16px;
       }
-      .app-item{
+      .app-item {
         cursor: pointer;
         margin-bottom: 16px;
         border-radius: 8px;
-        overflow:hidden;
+        overflow: hidden;
         padding: 4px;
         width: 40px;
-        height:40px;
+        height: 40px;
         transition: all 0.2s;
-        &:hover{
-          transform:scale(1.2)
+        &:hover {
+          transform: scale(1.2);
         }
-        img{
-          width:100%;
-          height:100%;
+        img {
+          width: 100%;
+          height: 100%;
         }
 
         &.disabled {
@@ -316,14 +376,10 @@
             transform: scale(1);
           }
         }
-
       }
     }
-
   }
 }
-
-
 
 .token-panel-pro-list {
   position: relative;
@@ -340,7 +396,6 @@
 
   .token-panel-pro-color {
     height: auto;
-
   }
 
   .token-panel-pro-color-themes {
@@ -385,32 +440,31 @@
       display: inline-block;
       margin-left: 8px;
     }
-
   }
-  .size-slider{
+  .size-slider {
     flex: 0 0 120px;
     margin-right: 12px;
   }
-  .size-input-number{
+  .size-input-number {
     flex: 1 1 0%;
   }
-  .ant-collapse-content-box{
+  .ant-collapse-content-box {
     padding: 0;
   }
-  ::v-deep .ant-collapse-item >.ant-collapse-header{
-    padding:8px 12px;
-    color:rgba(0,0,0,0.65)
+  ::v-deep .ant-collapse-item > .ant-collapse-header {
+    padding: 8px 12px;
+    color: rgba(0, 0, 0, 0.65);
   }
 }
-.preview-container{
-  background-color: rgba(0,0,0,0.05);
+.preview-container {
+  background-color: rgba(0, 0, 0, 0.05);
   // padding:16px 104px 16px 16px;
   padding: 16px;
-  overflow-y:auto;
+  overflow-y: auto;
   flex: 1;
-  .route-box{
+  .route-box {
     overflow: hidden;
-    height:100%;
+    height: 100%;
     width: 100%;
   }
 }
