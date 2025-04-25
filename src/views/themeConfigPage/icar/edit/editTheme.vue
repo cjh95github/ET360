@@ -2,7 +2,7 @@
  * @Author: panchen panchen1@mychery.com
  * @Date: 2025-03-25 10:54:24
  * @LastEditors: panchen panchen1@mychery.com
- * @LastEditTime: 2025-04-15 10:34:04
+ * @LastEditTime: 2025-04-25 17:26:53
  * @FilePath: /fused-design/src/views/themeConfigPage/editTheme.vue
  * @Description: 
 -->
@@ -414,6 +414,7 @@ const submit = () => {
 }
 
 const setToken = async () => {
+  if (!formState.token) return
   await submitData(formState.token)
   tokenVisible.value = false
   // 请求成功之后将token写入sessionStorage中 后续操作不需要再次输入

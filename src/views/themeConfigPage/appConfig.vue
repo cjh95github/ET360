@@ -2,7 +2,7 @@
  * @Author: panchen panchen1@mychery.com
  * @Date: 2025-03-24 09:08:57
  * @LastEditors: panchen panchen1@mychery.com
- * @LastEditTime: 2025-04-24 15:38:20
+ * @LastEditTime: 2025-04-25 17:34:08
  * @FilePath: /fused-design/src/views/themeConfigPage/appConfig.vue
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
 -->
@@ -113,11 +113,20 @@
         </div>
       </ConfigProvider>
     </div>
+    <Modal
+      :model="formState"
+      title="请输入操作秘钥"
+      :visible="tokenVisible"
+      @ok="setToken"
+      @cancel="tokenVisible = false"
+    >
+      <Input v-model:value="formState.token" />
+    </Modal>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onMounted, watch, shallowRef, createVNode, h } from 'vue'
+import { ref, computed, onMounted, reactive, shallowRef, createVNode, h } from 'vue'
 import { getAssetsFile } from '@/utils/util.js'
 import { SearchOutlined } from '@ant-design/icons-vue'
 import {
@@ -137,8 +146,6 @@ import infoIcon from '@/assets/svg/info.svg'
 import 'dayjs/locale/zh-cn'
 import zhCN from 'ant-design-vue/es/locale/zh_CN'
 import ThemeApi from '@/api/theme'
-import cherymockData from './chery/mockData'
-import icarmockData from './icar/mockData'
 
 // 国内1 国际2
 const marketEnv = ref('1')
@@ -153,16 +160,28 @@ const actionComponentType = ref('')
 const tableContainer = ref<HTMLElement | null>(null)
 const themeId = ref(0)
 
+const formState = reactive({ token: '' })
+const tokenVisible = ref(false)
+const themeState = {}
+
+const setToken = async () => {
+  if (!formState.token) return
+  await changeThemeStatus(formState.token)
+  tokenVisible.value = false
+  // 请求成功之后将token写入sessionStorage中 后续操作不需要再次输入
+  sessionStorage.setItem('token', formState.token)
+}
+
 const appList = ref([
-  {
-    label: '奇瑞',
-    key: 'chery',
-    icon: getAssetsFile('svg/chery.svg')
-  },
   {
     label: 'iCAR',
     key: 'icar',
     icon: getAssetsFile('svg/icar.svg')
+  },
+  {
+    label: '奇瑞',
+    key: 'chery',
+    icon: getAssetsFile('svg/chery.svg')
   },
   {
     label: 'nextAI',
@@ -337,6 +356,13 @@ const edit = (record) => {
   themeId.value = record.id
 }
 
+const changeThemeStatus = (token?: string) => {
+  ThemeApi.editTheme({ ...themeState, token: token || undefined }).then(() => {
+    message.success('操作成功')
+    getThemeList()
+  })
+}
+
 const modalConfirm = (record, title, content, status) => {
   Modal.confirm({
     title,
@@ -346,11 +372,11 @@ const modalConfirm = (record, title, content, status) => {
     cancelText: '取消',
     okText: '确认',
     onOk() {
-      const data = { id: record.id, status, appId: curApp.value.key }
-      ThemeApi.editTheme(data).then(() => {
-        message.success('操作成功');
-        getThemeList()
-      })
+      if (!sessionStorage.getItem('token')) {
+        tokenVisible.value = true
+        return
+      }
+      changeThemeStatus()
     },
     onCancel() {
       console.log('Cancel')
@@ -360,10 +386,12 @@ const modalConfirm = (record, title, content, status) => {
 }
 
 const stopUse = (record) => {
+  Object.assign(themeState, { id: record.id, status: '2', appId: curApp.value.key })
   modalConfirm(record, '确认停用？', `停用后该皮肤将不在${curApp.value.label} app展示`, '2')
 }
 
 const startUse = (record) => {
+  Object.assign(themeState, { id: record.id, status: '1', appId: curApp.value.key })
   modalConfirm(record, '确认启用？', `启用后该皮肤将在${curApp.value.label} app展示`, '1')
 }
 
