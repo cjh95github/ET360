@@ -2,24 +2,24 @@
   <div class="home-page-container">
     <div class="container" id="container">
       <!--      <div class="videoBg" :style="{ visibility: isVideoReady ? 'visible' : 'hidden' }"></div>-->
-      <!--      <video-->
-      <!--        poster="https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/poster.png"-->
-      <!--        src="https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/home.mp4"-->
-      <!--        class="homeVideo"-->
-      <!--        autoplay-->
-      <!--        muted-->
-      <!--        preload="metadata"-->
-      <!--        loop-->
-      <!--        @canplay="onVideoReady"-->
-      <!--      />-->
-      <div class="camera-switch">
-        <Switch v-model:checked="cameraEnabled" @change="handleCamera" class="camera-switch-item">
-        </Switch>
-      </div>
+      <video
+        poster="https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/poster.png"
+        src="https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/home.mp4"
+        class="homeVideo"
+        autoplay
+        muted
+        preload="metadata"
+        loop
+        @canplay="onVideoReady"
+      />
+      <!--      <div class="camera-switch">-->
+      <!--        <Switch v-model:checked="cameraEnabled" @change="handleCamera" class="camera-switch-item">-->
+      <!--        </Switch>-->
+      <!--      </div>-->
     </div>
-    <Button style="display: none" type="primary" @click="handleCamera" class="camera-toggle">
-      {{ cameraEnabled ? '关闭' : '开启' }}相机
-    </Button>
+    <!--    <Button style="display: none" type="primary" @click="handleCamera" class="camera-toggle">-->
+    <!--      {{ cameraEnabled ? '关闭' : '开启' }}相机-->
+    <!--    </Button>-->
     <div class="content">
       <div class="introduce">
         <div class="swiper">
@@ -339,7 +339,7 @@ const mounted = async () => {
   startExplainAnimation()
   startFuseFunctionAnimation()
   startToolsAnimation()
-  startThreeJsAnimation()
+  // startThreeJsAnimation()
 }
 onMounted(mounted)
 
