@@ -2,7 +2,7 @@
  * @Author: panchen panchen1@mychery.com
  * @Date: 2025-03-24 09:08:57
  * @LastEditors: panchen panchen1@mychery.com
- * @LastEditTime: 2025-04-25 17:34:08
+ * @LastEditTime: 2025-04-27 10:23:10
  * @FilePath: /fused-design/src/views/themeConfigPage/appConfig.vue
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
 -->
@@ -70,7 +70,7 @@
                 :data-source="filteredData"
                 :pagination="false"
                 :loading="loading"
-                :scroll="{ y: 'calc(100vh - 332px)' }"
+                :scroll="{ x: 'max-content', y: 'calc(100vh - 332px)' }"
               >
                 <template #bodyCell="{ column, record }">
                   <template v-if="column.key === 'status'">
@@ -116,6 +116,8 @@
     <Modal
       :model="formState"
       title="请输入操作秘钥"
+      cancelText="取消"
+      okText="确认"
       :visible="tokenVisible"
       @ok="setToken"
       @cancel="tokenVisible = false"
