@@ -2,7 +2,7 @@
  * @Author: panchen panchen1@mychery.com
  * @Date: 2025-03-25 10:54:24
  * @LastEditors: panchen panchen1@mychery.com
- * @LastEditTime: 2025-04-26 20:13:38
+ * @LastEditTime: 2025-04-27 10:23:25
  * @FilePath: /fused-design/src/views/themeConfigPage/editTheme.vue
  * @Description: 
 -->
@@ -138,6 +138,8 @@
     <Modal
       :model="formState"
       title="请输入操作秘钥"
+      cancelText="取消"
+      okText="确认"
       :visible="tokenVisible"
       @ok="setToken"
       @cancel="tokenVisible = false"
