@@ -2,7 +2,7 @@
  * @Author: panchen panchen1@mychery.com
  * @Date: 2025-03-25 10:54:24
  * @LastEditors: panchen panchen1@mychery.com
- * @LastEditTime: 2025-04-25 17:26:53
+ * @LastEditTime: 2025-04-26 20:13:38
  * @FilePath: /fused-design/src/views/themeConfigPage/editTheme.vue
  * @Description: 
 -->
@@ -448,6 +448,8 @@ onBeforeMount(async () => {
   justify-content: flex-end;
   border-top: 1px solid #f0f0f0;
   background-color: #ffffff;
+  border-bottom-left-radius: 8px;
+  border-bottom-right-radius: 8px;
 }
 .edit-form {
   padding: 24px;
