@@ -2,9 +2,9 @@
  * @Author: panchen panchen1@mychery.com
  * @Date: 2025-03-24 09:08:57
  * @LastEditors: panchen panchen1@mychery.com
- * @LastEditTime: 2025-04-27 10:23:10
+ * @LastEditTime: 2025-04-27 18:38:50
  * @FilePath: /fused-design/src/views/themeConfigPage/appConfig.vue
- * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
+ * @Description: 
 -->
 <template>
   <div class="app-config">
@@ -70,7 +70,9 @@
                 :data-source="filteredData"
                 :pagination="false"
                 :loading="loading"
-                :scroll="{ x: 'max-content', y: 'calc(100vh - 332px)' }"
+                :scroll="{ x: 'max-content', y: tableHeight }"
+                :rowKey="(record) => record.id"
+                class="theme-table"
               >
                 <template #bodyCell="{ column, record }">
                   <template v-if="column.key === 'status'">
@@ -174,6 +176,16 @@ const setToken = async () => {
   sessionStorage.setItem('token', formState.token)
 }
 
+const tableHeight = ref(600)
+
+const adjustScrollHeight = () => {
+  if (tableContainer.value) {
+    const containerHeight = window.innerHeight // Get the window height
+    const otherElementsHeight = 316 // Subtract the height of other fixed elements (headers, buttons, etc.)
+    tableHeight.value = containerHeight - otherElementsHeight
+  }
+}
+
 const appList = ref([
   {
     label: 'iCAR',
@@ -243,7 +255,8 @@ const columns = [
   {
     title: '皮肤名称',
     dataIndex: 'name',
-    key: 'name'
+    key: 'name',
+    width: 350
   },
   {
     title: '皮肤类型',
@@ -260,13 +273,13 @@ const columns = [
   {
     title: '生效时间',
     dataIndex: 'timePeriod',
-    key: 'timePeriod',
-    width: 360
+    key: 'timePeriod'
   },
   {
     title: '创建时间',
     dataIndex: 'createTime',
-    key: 'createTime'
+    key: 'createTime',
+    width: 240
   },
   {
     title: '操作',
@@ -279,7 +292,10 @@ const columns = [
 let dataSource = shallowRef([])
 
 onMounted(() => {
-  getThemeList()
+  getThemeList().then(() => {
+    adjustScrollHeight()
+  })
+  window.addEventListener('resize', adjustScrollHeight)
 })
 
 const toggleEnv = (envCode) => {
@@ -537,6 +553,15 @@ const filteredData = computed(() => {
           padding-bottom: 16px;
         }
         .theme-list {
+          .theme-table {
+            width: 100%;
+            table-layout: fixed;
+
+            :deep(.ant-table) {
+              width: 100%;
+              table-layout: fixed;
+            }
+          }
           .ant-btn {
             padding: 4px 8px;
           }
