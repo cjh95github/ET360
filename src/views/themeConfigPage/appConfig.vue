@@ -2,7 +2,7 @@
  * @Author: panchen panchen1@mychery.com
  * @Date: 2025-03-24 09:08:57
  * @LastEditors: panchen panchen1@mychery.com
- * @LastEditTime: 2025-04-27 18:38:50
+ * @LastEditTime: 2025-04-28 15:10:12
  * @FilePath: /fused-design/src/views/themeConfigPage/appConfig.vue
  * @Description: 
 -->
@@ -70,9 +70,8 @@
                 :data-source="filteredData"
                 :pagination="false"
                 :loading="loading"
-                :scroll="{ x: 'max-content', y: tableHeight }"
+                :scroll="{ x: 'max-content', y: 'calc(100vh - 316px)' }"
                 :rowKey="(record) => record.id"
-                class="theme-table"
               >
                 <template #bodyCell="{ column, record }">
                   <template v-if="column.key === 'status'">
@@ -174,16 +173,6 @@ const setToken = async () => {
   tokenVisible.value = false
   // 请求成功之后将token写入sessionStorage中 后续操作不需要再次输入
   sessionStorage.setItem('token', formState.token)
-}
-
-const tableHeight = ref(600)
-
-const adjustScrollHeight = () => {
-  if (tableContainer.value) {
-    const containerHeight = window.innerHeight // Get the window height
-    const otherElementsHeight = 316 // Subtract the height of other fixed elements (headers, buttons, etc.)
-    tableHeight.value = containerHeight - otherElementsHeight
-  }
 }
 
 const appList = ref([
@@ -291,13 +280,6 @@ const columns = [
 
 let dataSource = shallowRef([])
 
-onMounted(() => {
-  getThemeList().then(() => {
-    adjustScrollHeight()
-  })
-  window.addEventListener('resize', adjustScrollHeight)
-})
-
 const toggleEnv = (envCode) => {
   // 暂时不支持切换
   if (envCode === '2') return
@@ -380,6 +362,8 @@ const changeThemeStatus = (token?: string) => {
     getThemeList()
   })
 }
+
+onMounted(getThemeList)
 
 const modalConfirm = (record, title, content, status) => {
   Modal.confirm({
@@ -515,6 +499,8 @@ const filteredData = computed(() => {
     .app-theme-list {
       position: relative;
       flex: 1;
+      // 修复偶现的表格无限拉宽的bug
+      width: calc(100% - 88px);
       padding: 12px 16px 32px 16px;
       background-color: #f5f5f5;
       .theme-header {
@@ -553,15 +539,6 @@ const filteredData = computed(() => {
           padding-bottom: 16px;
         }
         .theme-list {
-          .theme-table {
-            width: 100%;
-            table-layout: fixed;
-
-            :deep(.ant-table) {
-              width: 100%;
-              table-layout: fixed;
-            }
-          }
           .ant-btn {
             padding: 4px 8px;
           }
