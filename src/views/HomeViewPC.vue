@@ -20,6 +20,7 @@
     <!--    <Button style="display: none" type="primary" @click="handleCamera" class="camera-toggle">-->
     <!--      {{ cameraEnabled ? '关闭' : '开启' }}相机-->
     <!--    </Button>-->
+    <div class="video-mask" v-show="isVideoReady"></div>
     <div class="content">
       <div class="introduce">
         <div class="swiper">
@@ -406,6 +407,17 @@ const onVideoReady = () => {
     height: 100%;
     object-fit: cover;
   }
+}
+.video-mask{
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 240px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0) 100%);
+}
+.content {
+  width: 100%;
 }
 
 .content {
