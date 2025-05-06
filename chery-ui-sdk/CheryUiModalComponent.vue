@@ -448,14 +448,15 @@ onBeforeMount(() => {
   justify-content: space-between; */
 }
 .color-title {
-  line-height: 32px;
-  font-size: 16px;
+  line-height: 22px;
+  font-size: 14px;
   font-weight: 380;
+  color: rgba(0, 0, 0, 0.88);
 }
 .flex-align-center {
   display: flex;
   align-items: center;
-  margin-top: 20px;
+  margin-top: 12px;
 }
 .theme-config-color-container {
   width: 32px;
@@ -578,15 +579,15 @@ body {
   padding-bottom: 10px;
 }
 .panel-wrap .ant-drawer-title {
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 520;
 }
 .panel-wrap .ant-drawer-close {
-  color: #a8a6b2;
+  color: #081225;
   padding: 0 !important;
 }
 .panel-wrap .ant-drawer-body {
-  padding-top: 26px !important;
+  padding-top: 24px !important;
 }
 .skin-panel-wrap .ant-drawer-content-wrapper {
   width: 302px !important;
