@@ -26,12 +26,16 @@
     "@ant-design/icons-vue": "^7.0.1",
     "@design-middle-center/fuse-design-vue": "workspace:*",
     "ant-design-vue": "^4.2.6",
+    "canvas": "^3.1.0",
     "crypto-js": "^4.2.0",
     "dayjs": "^1.11.13",
+    "dommatrix": "^1.0.3",
     "gsap": "^3.12.7",
+    "pdfh5": "^1.4.9",
     "pinia": "^2.3.0",
     "vue": "^3.5.13",
-    "vue-router": "^4.5.0"
+    "vue-router": "^4.5.0",
+    "web-streams-polyfill": "^4.1.0"
   },
   "devDependencies": {
     "@ant-design/colors": "^7.2.0",
