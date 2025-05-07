@@ -5,31 +5,55 @@ const HOST_URL = import.meta.env.VITE_HOST_URL
 // 头部数据
 const headerList = [
   {
-    title: '设计规范',
-    url: isDev ? `${VITE_HOST_URL}/vitePress/designDoc` : `${VITE_HOST_URL}/vitePress/designDoc`,
+    title: '设计组件',
+    url: `${VITE_HOST_URL}/vitePress/designDoc`,
     disable: false
   },
+  // {
+  //   title: '研发资产',
+  //   url: isDev ? `${VITE_HOST_URL}/vitePress/developDoc` : `${VITE_HOST_URL}/vitePress/developDoc`,
+  //   disable: false
+  // },
   {
-    title: '研发资产',
-    url: isDev ? `${VITE_HOST_URL}/vitePress/developDoc` : `${VITE_HOST_URL}/vitePress/developDoc`,
-    disable: false
-  },
-  {
-    title: '换肤工具',
-    url: isDev ? `${VITE_HOST_URL}/themeConfigPage` : `${VITE_HOST_URL}/themeConfigPage`,
+    title: '换肤平台',
+    url: `${VITE_HOST_URL}/themeConfigPage`,
     // disable: true,
     alertInfo: '移动端暂不支持查看'
   },
+  // {
+  //   title: '运营推广',
+  //   url: isDev ? '' : '',
+  //   disable: true,
+  //   alertInfo: '敬请期待'
+  // },
   {
-    title: '运营推广',
-    url: isDev ? '' : '',
-    // disable: true,
+    title: '创意设计',
+    url: `${VITE_HOST_URL}/fuseEditor/#/`,
+    disable: false,
     alertInfo: '敬请期待'
   },
   {
-    title: '创意生成',
-    url: isDev ? `${VITE_HOST_URL}/bannerEditor/#` : `${VITE_HOST_URL}/bannerEditor/#`,
-    // disable: true,
+    title: '智能网页',
+    url: ``,
+    disable: true,
+    alertInfo: '敬请期待'
+  },
+  {
+    title: '创意素材',
+    url: ``,
+    disable: true,
+    alertInfo: '敬请期待'
+  },
+  {
+    title: '用户调研',
+    url: ``,
+    disable: true,
+    alertInfo: '敬请期待'
+  },
+  {
+    title: '3D设计技术',
+    url: ``,
+    disable: true,
     alertInfo: '敬请期待'
   }
 ]
@@ -86,15 +110,15 @@ const footerList = [
         // disable: true,
         alertInfo: '移动端暂不支持查看'
       },
-      {
-        title: 'Fues.Promote',
-        // disable: true,
-        alertInfo: '敬请期待'
-      },
+      // {
+      //   title: 'Fues.Promote',
+      //   // disable: true,
+      //   alertInfo: '敬请期待'
+      // },
       {
         title: 'Fues.Editor',
         url: editorUrl,
-        // disable: true,
+        disable: true,
         alertInfo: '敬请期待'
       }
     ]

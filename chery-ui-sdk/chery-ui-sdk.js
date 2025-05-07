@@ -15,11 +15,11 @@ function initSDK(cb, options = { top: '15%' }) {
   const app = createApp(ModalComponent, { options })
   app.use(dispatchEventStorage).mount(mountDiv)
   const configObj = JSON.parse(localStorage.getItem('fuseDesignThemeConfig')) || null
-  cb && cb({ token: configObj })
+  cb && cb({ token: configObj }, true)
   window.addEventListener('setItemEvent', function (e) {
     console.log('staorgechange...', e)
     if (e.key === 'fuseDesignThemeConfig') {
-      cb && cb({ token: JSON.parse(e.newValue) })
+      cb && cb({ token: JSON.parse(e.newValue) }, false)
     }
   })
 }

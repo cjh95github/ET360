@@ -83,16 +83,16 @@
   </div>
 </template>
 <script lang="ts" setup>
-import { UserOutlined, DownOutlined } from '@ant-design/icons-vue';
-import type { MenuProps } from 'ant-design-vue';
+import { UserOutlined, DownOutlined } from '@ant-design/icons-vue'
+import type { MenuProps } from '@design-middle-center/fuse-design-vue'
 const handleButtonClick = (e: Event) => {
-  console.log('click left button', e);
-};
-const handleMenuClick: MenuProps['onClick'] = e => {
-  console.log('click', e);
-};
+  console.log('click left button', e)
+}
+const handleMenuClick: MenuProps['onClick'] = (e) => {
+  console.log('click', e)
+}
 </script>
-<style  scoped>
+<style scoped>
 .demo-dropdown-wrap :deep(.ant-dropdown-button) {
   margin-right: 8px;
   margin-bottom: 8px;

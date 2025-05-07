@@ -1,23 +1,41 @@
 <script setup>
-import { Dropdown, Menu } from 'ant-design-vue'
+import { Dropdown, Menu } from '@design-middle-center/fuse-design-vue'
 import { useRoute, useRouter, withBase } from 'vitepress'
 import { computed } from 'vue'
 
 const items = [
   {
-    label: 'PC端组件',
-    key: '1',
+    label: 'PC端规范',
+    key: 0,
     url: '/designDoc/'
   },
   {
-    label: '移动端组件',
-    key: '2',
+    label: '移动端规范',
+    key: 1,
     url: '/mobileDoc/'
   },
   {
-    label: '大屏组件',
-    key: '3',
+    label: '大屏规范',
+    key: 2,
     url: '/screenDoc/'
+  }
+]
+const developItems = [
+  {
+    label: 'PC端组件开发',
+    key: 3,
+    url: '/developDoc/'
+  },
+  {
+    label: '移动端组件开发',
+    key: 4,
+    url: '/mobileDevelopDoc/'
+  },
+  {
+    label: '大屏组件开发',
+    disabled: true,
+    key: 5,
+    url: '/developDoc/'
   }
 ]
 const router = useRouter()
@@ -29,27 +47,72 @@ const menuClick = (val) => {
 const matched = computed(() => {
   return items.find((item) => route.path.includes(item.url.replace(/\/$/, '')))
 })
+const developMatched = computed(() => {
+  return developItems.find((item) => route.path.includes(item.url.replace(/\/$/, '')))
+})
 const title = computed(() => {
   const matchedItem = items.find((item) => route.path.includes(item.url.replace(/\/$/, '')))
-  return matchedItem ? matchedItem.label : 'PC端组件'
+  return matchedItem ? matchedItem.label : '组件规范'
+})
+const developTitle = computed(() => {
+  const matchedItem = developItems.find((item) => route.path.includes(item.url.replace(/\/$/, '')))
+  return matchedItem ? matchedItem.label : '研发组件'
+})
+const computedItems = computed(() => {
+  const matchedItem = items.find((item) => route.path.includes(item.url.replace(/\/$/, '')))
+  return matchedItem ? items : developItems
 })
 </script>
 
 <template>
-  <Dropdown>
-    <button class="button">
-      <span class="text" :class="[matched ? 'active' : '']">
-        <span>{{ title }}</span>
-        <span class="vpi-chevron-down text-icon"></span>
-      </span>
-    </button>
-    <template #overlay>
-      <Menu @click="menuClick" :items="items"> </Menu>
-    </template>
-  </Dropdown>
+  <div style="display: flex">
+    <Dropdown>
+      <button class="button">
+        <span class="text" :class="[matched ? 'active' : '']">
+          <span>设计规范</span>
+          <span class="vpi-chevron-down text-icon"></span>
+        </span>
+      </button>
+      <template #overlay>
+        <Menu @click="menuClick" :items="items"> </Menu>
+      </template>
+    </Dropdown>
+    <Dropdown>
+      <button class="button">
+        <span class="text" :class="[developMatched ? 'active' : '']">
+          <span>开发组件</span>
+          <span class="vpi-chevron-down text-icon"></span>
+        </span>
+      </button>
+      <template #overlay>
+        <Menu @click="menuClick" :items="developItems"> </Menu>
+      </template>
+    </Dropdown>
+  </div>
 </template>
 
 <style scoped>
+.fuse-nav-list {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+@media screen and (max-width: 768px) {
+  .fuse-nav-list {
+    display: block;
+  }
+  .fuse-nav-item {
+    border-bottom: 1px solid #e8e8e8;
+  }
+}
+.fuse-nav-item {
+  cursor: pointer;
+  line-height: var(--vp-nav-height);
+  padding: 0 12px;
+}
+.fuse-nav-item:hover {
+  color: #176bf8;
+}
 .text-icon {
   --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' viewBox='0 0 24 24'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E");
   pointer-events: auto;

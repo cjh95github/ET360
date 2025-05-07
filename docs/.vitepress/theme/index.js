@@ -5,8 +5,12 @@ import DesignDoc from './components/DesignDoc.vue'
 import './styles/index.css'
 import './styles/miSans-Regular.css'
 import './styles/miSans-Bold.css'
-import Antd from 'ant-design-vue'
-import 'ant-design-vue/dist/reset.css'
+import Fused from '@design-middle-center/fuse-design-vue'
+
+import MFused from '@design-middle-center/fuse-design-mobile'
+import '@design-middle-center/fuse-design-mobile/lib/index.css'
+
+import '@design-middle-center/fuse-design-vue/dist/style.css'
 import CustomNav from './components/CustomNav.vue'
 function detectOS() {
   const userAgent = navigator.userAgent
@@ -42,23 +46,24 @@ export default {
         // }, 200)
       })
       // 获取侧边栏高度，以增加侧边栏的折叠/展开动画
-      setTimeout(() => {
-        const items = Array.from(document.querySelectorAll('.VPSidebarItem > .items'))
-        items.forEach((item) => {
-          const subItems = item.querySelectorAll('.items')
-          if (subItems.length > 0) {
-            subItems.forEach((sitem) => {
-              sitem.style.height = sitem.clientHeight + 'px'
-            })
-          } else {
-            item.style.height = item.clientHeight + 'px'
-          }
-        })
-      }, 400)
+      // setTimeout(() => {
+      //   const items = Array.from(document.querySelectorAll('.VPSidebarItem > .items'))
+      //   items.forEach((item) => {
+      //     const subItems = item.querySelectorAll('.items')
+      //     if (subItems.length > 0) {
+      //       subItems.forEach((sitem) => {
+      //         sitem.style.height = sitem.clientHeight + 'px'
+      //       })
+      //     } else {
+      //       item.style.height = item.clientHeight + 'px'
+      //     }
+      //   })
+      // }, 400)
     }
     app.component('CustomLayout', CustomLayout)
     app.component('Navbar', CustomNavbar)
     app.component('DesignDoc', DesignDoc)
-    app.use(Antd)
+    app.use(Fused)
+    app.use(MFused)
   }
 }

@@ -61,7 +61,7 @@
 import { Dayjs } from 'dayjs'
 import { reactive, ref, toRaw } from 'vue'
 import type { UnwrapRef } from 'vue'
-import type { Rule } from 'ant-design-vue/es/form'
+import type { Rule } from '@design-middle-center/fuse-design-vue/es/form'
 
 interface FormState {
   name: string

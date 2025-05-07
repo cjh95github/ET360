@@ -1,3 +1,10 @@
+<!--
+ * @Author: panchen panchen1@mychery.com
+ * @Date: 2025-03-21 16:31:58
+ * @LastEditors: panchen panchen1@mychery.com
+ * @LastEditTime: 2025-04-16 16:37:23
+ * @Description: 
+-->
 <script setup lang="ts">
 import { ref, onMounted, onBeforeUnmount } from 'vue'
 import { useRoute, RouterView } from 'vue-router'
@@ -50,8 +57,9 @@ if (router.path === '/') {
       :cssStyle="{ position: 'fixed', top: 0, left: 0, zIndex: 3 }"
     />
     <RouterView></RouterView>
-    <FooterPC v-if="showHeadFoot && !isMobile" />
-    <FooterMobile v-if="showHeadFoot && isMobile" />
+    <!-- 不显示footer -->
+    <!-- <FooterPC v-if="showHeadFoot && !isMobile" /> -->
+    <!-- <FooterMobile v-if="showHeadFoot && isMobile" /> -->
     <CopyrightPC v-if="!isMobile" />
     <CopyrightMobile v-else />
   </div>

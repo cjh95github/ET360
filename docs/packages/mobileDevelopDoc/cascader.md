@@ -1,0 +1,624 @@
+# Cascader 级联选择
+
+### 介绍
+级联选择框，用于多层级数据的选择，典型场景为省市区选择。
+
+### 引入
+通过以下方式来全局注册组件，更多注册方式请参考组件注册。
+
+```js
+import { createApp } from 'vue';
+import { Cascader } from '@design-middle-center/fuse-design-mobile';
+
+const app = createApp();
+app.use(Cascader);
+```
+
+## 代码演示
+
+### 基础用法
+级联选择组件可以搭配 Field 和 Popup 组件使用，示例如下：
+
+<van-field
+  v-model="fieldValue"
+  is-link
+  readonly
+  label="地区"
+  placeholder="请选择所在地区"
+  @click="show = true"
+/>
+<van-popup v-model:show="show" round position="bottom">
+  <van-cascader
+    v-model="cascaderValue"
+    title="请选择所在地区"
+    :options="options"
+    @close="show = false"
+    @finish="onFinish"
+  />
+</van-popup>
+
+```html
+<van-field
+  v-model="fieldValue"
+  is-link
+  readonly
+  label="地区"
+  placeholder="请选择所在地区"
+  @click="show = true"
+/>
+<van-popup v-model:show="show" round position="bottom">
+  <van-cascader
+    v-model="cascaderValue"
+    title="请选择所在地区"
+    :options="options"
+    @close="show = false"
+    @finish="onFinish"
+  />
+</van-popup>
+```
+
+```js
+import { ref } from 'vue';
+
+export default {
+  setup() {
+    const show = ref(false);
+    const fieldValue = ref('');
+    const cascaderValue = ref('');
+    // 选项列表，children 代表子选项，支持多级嵌套
+    const options = [
+      {
+        text: '浙江省',
+        value: '330000',
+        children: [{ text: '杭州市', value: '330100' }],
+      },
+      {
+        text: '江苏省',
+        value: '320000',
+        children: [{ text: '南京市', value: '320100' }],
+      },
+    ];
+    // 全部选项选择完毕后，会触发 finish 事件
+    const onFinish = ({ selectedOptions }) => {
+      show.value = false;
+      fieldValue.value = selectedOptions.map((option) => option.text).join('/');
+    };
+
+    return {
+      show,
+      options,
+      onFinish,
+      fieldValue,
+      cascaderValue,
+    };
+  },
+};
+```
+
+### 中国省市区数据
+Cascader 组件常用于选择省市区，fuse-design-mobile 提供了一份中国省市区数据：
+
+<van-field
+  v-model="fieldValue1"
+  is-link
+  readonly
+  label="地区"
+  placeholder="请选择所在地区"
+  @click="show1 = true"
+/>
+<van-popup v-model:show="show1" round position="bottom">
+  <van-cascader
+    v-model="cascaderValue1"
+    title="请选择所在地区"
+    :options="options1"
+    @close="show = false"
+    @finish="onFinish1"
+  />
+</van-popup>
+
+```html
+<van-field
+  v-model="fieldValue"
+  is-link
+  readonly
+  label="地区"
+  placeholder="请选择所在地区"
+  @click="show = true"
+/>
+<van-popup v-model:show="show" round position="bottom">
+  <van-cascader
+    v-model="cascaderValue"
+    title="请选择所在地区"
+    :options="options"
+    @close="show = false"
+    @finish="onFinish"
+  />
+</van-popup>
+```
+
+```js
+import { ref } from 'vue';
+import { useCascaderAreaData } from '@design-middle-center/fuse-design-mobile';
+
+export default {
+  setup() {
+    const show = ref(false);
+    const fieldValue = ref('');
+    const cascaderValue = ref('');
+    const options = useCascaderAreaData();
+    const onFinish = ({ selectedOptions }) => {
+      show.value = false;
+      fieldValue.value = selectedOptions.map((option) => option.text).join('/');
+    };
+    return {
+      show,
+      options,
+      onFinish,
+      fieldValue,
+      cascaderValue,
+    };
+  },
+};
+```
+
+:::tip
+中国的行政区划每年都会有变动，如果发现省市区数据未及时更新，欢迎提 Pull Request 帮助我们更新。你可以在「国家统计局 - 全国区划代码」 和「民政部 - 行政区划代码」上查询到最新数据，请根据官方数据进行核实。
+:::
+
+### 自定义颜色
+通过 `active-color` 属性来设置选中状态的高亮颜色。
+
+<van-field
+  v-model="fieldValue2"
+  is-link
+  readonly
+  label="地区"
+  placeholder="请选择所在地区"
+  @click="show2 = true"
+/>
+<van-popup v-model:show="show2" round position="bottom">
+  <van-cascader
+    v-model="cascaderValue2"
+    title="请选择所在地区"
+    :options="options1"
+    active-color="#ee0a24"
+    @close="show2 = false"
+    @finish="onFinish2"
+  />
+</van-popup>
+
+```html
+<van-cascader
+  v-model="cascaderValue"
+  title="请选择所在地区"
+  :options="options"
+  active-color="#ee0a24"
+  @close="show = false"
+  @finish="onFinish"
+/>
+```
+
+### 异步加载选项
+可以监听 `change` 事件并动态设置 `options`，实现异步加载选项。
+
+<van-field
+  v-model="fieldValue3"
+  is-link
+  readonly
+  label="地区"
+  placeholder="请选择所在地区"
+  @click="show3 = true"
+/>
+<van-popup v-model:show="show3" round position="bottom">
+  <van-cascader
+    v-model="cascaderValue3"
+    title="请选择所在地区"
+    :options="options3"
+    @close="show3 = false"
+    @change="onChange3"
+    @finish="onFinish3"
+  />
+</van-popup>
+
+```html
+<van-field
+  v-model="fieldValue"
+  is-link
+  readonly
+  label="地区"
+  placeholder="请选择所在地区"
+  @click="show = true"
+/>
+<van-popup v-model:show="show" round position="bottom">
+  <van-cascader
+    v-model="cascaderValue"
+    title="请选择所在地区"
+    :options="options"
+    @close="show = false"
+    @change="onChange"
+    @finish="onFinish"
+  />
+</van-popup>
+```
+
+```js
+import { ref } from 'vue';
+import { closeToast, showLoadingToast } from 'vant';
+
+export default {
+  setup() {
+    const show = ref(false);
+    const fieldValue = ref('');
+    const cascaderValue = ref('');
+    const options = ref([
+      {
+        text: '浙江省',
+        value: '330000',
+        children: [],
+      },
+    ]);
+    const onChange = ({ value }) => {
+      if (
+        value === options.value[0].value &&
+        options.value[0].children.length === 0
+      ) {
+        // 模拟数据请求
+        showLoadingToast('加载中...');
+        setTimeout(() => {
+          options.value[0].children = [
+            { text: '杭州市', value: '330100' },
+            { text: '宁波市', value: '330200' },
+          ];
+          closeToast();
+        }, 1000);
+      }
+    };
+    const onFinish = ({ selectedOptions }) => {
+      show.value = false;
+      fieldValue.value = selectedOptions.map((option) => option.text).join('/');
+    };
+
+    return {
+      show,
+      options,
+      onFinish,
+      fieldValue,
+      cascaderValue,
+    };
+  },
+};
+```
+
+### 自定义字段名
+通过 `field-names` 属性可以自定义 `options` 里的字段名称。
+
+<van-field
+  v-model="fieldValue4"
+  is-link
+  readonly
+  label="地区"
+  placeholder="请选择所在地区"
+  @click="show4 = true"
+/>
+<van-popup v-model:show="show4" round position="bottom">
+  <van-cascader
+    v-model="cascaderValue4"
+    title="请选择所在地区"
+    :options="options4"
+    :field-names="fieldNames4"
+    @close="show4 = false"
+    @finish="onFinish4"
+  />
+</van-popup>
+
+```html
+<van-cascader
+  v-model="code"
+  title="请选择所在地区"
+  :options="options"
+  :field-names="fieldNames"
+/>
+```
+
+```js
+import { ref } from 'vue';
+
+export default {
+  setup() {
+    const code = ref('');
+    const fieldNames = {
+      text: 'name',
+      value: 'code',
+      children: 'items',
+    };
+    const options = [
+      {
+        name: '浙江省',
+        code: '330000',
+        items: [{ name: '杭州市', code: '330100' }],
+      },
+      {
+        name: '江苏省',
+        code: '320000',
+        items: [{ name: '南京市', code: '320100' }],
+      },
+    ];
+
+    return {
+      code,
+      options,
+      fieldNames,
+    };
+  },
+};
+```
+
+### 自定义选项上方内容
+
+<van-field
+  v-model="fieldValue5"
+  is-link
+  readonly
+  label="地区"
+  placeholder="请选择所在地区"
+  @click="show5 = true"
+/>
+<van-popup v-model:show="show5" round position="bottom">
+  <van-cascader v-model="cascaderValue5" title="请选择所在地区" :options="options5" @close="show5 = false"
+    @finish="onFinish5">
+    <template #options-top="{ tabIndex }">
+      <div class="current-level">当前为第 {{ tabIndex + 1 }} 级</div>
+    </template>
+  </van-cascader>
+</van-popup>
+
+
+```html
+<van-cascader v-model="code" title="请选择所在地区" :options="options">
+  <template #options-top="{ tabIndex }">
+    <div class="current-level">当前为第 {{ tabIndex + 1 }} 级</div>
+  </template>
+</van-cascader>
+
+<style>
+  .current-level {
+    font-size: 14px;
+    padding: 16px 16px 0;
+    color: var(--van-gray-6);
+  }
+</style>
+```
+
+```js
+import { ref } from 'vue';
+
+export default {
+  setup() {
+    const code = ref('');
+    const options = [
+      {
+        text: '浙江省',
+        value: '330000',
+        children: [{ text: '杭州市', value: '330100' }],
+      },
+      {
+        text: '江苏省',
+        value: '320000',
+        children: [{ text: '南京市', value: '320100' }],
+      },
+    ];
+
+    return {
+      code,
+      options,
+    };
+  },
+};
+```
+
+## API
+### Props
+
+| 参数 | 说明 | 类型 | 默认值 |
+| --- | --- | --- | --- |
+| v-model | 选中项的值 | `string \| number` | - |
+| title | 顶部标题 | `string` | - |
+| options | 可选项数据源 | `CascaderOption[]` | [] |
+| placeholder | 未选中时的提示文案 | `string` | `请选择` |
+| active-color | 选中状态的高亮颜色 | `string` | `#1989fa` |
+| swipeable | 是否开启手势左右滑动切换 | `boolean` | `true` |
+| closeable | 是否显示关闭图标 | `boolean` | `true` |
+| show-header | 是否展示标题栏 | `boolean` | `true` |
+| close-icon | 关闭图标名称或图片链接，等同于 Icon 组件的 `name` 属性 | `string` | `cross` |
+| field-names | 自定义 `options` 结构中的字段 | `CascaderFieldNames` | `{ text: 'text', value: 'value', children: 'children' }` |
+
+### CascaderOption 数据结构
+`options` 属性是一个由对象构成的数组，数组中的每个对象配置一个可选项，对象可以包含以下值：
+
+| 键名 | 说明 | 类型 |
+| --- | --- | --- |
+| text | 选项文字（必填） | `string` |
+| value | 选项对应的值（必填） | `string \| number` |
+| color | 选项文字颜色 | `string` |
+| children | 子选项列表 | `CascaderOption[]` |
+| disabled | 是否禁用选项 | `boolean` |
+| className | 为对应列添加额外的 class | `string \| Array \| object` |
+
+### Events
+
+| 事件名 | 说明 | 回调参数 |
+| --- | --- | --- |
+| change | 选中项变化时触发 | `{ value: string \| number, selectedOptions: CascaderOption[], tabIndex: number }` |
+| finish | 全部选项选择完成后触发 | `{ value: string \| number, selectedOptions: CascaderOption[], tabIndex: number }` |
+| close | 点击关闭图标时触发 | - |
+| click-tab | 点击标签时触发 | `tabIndex: number, title: string` |
+
+### Slots
+
+| 名称 | 说明 | 参数 |
+| --- | --- | --- |
+| title | 自定义顶部标题 | - |
+| option | 自定义选项文字 | `{ option: CascaderOption, selected: boolean }` |
+| options-top | 自定义选项上方的内容 | `{ tabIndex: number }` |
+| options-bottom | 自定义选项下方的内容 | `{ tabIndex: number }` |
+
+### 类型定义
+组件导出以下类型定义：
+
+```ts
+import type { CascaderProps, CascaderOption, CascaderFieldNames } from '@design-middle-center/fuse-design-mobile';
+```
+
+## 主题定制
+
+### 样式变量
+
+组件提供了下列 CSS 变量，可用于自定义样式，使用方法请参考 ConfigProvider 组件。
+
+| 名称 | 默认值 | 描述 |
+| --- | --- | --- |
+| --van-cascader-header-height | `48px` | - |
+| --van-cascader-header-padding | `0 var(--van-padding-md)` | - |
+| --van-cascader-title-font-size | `var(--van-font-size-lg)` | - |
+| --van-cascader-title-line-height | `20px` | - |
+| --van-cascader-close-icon-size | `22px` | - |
+| --van-cascader-close-icon-color | `var(--van-gray-5)` | - |
+| --van-cascader-selected-icon-size | `18px` | - |
+| --van-cascader-tabs-height | `48px` | - |
+| --van-cascader-active-color | `var(--van-danger-color)` | - |
+| --van-cascader-options-height | `384px` | - |
+| --van-cascader-option-disabled-color | `var(--van-text-color-3)` | - |
+| --van-cascader-tab-color | `var(--van-text-color)` | - |
+| --van-cascader-unselected-tab-color | `var(--van-text-color-2)` | - |
+
+<script setup>
+import { ref } from 'vue';
+import { useCascaderAreaData } from '@design-middle-center/fuse-design-mobile';
+import { closeToast, showLoadingToast } from 'vant';
+
+const show = ref(false);
+const fieldValue = ref('');
+const cascaderValue = ref('');
+// 选项列表，children 代表子选项，支持多级嵌套
+const options = [
+  {
+    text: '浙江省',
+    value: '330000',
+    children: [{ text: '杭州市', value: '330100' }],
+  },
+  {
+    text: '江苏省',
+    value: '320000',
+    children: [{ text: '南京市', value: '320100' }],
+  },
+];
+
+const show1 = ref(false);
+const fieldValue1 = ref('');
+const cascaderValue1 = ref('');
+const options1 = useCascaderAreaData();
+
+const cascaderValue2 = ref('');
+const fieldValue2 = ref('');
+const show2 = ref(false);
+
+const onFinish2 = ({ selectedOptions }) => {
+  show2.value = false;
+  fieldValue2.value = selectedOptions.map((option) => option.text).join('/');
+}
+
+const onFinish1 = ({ selectedOptions }) => {
+  show1.value = false;
+  fieldValue1.value = selectedOptions.map((option) => option.text).join('/');
+};
+
+// 全部选项选择完毕后，会触发 finish 事件
+const onFinish = ({ selectedOptions }) => {
+  show.value = false;
+  fieldValue.value = selectedOptions.map((option) => option.text).join('/');
+};
+
+const show3 = ref(false);
+const fieldValue3 = ref('');
+const cascaderValue3 = ref('');
+const options3 = ref([
+  {
+    text: '浙江省',
+    value: '330000',
+    children: [],
+  },
+]);
+const onChange3 = ({ value }) => {
+  if (
+    value === options3.value[0].value &&
+    options3.value[0].children.length === 0
+  ) {
+    // 模拟数据请求
+    showLoadingToast('加载中...');
+    setTimeout(() => {
+      options3.value[0].children = [
+        { text: '杭州市', value: '330100' },
+        { text: '宁波市', value: '330200' },
+      ];
+      closeToast();
+    }, 1000);
+  }
+};
+const onFinish3 = ({ selectedOptions }) => {
+  show3.value = false;
+  fieldValue3.value = selectedOptions.map((option) => option.text).join('/');
+};
+
+const show4 = ref(false);
+const fieldValue4 = ref('');
+const cascaderValue4 = ref('');
+const fieldNames4 = {
+  text: 'name',
+  value: 'code',
+  children: 'items',
+};
+const options4 = [
+  {
+    name: '浙江省',
+    code: '330000',
+    items: [{ name: '杭州市', code: '330100' }],
+  },
+  {
+    name: '江苏省',
+    code: '320000',
+    items: [{ name: '南京市', code: '320100' }],
+  },
+];
+const onFinish4 = ({ selectedOptions }) => {
+  show4.value = false;
+  fieldValue4.value = selectedOptions.map((option) => option.name).join('/');
+};
+
+const show5 = ref(false);
+const fieldValue5 = ref('');
+const cascaderValue5 = ref('');
+
+const options5 = [
+  {
+    text: '浙江省',
+    value: '330000',
+    children: [{ text: '杭州市', value: '330100' }],
+  },
+  {
+    text: '江苏省',
+    value: '320000',
+    children: [{ text: '南京市', value: '320100' }],
+  },
+];
+const onFinish5 = ({ selectedOptions }) => {
+  show5.value = false;
+  fieldValue5.value = selectedOptions.map((option) => option.text).join('/');
+};
+</script>
+<style scoped>
+  .current-level {
+    font-size: 14px;
+    padding: 16px 16px 0;
+    color: var(--van-gray-6);
+  }
+</style>

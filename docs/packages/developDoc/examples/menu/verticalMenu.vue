@@ -9,29 +9,29 @@
   />
 </template>
 <script lang="ts" setup>
-import { h, ref } from 'vue';
+import { h, ref } from 'vue'
 import {
   MailOutlined,
   CalendarOutlined,
   AppstoreOutlined,
-  SettingOutlined,
-} from '@ant-design/icons-vue';
-import type { MenuProps } from 'ant-design-vue';
+  SettingOutlined
+} from '@ant-design/icons-vue'
+import type { MenuProps } from '@design-middle-center/fuse-design-vue'
 
-const selectedKeys = ref([]);
-const openKeys = ref([]);
+const selectedKeys = ref([])
+const openKeys = ref([])
 const items = ref([
   {
     key: '1',
     icon: () => h(MailOutlined),
     label: 'Navigation One',
-    title: 'Navigation One',
+    title: 'Navigation One'
   },
   {
     key: '2',
     icon: () => h(CalendarOutlined),
     label: 'Navigation Two',
-    title: 'Navigation Two',
+    title: 'Navigation Two'
   },
   {
     key: 'sub1',
@@ -42,12 +42,12 @@ const items = ref([
       {
         key: '3',
         label: 'Option 3',
-        title: 'Option 3',
+        title: 'Option 3'
       },
       {
         key: '4',
         label: 'Option 4',
-        title: 'Option 4',
+        title: 'Option 4'
       },
       {
         key: 'sub1-2',
@@ -57,16 +57,16 @@ const items = ref([
           {
             key: '5',
             label: 'Option 5',
-            title: 'Option 5',
+            title: 'Option 5'
           },
           {
             key: '6',
             label: 'Option 6',
-            title: 'Option 6',
-          },
-        ],
-      },
-    ],
+            title: 'Option 6'
+          }
+        ]
+      }
+    ]
   },
   {
     key: 'sub2',
@@ -77,27 +77,27 @@ const items = ref([
       {
         key: '7',
         label: 'Option 7',
-        title: 'Option 7',
+        title: 'Option 7'
       },
       {
         key: '8',
         label: 'Option 8',
-        title: 'Option 8',
+        title: 'Option 8'
       },
       {
         key: '9',
         label: 'Option 9',
-        title: 'Option 9',
+        title: 'Option 9'
       },
       {
         key: '10',
         label: 'Option 10',
-        title: 'Option 10',
-      },
-    ],
-  },
-]);
-const handleClick: MenuProps['onClick'] = menuInfo => {
-  console.log('click ', menuInfo);
-};
+        title: 'Option 10'
+      }
+    ]
+  }
+])
+const handleClick: MenuProps['onClick'] = (menuInfo) => {
+  console.log('click ', menuInfo)
+}
 </script>
