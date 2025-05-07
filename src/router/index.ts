@@ -24,7 +24,7 @@ const router = createRouter({
     },
     {
       path: '/skinTest',
-      name: 'skinTest',
+      name: 'skinTest2',
       component: skinTest
     },
     {

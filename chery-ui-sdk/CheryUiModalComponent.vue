@@ -155,6 +155,7 @@ watch(
   },
   { deep: true, immediate: true }
 )
+
 // 0 默认 1 暗黑模式
 const toogleDarkMode = (e) => {
   if (e == 0) {
@@ -270,6 +271,9 @@ onBeforeMount(() => {
         class="panel-wrap"
         rootClassName="skin-panel-wrap"
       >
+        <template v-slot:closeIcon>
+          <img src="https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/CloseOutlined.svg" alt="" @click="showModal(false)" class="config-close">
+        </template>
         <div class="token-panel-pro-token-item-seed" v-if="showDarkModel">
           <div class="color-title">主题色</div>
           <div class="token-panel-pro-token-list-seed-block">
@@ -320,12 +324,16 @@ onBeforeMount(() => {
               :max="20"
             ></Slider>
             <!-- <InputNumber v-model:value="formToken.borderRadius" prefix="px" /> -->
+            <!-- suffix="px" -->
             <Input
               v-model:value="formToken.borderRadius"
               placeholder=""
               class="size-input"
-              suffix="px"
-            />
+            >
+            <template #suffix>
+              <span class="custom-suffix">px</span>
+            </template>
+            </Input>
           </div>
         </div>
         <div v-if="props.options.systemName === 'odin'" class="token-panel-pro-token-item-seed">
@@ -447,14 +455,16 @@ onBeforeMount(() => {
   justify-content: space-between; */
 }
 .color-title {
-  line-height: 32px;
-  font-size: 16px;
+  line-height: 22px;
+  font-size: 14px;
   font-weight: 380;
+  color: rgba(0, 0, 0, 0.88);
+  font-family: MiSans-Medium;
 }
 .flex-align-center {
   display: flex;
   align-items: center;
-  margin-top: 20px;
+  margin-top: 12px;
 }
 .theme-config-color-container {
   width: 32px;
@@ -485,7 +495,7 @@ body {
 .theme-content {
   text-align: center;
   .theme {
-    width: 77px;
+    width: 58px;
     display: block;
     object-fit: cover;
   }
@@ -494,6 +504,7 @@ body {
     font-weight: 305;
     line-height: 1.4;
     margin-top: 4px;
+    font-family: MiSans-Regular;
   }
   .themeActive {
     box-shadow: 0 0 0 2px #1677ff;
@@ -548,7 +559,7 @@ body {
 .color-input {
   height: 28px;
   font-size: 14px;
-  font-family: MiSans-normal;
+  font-family: MiSans-Regular;
   width: 100%;
   border: 1px solid #d9d9d9;
   text-align: center;
@@ -567,8 +578,19 @@ body {
 .button-reset {
   margin-left: 12px;
 }
+.config-close {
+  width: 16px;
+  height: 16px;
+}
 </style>
 <style>
+.size-input .ant-input-suffix {
+  margin-left: 2px;
+}
+.size-input .ant-input {
+  width: 34%;
+  text-align: right;
+}
 .panel-wrap {
   font-family: MiSans-normal;
 }
@@ -577,15 +599,15 @@ body {
   padding-bottom: 10px;
 }
 .panel-wrap .ant-drawer-title {
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 520;
 }
 .panel-wrap .ant-drawer-close {
-  color: #a8a6b2;
+  color: #081225;
   padding: 0 !important;
 }
 .panel-wrap .ant-drawer-body {
-  padding-top: 26px !important;
+  padding-top: 24px !important;
 }
 .skin-panel-wrap .ant-drawer-content-wrapper {
   width: 302px !important;
@@ -595,11 +617,18 @@ body {
 }
 .panel-wrap .ant-slider .ant-slider-handle::after {
   box-shadow: 0 0 0 2px #91c5ff !important;
-  width: 9px !important;
-  height: 9px !important;
+  width: 8px !important;
+  height: 8px !important;
 }
 .panel-wrap .ant-slider-horizontal .ant-slider-track {
-  height: 3px !important;
+  height: 2px !important;
+}
+.panel-wrap .ant-slider .ant-slider-handle::before {
+  width: 12px !important;
+  height: 12px !important;
+}
+.panel-wrap .ant-slider-horizontal .ant-slider-rail {
+  height: 2px !important;
 }
 .panel-wrap .ant-radio-wrapper span.ant-radio + * {
   font-size: 12px;
