@@ -1,0 +1,32 @@
+{
+  "name": "@design-middle-center/fuse-design-mobile",
+  "version": "0.0.1",
+  "description": "A higher mobile components Library with vue3 by Chery middle design team",
+  "module": "dist/fuse-design-mobile-es.js",
+  "main": "dist/fuse-design-mobile-umd.js",
+  "license": "MIT",
+  "author": "Allen,Van",
+  "files": [
+    "dist/*"
+  ],
+  "scripts": {
+    "build:component": "vite build --config lib.config.ts",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": ""
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.1",
+    "@vitejs/plugin-vue-jsx": "^4.1.1",
+    "vant": "^4.9.19",
+    "vite": "^5.4.11",
+    "vue": "^3.5.13",
+    "@vant/area-data": "^2.0.0"
+  },
+  "peerDependencies": {
+    "vant": "^4.9.19",
+    "@vant/area-data": "^2.0.0"
+  }
+}

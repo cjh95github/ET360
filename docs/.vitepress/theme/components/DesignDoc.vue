@@ -28,9 +28,8 @@ const developItems = [
   },
   {
     label: '移动端组件开发',
-    disabled: true,
     key: 4,
-    url: '/developDoc/'
+    url: '/mobileDevelopDoc/'
   },
   {
     label: '大屏组件开发',
