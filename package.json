@@ -25,6 +25,7 @@
   "dependencies": {
     "@ant-design/icons-vue": "^7.0.1",
     "@design-middle-center/fuse-design-vue": "workspace:*",
+    "@design-middle-center/fuse-design-mobile": "workspace:*",
     "ant-design-vue": "^4.2.6",
     "canvas": "^3.1.0",
     "crypto-js": "^4.2.0",
