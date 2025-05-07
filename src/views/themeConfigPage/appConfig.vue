@@ -2,7 +2,7 @@
  * @Author: panchen panchen1@mychery.com
  * @Date: 2025-03-24 09:08:57
  * @LastEditors: panchen panchen1@mychery.com
- * @LastEditTime: 2025-04-28 15:10:12
+ * @LastEditTime: 2025-05-07 10:00:26
  * @FilePath: /fused-design/src/views/themeConfigPage/appConfig.vue
  * @Description: 
 -->
@@ -245,7 +245,6 @@ const columns = [
     title: '皮肤名称',
     dataIndex: 'name',
     key: 'name',
-    width: 350
   },
   {
     title: '皮肤类型',
