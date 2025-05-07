@@ -367,7 +367,7 @@ import type {
 
 <script setup>
 import { showToast, showLoadingToast, showSuccessToast, showFailToast, closeToast, allowMultipleToast } from 'vant';
-import AllowMultipleToast from './examples/toast/allowMultipleToast.vue';
+import AllowMultipleToast from './examples/toast/AllowMultipleToast.vue';
 const toast1 = () => showToast('提示内容');
 const toast2 = () => showLoadingToast({
   message: '加载中...',
