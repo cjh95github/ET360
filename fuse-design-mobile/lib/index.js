@@ -1,2 +1,2 @@
-export { default as MFusedThemeConfig } from './FusedThemeConfig'
-export { default as MFusedButton } from './FusedButton'
+export { default as FuseDMThemeConfig } from './FuseDMThemeConfig'
+export { default as FuseDMButton } from './FuseDMButton'

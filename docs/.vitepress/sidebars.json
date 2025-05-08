@@ -729,6 +729,18 @@
         {
           "text": "Form",
           "link": "/mobileDevelopDoc/form"
+        },
+        {
+          "text": "NumberKeyboard",
+          "link": "/mobileDevelopDoc/numberKeyboard"
+        },
+        {
+          "text": "PasswordInput",
+          "link": "/mobileDevelopDoc/passwordInput"
+        },
+        {
+          "text": "Picker",
+          "link": "/mobileDevelopDoc/picker"
         }
       ]
     }

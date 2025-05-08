@@ -3,31 +3,29 @@ import { ConfigProvider } from 'vant'
 import { computed } from 'vue'
 import { themeVars, themeVarsDark, themeVarsLight } from './themes'
 const props = defineProps<{
-  theme: {
     themeVars?: object
     themeVarsDark?: object
     themeVarsLight?: object
-  }
 }>()
 
 const currentThemeVars = computed(() => {
   return {
     ...themeVars,
-    ...(props.theme.themeVars || {})
+    ...(props.themeVars || {})
   }
 })
 
 const currentThemeVarsDark = computed(() => {
   return {
     ...themeVarsDark,
-    ...(props.theme.themeVarsDark || {})
+    ...(props.themeVarsDark || {})
   }
 })
 
 const currentThemeVarsLight = computed(() => {
   return {
     ...themeVarsLight,
-    ...(props.theme.themeVarsLight || {})
+    ...(props.themeVarsLight || {})
   }
 })
 </script>

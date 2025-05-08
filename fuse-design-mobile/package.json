@@ -20,13 +20,18 @@
   "devDependencies": {
     "@vitejs/plugin-vue": "^5.2.1",
     "@vitejs/plugin-vue-jsx": "^4.1.1",
-    "vant": "^4.9.19",
     "vite": "^5.4.11",
-    "vue": "^3.5.13",
-    "@vant/area-data": "^2.0.0"
+    "vue": "^3.5.13"
   },
   "peerDependencies": {
+    "@vant/touch-emulator": "^1.4.0",
+    "@vant/area-data": "^2.0.0",
     "vant": "^4.9.19",
-    "@vant/area-data": "^2.0.0"
+    "vue": "^3.5.13"
+  },
+  "dependencies": {
+    "@vant/area-data": "^2.0.0",
+    "vant": "^4.9.19",
+    "@vant/touch-emulator": "^1.4.0"
   }
 }

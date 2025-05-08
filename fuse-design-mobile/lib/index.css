@@ -1,7 +1,7 @@
 @import url('vant/lib/index.css');
-@import url('./FusedThemeConfig//miSans-Bold.css');
-@import url('./FusedThemeConfig//miSans-Regular.css');
-@import url('./FusedThemeConfig//miSans-Thin.css');
+@import url('./FuseDMThemeConfig/miSans-Bold.css');
+@import url('./FuseDMThemeConfig/miSans-Regular.css');
+@import url('./FuseDMThemeConfig/miSans-Thin.css');
 
 :root:root {
   --van-base-font: 'MiSans-Regular';

@@ -1,6 +1,6 @@
-# 什么是Fuse.vant组件库？
+# 什么是Fuse.Design.Mobile组件库？
 
-### Fuse.Design-vant组件库是一个基于Vant，进行上层封装的移动端UI组件库
+### Fuse.Design.Mobile组件库是一个基于Vant，进行上层封装的移动端UI组件库
 它提供了丰富的UI组件，这包括Vant自有的基础组件，以及我们根据奇瑞特有的业务实际，基于此开发的大量业务组件，这将会帮助开发者快速构建美观、易用的移动端Web应用程序。
 
 ## 特性
@@ -39,13 +39,13 @@ $ yarn add @design-middle-center/fuse-design-mobile --save
 
 ### 浏览器引入
 
-在浏览器中使用 script 和 link 标签直接引入文件，并使用全局变量 **Fused**。
+在浏览器中使用 script 和 link 标签直接引入文件，并使用全局变量 **FuseDM**。
 我们在 npm 发布包内的 /dist 目录下提供了 fuse-design-mobile-umd.js。可以通过npm下载后再放到项目中使用。
 
 > [!TIP]
 > 强烈不推荐使用已构建文件，这样无法按需加载，而且难以获得底层依赖模块的 bug 快速修复支持。
 >
-> 注意：引入 fuse-design-vant-umd.js 前你需要自行引入 vue、dayjs 及其相关插件。
+> 注意：引入 fuse-design-Vant-umd.js 前你需要自行引入 vue、dayjs 及其相关插件。
 
 如：
 ```
@@ -66,7 +66,7 @@ fuse-design-mobile继承了vant的按需加载特性，你可以只引入你需�
 ```
 // index.vue
 <script setup>
-  import { Button } from 'vant';
+  import { Button } from '@design-middle-center/fuse-design-mobile';
 </script>
 <template>
   <Button />
@@ -78,17 +78,7 @@ fuse-design-mobile继承了vant的按需加载特性，你可以只引入你需�
 如果你希望参与贡献或者反馈问题，欢迎加入[反馈群](https://applink.feishu.cn/client/chat/chatter/add_by_link?link_token=ae1h0e52-ec03-4c5c-a900-c72b6d40a4be)
 
 ## 关于 fuse-design-mobile
-众所周知，vant 作为一门设计语言面世，经历过多年的迭代和积累，它对 UI 的设计思想已经成为一套事实标准，受到众多前端开发者及企业的追捧和喜爱。
+众所周知，Vant 作为一门设计语言面世，经历过多年的迭代和积累，它对 UI 的设计思想已经成为一套事实标准，受到众多前端开发者及企业的追捧和喜爱。
 
 fuse-design-mobile 是设计中台基于 vant，以实际业务场景需求为驱动，从而开发的上层封装组件库，
-致力于保持组件的风格与 vant 同步，组件的 html 结构和 css 样式也保持一致，真正做到了样式 0 修改，组件 API 也尽量保持了一致，同时，我们会不断更新迭代，丰富业务组件，为开发者带来更高效率的开发体验。
-<style>
-    h1{
-margin:20px 0;
-    }
-@media (min-width: 640px) {
-    .vp-doc div[class*='language-'], .vp-block {
-    margin:24px 0;
-    }
-}
-</style>
+致力于保持组件的风格与 Vant 同步，组件的 html 结构和 css 样式也保持一致，真正做到了样式 0 修改，组件 API 也尽量保持了一致，同时，我们会不断更新迭代，丰富业务组件，为开发者带来更高效率的开发体验。

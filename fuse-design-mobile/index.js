@@ -3,7 +3,7 @@ export * from 'vant'
 export * from './lib/index.js'
 export * from '@vant/area-data'
 import * as components from './lib/index.js'
-export { themeVars, themeVarsDark, themeVarsLight } from './lib/FusedThemeConfig/themes.js'
+export { themeVars, themeVarsDark, themeVarsLight } from './lib/FuseDMThemeConfig/themes.js'
 
 const install = (app) => {
   // 遍历 components 对象，注册每个组件

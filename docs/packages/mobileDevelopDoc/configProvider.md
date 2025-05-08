@@ -1,7 +1,7 @@
 # ConfigProvider 全局配置
 
 ### 介绍
-用于全局配置 Vant 组件，提供深色模式、主题定制等能力。
+用于全局配置 FuseDM 组件，提供深色模式、主题定制等能力。
 
 ### 引入
 通过以下方式来全局注册组件，更多注册方式请参考组件注册。
@@ -20,13 +20,13 @@ app.use(ConfigProvider);
 
 将 ConfigProvider 组件的 `theme` 属性设置为 `dark`，可以开启深色模式。
 
-深色模式会全局生效，使页面上的所有 Vant 组件变为深色风格。
+深色模式会全局生效，使页面上的所有 FuseDM 组件变为深色风格。
 
 ```html
 <van-config-provider theme="dark">...</van-config-provider>
 ```
 
-值得注意的是，开启 Vant 的深色模式只会影响 Vant 组件的 UI，并不会影响全局的文字颜色或背景颜色，你可以参考以下 CSS 来设置一些全局样式：
+值得注意的是，开启 FuseDM 的深色模式只会影响 FuseDM 组件的 UI，并不会影响全局的文字颜色或背景颜色，你可以参考以下 CSS 来设置一些全局样式：
 
 
 ```css
@@ -60,7 +60,7 @@ export default {
 ## 主题定制
 
 ### 介绍
-Vant 组件通过丰富的 CSS 变量 来组织样式，通过覆盖这些 CSS 变量，可以实现定制主题、动态切换主题等效果。
+FuseDM 组件通过丰富的 CSS 变量 来组织样式，通过覆盖这些 CSS 变量，可以实现定制主题、动态切换主题等效果。
 
 ### 示例
 以 Button 组件为例，查看组件的样式，可以看到 `.van-button--primary` 类名上存在以下变量：
@@ -99,7 +99,7 @@ Vant 组件通过丰富的 CSS 变量 来组织样式，通过覆盖这些 CSS �
 ::: tip
 注意：为什么要写两个重复的`:root`？
 
-由于 vant 中的主题变量也是在 `:root` 下声明的，所以在有些情况下会由于优先级的问题无法成功覆盖。通过 `:root:root`可以显式地让你所写内容的优先级更高一些，从而确保主题变量的成功覆盖。
+由于 FuseDM 中的主题变量也是在 `:root` 下声明的，所以在有些情况下会由于优先级的问题无法成功覆盖。通过 `:root:root`可以显式地让你所写内容的优先级更高一些，从而确保主题变量的成功覆盖。
 :::
 
 ### 通过 ConfigProvider 覆盖
@@ -168,10 +168,10 @@ export default {
 ```
 
 ### 在 TypeScript 中使用
-在 TypeScript 中定义 themeVars 时，建议使用 Vant 提供的 `ConfigProviderThemeVars` 类型，可以提供完善的类型提示：
+在 TypeScript 中定义 themeVars 时，建议使用 FuseDM 提供的 `ConfigProviderThemeVars` 类型，可以提供完善的类型提示：
 
 ```js
-import type { ConfigProviderThemeVars } from 'vant';
+import type { ConfigProviderThemeVars } from '@design-middle-center/fuse-design-mobile';
 
 const themeVars: ConfigProviderThemeVars = {
   sliderBarHeight: '4px',
@@ -232,7 +232,7 @@ export default {
 ## 主题变量
 
 ### 变量类型
-Vant 中的 CSS 变量分为 基础变量 和 组件变量。组件变量会继承基础变量，因此在修改基础变量后，会影响所有相关的组件。
+FuseDM 中的 CSS 变量分为 基础变量 和 组件变量。组件变量会继承基础变量，因此在修改基础变量后，会影响所有相关的组件。
 
 ### 修改变量
 CSS 变量存在继承关系，组件变量会寻找最近的父级基础变量进行继承。
@@ -374,5 +374,5 @@ import type {
   ConfigProviderTheme,
   ConfigProviderThemeVars,
   ConfigProviderThemeVarsScope,
-} from 'vant';
+} from '@design-middle-center/fuse-design-mobile';
 ```

@@ -7,8 +7,9 @@ import './styles/miSans-Regular.css'
 import './styles/miSans-Bold.css'
 import Fused from '@design-middle-center/fuse-design-vue'
 
-import MFused from '@design-middle-center/fuse-design-mobile'
+import FuseDM from '@design-middle-center/fuse-design-mobile'
 import '@design-middle-center/fuse-design-mobile/lib/index.css'
+import '@design-middle-center/fuse-design-mobile/touchEmulator.js'
 
 import '@design-middle-center/fuse-design-vue/dist/style.css'
 import CustomNav from './components/CustomNav.vue'
@@ -64,6 +65,6 @@ export default {
     app.component('Navbar', CustomNavbar)
     app.component('DesignDoc', DesignDoc)
     app.use(Fused)
-    app.use(MFused)
+    app.use(FuseDM)
   }
 }
