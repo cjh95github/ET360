@@ -2,7 +2,7 @@
  * @Author: panchen panchen1@mychery.com
  * @Date: 2025-04-14 15:23:48
  * @LastEditors: panchen panchen1@mychery.com
- * @LastEditTime: 2025-04-14 19:07:06
+ * @LastEditTime: 2025-05-08 09:01:13
  * @Description:
  */
 import service from './service'
@@ -41,5 +41,12 @@ export default {
       params,
       method: 'get'
     })
-  }
+  },
+  getLogs: (params) => {
+    return service({
+      url: `/api/queryLogs`,
+      params,
+      method: 'get'
+    })
+  },
 }

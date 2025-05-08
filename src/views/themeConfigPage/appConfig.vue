@@ -2,7 +2,7 @@
  * @Author: panchen panchen1@mychery.com
  * @Date: 2025-03-24 09:08:57
  * @LastEditors: panchen panchen1@mychery.com
- * @LastEditTime: 2025-05-07 10:00:26
+ * @LastEditTime: 2025-05-08 10:46:29
  * @FilePath: /fused-design/src/views/themeConfigPage/appConfig.vue
  * @Description: 
 -->
@@ -96,6 +96,7 @@
                     <Button type="link" @click="view(record)">查看</Button>
                     <Button type="link" @click="edit(record)">编辑</Button>
                     <Button type="link" @click="preview(record)">预览</Button>
+                    <Button type="link" @click="viewLog(record)">操作日志</Button>
                   </template>
                 </template>
               </Table>
@@ -125,6 +126,7 @@
     >
       <Input v-model:value="formState.token" />
     </Modal>
+    <log-modal ref="logRef"></log-modal>
   </div>
 </template>
 
@@ -149,6 +151,7 @@ import infoIcon from '@/assets/svg/info.svg'
 import 'dayjs/locale/zh-cn'
 import zhCN from 'ant-design-vue/es/locale/zh_CN'
 import ThemeApi from '@/api/theme'
+import LogModal from './logModal.vue'
 
 // 国内1 国际2
 const marketEnv = ref('1')
@@ -161,6 +164,7 @@ const loading = ref(false)
 const actionType = ref('')
 const actionComponentType = ref('')
 const tableContainer = ref<HTMLElement | null>(null)
+const logRef = ref<InstanceType<typeof LogModal> | null>(null)
 const themeId = ref(0)
 
 const formState = reactive({ token: '' })
@@ -244,7 +248,7 @@ const columns = [
   {
     title: '皮肤名称',
     dataIndex: 'name',
-    key: 'name',
+    key: 'name'
   },
   {
     title: '皮肤类型',
@@ -273,7 +277,7 @@ const columns = [
     title: '操作',
     dataIndex: 'actions',
     key: 'actions',
-    width: 240
+    width: 300
   }
 ]
 
@@ -353,6 +357,14 @@ const edit = (record) => {
   actionType.value = '2'
   actionComponentType.value = 'edit'
   themeId.value = record.id
+}
+
+const viewLog = (record) => {
+  console.log('viewLog>>>', record)
+
+  if (logRef.value) {
+    logRef.value.toggleVisible(record.id)
+  }
 }
 
 const changeThemeStatus = (token?: string) => {
