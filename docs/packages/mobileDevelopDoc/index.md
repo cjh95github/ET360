@@ -45,7 +45,7 @@ $ yarn add @design-middle-center/fuse-design-mobile --save
 > [!TIP]
 > 强烈不推荐使用已构建文件，这样无法按需加载，而且难以获得底层依赖模块的 bug 快速修复支持。
 >
-> 注意：引入 fuse-design-Vant-umd.js 前你需要自行引入 vue、dayjs 及其相关插件。
+> 注意：引入 fuse-design-mobile-umd.js 前你需要自行引入 vue、dayjs 及其相关插件。
 
 如：
 ```
