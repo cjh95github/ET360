@@ -741,6 +741,88 @@
         {
           "text": "Picker",
           "link": "/mobileDevelopDoc/picker"
+        },
+        {
+          "text": "PickerGroup",
+          "link": "/mobileDevelopDoc/pickerGroup"
+        },
+        {
+          "text": "Radio",
+          "link": "/mobileDevelopDoc/radio"
+        },
+        {
+          "text": "Rate",
+          "link": "/mobileDevelopDoc/rate"
+        },
+        {
+          "text": "Search",
+          "link": "/mobileDevelopDoc/search"
+        },
+        {
+          "text": "Slider",
+          "link": "/mobileDevelopDoc/slider"
+        },
+        {
+          "text": "Signature",
+          "link": "/mobileDevelopDoc/signature"
+        },
+        {
+          "text": "Stepper",
+          "link": "/mobileDevelopDoc/stepper"
+        },
+        {
+          "text": "Switch",
+          "link": "/mobileDevelopDoc/switch"
+        },
+        {
+          "text": "TimePicker",
+          "link": "/mobileDevelopDoc/timePicker"
+        },
+        {
+          "text": "Uploader",
+          "link": "/mobileDevelopDoc/uploader"
+        }
+      ]
+    },
+    {
+      "text": "反馈组件",
+      "collapsed": false,
+      "items": [
+        {
+          "text": "ActionSheet",
+          "link": "/mobileDevelopDoc/actionSheet"
+        },
+        {
+          "text": "Barrage",
+          "link": "/mobileDevelopDoc/barrage"
+        },
+        {
+          "text": "Dialog",
+          "link": "/mobileDevelopDoc/dialog"
+        },
+        {
+          "text": "DropdownMenu",
+          "link": "/mobileDevelopDoc/dropdownMenu"
+        },
+        {
+          "text": "FloatingPanel",
+          "link": "/mobileDevelopDoc/floatingPanel"
+        },
+        {
+          "text": "FloatingBubble",
+          "link": "/mobileDevelopDoc/floatingBubble"
+        },
+        {
+          "text": "Loading",
+          "link": "/mobileDevelopDoc/loading"
+        },
+        {
+          "text": "Notify",
+          "link": "/mobileDevelopDoc/notify"
+        },
+        {
+          "text": "Overlay",
+          "link": "/mobileDevelopDoc/overlay"
         }
       ]
     }

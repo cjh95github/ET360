@@ -138,7 +138,7 @@ Cascader 组件常用于选择省市区，fuse-design-mobile 提供了一份中�
 
 ```js
 import { ref } from 'vue';
-import { useCascaderAreaData } from '@design-middle-center/fuse-design-mobile';
+import { useCascaderAreaData } from '@design-middle-center/fuse-design-mobile/dataArea.js';
 
 export default {
   setup() {
@@ -493,7 +493,7 @@ import type { CascaderProps, CascaderOption, CascaderFieldNames } from '@design-
 
 <script setup>
 import { ref } from 'vue';
-import { useCascaderAreaData } from '@design-middle-center/fuse-design-mobile';
+import { useCascaderAreaData } from '@design-middle-center/fuse-design-mobile/dataArea.js';
 import { closeToast, showLoadingToast } from 'vant';
 
 const show = ref(false);

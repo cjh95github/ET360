@@ -24,14 +24,16 @@
     "vue": "^3.5.13"
   },
   "peerDependencies": {
-    "@vant/touch-emulator": "^1.4.0",
+    "@vant/use": "^1.6.0",
     "@vant/area-data": "^2.0.0",
+    "@vant/touch-emulator": "^1.4.0",
     "vant": "^4.9.19",
     "vue": "^3.5.13"
   },
   "dependencies": {
     "@vant/area-data": "^2.0.0",
-    "vant": "^4.9.19",
-    "@vant/touch-emulator": "^1.4.0"
+    "@vant/touch-emulator": "^1.4.0",
+    "@vant/use": "^1.6.0",
+    "vant": "^4.9.19"
   }
 }

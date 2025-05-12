@@ -1,7 +1,6 @@
 import { default as Fused } from 'vant'
 export * from 'vant'
 export * from './lib/index.js'
-export * from '@vant/area-data'
 import * as components from './lib/index.js'
 export { themeVars, themeVarsDark, themeVarsLight } from './lib/FuseDMThemeConfig/themes.js'
 
