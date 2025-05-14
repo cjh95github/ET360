@@ -2,7 +2,7 @@
  * @Author: panchen panchen1@mychery.com
  * @Date: 2025-04-01 09:23:57
  * @LastEditors: panchen panchen1@mychery.com
- * @LastEditTime: 2025-04-29 10:05:28
+ * @LastEditTime: 2025-05-14 16:11:04
  * @Description: 
 -->
 <template>
@@ -38,6 +38,13 @@
           {{ config.label }}
         </a-radio>
       </a-radio-group>
+    </a-form-item>
+    <a-form-item label="上传目录">
+      <a-input
+        style="width: 1000px"
+        v-model:value="uploadConfig.filePath"
+        placeholder="不填的话默认上传到design-middle-center/下，填的话会上传到design-middle-center/${your-direction}/下，目录不存在的话会自动创建"
+      ></a-input>
     </a-form-item>
   </a-form>
   <a-upload
@@ -83,12 +90,12 @@ const handleChange = (info: UploadChangeParam) => {
 const ossConfigs = [
   {
     key: 'exeedDomesticOssConfig',
-    label: '星图国内（华为云）',
+    label: '星途国内（华为云）',
     api: 'uploadImg'
   },
   {
     key: 'exeedGlobalUatOssConfig',
-    label: '星图国际（华为云）',
+    label: '星途国际（华为云）',
     api: 'uploadImg'
   },
   {
@@ -101,6 +108,7 @@ const ossConfigs = [
 const uploadConfig = reactive({
   isCompress: false,
   isUnique: false,
+  filePath: '',
   oss: 'exeedDomesticOssConfig'
 })
 
