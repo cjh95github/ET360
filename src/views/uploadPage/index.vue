@@ -10,8 +10,7 @@ import FuseUpload from '@/components/fuseUpload.vue'
 
 <style scoped>
 .container {
-  height: 100vh;
+  height: calc(100vh - 60px);
   width: 100%;
-  padding-top: 60px;
 }
 </style>

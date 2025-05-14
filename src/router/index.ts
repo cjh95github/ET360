@@ -1,3 +1,10 @@
+/*
+ * @Author: panchen panchen1@mychery.com
+ * @Date: 2025-05-08 09:33:26
+ * @LastEditors: panchen panchen1@mychery.com
+ * @LastEditTime: 2025-05-09 14:42:36
+ * @Description: 
+ */
 import { createRouter, createWebHistory } from 'vue-router'
 import HomeView from '../views/HomeView.vue'
 import ThemeConfigPage from '../views/themeConfigPage/index.vue'
@@ -21,6 +28,11 @@ const router = createRouter({
       path: '/uploadPage',
       name: 'uploadPage',
       component: uploadPage
+    },
+    {
+      path: '/tokenPage',
+      name: 'tokenPage',
+      component: () => import('@/views/tokenPage/index.vue')
     },
     {
       path: '/skinTest',

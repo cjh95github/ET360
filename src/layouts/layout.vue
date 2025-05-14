@@ -2,12 +2,12 @@
  * @Author: panchen panchen1@mychery.com
  * @Date: 2025-03-21 16:31:58
  * @LastEditors: panchen panchen1@mychery.com
- * @LastEditTime: 2025-04-16 16:37:23
+ * @LastEditTime: 2025-05-09 15:20:44
  * @Description: 
 -->
 <script setup lang="ts">
 import { ref, onMounted, onBeforeUnmount } from 'vue'
-import { useRoute, RouterView } from 'vue-router'
+import { RouterView } from 'vue-router'
 import HeaderPC from './header.vue'
 import HeaderMobile from './headerMobile.vue'
 import FooterPC from './footer.vue'
@@ -40,10 +40,7 @@ onBeforeUnmount(() => {
   window.removeEventListener('resize', handleResize)
 })
 
-const router = useRoute()
-if (router.path === '/') {
-  showHeadFoot.value = true
-}
+showHeadFoot.value = location.pathname === '/'
 </script>
 
 <template>
