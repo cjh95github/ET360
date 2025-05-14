@@ -2,7 +2,7 @@
  * @Author: panchen panchen1@mychery.com
  * @Date: 2025-03-24 09:08:57
  * @LastEditors: panchen panchen1@mychery.com
- * @LastEditTime: 2025-05-07 10:00:26
+ * @LastEditTime: 2025-05-14 10:25:24
  * @FilePath: /fused-design/src/views/themeConfigPage/appConfig.vue
  * @Description: 
 -->
@@ -96,6 +96,7 @@
                     <Button type="link" @click="view(record)">查看</Button>
                     <Button type="link" @click="edit(record)">编辑</Button>
                     <Button type="link" @click="preview(record)">预览</Button>
+                    <Button type="link" @click="viewLog(record)">操作日志</Button>
                   </template>
                 </template>
               </Table>
@@ -125,6 +126,7 @@
     >
       <Input v-model:value="formState.token" />
     </Modal>
+    <log-modal ref="logRef"></log-modal>
   </div>
 </template>
 
@@ -149,6 +151,8 @@ import infoIcon from '@/assets/svg/info.svg'
 import 'dayjs/locale/zh-cn'
 import zhCN from 'ant-design-vue/es/locale/zh_CN'
 import ThemeApi from '@/api/theme'
+import LogModal from './logModal.vue'
+import { appIds } from '@/appEnum'
 
 // 国内1 国际2
 const marketEnv = ref('1')
@@ -161,9 +165,16 @@ const loading = ref(false)
 const actionType = ref('')
 const actionComponentType = ref('')
 const tableContainer = ref<HTMLElement | null>(null)
+const logRef = ref<InstanceType<typeof LogModal> | null>(null)
 const themeId = ref(0)
 
-const formState = reactive({ token: '' })
+interface FormState {
+  token: string
+}
+
+const formState = reactive<FormState>({
+  token: ''
+})
 const tokenVisible = ref(false)
 const themeState = {}
 
@@ -175,33 +186,7 @@ const setToken = async () => {
   sessionStorage.setItem('token', formState.token)
 }
 
-const appList = ref([
-  {
-    label: 'iCAR',
-    key: 'icar',
-    icon: getAssetsFile('svg/icar.svg')
-  },
-  {
-    label: '奇瑞',
-    key: 'chery',
-    icon: getAssetsFile('svg/chery.svg')
-  },
-  {
-    label: 'nextAI',
-    key: 'nextai',
-    icon: getAssetsFile('svg/nextai.svg')
-  }
-  // {
-  //   label: '星图',
-  //   key: 'exeed',
-  //   icon: getAssetsFile('svg/exeed.svg')
-  // },
-  // {
-  //   label: '捷途',
-  //   key: 'jetour',
-  //   icon: getAssetsFile('svg/jetour.svg')
-  // }
-])
+const appList = ref(appIds)
 
 const dynamicComponentMap = {
   cheryedit: CheryEditTheme,
@@ -210,15 +195,25 @@ const dynamicComponentMap = {
   icarpreview: IcarPreviewTheme
 }
 
+const StatusEnum = {
+  ENABLED: '1',
+  DISABLED: '2'
+} as const
+
+const TypeEnum = {
+  COMMON: '1',
+  GLOBAL: '2'
+} as const
+
 const statusMap = {
-  1: '启用',
-  2: '停用'
-}
+  [StatusEnum.ENABLED]: '启用',
+  [StatusEnum.DISABLED]: '停用'
+} as const
 
 const typeMap = {
-  1: '通用',
-  2: '全局应用'
-}
+  [TypeEnum.COMMON]: '通用',
+  [TypeEnum.GLOBAL]: '全局应用'
+} as const
 
 // TODO 测试数据 需要从后端获取
 const EnvOption = [
@@ -244,7 +239,7 @@ const columns = [
   {
     title: '皮肤名称',
     dataIndex: 'name',
-    key: 'name',
+    key: 'name'
   },
   {
     title: '皮肤类型',
@@ -273,7 +268,7 @@ const columns = [
     title: '操作',
     dataIndex: 'actions',
     key: 'actions',
-    width: 240
+    width: 300
   }
 ]
 
@@ -353,6 +348,14 @@ const edit = (record) => {
   actionType.value = '2'
   actionComponentType.value = 'edit'
   themeId.value = record.id
+}
+
+const viewLog = (record) => {
+  console.log('viewLog>>>', record)
+
+  if (logRef.value) {
+    logRef.value.toggleVisible(record.id)
+  }
 }
 
 const changeThemeStatus = (token?: string) => {
