@@ -625,7 +625,7 @@ export default {
 
 ```js
 import { ref } from 'vue';
-import { areaList } from '@vant/area-data';
+import { areaList } from '@design-middle-center/fuse-design-mobile/dataArea.js';
 
 export default {
   setup() {
@@ -785,7 +785,7 @@ formRef.value?.submit();
 
 <script setup>
 import { ref } from 'vue';
-import { areaList } from '@vant/area-data';
+import { areaList } from '@design-middle-center/fuse-design-mobile/dataArea.js';
 
 const username = ref('');
 const password = ref('');
