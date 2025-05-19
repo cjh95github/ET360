@@ -243,7 +243,7 @@ export default {
 
 ```js
 import { ref } from 'vue';
-import { closeToast, showLoadingToast } from 'vant';
+import { closeToast, showLoadingToast } from '@design-middle-center/fuse-design-mobile';
 
 export default {
   setup() {
@@ -494,7 +494,7 @@ import type { CascaderProps, CascaderOption, CascaderFieldNames } from '@design-
 <script setup>
 import { ref } from 'vue';
 import { useCascaderAreaData } from '@design-middle-center/fuse-design-mobile/dataArea.js';
-import { closeToast, showLoadingToast } from 'vant';
+import { closeToast, showLoadingToast } from '@design-middle-center/fuse-design-mobile';
 
 const show = ref(false);
 const fieldValue = ref('');

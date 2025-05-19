@@ -64,7 +64,7 @@ Search 组件提供了 `search` 和 `cancel` 事件，`search` 事件在点击�
 
 ```js
 import { ref } from 'vue';
-import { showToast } from 'vant';
+import { showToast } from '@design-middle-center/fuse-design-mobile';
 
 export default {
   setup() {

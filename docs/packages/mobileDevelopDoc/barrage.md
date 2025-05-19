@@ -45,7 +45,7 @@ export default {
       { id: 102, text: '移动端' },
       { id: 103, text: 'Vue' },
       { id: 104, text: '组件库' },
-      { id: 105, text: 'VantUI' },
+      { id: 105, text: 'FuseMDUI' },
       { id: 106, text: '666' },
     ];
 
@@ -97,7 +97,7 @@ export default {
       { id: 102, text: '移动端' },
       { id: 103, text: 'Vue' },
       { id: 104, text: '组件库' },
-      { id: 105, text: 'VantUI' },
+      { id: 105, text: 'FuseMDUI' },
       { id: 106, text: '666' },
     ];
 
@@ -176,7 +176,7 @@ import type { BarrageProps, BarrageItem, BarrageInstance } from '@design-middle-
     { id: 102, text: '移动端' },
     { id: 103, text: 'Vue' },
     { id: 104, text: '组件库' },
-    { id: 105, text: 'VantUI' },
+    { id: 105, text: 'FuseMDUI' },
     { id: 106, text: '666' },
   ];
 

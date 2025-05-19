@@ -8,7 +8,7 @@
 
 ```js
 import { createApp } from 'vue';
-import { Space } from 'vant';
+import { Space } from '@design-middle-center/fuse-design-mobile';
 
 const app = createApp();
 app.use(Space);

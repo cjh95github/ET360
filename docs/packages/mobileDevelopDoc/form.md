@@ -176,7 +176,7 @@ export default {
 
 ```js
 import { ref } from 'vue';
-import { closeToast, showLoadingToast } from 'vant';
+import { closeToast, showLoadingToast } from '@design-middle-center/fuse-design-mobile';
 
 export default {
   setup() {
@@ -764,14 +764,14 @@ export default {
 组件导出以下类型定义：
 
 ```ts
-import type { FormProps, FormInstance } from 'vant';
+import type { FormProps, FormInstance } from '@design-middle-center/fuse-design-mobile';
 ```
 
 `FormInstance` 是组件实例的类型，用法如下：
 
 ```ts
 import { ref } from 'vue';
-import type { FormInstance } from 'vant';
+import type { FormInstance } from '@design-middle-center/fuse-design-mobile';
 
 const formRef = ref<FormInstance>();
 
@@ -785,7 +785,7 @@ formRef.value?.submit();
 
 <script setup>
 import { ref } from 'vue';
-import { areaList } from '@design-middle-center/fuse-design-mobile';
+import { areaList } from '@design-middle-center/fuse-design-mobile/dataArea.js';
 
 const username = ref('');
 const password = ref('');

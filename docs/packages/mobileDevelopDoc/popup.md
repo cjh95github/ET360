@@ -282,7 +282,7 @@ export default {
 
 ```js
 import { ref } from 'vue';
-import { showToast } from 'vant';
+import { showToast } from '@design-middle-center/fuse-design-mobile';
 
 export default {
   setup() {
@@ -395,7 +395,7 @@ import type {
 
 <script setup>
 import { ref } from 'vue';
-import { showToast } from 'vant';
+import { showToast } from '@design-middle-center/fuse-design-mobile';
 
 const show1 = ref(false);
 const show2 = ref(false);
