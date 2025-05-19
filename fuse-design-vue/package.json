@@ -17,6 +17,10 @@
     ".": {
       "import": "./dist/fuse-design-vue-es.js",
       "require": "./dist/fuse-design-vue-umd.js"
+    },
+    "./style": {
+      "import":  "./dist/style.css",
+      "require":  "./dist/style.css"
     }
   },
   "repository": {

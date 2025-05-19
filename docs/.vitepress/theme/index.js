@@ -12,7 +12,7 @@ import FuseDM from '@design-middle-center/fuse-design-mobile'
 import '@design-middle-center/fuse-design-mobile/lib/index.css'
 import '@design-middle-center/fuse-design-mobile/touchEmulator.js'
 
-import '@design-middle-center/fuse-design-vue/dist/style.css'
+import '@design-middle-center/fuse-design-vue/style'
 import CustomNav from './components/CustomNav.vue'
 
 function detectOS() {
