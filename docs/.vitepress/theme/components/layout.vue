@@ -8,37 +8,39 @@ const { page } = useData()
 
 const isShowNav = ref(true)
 
-const basicSrc = '/vitePress/mobileDevelopDoc/mobile/index.html';
+const basicSrc = '/vitePress/mobileDevelopDoc/mobile/index.html'
 
-const iframeSrc = ref(basicSrc);
+const iframeSrc = ref(basicSrc)
 
 watch(
   page,
   (newPage) => {
-    let filePath = newPage.filePath;
+    let filePath = newPage.filePath
     if (/mobile\/index.md/.test(filePath)) {
-      return;
+      return
     }
 
-    let params = filePath.split('/').pop().split('.')[0];
-    iframeSrc.value = `${basicSrc}?name=${params}`;
+    let params = filePath.split('/').pop().split('.')[0]
+    iframeSrc.value = `${basicSrc}?name=${params}`
 
     if (/mobileDevelopDoc/.test(filePath)) {
-      isShowNav.value = false;
+      isShowNav.value = false
     } else {
-      isShowNav.value = true;
+      isShowNav.value = true
     }
     nextTick(() => {
-      let oDom = document.querySelector('.VPDoc .aside .aside-container')
-      if (/mobileDevelopDoc/.test(filePath)) {
-        if (oDom) {
-          oDom.style.width = '360px';
-          oDom.style.right = '10px';
-        }
-      } else {
-        if (oDom) {
-          oDom.style.width = '';
-          oDom.style.right = '';
+      if (typeof document !== 'undefined') {
+        let oDom = document?.querySelector('.VPDoc .aside .aside-container')
+        if (/mobileDevelopDoc/.test(filePath)) {
+          if (oDom) {
+            oDom.style.width = '360px'
+            oDom.style.right = '10px'
+          }
+        } else {
+          if (oDom) {
+            oDom.style.width = ''
+            oDom.style.right = ''
+          }
         }
       }
     })
@@ -51,11 +53,5 @@ watch(
 
 <template>
   <VPDocAsideOutline v-if="isShowNav" />
-  <iframe
-    v-else
-    :src="iframeSrc"
-    frameborder="0"
-    width="100%"
-    height="640px"
-  ></iframe>
+  <iframe v-else :src="iframeSrc" frameborder="0" width="100%" height="640px"></iframe>
 </template>

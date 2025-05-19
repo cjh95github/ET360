@@ -9,8 +9,8 @@
 
   const comp = shallowRef(null);
 
-  const urlParams = new URLSearchParams(window.location.search);
-  const name = ref(urlParams.get('name'));
+  let urlParams = '';
+  const name = ref('');
 
   const comps = {
     button: Button,
@@ -18,9 +18,11 @@
     barrage: Barrage
   }
 
-  comp.value = comps[name.value];
-
   onMounted(() => {
+    urlParams = new URLSearchParams(window.location.search);
+    name.value = urlParams.get('name');
+    comp.value = comps[name.value];
+
     document.querySelector('.VPDocFooter').style.display = 'none';
     document.querySelector('.VPSidebar').style.display = 'none';
     document.querySelector('.VPLocalNav').style.display = 'none';
