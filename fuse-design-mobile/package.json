@@ -17,16 +17,6 @@
     "type": "git",
     "url": ""
   },
-  "exports": {
-    ".": {
-      "import": "./dist/fuse-design-vue-es.js",
-      "require": "./dist/fuse-design-vue-umd.js"
-    },
-    "./style": {
-      "import":  "./dist/style.css",
-      "require":  "./dist/style.css"
-    }
-  },
   "devDependencies": {
     "@vant/auto-import-resolver": "^1.3.0",
     "@vitejs/plugin-vue": "^5.2.1",
