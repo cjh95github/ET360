@@ -1,3 +1,4 @@
+
 import DefaultTheme from 'vitepress/theme'
 import CustomLayout from './components/CustomLayout.vue'
 import CustomNavbar from './components/Navbar.vue'
@@ -13,6 +14,7 @@ import '@design-middle-center/fuse-design-mobile/touchEmulator.js'
 
 import '@design-middle-center/fuse-design-vue/dist/style.css'
 import CustomNav from './components/CustomNav.vue'
+
 function detectOS() {
   const userAgent = navigator.userAgent
   if (!userAgent.includes('Mac')) {
@@ -21,7 +23,7 @@ function detectOS() {
 }
 
 export default {
-  ...DefaultTheme,
+  extends: DefaultTheme,
   enhanceApp({ app, router, siteData, isServer }) {
     app.component('CustomNav', CustomNav)
     // Override the default Navbar component

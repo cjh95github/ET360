@@ -1,4 +1,5 @@
 import path from 'path'
+import { fileURLToPath, URL } from 'node:url'
 import { defineConfig } from 'vitepress'
 
 const sidebars = await import('./sidebars.json')
@@ -61,10 +62,22 @@ export default defineConfig(({ mode }) => {
     // ],
     vite: {
       resolve: {
-        alias: {
-          '@': path.resolve(__dirname, '../../src'),
-          '%': path.resolve(__dirname, '../../fuse-design-vue/index.js')
-        }
+        alias: [
+          {
+            find: path.resolve(__dirname, '../../src'),
+            replacement: '@'
+          },
+          {
+            find: path.resolve(__dirname, '../../fuse-design-vue/index.js'),
+            replacement: '%'
+          },
+          {
+            find: /^.*\/VPDocAside\.vue$/,
+            replacement: fileURLToPath(
+              new URL('./theme/components/layout.vue', import.meta.url)
+            )
+          }
+        ]
       }
     }
   }

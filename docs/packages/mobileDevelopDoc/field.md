@@ -596,7 +596,7 @@ import type {
 
 ```ts
 import { ref } from 'vue';
-import type { FieldInstance } from 'vant';
+import type { FieldInstance } from '@design-middle-center/fuse-design-mobile';
 
 const fieldRef = ref<FieldInstance>();
 

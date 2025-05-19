@@ -464,7 +464,7 @@ export default {
 
 ```js
 import { ref } from 'vue';
-import type { CheckboxGroupInstance } from 'vant';
+import type { CheckboxGroupInstance } from '@design-middle-center/fuse-design-mobile';
 
 const checkboxGroupRef = ref<CheckboxGroupInstance>();
 

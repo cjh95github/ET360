@@ -1,0 +1,1 @@
+export * from '@vant/auto-import-resolver';

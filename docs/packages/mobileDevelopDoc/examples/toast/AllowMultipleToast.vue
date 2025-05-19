@@ -5,7 +5,7 @@
   </van-space>
 </template>
 <script setup>
-import { showToast, allowMultipleToast } from 'vant'
+import { showToast, allowMultipleToast } from '@design-middle-center/fuse-design-mobile'
 
 let t1 = null
 let t2 = null

@@ -18,15 +18,17 @@
     "url": ""
   },
   "devDependencies": {
+    "@vant/auto-import-resolver": "^1.3.0",
     "@vitejs/plugin-vue": "^5.2.1",
     "@vitejs/plugin-vue-jsx": "^4.1.1",
     "vite": "^5.4.11",
     "vue": "^3.5.13"
   },
   "peerDependencies": {
-    "@vant/use": "^1.6.0",
+    "@vant/auto-import-resolver": "^1.3.0",
     "@vant/area-data": "^2.0.0",
     "@vant/touch-emulator": "^1.4.0",
+    "@vant/use": "^1.6.0",
     "vant": "^4.9.19",
     "vue": "^3.5.13"
   },

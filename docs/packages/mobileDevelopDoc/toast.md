@@ -242,7 +242,7 @@ export default {
 ## API
 
 ### 方法
-Vant 中导出了以下 Toast 相关的辅助函数：
+FuseMD 中导出了以下 Toast 相关的辅助函数：
 
 | 方法名 | 说明 | 参数 | 返回值 |
 | --- | --- | --- | --- |
@@ -366,7 +366,7 @@ import type {
 | --van-toast-position-bottom-distance | `20%` | - |
 
 <script setup>
-import { showToast, showLoadingToast, showSuccessToast, showFailToast, closeToast, allowMultipleToast } from 'vant';
+import { showToast, showLoadingToast, showSuccessToast, showFailToast, closeToast, allowMultipleToast } from '@design-middle-center/fuse-design-mobile';
 import AllowMultipleToast from './examples/toast/AllowMultipleToast.vue';
 const toast1 = () => showToast('提示内容');
 const toast2 = () => showLoadingToast({

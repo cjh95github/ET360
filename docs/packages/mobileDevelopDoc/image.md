@@ -108,7 +108,7 @@ app.use(VanImage);
 
 ```js
 import { createApp } from 'vue';
-import { Lazyload } from 'vant';
+import { Lazyload } from '@design-middle-center/fuse-design-mobile';
 
 const app = createApp();
 app.use(Lazyload);
