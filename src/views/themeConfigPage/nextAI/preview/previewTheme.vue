@@ -3,7 +3,7 @@
   components: panchen panchen1@mychery.com
  * @Date: 2025-03-31 14:25:21
  * @LastEditors: panchen panchen1@mychery.com
- * @LastEditTime: 2025-05-20 17:59:09
+ * @LastEditTime: 2025-05-22 08:59:45
  * @Description: 
 -->
 <template>
@@ -11,7 +11,7 @@
     <div class="preview-content">
       <div class="pc preview">
         <div class="title">PC端</div>
-        <img class="bg-image" :src="getAssetsFile('images/preview/nextAI/pc.png')" />
+        <img class="bg-image" :src="getAssetsFile('images/preview/nextAI/pc.jpeg')" />
         <div class="theme-content">
           <img class="title-icon" :src="dataSource.iconList[0]?.url" />
           <div class="btn-list">
@@ -28,7 +28,7 @@
       </div>
       <div class="mobile preview">
         <div class="title">移动端</div>
-        <img class="bg-image" :src="getAssetsFile('images/preview/nextAI/mobile.png')" />
+        <img class="bg-image" :src="getAssetsFile('images/preview/nextAI/mobile.jpeg')" />
         <div class="theme-content">
           <img class="title-icon" :src="dataSource.iconList[0]?.url" />
           <div class="btn-list">
