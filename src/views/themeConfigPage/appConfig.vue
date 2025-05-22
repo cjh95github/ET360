@@ -2,7 +2,7 @@
  * @Author: panchen panchen1@mychery.com
  * @Date: 2025-03-24 09:08:57
  * @LastEditors: panchen panchen1@mychery.com
- * @LastEditTime: 2025-05-14 10:25:24
+ * @LastEditTime: 2025-05-20 14:02:30
  * @FilePath: /fused-design/src/views/themeConfigPage/appConfig.vue
  * @Description: 
 -->
@@ -25,7 +25,7 @@
       <div class="app-logos">
         <div
           class="app-logo"
-          :class="{ active: activeLogoIndex === index, disabled: index >= 2 }"
+          :class="{ active: activeLogoIndex === index }"
           v-for="(item, index) in appList"
           :key="index"
           @click="toggleIcon(index)"
@@ -45,7 +45,7 @@
         <div class="app-theme-list">
           <div class="theme-header">
             <div class="header-left">
-              <div class="theme-title">{{ curApp.label }}汽车APP</div>
+              <div class="theme-title">{{ curApp.label }}</div>
               <div class="theme-count">（共{{ dataSource.length }}款皮肤）</div>
             </div>
             <div class="env-select">
@@ -147,6 +147,8 @@ import CheryEditTheme from './chery/edit/editTheme.vue'
 import CheryPreviewTheme from './chery/preview/previewTheme.vue'
 import IcarEditTheme from './icar/edit/editTheme.vue'
 import IcarPreviewTheme from './icar/preview/previewTheme.vue'
+import NextAIEditTheme from './nextAI/edit/editTheme.vue'
+import NextAIPreviewTheme from './nextAI/preview/previewTheme.vue'
 import infoIcon from '@/assets/svg/info.svg'
 import 'dayjs/locale/zh-cn'
 import zhCN from 'ant-design-vue/es/locale/zh_CN'
@@ -192,7 +194,9 @@ const dynamicComponentMap = {
   cheryedit: CheryEditTheme,
   cherypreview: CheryPreviewTheme,
   icaredit: IcarEditTheme,
-  icarpreview: IcarPreviewTheme
+  icarpreview: IcarPreviewTheme,
+  nextAIedit: NextAIEditTheme,
+  nextAIpreview: NextAIPreviewTheme
 }
 
 const StatusEnum = {
@@ -281,7 +285,6 @@ const toggleEnv = (envCode) => {
 }
 
 const toggleIcon = (index) => {
-  if (index >= 2) return
   activeLogoIndex.value = index
   goback()
   // TODO 根据品牌拉取最新的列表数据

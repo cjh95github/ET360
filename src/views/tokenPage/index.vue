@@ -2,7 +2,7 @@
  * @Author: panchen panchen1@mychery.com
  * @Date: 2025-05-08 14:03:47
  * @LastEditors: panchen panchen1@mychery.com
- * @LastEditTime: 2025-05-14 10:26:17
+ * @LastEditTime: 2025-05-15 16:40:59
  * @Description: 
 -->
 <template>
@@ -40,7 +40,7 @@
       </Form>
     </div>
     <div class="body">
-      <Table :columns="columns" :data-source="tokenList"></Table>
+      <Table :columns="columns" :data-source="tokenList" :pagination="false"></Table>
     </div>
   </div>
 </template>
@@ -92,6 +92,10 @@ const columns = [
   {
     title: '所属应用',
     dataIndex: 'appId'
+  },
+  {
+    title: '秘钥',
+    dataIndex: 'id'
   },
   {
     title: '创建时间',
