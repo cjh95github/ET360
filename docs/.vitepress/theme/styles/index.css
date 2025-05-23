@@ -396,17 +396,26 @@ body {
 }
 
 /* 修改vant为原始值 避免上面样式的影响 */
-.van-number-keyboard__header .van-number-keyboard__title{
+.van-number-keyboard__header .van-number-keyboard__title {
   margin: 0;
   padding: 0;
   font-size: 16px;
 }
 
-.van-picker-column .van-picker-column__wrapper{
+.van-picker-column .van-picker-column__wrapper {
   margin: 0;
   padding: 0;
 }
 
-.van-picker-column .van-picker-column__wrapper li{
+.van-picker-column .van-picker-column__wrapper li {
   margin: 0;
+}
+
+.vp-doc h1 .header-anchor,
+.vp-doc h2 .header-anchor,
+.vp-doc h3 .header-anchor,
+.vp-doc h4 .header-anchor,
+.vp-doc h5 .header-anchor,
+.vp-doc h6 .header-anchor {
+  display: none;
 }
