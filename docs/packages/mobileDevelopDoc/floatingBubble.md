@@ -19,9 +19,6 @@ app.use(FloatingBubble);
 ### 基础用法
 浮动气泡默认展示在右下角，并允许在 y 轴方向上下拖拽，你可以通过 `icon` 属性设置气泡的图标。
 
-<van-button @click="displayShow1">展示基础气泡</van-button>
-<van-floating-bubble icon="chat" @click="onClick" v-if="show1" />
-
 ```html
 <van-floating-bubble icon="chat" @click="onClick" />
 ```
@@ -41,16 +38,6 @@ export default {
 
 ### 自由拖拽和磁吸
 允许 x 和 y 轴方向拖拽，吸附到 x 轴方向最近一边。
-
-<van-button @click="displayShow2">展示自由拖拽气泡</van-button>
-
-<van-floating-bubble
-  axis="xy"
-  icon="chat"
-  magnetic="x"
-  v-if="show2"
-  @offset-change="onOffsetChange"
-/>
 
 ```html
 <van-floating-bubble
@@ -76,10 +63,6 @@ export default {
 
 ### 双向绑定
 使用 `v-model:offset` 控制 FloatingBubble 的位置。
-
-<van-button @click="displayShow3">展示双向绑定气泡</van-button>
-
-<van-floating-bubble v-model:offset="offset" axis="xy" icon="chat" v-if="show3"/>
 
 ```html
 <van-floating-bubble v-model:offset="offset" axis="xy" icon="chat" />
@@ -149,40 +132,3 @@ export type {
 | --van-floating-bubble-color | `var(--van-background-2)` | - |
 | --van-floating-bubble-z-index | `999` | - |
 | --van-floating-bubble-border-radius | `--van-floating-bubble-border-radius` | - |
-
-<script setup>
-  import { ref } from 'vue'
-  import { showToast } from '@design-middle-center/fuse-design-mobile';
-
-  const onClick = () => {
-    showToast('点击气泡');
-  }
-
-  const onOffsetChange = (offset) => {
-    showToast(`x: ${offset.x.toFixed(0)}, y: ${offset.y.toFixed(0)}`);
-  }
-
-  const show1 = ref(false);
-  const show2 = ref(false);
-
-  const displayShow1 = () => {
-    show1.value = true;
-    show2.value = false;
-    show3.value = false;
-  }
-
-  const displayShow2 = () => {
-    show2.value = true;
-    show1.value = false;
-    show3.value = false;
-  }
-
-  const show3 = ref(false);
-  const displayShow3 = () => {
-    show3.value = true;
-    show1.value = false;
-    show2.value = false;
-  }
-
-  const offset = ref({ x: 200, y: 400 });
-</script>

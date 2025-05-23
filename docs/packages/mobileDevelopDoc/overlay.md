@@ -18,9 +18,6 @@ app.use(Overlay);
 
 ### 基础用法
 
-<van-button type="primary" text="显示遮罩层" @click="show = true" />
-<van-overlay :show="show" @click="show = false" />
-
 ```html
 <van-button type="primary" text="显示遮罩层" @click="show = true" />
 <van-overlay :show="show" @click="show = false" />
@@ -39,14 +36,6 @@ export default {
 
 ### 嵌入内容
 通过默认插槽可以在遮罩层上嵌入任意内容。
-
-<van-button type="primary" text="显示遮罩层" @click="show1 = true" />
-
-<van-overlay :show="show1" @click="show1 = false">
-  <div class="wrapper">
-    <div class="block" @click.stop />
-  </div>
-</van-overlay>
 
 ```html
 <van-overlay :show="show" @click="show = false">
@@ -73,10 +62,6 @@ export default {
 
 ### 设置 z-index
 Overlay 组件默认的 z-index 层级为 `1`，你可以通过 `z-index` 属性设置它的 z-index 层级。
-
-<van-button type="primary" text="显示遮罩层" @click="show2 = true" />
-
-<van-overlay z-index="100" :show="show2" @click="show2 = false"/>
 
 ```html
 <van-overlay z-index="100" />

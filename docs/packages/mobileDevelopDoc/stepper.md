@@ -19,8 +19,6 @@ app.use(Stepper);
 ### 基础用法
 通过 `v-model` 绑定输入值，可以通过 `change` 事件监听到输入值的变化。
 
-<van-stepper v-model="value" />
-
 ```html
 <van-stepper v-model="value" />
 ```
@@ -39,16 +37,12 @@ export default {
 ### 步长设置
 通过 `step` 属性设置每次点击增加或减少按钮时变化的值，默认为 `1`。
 
-<van-stepper v-model="value1" step="2" />
-
 ```html
 <van-stepper v-model="value" step="2" />
 ```
 
 ### 限制输入范围
 通过 `min` 和 `max` 属性限制输入值的范围，默认超出范围后会自动校正最大值或最小值，通过 `auto-fixed` 可以关闭自动校正。
-
-<van-stepper v-model="value2" min="5" max="8" />
 
 ```html
 <van-stepper v-model="value" min="5" max="8" />
@@ -57,16 +51,12 @@ export default {
 ### 限制输入整数
 设置 `integer` 属性后，输入框将限制只能输入整数。
 
-<van-stepper v-model="value3" integer />
-
 ```html
 <van-stepper v-model="value" integer />
 ```
 
 ### 禁用状态
 通过设置 `disabled` 属性来禁用步进器，禁用状态下无法点击按钮或修改输入框。
-
-<van-stepper v-model="value4" disabled />
 
 ```html
 <van-stepper v-model="value" disabled />
@@ -75,16 +65,12 @@ export default {
 ### 禁用输入框
 通过设置 `disable-input` 属性来禁用输入框，此时按钮仍然可以点击。
 
-<van-stepper v-model="value5" disable-input />
-
 ```html
 <van-stepper v-model="value" disable-input />
 ```
 
 ### 固定小数位数
 通过设置 `decimal-length` 属性可以保留固定的小数位数。
-
-<van-stepper v-model="value6" step="0.2" :decimal-length="1" />
 
 ```html
 <van-stepper v-model="value" step="0.2" :decimal-length="1" />
@@ -93,8 +79,6 @@ export default {
 ### 自定义大小
 通过 `input-width` 属性设置输入框宽度，通过 `button-size` 属性设置按钮大小和输入框高度。
 
-<van-stepper v-model="value7" input-width="40px" button-size="32px" />
-
 ```html
 <van-stepper v-model="value" input-width="40px" button-size="32px" />
 ```
@@ -102,16 +86,12 @@ export default {
 ### 异步变更
 通过 `before-change` 属性可以在输入值变化前进行校验和拦截。
 
-<van-stepper v-model="value8" :before-change="beforeChange" />
-
 ```html
 <van-stepper v-model="value" :before-change="beforeChange" />
 ```
 
 ### 圆角风格
 将 `theme` 设置为 `round` 来展示圆角风格的步进器。
-
-<van-stepper v-model="value9" theme="round" button-size="22" disable-input />
 
 ```html
 <van-stepper v-model="value" theme="round" button-size="22" disable-input />
@@ -196,35 +176,3 @@ import type { StepperTheme, StepperProps } from '@design-middle-center/fuse-desi
 ```html
 <van-stepper v-model.number="value" />
 ```
-
-<script setup>
-  import { ref } from 'vue';
-
-  const value = ref(1);
-
-  const value1 = ref(1);
-
-  const value2 = ref(1);
-
-  const value3 = ref(1);
-
-  const value4 = ref(1);
-
-  const value5 = ref(1);
-
-  const value6 = ref(1);
-
-  const value7 = ref(1);
-
-  const value8 = ref(1);
-
-  const beforeChange = (value) => {
-    return new Promise((resolve) => {
-      setTimeout(() => {
-        resolve(value !== 5);
-      }, 500);
-    });
-  };
-
-  const value9 = ref(1);
-</script>

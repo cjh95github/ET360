@@ -19,18 +19,12 @@ app.use(Calendar);
 ### 选择切换模式
 默认所有月份将以平铺方式展示，不显示切换按钮，当月份过多时可能会影响页面交互性能。可以通过设置 `switch-mode` 属性，展示年月切换按钮。
 
-<van-button @click="show = true">日历</van-button>
-<van-calendar v-model:show="show" switch-mode="year-month" />
-
 ```html
 <van-calendar v-model:show="show" switch-mode="year-month" />
 ```
 
 ### 选择单个日期
 下面演示了结合单元格来使用日历组件的用法，日期选择完成后会触发 `confirm` 事件。
-
-<van-cell title="选择单个日期" :value="date" @click="show1 = true" />
-<van-calendar v-model:show="show1" @confirm="onConfirm" />
 
 ```html
 <van-cell title="选择单个日期" :value="date" @click="show = true" />
@@ -65,9 +59,6 @@ export default {
 ### 选择多个日期
 设置 `type` 为 `multiple` 后可以选择多个日期，此时 `confirm` 事件返回的 `date` 为数组结构，数组包含若干个选中的日期。
 
-<van-cell title="选择多个日期" :value="text" @click="show2 = true" />
-<van-calendar v-model:show="show2" type="multiple" @confirm="onConfirm2" />
-
 ```html
 <van-cell title="选择多个日期" :value="text" @click="show = true" />
 <van-calendar v-model:show="show" type="multiple" @confirm="onConfirm" />
@@ -97,9 +88,6 @@ export default {
 
 ### 选择日期区间
 设置 `type` 为 `range` 后可以选择日期区间，此时 `confirm` 事件返回的 `date` 为数组结构，数组第一项为开始时间，第二项为结束时间。
-
-<van-cell title="选择日期区间" :value="date3" @click="show3 = true" />
-<van-calendar v-model:show="show3" type="range" @confirm="onConfirm3" />
 
 ```html
 <van-cell title="选择日期区间" :value="date" @click="show = true" />
@@ -138,9 +126,6 @@ export default {
 ### 快捷选择
 将 `show-confirm` 设置为 `false` 可以隐藏确认按钮，这种情况下选择完成后会立即触发 `confirm` 事件。
 
-<van-button @click="show4 = true">隐藏确认按钮</van-button>
-<van-calendar v-model:show="show4" :show-confirm="false" />
-
 ```html
 <van-calendar v-model:show="show" :show-confirm="false" />
 ```
@@ -148,18 +133,12 @@ export default {
 ### 自定义颜色
 通过 `color` 属性可以自定义日历的颜色，对选中日期和底部按钮生效。
 
-<van-button @click="show5 = true">自定义颜色</van-button>
-<van-calendar v-model:show="show5" color="#ee0a24" />
-
 ```html
 <van-calendar v-model:show="show" color="#ee0a24" />
 ```
 
 ### 自定义日期范围
 通过 `min-date` 和 `max-date` 定义日历的范围。
-
-<van-button @click="show6 = true">自定义日期范围</van-button>
-<van-calendar v-model:show="show6" :min-date="minDate" :max-date="maxDate" />
 
 ```html
 <van-calendar v-model:show="show6" :min-date="minDate" :max-date="maxDate" />
@@ -184,14 +163,6 @@ export default {
 ### 自定义按钮文字
 通过 `confirm-text` 设置按钮文字，通过 `confirm-disabled-text` 设置按钮禁用时的文字。
 
-<van-button @click="show7 = true">自定义按钮文字</van-button>
-<van-calendar
-  v-model:show="show7"
-  type="range"
-  confirm-text="完成"
-  confirm-disabled-text="请选择结束时间"
-/>
-
 ```html
 <van-calendar
   v-model:show="show"
@@ -203,9 +174,6 @@ export default {
 
 ### 自定义日期文案
 通过传入 `formatter` 函数来对日历上每一格的内容进行格式化。
-
-<van-button @click="show8 = true">自定义日期文案</van-button>
-<van-calendar v-model:show="show8" type="range" :formatter="formatter" />
 
 ```html
 <van-calendar v-model:show="show" type="range" :formatter="formatter" />
@@ -247,18 +215,12 @@ export default {
 ### 自定义弹出位置
 通过 `position` 属性自定义弹出层的弹出位置，可选值为 `top`、`left`、`right`。
 
-<van-button @click="show9 = true">右侧弹出</van-button>
-<van-calendar v-model:show="show9" :round="false" position="right" />
-
 ```html
 <van-calendar v-model:show="show" :round="false" position="right" />
 ```
 
 ### 日期区间最大范围
 选择日期区间时，可以通过 `max-range` 属性来指定最多可选天数，选择的范围超过最多可选天数时，会弹出相应的提示文案。
-
-<van-button @click="show10 = true">最多可选 3 天</van-button>
-<van-calendar v-model:show="show10" type="range" :max-range="3" />
 
 ```html
 <van-calendar type="range" :max-range="3" />
@@ -267,21 +229,12 @@ export default {
 ### 自定义周起始日
 通过 `first-day-of-week` 属性设置一周从哪天开始。
 
-<van-button @click="show11 = true">设置周一为每周起始日</van-button>
-<van-calendar v-model:show="show11" first-day-of-week="1" />
 ```html
 <van-calendar first-day-of-week="1" />
 ```
 
 ### 平铺展示
 将 `poppable` 设置为 `false`，日历会直接展示在页面内，而不是以弹层的形式出现。
-
-<van-calendar
-  title="日历"
-  :poppable="false"
-  :show-confirm="false"
-  :style="{ height: '500px' }"
-/>
 
 ```html
 <van-calendar
@@ -471,68 +424,3 @@ calendarRef.value?.reset();
 | --van-calendar-info-line-height | `var(--van-line-height-xs)` | - |
 | --van-calendar-confirm-button-height | `36px` | - |
 | --van-calendar-confirm-button-margin | `7px 0` | - |
-
-<script setup>
-import { ref } from 'vue';
-
-const show = ref(false);
-const show1 = ref(false);
-const show2 = ref(false);
-const show3 = ref(false);
-const show4 = ref(false);
-const show5 = ref(false);
-const show6 = ref(false);
-const show7 = ref(false);
-const show8 = ref(false);
-const show9 = ref(false);
-const show10 = ref(false);
-const show11 = ref(false);
-
-const minDate = new Date(2010, 0, 1);
-const maxDate = new Date(2010, 0, 31);
-
-const date = ref('');
-const formatDate = (date) => {
-  return `${date.getFullYear()}/${date.getMonth() + 1}/${date.getDate()}`;
-};
-const onConfirm = (value) => {
-  show1.value = false;
-  date.value = formatDate(value);
-};
-
-const text = ref('');
-const onConfirm2 = (dates) => {
-  show2.value = false;
-  text.value = `选择了 ${dates.length} 个日期`;
-};
-
-const date3 = ref('');
-const onConfirm3 = (values) => {
-  const [start, end] = values;
-  show3.value = false;
-  date3.value = `${start.getMonth() + 1}/${start.getDate()} - ${end.getMonth() + 1}/${end.getDate()}`;
-};
-
-const formatter = (day) => {
-  const month = day.date.getMonth() + 1;
-  const date = day.date.getDate();
-
-  if (month === 5) {
-    if (date === 1) {
-      day.topInfo = '劳动节';
-    } else if (date === 4) {
-      day.topInfo = '青年节';
-    } else if (date === 11) {
-      day.text = '今天';
-    }
-  }
-
-  if (day.type === 'start') {
-    day.bottomInfo = '入住';
-  } else if (day.type === 'end') {
-    day.bottomInfo = '离店';
-  }
-
-  return day;
-};
-</script>

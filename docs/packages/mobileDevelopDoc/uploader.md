@@ -19,8 +19,6 @@ app.use(Uploader);
 ### 基础用法
 文件上传完毕后会触发 `after-read` 回调函数，获取到对应的 `file` 对象。
 
-<van-uploader :after-read="afterRead" />
-
 ```html
 <van-uploader :after-read="afterRead" />
 ```
@@ -43,8 +41,6 @@ export default {
 
 ### 文件预览
 通过 `v-model` 可以绑定已经上传的文件列表，并展示文件列表的预览图。
-
-<van-uploader v-model="fileList1" multiple />
 
 ```html
 <van-uploader v-model="fileList" multiple />
@@ -71,8 +67,6 @@ export default {
 
 ### 上传状态
 通过 `status` 属性可以标识上传状态，`uploading` 表示上传中，`failed` 表示上传失败，`done` 表示上传完成。
-
-<van-uploader v-model="fileList2" :after-read="afterRead2" />
 
 ```html
 <van-uploader v-model="fileList" :after-read="afterRead" />
@@ -117,8 +111,6 @@ export default {
 ### 限制上传数量
 通过 `max-count` 属性可以限制上传文件的数量，上传数量达到限制后，会自动隐藏上传区域。
 
-<van-uploader v-model="fileList3" multiple :max-count="2" />
-
 ```html
 <van-uploader v-model="fileList" multiple :max-count="2" />
 ```
@@ -139,8 +131,6 @@ export default {
 
 ### 限制上传大小
 通过 `max-size` 属性可以限制上传文件的大小，超过大小的文件会被自动过滤，这些文件信息可以通过 `oversize` 事件获取。
-
-<van-uploader multiple :max-size="500 * 1024" @oversize="onOversize" />
 
 ```html
 <van-uploader multiple :max-size="500 * 1024" @oversize="onOversize" />
@@ -165,8 +155,6 @@ export default {
 
 如果需要针对不同类型的文件来作出不同的大小限制，可以在 `max-size` 属性中传入一个函数，在函数中通过 `file.type` 区分文件类型，返回 `true` `表示超出限制，false` 表示未超出限制。
 
-<van-uploader multiple :max-size="isOverSize" />
-
 ```html
 <van-uploader multiple :max-size="isOverSize" />
 ```
@@ -188,10 +176,6 @@ export default {
 ### 自定义上传样式
 通过默认插槽可以自定义上传区域的样式。
 
-<van-uploader>
-  <van-button icon="plus" type="primary">上传文件</van-button>
-</van-uploader>
-
 ```html
 <van-uploader>
   <van-button icon="plus" type="primary">上传文件</van-button>
@@ -200,12 +184,6 @@ export default {
 
 ### 自定义预览样式
 通过 `preview-cover` 插槽可以自定义覆盖在预览区域上方的内容。
-
-<van-uploader v-model="fileList4">
-  <template #preview-cover="{ file }">
-    <div class="preview-cover van-ellipsis">{{ file.name }}</div>
-  </template>
-</van-uploader>
 
 ```html
 <van-uploader v-model="fileList">
@@ -232,11 +210,6 @@ export default {
 ### 自定义预览大小
 通过 `preview-size` 属性定义预览图和上传区域的大小。
 
-<!-- 不指定单位，默认为 px -->
-<van-uploader v-model="fileList5" preview-size="60" />
-<!-- 指定单位，支持 rem, vh, vw -->
-<van-uploader v-model="fileList6" preview-size="5rem" />
-
 ```html
 <!-- 不指定单位，默认为 px -->
 <van-uploader v-model="fileList" preview-size="60" />
@@ -246,16 +219,12 @@ export default {
 
 将 `preview-size` 设置为数组格式，可以分别设置宽高。数组第一项对应宽度，数组第二项对应高度。
 
-<van-uploader v-model="fileList7" :preview-size="[60, 40]" />
-
 ```html
 <van-uploader v-model="fileList" :preview-size="[60, 40]" />
 ```
 
 ### 上传前置处理
 通过传入 `beforeRead` 函数可以在上传前进行校验和处理，返回 `true` 表示校验通过，返回 `false` 表示校验失败。支持返回 `Promise` 对 file 对象进行自定义处理，例如压缩图片。
-
-<van-uploader :before-read="beforeRead" />
 
 ```html
 <van-uploader :before-read="beforeRead" />
@@ -300,16 +269,12 @@ export default {
 ### 禁用文件上传
 通过 `disabled` 属性禁用文件上传。
 
-<van-uploader disabled />
-
 ```html
 <van-uploader disabled />
 ```
 
 ### 自定义单个图片预览
 在 `v-model` 数组中设置单个预览图片属性，支持 `imageFit` `deletable` `previewSize` `beforeDelete`。
-
-<van-uploader v-model="fileList8" :deletable="false" />
 
 ```html
 <van-uploader v-model="fileList" :deletable="false" />
@@ -341,8 +306,6 @@ export default {
 ```
 
 ### 开启覆盖上传
-
-<van-uploader v-model="fileList9" reupload max-count="2" />
 
 ```html
 <van-uploader v-model="fileList" reupload max-count="2" />
@@ -574,119 +537,3 @@ navigator.mediaDevices
     console.log(err);
   });
 ```
-
-<script setup>
-  import { ref } from 'vue';
-  import { showToast } from '@design-middle-center/fuse-design-mobile';
-
-  const afterRead = (file) => {
-    // 此时可以自行将文件上传至服务器
-    console.log(file);
-  }
-
-  const fileList1 = ref([
-    { url: 'https://fastly.jsdelivr.net/npm/@vant/assets/leaf.jpeg' },
-    // Uploader 根据文件后缀来判断是否为图片文件
-    // 如果图片 URL 中不包含类型信息，可以添加 isImage 标记来声明
-    { url: 'https://cloud-image', isImage: true },
-  ]);
-
-  const fileList2 = ref([
-    {
-      url: 'https://fastly.jsdelivr.net/npm/@vant/assets/leaf.jpeg',
-      status: 'uploading',
-      message: '上传中...',
-    },
-    {
-      url: 'https://fastly.jsdelivr.net/npm/@vant/assets/tree.jpeg',
-      status: 'failed',
-      message: '上传失败',
-    },
-  ]);
-
-  const afterRead2 = (file) => {
-    file.status = 'uploading';
-    file.message = '上传中...';
-
-    setTimeout(() => {
-      file.status = 'failed';
-      file.message = '上传失败';
-    }, 1000);
-  }
-
-  const fileList3 = ref([]);
-
-  const onOversize = (file) => {
-    console.log(file);
-    showToast('文件大小不能超过 500kb');
-  }
-
-  const isOverSize = (file) => {
-    const maxSize = file.type === 'image/jpeg' ? 500 * 1024 : 1000 * 1024;
-    return file.size >= maxSize;
-  }
-
-  const fileList4 = ref([]);
-
-  const fileList5 = ref([
-    { url: 'https://fastly.jsdelivr.net/npm/@vant/assets/leaf.jpeg' },
-  ]);
-
-  const fileList6 = ref([
-    { url: 'https://fastly.jsdelivr.net/npm/@vant/assets/leaf.jpeg' },
-  ]);
-
-  const fileList7 = ref([
-    { url: 'https://fastly.jsdelivr.net/npm/@vant/assets/leaf.jpeg' },
-  ]);
-
-  const beforeRead = (file) => {
-    if (file.type !== 'image/jpeg') {
-      showToast('请上传 jpg 格式图片');
-      return false;
-    }
-    return true;
-  };
-
-  const asyncBeforeRead = (file) =>
-    new Promise((resolve, reject) => {
-      if (file.type !== 'image/jpeg') {
-        showToast('请上传 jpg 格式图片');
-        reject();
-      } else {
-        const img = new File(['foo'], 'bar.jpg', {
-          type: 'image/jpeg',
-        });
-        resolve(img);
-      }
-    })
-
-  const fileList8 = ref([
-    {
-      url: 'https://fastly.jsdelivr.net/npm/@vant/assets/sand.jpeg',
-      deletable: false,
-    },
-    {
-      url: 'https://fastly.jsdelivr.net/npm/@vant/assets/tree.jpeg',
-      imageFit: 'contain',
-    },
-  ]);
-
-  const fileList9 = ref([
-    { url: 'https://fastly.jsdelivr.net/npm/@vant/assets/leaf.jpeg' },
-  ]);
-</script>
-
-<style scoped>
-  .preview-cover {
-    position: absolute;
-    bottom: 0;
-    box-sizing: border-box;
-    width: 100%;
-    padding: 4px;
-    color: #fff;
-    font-size: 12px;
-    text-align: center;
-    background: rgba(0, 0, 0, 0.3);
-  }
-</style>

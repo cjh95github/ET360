@@ -9,6 +9,7 @@ import './styles/miSans-Bold.css'
 import Fused from '@design-middle-center/fuse-design-vue'
 
 import FuseDM from '@design-middle-center/fuse-design-mobile'
+import { Lazyload } from '@design-middle-center/fuse-design-mobile';
 import '@design-middle-center/fuse-design-mobile/lib/index.css'
 import '@design-middle-center/fuse-design-mobile/touchEmulator.js'
 
@@ -68,5 +69,9 @@ export default {
     app.component('DesignDoc', DesignDoc)
     app.use(Fused)
     app.use(FuseDM)
+
+    app.use(Lazyload, {
+      lazyComponent: true,
+    });
   }
 }

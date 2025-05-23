@@ -34,8 +34,6 @@ showToast('提示内容')
 
 使用 `showToast` 方法在屏幕中间展示一条文字提示。
 
-<van-button @click="toast1">toast</van-button>
-
 ```js
 import { showToast } from '@design-middle-center/fuse-design-mobile'
 showToast('提示内容')
@@ -44,8 +42,6 @@ showToast('提示内容')
 ### 加载提示
 
 使用 `showLoadingToast` 方法展示加载提示，通过 `forbidClick` 选项可以禁用背景点击。
-
-<van-button @click="toast2">loadingToast</van-button>
 
 ```js
 import { showLoadingToast } from '@design-middle-center/fuse-design-mobile'
@@ -60,11 +56,6 @@ showLoadingToast({
 
 使用 `showSuccessToast` 方法展示成功提示，使用 `showFailToast` 方法展示失败提示。
 
-<van-space>
-  <van-button @click="showSuccessToast('成功文案')">成功</van-button>
-  <van-button @click="showFailToast('失败文案')">失败</van-button>
-</van-space>
-
 ```js
 import { showSuccessToast, showFailToast } from '@design-middle-center/fuse-design-mobile'
 
@@ -75,11 +66,6 @@ showFailToast('失败文案')
 ### 自定义图标
 
 通过 `icon` 选项可以自定义图标，支持传入图标名称或图片链接，等同于 Icon 组件的 `name` 属性。
-
-<van-space>
-  <van-button @click="showToast({ message: '自定义图标', icon: 'like-o' })">自定义图标</van-button>
-  <van-button @click="showToast({ message: '自定义图片', icon: 'https://fastly.jsdelivr.net/npm/@vant/assets/logo.png' })">自定义图片</van-button>
-</van-space>
 
 ```js
 import { showToast } from '@design-middle-center/fuse-design-mobile'
@@ -97,8 +83,6 @@ showToast({
 
 通过 `loadingType` 属性可以自定义加载图标类型。
 
-<van-button @click="showLoadingToast({ message: '加载中...', loadingType: 'spinner',forbidClick: true })">spinner</van-button>
-
 ```js
 import { showLoadingToast } from '@design-middle-center/fuse-design-mobile'
 
@@ -112,11 +96,6 @@ showLoadingToast({
 ### 自定义位置
 
 Toast 默认渲染在屏幕正中位置，通过 `position` 属性可以控制 Toast 展示的位置。
-
-<van-space>
-  <van-button @click="showToast({ message: '顶部展示', position: 'top'})">顶部展示</van-button>
-  <van-button @click="showToast({ message: '底部展示', position: 'bottom'})">底部展示</van-button>
-</van-space>
 
 ```js
 import { showToast } from '@design-middle-center/fuse-design-mobile'
@@ -135,11 +114,6 @@ showToast({
 ### 文字换行方式
 
 通过 `wordBreak` 选项可以控制 Toast 中的文字过长时的截断方式，默认值为 `break-all`，可选值为 `break-word` 和 `normal`。
-
-<van-space>
-  <van-button @click="showToast({ message: 'This message will contain a incomprehensibilities long word. This message will contain a incomprehensibilities long word. This message will contain a incomprehensibilities long word.This message will contain a incomprehensibilities long word.', wordBreak: 'break-all'})">换行时截断单词</van-button>
-  <van-button @click="showToast({ message: 'This message will contain a incomprehensibilities long word. This message will contain a incomprehensibilities long word. This message will contain a incomprehensibilities long word.This message will contain a incomprehensibilities long word.', wordBreak: 'break-word'})">换行时不截断单词</van-button>
-</van-space>
 
 ```js
 import { showToast } from '@design-middle-center/fuse-design-mobile'
@@ -160,8 +134,6 @@ showToast({
 ### 动态更新提示
 
 执行 Toast 方法时会返回对应的 Toast 实例，通过修改实例上的 `message` 属性可以实现动态更新提示的效果。
-
-<van-button @click="countDown">倒计时</van-button>
 
 ```js
 import { showLoadingToast, closeToast } from '@design-middle-center/fuse-design-mobile'
@@ -186,8 +158,6 @@ const timer = setInterval(() => {
 
 ### 单例模式
 Toast 默认采用单例模式，即同一时间只会存在一个 Toast，如果需要在同一时间弹出多个 Toast，可以参考下面的示例：
-
-<AllowMultipleToast />
 
 ```js
 import { showToast, showSuccessToast, allowMultipleToast } from '@design-middle-center/fuse-design-mobile';
@@ -364,33 +334,3 @@ import type {
 | --van-toast-default-min-height | `88px` | - |
 | --van-toast-position-top-distance | `20%` | - |
 | --van-toast-position-bottom-distance | `20%` | - |
-
-<script setup>
-import { showToast, showLoadingToast, showSuccessToast, showFailToast, closeToast, allowMultipleToast } from '@design-middle-center/fuse-design-mobile';
-import AllowMultipleToast from './examples/toast/AllowMultipleToast.vue';
-const toast1 = () => showToast('提示内容');
-const toast2 = () => showLoadingToast({
-  message: '加载中...',
-  forbidClick: true,
-})
-
-const countDown = () => {
-  const toast = showLoadingToast({
-    duration: 0,
-    forbidClick: true,
-    message: '倒计时 3 秒',
-  });
-
-  let second = 3;
-  const timer = setInterval(() => {
-    second--;
-    if (second) {
-      toast.message = `倒计时 ${second} 秒`;
-    } else {
-      clearInterval(timer);
-      closeToast();
-    }
-  }, 1000);
-}
-
-</script>

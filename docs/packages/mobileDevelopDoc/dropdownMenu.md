@@ -19,11 +19,6 @@ app.use(DropdownItem);
 
 ### 基础用法
 
-<van-dropdown-menu>
-  <van-dropdown-item v-model="value1" :options="option1" />
-  <van-dropdown-item v-model="value2" :options="option2" />
-</van-dropdown-menu>
-
 ```html
 <van-dropdown-menu>
   <van-dropdown-item v-model="value1" :options="option1" />
@@ -61,27 +56,6 @@ export default {
 
 ### 自定义菜单内容
 通过插槽可以自定义 `DropdownItem` 的内容，此时需要使用 `DropdownMenu` 实例上的 `close` 或指定 `DropdownItem` 的 `toggle` 方法手动控制菜单的显示。
-
-<van-dropdown-menu ref="menuRef3">
-  <van-dropdown-item v-model="value3" :options="options3" />
-  <van-dropdown-item title="筛选" ref="itemRef3">
-    <van-cell center title="包邮">
-      <template #right-icon>
-        <van-switch v-model="switch3" />
-      </template>
-    </van-cell>
-    <van-cell center title="团购">
-      <template #right-icon>
-        <van-switch v-model="switch4" />
-      </template>
-    </van-cell>
-    <div style="padding: 5px 16px;">
-      <van-button type="primary" block round @click="onConfirm3">
-        确认
-      </van-button>
-    </div>
-  </van-dropdown-item>
-</van-dropdown-menu>
 
 ```html
 <van-dropdown-menu ref="menuRef">
@@ -143,11 +117,6 @@ export default {
 ### 自定义选中态颜色
 通过 `active-color` 属性可以自定义菜单标题和选项的选中态颜色。
 
-<van-dropdown-menu active-color="#ee0a24">
-  <van-dropdown-item v-model="value4" :options="option1" />
-  <van-dropdown-item v-model="value5" :options="option2" />
-</van-dropdown-menu>
-
 ```html
 <van-dropdown-menu active-color="#ee0a24">
   <van-dropdown-item v-model="value1" :options="option1" />
@@ -157,14 +126,6 @@ export default {
 
 ### 横向滚动
 通过 `swipe-threshold` 属性可以自定义滚动阈值。
-
-<van-dropdown-menu swipe-threshold="4">
-  <van-dropdown-item v-model="value6" :options="option1" />
-  <van-dropdown-item v-model="value7" :options="option2" />
-  <van-dropdown-item v-model="value7" :options="option2" />
-  <van-dropdown-item v-model="value7" :options="option2" />
-  <van-dropdown-item v-model="value7" :options="option2" />
-</van-dropdown-menu>
 
 ```html
 <van-dropdown-menu swipe-threshold="4">
@@ -179,11 +140,6 @@ export default {
 ### 向上展开
 将 `direction` 属性值设置为 `up`，菜单即可向上展开。
 
-<van-dropdown-menu direction="up">
-  <van-dropdown-item v-model="value8" :options="option1" />
-  <van-dropdown-item v-model="value9" :options="option2" />
-</van-dropdown-menu>
-
 ```html
 <van-dropdown-menu direction="up">
   <van-dropdown-item v-model="value1" :options="option1" />
@@ -192,11 +148,6 @@ export default {
 ```
 
 ### 禁用菜单
-
-<van-dropdown-menu>
-  <van-dropdown-item v-model="value10" disabled :options="option1" />
-  <van-dropdown-item v-model="value11" disabled :options="option2" />
-</van-dropdown-menu>
 
 ```html
 <van-dropdown-menu>
@@ -343,59 +294,3 @@ dropdownItemRef.value?.toggle();
   <van-dropdown-item />
 </van-dropdown-menu>
 ```
-
-<script setup>
-  import { ref } from 'vue';
-
-  const value1 = ref(0);
-  const value2 = ref('a');
-  const option1 = [
-    { text: '全部商品', value: 0 },
-    { text: '新款商品', value: 1 },
-    { text: '活动商品', value: 2 },
-  ];
-  const option2 = [
-    { text: '默认排序', value: 'a' },
-    { text: '好评排序', value: 'b' },
-    { text: '销量排序', value: 'c' },
-  ];
-
-  const menuRef3 = ref(null);
-  const itemRef3 = ref(null);
-  const value3 = ref(0);
-  const switch3 = ref(false);
-  const switch4 = ref(false);
-  const options3 = [
-    { text: '全部商品', value: 0 },
-    { text: '新款商品', value: 1 },
-    { text: '活动商品', value: 2 },
-  ];
-  const onConfirm3 = () => {
-    itemRef3.value.toggle();
-    // 或者
-    // menuRef.value.close();
-  };
-
-  const value4 = ref(0);
-  const value5 = ref('a');
-
-  const value6 = ref(0);
-  const value7 = ref('a');
-
-  const value8 = ref(0);
-  const value9 = ref('a');
-
-  const value10 = ref(0);
-  const value11 = ref('a');
-</script>
-
-<style scoped lang="scss">
-  :deep(.van-dropdown-menu) {
-    width: 600px;
-    .van-dropdown-item{
-      left: auto;
-      right: auto;
-      width: inherit;
-    }
-  }
-</style>

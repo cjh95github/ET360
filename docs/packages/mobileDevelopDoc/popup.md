@@ -19,9 +19,6 @@ app.use(Popup);
 ### 基础用法
 通过 `v-model:show` 控制弹出层是否展示。
 
-<van-cell title="展示弹出层" is-link @click="showPopup" />
-<van-popup v-model:show="show1" :style="{ padding: '64px' }">内容</van-popup>
-
 ```html
 <van-cell title="展示弹出层" is-link @click="showPopup" />
 <van-popup v-model:show="show" :style="{ padding: '64px' }">内容</van-popup>
@@ -50,37 +47,6 @@ export default {
 
 当弹窗从顶部或底部弹出时，默认宽度与屏幕宽度保持一致，弹窗高度取决于内容的高度。  
 当弹窗从左侧或右侧弹出时，默认不设置宽度和高度，弹窗的宽高取决于内容的宽高。
-
-<van-space>
-  <van-button @click="showTop = true">顶部弹出</van-button>
-  <van-button @click="showBottom = true">底部弹出</van-button>
-  <van-button @click="showLeft = true">左侧弹出</van-button>
-  <van-button @click="showRight = true">右侧弹出</van-button>
-</van-space>
-
-<!-- 顶部弹出 -->
-<van-popup v-model:show="showTop" position="top" :style="{ height: '30%' }" />
-
-<!-- 底部弹出 -->
-<van-popup
-  v-model:show="showBottom"
-  position="bottom"
-  :style="{ height: '30%' }"
-/>
-
-<!-- 左侧弹出 -->
-<van-popup
-  v-model:show="showLeft"
-  position="left"
-  :style="{ width: '30%', height: '100%' }"
-/>
-
-<!-- 右侧弹出 -->
-<van-popup
-  v-model:show="showRight"
-  position="right"
-  :style="{ width: '30%', height: '100%' }"
-/>
 
 ```html
 <!-- 顶部弹出 -->
@@ -111,35 +77,6 @@ export default {
 ### 关闭图标
 设置 `closeable` 属性后，会在弹出层的右上角显示关闭图标，并且可以通过 `close-icon` 属性自定义图标，使用 `close-icon-position` 属性可以自定义图标位置。
 
-<van-space>
-  <van-button @click="show2 = true">显示关闭图标</van-button>
-  <van-button @click="show3 = true">自定义图标</van-button>
-  <van-button @click="show4 = true">图标位置</van-button>
-</van-space>
-
-<van-popup
-  v-model:show="show2"
-  closeable
-  position="bottom"
-  :style="{ height: '30%' }"
-/>
-<!-- 自定义图标 -->
-<van-popup
-  v-model:show="show3"
-  closeable
-  close-icon="close"
-  position="bottom"
-  :style="{ height: '30%' }"
-/>
-<!-- 图标位置 -->
-<van-popup
-  v-model:show="show4"
-  closeable
-  close-icon-position="top-left"
-  position="bottom"
-  :style="{ height: '30%' }"
-/>
-
 ```html
 <van-popup
   v-model:show="show"
@@ -168,22 +105,6 @@ export default {
 ### 圆角弹窗
 设置 `round` 属性后，弹窗会根据弹出位置添加不同的圆角样式。
 
-<van-space>
-  <van-button @click="showCenter = true">居中</van-button>
-  <van-button @click="showBottom2 = true">底部</van-button>
-</van-space>
-
-<!-- 圆角弹窗（居中） -->
-<van-popup v-model:show="showCenter" round :style="{ padding: '64px' }" />
-
-<!-- 圆角弹窗（底部） -->
-<van-popup
-  v-model:show="showBottom2"
-  round
-  position="bottom"
-  :style="{ height: '30%' }"
-/>
-
 ```html
 <!-- 圆角弹窗（居中） -->
 <van-popup v-model:show="showCenter" round :style="{ padding: '64px' }" />
@@ -203,16 +124,6 @@ Popup 支持以下点击事件：
 `click`: 点击弹出层时触发。  
 `click-overlay`: 点击遮罩层时触发。  
 `click-close-icon`: 点击关闭图标时触发。
-
-<van-cell title="监听点击事件" is-link @click="show5 = true" />
-<van-popup
-  v-model:show="show5"
-  position="bottom"
-  :style="{ height: '30%' }"
-  closeable
-  @click-overlay="onClickOverlay"
-  @click-close-icon="onClickCloseIcon"
-/>
 
 ```html
 <van-cell title="监听点击事件" is-link @click="show = true" />
@@ -256,17 +167,6 @@ export default {
 `close`: 关闭弹出层时立即触发。  
 `closed`: 关闭弹出层且动画结束后触发。
 
-<van-cell title="监听显示事件" is-link @click="show6 = true" />
-<van-popup
-  v-model:show="show6"
-  position="bottom"
-  :style="{ height: '30%' }"
-  @open="showToast('open')"
-  @opened="showToast('opened')"
-  @close="showToast('close')"
-  @closed="showToast('closed')"
-/>
-
 ```html
 <van-cell title="监听显示事件" is-link @click="show = true" />
 <van-popup
@@ -297,15 +197,6 @@ export default {
 
 ### 指定挂载位置
 弹出层默认挂载到组件标签所在位置，可以通过 `teleport` 属性指定挂载位置。
-
-<van-space>
-  <van-button @click="show7 = true">挂载到 body 节点下</van-button>
-  <van-button @click="show8 = true">挂载到 #app 节点下</van-button>
-</van-space>
-
-<!-- 挂载到 body 节点下 -->
-<van-popup :style="{ padding: '64px' }" v-model:show="show7" teleport="body" />
-<van-popup :style="{ padding: '64px' }" v-model:show="show8" teleport="#app" />
 
 ```html
 <!-- 挂载到 body 节点下 -->
@@ -392,35 +283,3 @@ import type {
 | --van-popup-close-icon-color | `var(--van-gray-5)` | - |
 | --van-popup-close-icon-margin | `16px` | - |
 | --van-popup-close-icon-z-index | `1` | - |
-
-<script setup>
-import { ref } from 'vue';
-import { showToast } from '@design-middle-center/fuse-design-mobile';
-
-const show1 = ref(false);
-const show2 = ref(false);
-const show3 = ref(false);
-const show4 = ref(false);
-const show5 = ref(false);
-const show6 = ref(false);
-const show7 = ref(false);
-const show8 = ref(false);
-const showTop = ref(false);
-const showBottom = ref(false);
-const showBottom2 = ref(false);
-const showLeft = ref(false);
-const showRight = ref(false);
-const showCenter = ref(false);
-
-const showPopup = () => {
-  show1.value = true;
-}
-
-const onClickOverlay = () => {
-  showToast('click-overlay');
-}
-
-const onClickCloseIcon = () => {
-  showToast('click-close-icon');
-}
-</script>

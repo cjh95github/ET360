@@ -19,8 +19,6 @@ app.use(Switch);
 ### 基础用法
 通过 `v-model` 绑定开关的选中状态，`true` 表示开，`false` 表示关。
 
-<van-switch v-model="checked" />
-
 ```html
 <van-switch v-model="checked" />
 ```
@@ -39,16 +37,12 @@ export default {
 ### 禁用状态
 通过 `disabled` 属性来禁用开关，禁用状态下开关不可点击。
 
-<van-switch v-model="checked1" disabled />
-
 ```html
 <van-switch v-model="checked" disabled />
 ```
 
 ### 加载状态
 通过 `loading` 属性设置开关为加载状态，加载状态下开关不可点击。
-
-<van-switch v-model="checked2" loading />
 
 ```html
 <van-switch v-model="checked" loading />
@@ -57,8 +51,6 @@ export default {
 ### 自定义大小
 通过 `size` 属性自定义开关的大小。
 
-<van-switch v-model="checked3" size="22px" />
-
 ```html
 <van-switch v-model="checked" size="22px" />
 ```
@@ -66,22 +58,12 @@ export default {
 ### 自定义颜色
 `active-color` 属性表示打开时的背景色，`inactive-color` 表示关闭时的背景色。
 
-<van-switch v-model="checked4" active-color="#ee0a24" inactive-color="#dcdee0" />
-
 ```html
 <van-switch v-model="checked" active-color="#ee0a24" inactive-color="#dcdee0" />
 ```
 
 ### 自定义按钮
 通过 `node` 插槽自定义按钮的内容。
-
-<van-switch v-model="checked5">
-  <template #node>
-    <div class="icon-wrapper">
-      <van-icon :name="checked5 ? 'success' : 'cross'" />
-    </div>
-  </template>
-</van-switch>
 
 ```html
 <van-switch v-model="checked">
@@ -115,8 +97,6 @@ export default {
 ### 异步控制
 需要异步控制开关时，可以使用 `modelValue` 属性和 `update:model-value` 事件代替 `v-model`，并在事件回调函数中手动处理开关状态。
 
-<van-switch :model-value="checked6" @update:model-value="onUpdateValue" />
-
 ```html
 <van-switch :model-value="checked" @update:model-value="onUpdateValue" />
 ```
@@ -146,12 +126,6 @@ export default {
 ```
 
 ### 搭配单元格使用
-
-<van-cell center title="标题">
-  <template #right-icon>
-    <van-switch v-model="checked7" />
-  </template>
-</van-cell>
 
 ```html
 <van-cell center title="标题">
@@ -215,52 +189,3 @@ import type { SwitchProps } from '@design-middle-center/fuse-design-mobile';
 | --van-switch-on-background | `var(--van-primary-color)` | - |
 | --van-switch-duration | `var(--van-duration-base)` | - |
 | --van-switch-disabled-opacity | `var(--van-disabled-opacity)` | - |
-
-<script setup>
-  import { ref } from 'vue';
-  import { showConfirmDialog } from '@design-middle-center/fuse-design-mobile'
-
-  const checked = ref(true);
-
-  const checked1 = ref(true);
-
-  const checked2 = ref(true);
-
-  const checked3 = ref(true);
-
-  const checked4 = ref(true);
-
-  const checked5 = ref(true);
-
-  const checked6 = ref(true);
-
-  const onUpdateValue = (newValue) => {
-    showConfirmDialog({
-      title: '提醒',
-      message: '是否切换开关？',
-    }).then(() => {
-      checked6.value = newValue;
-    });
-  };
-
-  const checked7 = ref(true);
-</script>
-
-<style scoped>
-  .icon-wrapper {
-    display: flex;
-    width: 100%;
-    justify-content: center;
-    font-size: 18px;
-  }
-
-  .icon-wrapper .van-icon-success {
-    line-height: 32px;
-    color: var(--van-blue);
-  }
-
-  .icon-wrapper .van-icon-cross {
-    line-height: 32px;
-    color: var(--van-gray-5);
-  }
-</style>

@@ -18,8 +18,6 @@ app.use(Slider);
 
 ### 基础用法
 
-<van-slider v-model="value" @change="onChange" />
-
 ```html
 <van-slider v-model="value" @change="onChange" />
 ```
@@ -42,8 +40,6 @@ export default {
 
 ### 双滑块
 添加 `range` 属性就可以开启双滑块模式，确保 `value` 的值是一个数组。
-
-<van-slider v-model="value1" range @change="onChange1" />
 
 ```html
 <van-slider v-model="value" range @change="onChange" />
@@ -68,15 +64,11 @@ export default {
 
 ### 指定选择范围
 
-<van-slider v-model="value2" :min="-50" :max="50" />
-
 ```html
 <van-slider v-model="value" :min="-50" :max="50" />
 ```
 
 ### 禁用
-
-<van-slider v-model="value3" disabled />
 
 ```html
 <van-slider v-model="value" disabled />
@@ -84,27 +76,17 @@ export default {
 
 ### 指定步长
 
-<van-slider v-model="value4" :step="10" />
-
 ```html
 <van-slider v-model="value" :step="10" />
 ```
 
 ### 自定义样式
 
-<van-slider v-model="value5" bar-height="4px" active-color="#ee0a24" />
-
 ```html
 <van-slider v-model="value" bar-height="4px" active-color="#ee0a24" />
 ```
 
 ### 自定义按钮
-
-<van-slider v-model="value6">
-  <template #button>
-    <div class="custom-button">{{ value }}</div>
-  </template>
-</van-slider>
 
 ```html
 <van-slider v-model="value">
@@ -128,17 +110,6 @@ export default {
 
 ### 垂直方向
 设置 `vertical` 属性后，滑块会垂直展示，且高度为 100% 父元素高度。
-
-<div :style="{ height: '150px' }">
-  <van-slider v-model="value7" vertical @change="onChange7" />
-  <van-slider
-    v-model="value2"
-    range
-    vertical
-    style="margin-left: 100px;"
-    @change="onChange7"
-  />
-</div>
 
 ```html
 <div :style="{ height: '150px' }">
@@ -232,38 +203,3 @@ import type { SliderProps } from '@design-middle-center/fuse-design-mobile';
 | --van-slider-button-radius | `50%` | - |
 | --van-slider-button-background | `var(--van-white)` | - |
 | --van-slider-button-shadow | `0 1px 2px rgba(0, 0, 0, 0.5)` | - |
-
-<script setup>
-import { ref } from 'vue';
-
-const value = ref(50);
-const onChange = (value) => console.log('当前值：' + value);
-
-const value1 = ref([10, 50]);
-const onChange1 = (value) => console.log('当前值：' + value);
-
-const value2 = ref(0);
-
-const value3 = ref(50);
-
-const value4 = ref(20);
-
-const value5 = ref(50);
-
-const value6 = ref(50);
-
-const value7 = ref(50);
-const onChange7 = (value) => console.log('当前值：' + value);
-</script>
-
-<style scoped>
-  .custom-button {
-    width: 26px;
-    color: #fff;
-    font-size: 10px;
-    line-height: 18px;
-    text-align: center;
-    background-color: var(--van-primary-color);
-    border-radius: 100px;
-  }
-</style>

@@ -20,13 +20,6 @@ app.use(Barrage);
 ### 基础用法
 可以通过 `v-model` 双向绑定弹幕数据，`Barrage` 会在组件区域内播放文字弹幕，使用数组数据 `push()` 可以发送弹幕文字。
 
-<van-barrage v-model="list">
-  <div class="video" style="width: 100%; height: 150px"></div>
-</van-barrage>
-<van-space style="margin-top: 10px">
-  <van-button @click="add" type="primary" size="small"> 弹幕 </van-button>
-</van-space>
-
 ```html
 <van-barrage v-model="list">
   <div class="video" style="width: 100%; height: 150px"></div>
@@ -61,18 +54,6 @@ export default {
 
 ### 模拟视频弹幕
 设置 `auto-play` 为 `false` 属性后，需要使用 `play()` 进行弹幕播放，暂停可以使用 `pause()` 实现。
-
-<van-barrage v-model="list1" ref="barrage" :auto-play="false">
-  <div class="video" style="width: 100%; height: 150px"></div>
-</van-barrage>
-<van-space style="margin-top: 10px">
-  <van-button @click="add1" type="primary" size="small" :disabled="!isPlay1">
-    弹幕
-  </van-button>
-  <van-button @click="toggle1()" size="small">
-    {{ isPlay1 ? '暂停' : '开始' }}
-  </van-button>
-</van-space>
 
 ```html
 <van-barrage v-model="list" ref="barrage" :auto-play="false">
@@ -166,35 +147,3 @@ import type { BarrageProps, BarrageItem, BarrageInstance } from '@design-middle-
 | --van-barrage-space | `10px` | - |
 | --van-barrage-color | `var(--van-white)` | - |
 | --van-barrage-font | `inherit` | - |
-
-<script setup>
-  import { ref, watch } from 'vue';
-  import { useToggle } from '@design-middle-center/fuse-design-mobile/useMethods.js'
-  const defaultList = [
-    { id: 100, text: '轻量' },
-    { id: 101, text: '可定制的' },
-    { id: 102, text: '移动端' },
-    { id: 103, text: 'Vue' },
-    { id: 104, text: '组件库' },
-    { id: 105, text: 'FuseMDUI' },
-    { id: 106, text: '666' },
-  ];
-
-  const list = ref([...defaultList]);
-  const add = () => {
-    list.value.push({ id: Math.random(), text: 'Barrage' });
-  };
-
-  const list1 = ref([...defaultList]);
-  const barrage = ref();
-  const add1 = () => {
-    list1.value.push({ id: Math.random(), text: 'Barrage' });
-  };
-
-  const [isPlay1, toggle1] = useToggle(false);
-
-  watch(isPlay1, () => {
-    if (isPlay1.value) barrage.value?.play();
-    else barrage.value?.pause();
-  });
-</script>

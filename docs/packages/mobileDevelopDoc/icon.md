@@ -20,8 +20,6 @@ app.use(Icon);
 ### 基础用法
 通过 `name` 属性来指定需要使用的图标，fuse-design-mobile 内置了一套图标库（见右侧示例），可以直接传入对应的名称来使用。
 
-<van-icon name="chat-o" />
-
 ```html
 <van-icon name="chat-o" />
 ```
@@ -29,20 +27,12 @@ app.use(Icon);
 ### 使用图片 URL
 你也可以直接在 `name` 属性中传入一个图片 URL 来作为图标。
 
-<van-icon name="https://fastly.jsdelivr.net/npm/@vant/assets/icon-demo.png" />
-
 ```html
 <van-icon name="https://fastly.jsdelivr.net/npm/@vant/assets/icon-demo.png" />
 ```
 
 ### 徽标提示
 设置 `dot` 属性后，会在图标右上角展示一个小红点；设置 `badge` 属性后，会在图标右上角展示相应的徽标。
-
-<van-space>
-  <van-icon name="chat-o" dot />
-  <van-icon name="chat-o" badge="9" />
-  <van-icon name="chat-o" badge="99+" />
-</van-space>
 
 ```html
 <van-icon name="chat-o" dot />
@@ -53,11 +43,6 @@ app.use(Icon);
 ### 图标颜色
 通过 `color` 属性来设置图标的颜色。
 
-<van-space>
-  <van-icon name="cart-o" color="#1989fa" />
-  <van-icon name="fire-o" color="#ee0a24" />
-</van-space>
-
 ```html
 <van-icon name="cart-o" color="#1989fa" />
 <van-icon name="fire-o" color="#ee0a24" />
@@ -65,11 +50,6 @@ app.use(Icon);
 
 ### 图标大小
 通过 `size` 属性来设置图标的尺寸大小，可以指定任意 CSS 单位。
-
-<van-space>
-  <van-icon name="chat-o" size="40" />
-  <van-icon name="chat-o" size="3rem" />
-</van-space>
 
 ```html
 <!-- 不指定单位，默认使用 px -->

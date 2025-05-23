@@ -30,15 +30,6 @@ showDialog({ message: '提示' });
 ### 消息提示
 用于提示一些消息，默认只包含一个确认按钮。
 
-<van-space>
-  <van-button @click="show1">
-  带提示的对话框
-  </van-button>
-  <van-button @click="show2">
-  只有确认按钮的对话框
-  </van-button>
-</van-space>
-
 ```js
 import { showDialog } from '@design-middle-center/fuse-design-mobile';
 
@@ -59,10 +50,6 @@ showDialog({
 ### 消息确认
 用于确认消息，默认包含确认和取消按钮。
 
-<van-button @click="show3">
-包含确认和取消按钮的对话框
-</van-button>
-
 ```js
 import { showConfirmDialog } from '@design-middle-center/fuse-design-mobile';
 
@@ -81,15 +68,6 @@ showConfirmDialog({
 
 ### 圆角按钮风格
 将 `theme` 选项设置为 `round-button` 可以展示圆角按钮风格的弹窗。
-
-<van-space>
-  <van-button @click="show4">
-  带提示的圆角按钮
-  </van-button>
-  <van-button @click="show5">
-  只有确认按钮的圆角按钮
-  </van-button>
-</van-space>
 
 ```js
 import { showDialog } from '@design-middle-center/fuse-design-mobile';
@@ -113,10 +91,6 @@ showDialog({
 ### 异步关闭
 通过 `beforeClose` 属性可以传入一个回调函数，在弹窗关闭前进行特定操作。
 
-<van-button @click="show6">
-异步关闭
-</van-button>
-
 ```js
 import { showConfirmDialog } from '@design-middle-center/fuse-design-mobile';
 
@@ -138,14 +112,6 @@ showConfirmDialog({
 
 ### 使用 Dialog 组件
 如果你需要在 Dialog 内嵌入组件或其他自定义内容，可以直接使用 Dialog 组件，并使用默认插槽进行定制。使用前需要通过 `app.use` 等方式注册组件。
-
-<van-button @click="show = true">
-  弹出对话框
-</van-button>
-
-<van-dialog v-model:show="show" title="标题" show-cancel-button>
-  <img src="https://fastly.jsdelivr.net/npm/@@design-middle-center/fuse-design-mobile/assets/apple-3.jpeg" />
-</van-dialog>
 
 ```html
 <van-dialog v-model:show="show" title="标题" show-cancel-button>
@@ -317,77 +283,3 @@ showDialog({
   // on close
 });
 ```
-
-<script setup>
-  import { ref } from 'vue'
-  import { showDialog, showConfirmDialog } from '@design-middle-center/fuse-design-mobile';
-
-  const show1 = () => {
-    showDialog({
-      title: '标题',
-      message: '代码是写出来给人看的，附带能在机器上运行。',
-    }).then(() => {
-      // on close
-    });
-  }
-
-  const show2 = () => {
-    showDialog({
-      message: '生命远不止连轴转和忙到极限，人类的体验远比这辽阔、丰富得多。',
-    }).then(() => {
-      // on close
-    });
-  }
-
-  const show3 = () => {
-    showConfirmDialog({
-      title: '标题',
-      message:
-        '如果解决方法是丑陋的，那就肯定还有更好的解决方法，只是还没有发现而已。',
-    })
-      .then(() => {
-        // on confirm
-      })
-      .catch(() => {
-        // on cancel
-      });
-  }
-
-  const show4 = () => {
-    showDialog({
-      title: '标题',
-      message: '代码是写出来给人看的，附带能在机器上运行。',
-      theme: 'round-button',
-    }).then(() => {
-      // on close
-    });
-  }
-
-  const show5 = () => {
-    showDialog({
-      message: '生命远不止连轴转和忙到极限，人类的体验远比这辽阔、丰富得多。',
-      theme: 'round-button',
-    }).then(() => {
-      // on close
-    });
-  }
-
-  const beforeClose = (action) =>
-    new Promise((resolve) => {
-      setTimeout(() => {
-        // action !== 'confirm'  拦截取消操作
-        resolve(action === 'confirm');
-      }, 1000);
-    });
-
-  const show6 = () => {
-    showConfirmDialog({
-      title: '标题',
-      message:
-        '如果解决方法是丑陋的，那就肯定还有更好的解决方法，只是还没有发现而已。',
-      beforeClose,
-    });
-  }
-
-  const show = ref(false);
-</script>

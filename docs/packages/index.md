@@ -1,6 +1,9 @@
 
 <script setup>
+import { onMounted } from 'vue'
 import { useRouter } from 'vitepress';
 const router = useRouter();
-router.go('/vitePress/designDoc/')
+onMounted(() => {
+  router.go('/vitePress/designDoc/')
+})
 </script>

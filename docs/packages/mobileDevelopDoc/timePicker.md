@@ -19,8 +19,6 @@ app.use(TimePicker);
 ### 基础用法
 通过 `v-model` 绑定当前选中的时间。
 
-<van-time-picker v-model="currentTime" title="选择时间" />
-
 ```html
 <van-time-picker v-model="currentTime" title="选择时间" />
 ```
@@ -45,12 +43,6 @@ export default {
 * 传入 `['minute']` 来单独选择分钟。
 * 传入 `['minute', 'second']` 来选择分钟和秒。
 * 传入 `['hour', 'minute', 'second']` 来选择小时、分钟和秒。
-
-<van-time-picker
-  v-model="currentTime1"
-  title="选择时间"
-  :columns-type="columnsType1"
-/>
 
 ```html
 <van-time-picker
@@ -80,15 +72,6 @@ export default {
 你可以使用 `min-hour` 和 `max-hour` 等属性来限制小时（hour）范围、分钟（minute）范围和秒（second）范围。
 
 比如以下示例，用户可以选择的小时是 `10 ~ 20` ，分钟是 `30 ~ 40`。
-
-<van-time-picker
-  v-model="currentTime2"
-  title="选择时间"
-  :min-hour="10"
-  :max-hour="20"
-  :min-minute="30"
-  :max-minute="40"
-/>
 
 ```html
 <van-time-picker
@@ -120,14 +103,6 @@ export default {
 
 比如以下示例，用户可以选择从 `09:40:10` 到 `20:20:50` 的任意时间。
 
-<van-time-picker
-  v-model="currentTime3"
-  title="选择时间"
-  :columns-type="['hour', 'minute', 'second']"
-  min-time="09:40:10"
-  max-time="20:20:50"
-/>
-
 ```html
 <van-time-picker
   v-model="currentTime"
@@ -151,12 +126,6 @@ export default {
 
 ### 格式化选项
 通过传入 `formatter` 函数，可以对选项的文字进行格式化。
-
-<van-time-picker
-  v-model="currentTime4"
-  title="选择时间"
-  :formatter="formatter4"
-/>
 
 ```html
 <van-time-picker
@@ -193,8 +162,6 @@ export default {
 ### 过滤选项
 通过传入 `filter` 函数，可以对选项数组进行过滤，剔除不需要的时间，实现自定义时间间隔。
 
-<van-time-picker v-model="currentTime5" title="选择时间" :filter="filter" />
-
 ```html
 <van-time-picker v-model="currentTime" title="选择时间" :filter="filter" />
 ```
@@ -222,8 +189,6 @@ export default {
 
 ### 高级用法
 `filter` 函数的第三个参数能获取到当前选择的时间，这在使用非受控模式时，可以更灵活地过滤掉不需要的时间。
-
-<van-time-picker title="选择时间" :filter="filter2" />
 
 ```html
 <van-time-picker title="选择时间" :filter="filter" />
@@ -336,59 +301,3 @@ const timePickerRef = ref<TimePickerInstance>();
 
 timePickerRef.value?.confirm();
 ```
-
-
-<script setup>
-  import { ref } from 'vue';
-  const currentTime = ref(['12', '00']);
-
-  const currentTime1 = ref(['12', '00', '00']);
-  const columnsType1 = ['hour', 'minute', 'second'];
-
-  const currentTime2 = ref(['12', '35']);
-
-  const currentTime3 = ref(['12', '00', '00']);
-
-  const currentTime4 = ref(['12', '00']);
-  const formatter4 = (type, option) => {
-    if (type === 'hour') {
-      option.text += '时';
-    }
-    if (type === 'minute') {
-      option.text += '分';
-    }
-    return option;
-  };
-
-  const currentTime5 = ref(['12', '00']);
-  const filter = (type, options) => {
-    if (type === 'minute') {
-      return options.filter((option) => Number(option.value) % 10 === 0);
-    }
-    return options;
-  };
-
-  const filter2 = (type, options, values) => {
-    const hour = +values[0];
-
-    if (type === 'hour') {
-      return options.filter(
-        (option) => Number(option.value) >= 8 && Number(option.value) <= 18,
-      );
-    }
-
-    if (type === 'minute') {
-      options = options.filter((option) => Number(option.value) % 10 === 0);
-
-      if (hour === 8) {
-        return options.filter((option) => Number(option.value) >= 40);
-      }
-
-      if (hour === 18) {
-        return options.filter((option) => Number(option.value) <= 20);
-      }
-    }
-
-    return options;
-  };
-</script>

@@ -22,14 +22,6 @@ app.use(NumberKeyboard)
 
 数字键盘提供了 `input`、`delete`、`blur` 事件，分别对应输入内容、删除内容和失去焦点的动作。
 
-<van-cell @touchstart.stop="show = true">弹出默认键盘</van-cell>
-<van-number-keyboard
-:show="show"
-@blur="show = false"
-@input="onInput"
-@delete="onDelete"
-/>
-
 ```html
 <van-cell @touchstart.stop="show = !show">弹出默认键盘</van-cell>
 <van-number-keyboard :show="show" @blur="show = false" @input="onInput" @delete="onDelete" />
@@ -61,18 +53,6 @@ export default {
 ### 带右侧栏的键盘
 将 theme 属性设置为 `custom` 来展示键盘的右侧栏，常用于输入金额的场景。
 
-<van-cell @touchstart.stop="show2 = true">弹出键盘</van-cell>
-
-<van-number-keyboard
-  :show="show2"
-  theme="custom"
-  extra-key="."
-  close-button-text="完成"
-  @blur="show2 = false"
-  @input="onInput"
-  @delete="onDelete"
-/>
-
 ```html
 <van-number-keyboard
   :show="show"
@@ -87,18 +67,6 @@ export default {
 
 ### 身份证号键盘
 通过 `extra-key` 属性可以设置左下角按键内容，比如需要输入身份证号时，可以将 `extra-key`设置为 `X`。
-
-<van-cell plain type="primary" @touchstart.stop="show3 = true">
-  弹出身份证号键盘
-</van-cell>
-<van-number-keyboard
-  :show="show3"
-  extra-key="X"
-  close-button-text="完成"
-  @blur="show3 = false"
-  @input="onInput"
-  @delete="onDelete"
-/>
 
 ```html
 <van-cell plain type="primary" @touchstart.stop="show = true">
@@ -116,19 +84,6 @@ export default {
 
 ### 键盘标题
 通过 `title` 属性可以设置键盘标题。
-
-<van-cell plain type="primary" @touchstart.stop="show4 = true">
-  弹出带标题的键盘
-</van-cell>
-<van-number-keyboard
-  :show="show4"
-  title="键盘标题"
-  extra-key="."
-  close-button-text="完成"
-  @blur="show4 = false"
-  @input="onInput"
-  @delete="onDelete"
-/>
 
 ```html
 <van-cell plain type="primary" @touchstart.stop="show = true">
@@ -148,19 +103,6 @@ export default {
 ### 配置多个按键
 当 theme 为 `custom` 时，支持以数组的形式配置两个 `extra-key`。
 
-<van-cell plain type="primary" @touchstart.stop="show5 = true">
-  弹出配置多个按键的键盘
-</van-cell>
-<van-number-keyboard
-  :show="show5"
-  theme="custom"
-  :extra-key="['00', '.']"
-  close-button-text="完成"
-  @blur="show5 = false"
-  @input="onInput"
-  @delete="onDelete"
-/>
-
 ```html
 <van-cell plain type="primary" @touchstart.stop="show = true">
   弹出配置多个按键的键盘
@@ -179,15 +121,6 @@ export default {
 ### 随机数字键盘
 通过 `random-key-order` 属性可以随机排序数字键盘，常用于安全等级较高的场景。
 
-<van-cell @touchstart.stop="show6 = true"> 弹出配置随机数字的键盘 </van-cell>
-<van-number-keyboard
-  :show="show6"
-  random-key-order
-  @blur="show6 = false"
-  @input="onInput"
-  @delete="onDelete"
-/>
-
 ```html
 <van-cell @touchstart.stop="show = true"> 弹出配置随机数字的键盘 </van-cell>
 <van-number-keyboard
@@ -201,14 +134,6 @@ export default {
 
 ### 双向绑定
 可以通过 `v-model` 绑定键盘当前输入值，并通过 `maxlength` 属性来限制输入长度。
-
-<van-field v-model="value" readonly clickable @touchstart.stop="show7 = true"/>
-<van-number-keyboard
-  v-model="value"
-  :show="show7"
-  :maxlength="6"
-  @blur="show7 = false"
-/>
 
 ```html
 <van-field v-model="value" readonly clickable @touchstart.stop="show = true" />
@@ -302,26 +227,3 @@ import type { NumberKeyboardProps, NumberKeyboardTheme } from '@design-middle-ce
 | --van-number-keyboard-button-text-color | `var(--van-white)` | - |
 | --van-number-keyboard-button-background | `var(--van-primary-color)` | - |
 | --van-number-keyboard-z-index | `100` | - |
-
-<script setup>
-import { ref } from 'vue';
-import { showToast } from '@design-middle-center/fuse-design-mobile';
-
-const show = ref(false);
-const onInput = (value) => showToast(value);
-const onDelete = () => showToast('删除');
-
-const show2 = ref(false);
-
-const show3 = ref(false);
-
-const show4 = ref(false);
-
-const show5 = ref(false);
-
-const show6 = ref(false);
-
-const show7 = ref(false);
-const value = ref('');
-
-</script>

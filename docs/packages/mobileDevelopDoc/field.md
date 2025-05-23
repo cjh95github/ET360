@@ -20,10 +20,6 @@ app.use(CellGroup);
 ### 基础用法
 可以通过 `v-model` 双向绑定输入框的值，通过 `placeholder` 设置占位提示文字。
 
-<van-cell-group inset>
-  <van-field v-model="value" label="文本" placeholder="请输入用户名" />
-</van-cell-group>
-
 ```html
 <!-- 可以使用 CellGroup 作为容器 -->
 <van-cell-group inset>
@@ -44,19 +40,6 @@ export default {
 
 ### 自定义类型
 根据 `type` 属性定义不同类型的输入框，默认值为 `text`。
-
-<van-cell-group inset>
-  <!-- 输入任意文本 -->
-  <van-field v-model="text1" label="文本" />
-  <!-- 输入手机号，调起手机号键盘 -->
-  <van-field v-model="tel1" type="tel" label="手机号" />
-  <!-- 允许输入正整数，调起纯数字键盘 -->
-  <van-field v-model="digit1" type="digit" label="整数" />
-  <!-- 允许输入数字，调起带符号的纯数字键盘 -->
-  <van-field v-model="number1" type="number" label="数字" />
-  <!-- 输入密码 -->
-  <van-field v-model="password1" type="password" label="密码" />
-</van-cell-group>
 
 ```html
 <van-cell-group inset>
@@ -92,11 +75,6 @@ export default {
 ### 禁用输入框
 通过 `readonly` 将输入框设置为只读状态，通过 `disabled` 将输入框设置为禁用状态。
 
-<van-cell-group inset>
-  <van-field label="文本" model-value="输入框只读" readonly />
-  <van-field label="文本" model-value="输入框已禁用" disabled />
-</van-cell-group>
-
 ```html
 <van-cell-group inset>
   <van-field label="文本" model-value="输入框只读" readonly />
@@ -106,23 +84,6 @@ export default {
 
 ### 显示图标
 通过 `left-icon` 和 `right-icon` 配置输入框两侧的图标，通过设置 `clearable` 在输入过程中展示清除图标。
-
-<van-cell-group inset>
-  <van-field
-    v-model="value1"
-    label="文本"
-    left-icon="smile-o"
-    right-icon="warning-o"
-    placeholder="显示图标"
-  />
-  <van-field
-    v-model="value2"
-    clearable
-    label="文本"
-    left-icon="music-o"
-    placeholder="显示清除图标"
-  />
-</van-cell-group>
 
 ```html
 <van-cell-group inset>
@@ -161,21 +122,6 @@ export default {
 ### 必填星号
 设置 `required` 属性来展示必填星号。
 
-<van-cell-group inset>
-  <van-field
-    v-model="username"
-    required
-    label="用户名"
-    placeholder="请输入用户名"
-  />
-  <van-field
-    v-model="phone"
-    required
-    label="手机号"
-    placeholder="请输入手机号"
-  />
-</van-cell-group>
-
 ```html
 <van-cell-group inset>
   <van-field
@@ -197,21 +143,6 @@ export default {
 ### 自动展示星号
 你可以在 `Form` 组件上设置 `required="auto"`，此时 Form 里的所有 `Field` 会自动根据 `rule.required` 来判断是否需要展示星号。
 
-<van-form required="auto">
-  <van-field
-    v-model="username2"
-    :rules="[{ required: true }]"
-    label="用户名"
-    placeholder="请输入用户名"
-  />
-  <van-field
-    v-model="phone2"
-    :rules="[{ required: false }]"
-    label="手机号"
-    placeholder="请输入手机号"
-  />
-</van-form>
-
 ```html
 <van-form required="auto">
   <van-field
@@ -231,22 +162,6 @@ export default {
 
 ### 错误提示
 设置 `required` 属性表示这是一个必填项，可以配合 `error` 或 `error-message` 属性显示对应的错误提示。
-
-<van-cell-group inset>
-  <van-field
-    v-model="username3"
-    error
-    label="用户名"
-    placeholder="请输入用户名"
-  />
-  <van-field
-    v-model="phone3"
-    label="手机号"
-    placeholder="请输入手机号"
-    error-message="手机号格式错误"
-  />
-</van-cell-group>
-
 
 ```html
 <van-cell-group inset>
@@ -268,20 +183,6 @@ export default {
 ### 插入按钮
 通过 button 插槽可以在输入框尾部插入按钮。
 
-<van-cell-group inset>
-  <van-field
-    v-model="sms"
-    center
-    clearable
-    label="短信验证码"
-    placeholder="请输入短信验证码"
-  >
-    <template #button>
-      <van-button size="small" type="primary">发送验证码</van-button>
-    </template>
-  </van-field>
-</van-cell-group>
-
 ```html
 <van-cell-group inset>
   <van-field
@@ -300,22 +201,6 @@ export default {
 
 ### 格式化输入内容
 通过 `formatter` 属性可以对输入的内容进行格式化，通过 `format-trigger` 属性可以指定执行格式化的时机，默认在输入时进行格式化。
-
-<van-cell-group inset>
-  <van-field
-    v-model="value3"
-    label="文本"
-    :formatter="formatter"
-    placeholder="在输入时执行格式化"
-  />
-  <van-field
-    v-model="value4"
-    label="文本"
-    :formatter="formatter"
-    format-trigger="onBlur"
-    placeholder="在失焦时执行格式化"
-  />
-</van-cell-group>
 
 ```html
 <van-cell-group inset>
@@ -357,18 +242,6 @@ export default {
 ### 高度自适应
 对于 `textarea`，可以通过 `autosize` 属性设置高度自适应。
 
-<van-cell-group inset>
-  <van-field
-    v-model="message"
-    rows="1"
-    autosize
-    label="留言"
-    type="textarea"
-    placeholder="请输入留言"
-  />
-</van-cell-group>
-
-
 ```html
 <van-cell-group inset>
   <van-field
@@ -384,19 +257,6 @@ export default {
 
 ### 显示字数统计
 设置 `maxlength` 和 `show-word-limit` 属性后会在底部显示字数统计。
-
-<van-cell-group inset>
-  <van-field
-    v-model="message2"
-    rows="2"
-    autosize
-    label="留言"
-    type="textarea"
-    maxlength="50"
-    placeholder="请输入留言"
-    show-word-limit
-  />
-</van-cell-group>
 
 ```html
 <van-cell-group inset>
@@ -416,15 +276,6 @@ export default {
 ### 输入框内容对齐
 通过 `input-align` 属性可以设置输入框内容的对齐方式，可选值为 `center`、`right`。
 
-<van-cell-group inset>
-  <van-field
-    v-model="value5"
-    label="文本"
-    placeholder="输入框内容右对齐"
-    input-align="right"
-  />
-</van-cell-group>
-
 ```html
 <van-cell-group inset>
   <van-field
@@ -438,33 +289,6 @@ export default {
 
 ### 输入框文本位置
 通过 `label-align` 属性可以设置输入框文本的位置，可选值为 `center`、`right`、`top`。
-
-<van-cell-group inset>
-  <van-field
-    v-model="value6"
-    label="文本"
-    placeholder="顶部对齐"
-    label-align="top"
-  />
-  <van-field
-    v-model="value7"
-    label="文本"
-    placeholder="左对齐"
-    label-align="left"
-  />
-  <van-field
-    v-model="value8"
-    label="文本"
-    placeholder="居中对齐"
-    label-align="center"
-  />
-  <van-field
-    v-model="value9"
-    label="文本"
-    placeholder="右对齐"
-    label-align="right"
-  />
-</van-cell-group>
 
 ```html
 <van-cell-group inset>
@@ -657,46 +481,3 @@ Field 组件内部会将传入的 v-model 格式化为 string 类型，便于组
 
 ### 在桌面端点击清除按钮无效？
 清除按钮监听是的移动端 Touch 事件。
-
-<script setup>
-import { ref } from 'vue';
-
-const value = ref('');
-
-const tel1 = ref('');
-const text1 = ref('');
-const digit1 = ref('');
-const number1 = ref('');
-const password1 = ref('');
-
-const value1 = ref('');
-const value2 = ref('123');
-
-const username = ref('');
-const phone = ref('');
-
-const username2 = ref('');
-const phone2 = ref('');
-
-const username3 = ref('');
-const phone3 = ref('');
-
-const sms = ref('');
-
-const value3 = ref('');
-const value4 = ref('');
-
-const formatter = (value) => value.replace(/\d/g, '');
-
-const message = ref('');
-
-const message2 = ref('');
-
-const value5 = ref('');
-
-const value6 = ref('');
-const value7 = ref('');
-const value8 = ref('');
-const value9 = ref('');
-
-</script>

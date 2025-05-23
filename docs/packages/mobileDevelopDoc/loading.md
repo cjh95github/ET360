@@ -19,9 +19,6 @@ app.use(Loading);
 ### 加载类型
 通过 `type` 属性可以设置加载图标的类型，默认为 `circular`，可选值为 `spinner`。
 
-<van-loading />
-<van-loading type="spinner" />
-
 ```html
 <van-loading />
 
@@ -30,9 +27,6 @@ app.use(Loading);
 
 ### 自定义颜色
 通过 `color` 属性设置加载图标的颜色。
-
-<van-loading color="#1989fa" />
-<van-loading type="spinner" color="#1989fa" />
 
 ```html
 <van-loading color="#1989fa" />
@@ -43,10 +37,6 @@ app.use(Loading);
 ### 自定义大小
 通过 `size` 属性设置加载图标的大小，默认单位为 `px`。
 
-<van-loading size="24" />
-
-<van-loading type="spinner" size="24px" />
-
 ```html
 <van-loading size="24" />
 
@@ -56,8 +46,6 @@ app.use(Loading);
 ### 加载文案
 可以使用默认插槽在图标的右侧插入加载文案。
 
-<van-loading size="24px">加载中...</van-loading>
-
 ```html
 <van-loading size="24px">加载中...</van-loading>
 ```
@@ -65,21 +53,12 @@ app.use(Loading);
 ### 垂直排列
 设置 `vertical` 属性后，图标和文案会垂直排列。
 
-<van-loading size="24px" vertical>加载中...</van-loading>
-
 ```html
 <van-loading size="24px" vertical>加载中...</van-loading>
 ```
 
 ### 自定义文案颜色
 通过 `color` 或者 `text-color` 属性设置加载文案的颜色。
-
-<!-- 可修改文案和加载图标的颜色 -->
-<van-loading color="#0094ff">加载中...</van-loading>
-
-<!-- 只修改文案颜色 -->
-<van-loading text-color="#0094ff">加载中...</van-loading>
-
 
 ```html
 <!-- 可修改文案和加载图标的颜色 -->
@@ -91,13 +70,6 @@ app.use(Loading);
 
 ### 自定义图标
 通过 `icon` 插槽可以自定义加载图标。
-
-<van-loading vertical>
-  <template #icon>
-    <van-icon name="star-o" size="30" />
-  </template>
-  加载中...
-</van-loading>
 
 ```html
 <van-loading vertical>

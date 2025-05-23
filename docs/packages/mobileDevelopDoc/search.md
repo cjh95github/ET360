@@ -20,8 +20,6 @@ app.use(Search);
 
 `v-model` 用于控制搜索框中的文字，`background` 可以自定义搜索框外部背景色。
 
-<van-search v-model="value" placeholder="请输入搜索关键词" />
-
 ```html
 <van-search v-model="value" placeholder="请输入搜索关键词" />
 ```
@@ -39,16 +37,6 @@ export default {
 
 ### 事件监听
 Search 组件提供了 `search` 和 `cancel` 事件，`search` 事件在点击键盘上的搜索/回车按钮后触发，`cancel` 事件在点击搜索框右侧取消按钮时触发。
-
-<form action="/">
-  <van-search
-    v-model="value1"
-    show-action
-    placeholder="请输入搜索关键词"
-    @search="onSearch1"
-    @cancel="onCancel1"
-  />
-</form>
 
 ```html
 <form action="/">
@@ -87,12 +75,6 @@ export default {
 ### 搜索框内容对齐
 通过 `input-align` 属性设置搜索框内容的对齐方式，可选值为 `center`、`right`。
 
-<van-search
-  v-model="value2"
-  placeholder="请输入搜索关键词"
-  input-align="center"
-/>
-
 ```html
 <van-search
   v-model="value"
@@ -104,21 +86,12 @@ export default {
 ### 禁用搜索框
 通过 `disabled` 属性禁用搜索框。
 
-<van-search v-model="value3" disabled placeholder="请输入搜索关键词" />
-
 ```html
 <van-search v-model="value" disabled placeholder="请输入搜索关键词" />
 ```
 
 ### 自定义背景色
 通过 `background` 属性可以设置搜索框外部的背景色，通过 `shape` 属性设置搜索框的形状，可选值为 `round`。
-
-<van-search
-  v-model="value4"
-  shape="round"
-  background="#4fc08d"
-  placeholder="请输入搜索关键词"
-/>
 
 ```html
 <van-search
@@ -131,18 +104,6 @@ export default {
 
 ### 自定义按钮
 使用 `action` 插槽可以自定义右侧按钮的内容。使用插槽后，`cancel` 事件将不再触发。
-
-<van-search
-  v-model="value5"
-  show-action
-  label="地址"
-  placeholder="请输入搜索关键词"
-  @search="onSearch5"
->
-  <template #action>
-    <div @click="onClickButton5">搜索</div>
-  </template>
-</van-search>
 
 ```html
 <van-search
@@ -275,32 +236,3 @@ searchRef.value?.focus();
 | --van-search-action-padding | `0 var(--van-padding-xs)` | - |
 | --van-search-action-text-color | `var(--van-text-color)` | - |
 | --van-search-action-font-size | `var(--van-font-size-md)` | - |
-
-
-<script setup>
-import { ref } from 'vue';
-
-const value = ref('');
-
-const value1 = ref('');
-const onSearch1 = (val) => {
-  console.log(val);
-};
-const onCancel1 = () => {
-  console.log('取消');
-};
-
-const value2 = ref('');
-
-const value3 = ref('');
-
-const value4 = ref('');
-
-const value5 = ref('');
-const onSearch5 = (val) => {
-  console.log(val);
-};
-const onClickButton5 = () => {
-  console.log(value5.value);
-};
-</script>

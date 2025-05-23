@@ -71,12 +71,12 @@ export default defineConfig(({ mode }) => {
             find: path.resolve(__dirname, '../../fuse-design-vue/index.js'),
             replacement: '%'
           },
-          // {
-          //   find: /^.*\/VPDocAside\.vue$/,
-          //   replacement: fileURLToPath(
-          //     new URL('./theme/components/layout.vue', import.meta.url)
-          //   )
-          // }
+          {
+            find: /^.*\/VPDocAside\.vue$/,
+            replacement: fileURLToPath(
+              new URL('./theme/components/layout.vue', import.meta.url)
+            )
+          }
         ]
       }
     }

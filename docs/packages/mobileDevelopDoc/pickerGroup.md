@@ -30,20 +30,6 @@ app.use(PickerGroup);
 
 `PickerGroup` 会代替子组件来渲染统一的标题栏，这意味着子组件不会渲染单独的标题栏，与标题栏有关的 `props` 和 `events` 需要设置到 `PickerGroup` 上，比如 `title` 属性、`confirm` 事件、`cancel` 事件等，而子组件中与标题栏无关的属性和事件可以正常使用。
 
-<van-picker-group
-  title="预约日期"
-  :tabs="['选择日期', '选择时间']"
-  @confirm="onConfirm"
-  @cancel="onCancel"
->
-  <van-date-picker
-    v-model="currentDate"
-    :min-date="minDate"
-    :max-date="maxDate"
-  />
-  <van-time-picker v-model="currentTime" />
-</van-picker-group>
-
 ```html
 <van-picker-group
   title="预约日期"
@@ -93,21 +79,6 @@ export default {
 
 ### 下一步按钮
 部分场景下，为了保证用户能够依次选择所有的 Picker，你可以设置 PickerGroup 的 `next-step-text` 属性。在设置 `next-step-text` 属性后，如果用户未切换到最后一个标签页，那么右上角的按钮会变成「下一步」，点击后自动切换到下一个 Picker。当用户切换到最后一个标签页时，右上角的按钮会变为「确认」。
-
-<van-picker-group
-  title="预约日期"
-  :tabs="['选择日期', '选择时间']"
-  next-step-text="下一步"
-  @confirm="onConfirm1"
-  @cancel="onCancel1"
->
-  <van-date-picker
-    v-model="currentDate1"
-    :min-date="minDate"
-    :max-date="maxDate"
-  />
-  <van-time-picker v-model="currentTime1" />
-</van-picker-group>
 
 ```html
 <van-picker-group
@@ -159,24 +130,6 @@ export default {
 
 ### 选择日期范围
 在 `PickerGroup` 的默认插槽中放置两个 `DatePicker` 组件，可以实现选择日期范围的交互效果。
-
-<van-picker-group
-  title="预约日期"
-  :tabs="['开始日期', '结束日期']"
-  @confirm="onConfirm2"
-  @cancel="onCancel2"
->
-  <van-date-picker
-    v-model="startDate2"
-    :min-date="minDate"
-    :max-date="maxDate"
-  />
-  <van-date-picker
-    v-model="endDate2"
-    :min-date="endMinDate2"
-    :max-date="maxDate"
-  />
-</van-picker-group>
 
 ```html
 <van-picker-group
@@ -239,16 +192,6 @@ export default {
 ### 选择时间范围
 在 `PickerGroup` 的默认插槽中放置两个 `TimePicker` 组件，可以实现选择时间范围的交互效果。
 
-<van-picker-group
-  title="预约时间"
-  :tabs="['开始时间', '结束时间']"
-  @confirm="onConfirm3"
-  @cancel="onCancel3"
->
-  <van-time-picker v-model="startTime3" />
-  <van-time-picker v-model="endTime3" />
-</van-picker-group>
-
 ```html
 <van-picker-group
   title="预约时间"
@@ -293,24 +236,6 @@ export default {
 
 * 当未绑定 `v-model:active-tab` 时，PickerGroup 组件 `tab` 的切换完全由组件自身控制。
 * 当绑定 `v-model:active-tab` 时，PickerGroup 支持受控模式，此时组件 `tab` 的切换同时支持 `v-model:active-tab` 的值和组件本身控制。
-
-<van-button type="primary" @click="setActiveTab">
-  点击切换 tab，当前为 {{ activeTab }}
-</van-button>
-<van-picker-group
-  v-model:active-tab="activeTab"
-  title="预约日期"
-  :tabs="['选择日期', '选择时间']"
-  @confirm="onConfirm4"
-  @cancel="onCancel4"
->
-  <van-date-picker
-    v-model="currentDate4"
-    :min-date="minDate"
-    :max-date="maxDate"
-  />
-  <van-time-picker v-model="currentTime4" />
-</van-picker-group>
 
 ```html
 <van-button type="primary" @click="setActiveTab">
@@ -408,87 +333,3 @@ import type { PickerGroupProps, PickerGroupThemeVars } from '@design-middle-cent
 | 名称 | 默认值 | 描述 |
 | --- | --- | --- |
 | `--van-picker-group-background` | `--van-background-2` | - |
-
-<script setup>
-import { ref, computed } from 'vue';
-import { showToast } from '@design-middle-center/fuse-design-mobile';
-
-const currentDate = ref(['2022', '06', '01']);
-const currentTime = ref(['12', '00']);
-
-const onConfirm = () => {
-  showToast(
-    `${currentDate.value.join('/')} ${currentTime.value.join(':')}`,
-  );
-};
-
-const onCancel = () => {
-  showToast('cancel');
-};
-
-const minDate = new Date(2020, 0, 1);
-const maxDate = new Date(2025, 5, 1);
-
-const currentDate1 = ref(['2022', '06', '01']);
-const currentTime1 = ref(['12', '00']);
-
-const onConfirm1 = () => {
-  showToast(
-    `${currentDate1.value.join('/')} ${currentTime1.value.join(':')}`,
-  );
-};
-
-const onCancel1 = () => {
-  showToast('cancel');
-};
-
-const startDate2 = ref(['2022', '06', '01']);
-const endDate2 = ref(['2023', '06', '01']);
-const endMinDate2 = computed(
-  () =>
-    new Date(
-      Number(startDate2.value[0]),
-      Number(startDate2.value[1]) - 1,
-      Number(startDate2.value[2]),
-    ),
-);
-
-const onConfirm2 = () => {
-  showToast(`${startDate2.value.join('/')} ${endDate2.value.join('/')}`);
-};
-
-const onCancel2 = () => {
-  showToast('cancel');
-};
-
-const startTime3 = ref(['12', '00']);
-const endTime3 = ref(['12', '00']);
-
-const onConfirm3 = () => {
-  showToast(`${startTime3.value.join(':')} ${endTime3.value.join(':')}`);
-};
-
-const onCancel3 = () => {
-  showToast('cancel');
-};
-
-const activeTab = ref(0);
-
-const setActiveTab = () => {
-  activeTab.value = activeTab.value ? 0 : 1;
-};
-
-const currentDate4 = ref(['2022', '06', '01']);
-const currentTime4 = ref(['12', '00']);
-
-const onConfirm4 = () => {
-  showToast(
-    `${currentDate4.value.join('/')} ${currentTime4.value.join(':')}`,
-  );
-};
-
-const onCancel4 = () => {
-  showToast('cancel');
-};
-
-</script>

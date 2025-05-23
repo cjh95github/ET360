@@ -20,8 +20,6 @@ app.use(CheckboxGroup);
 ## 基础用法
 通过 `v-model` 绑定复选框的勾选状态。
 
-<van-checkbox v-model="checked">复选框</van-checkbox>
-
 ```html
 <van-checkbox v-model="checked">复选框</van-checkbox>
 ```
@@ -40,19 +38,12 @@ export default {
 ### 禁用状态
 通过设置 `disabled` 属性可以禁用复选框。
 
-<van-checkbox v-model="checked1" disabled>复选框</van-checkbox>
-
 ```html
 <van-checkbox v-model="checked" disabled>复选框</van-checkbox>
 ```
 
 ### 自定义形状
 将 `shape` 属性设置为 `square`，复选框的形状会变成方形。
-
-<van-checkbox-group v-model="checked2" shape="square">
-  <van-checkbox name="a">复选框 a</van-checkbox>
-  <van-checkbox name="b">复选框 b</van-checkbox>
-</van-checkbox-group>
 
 ```html
 <van-checkbox-group v-model="checked" shape="square">
@@ -76,8 +67,6 @@ export default {
 ### 自定义颜色
 通过 `checked-color` 属性设置选中状态的图标颜色。
 
-<van-checkbox v-model="checked3" checked-color="#ee0a24">复选框</van-checkbox>
-
 ```html
 <van-checkbox v-model="checked" checked-color="#ee0a24">复选框</van-checkbox>
 ```
@@ -85,22 +74,12 @@ export default {
 ### 自定义大小
 通过 `icon-size` 属性可以自定义图标的大小。
 
-<van-checkbox v-model="checked4" icon-size="24px">复选框</van-checkbox>
-
-
 ```html
 <van-checkbox v-model="checked" icon-size="24px">复选框</van-checkbox>
 ```
 
 ### 自定义图标
 通过 `icon` 插槽自定义图标，可以通过 `slotProps` 判断是否为选中状态.
-
-<van-checkbox v-model="checked5">
-  自定义图标
-  <template #icon="props">
-    <img class="img-icon" :src="props.checked ? activeIcon : inactiveIcon" />
-  </template>
-</van-checkbox>
 
 ```html
 <van-checkbox v-model="checked">
@@ -137,8 +116,6 @@ export default {
 ### 左侧文本
 将 `label-position` 属性设置为 `'left'`，可以将文本位置调整到复选框左侧。
 
-<van-checkbox v-model="checked6" label-position="left">复选框</van-checkbox>
-
 ```html
 <van-checkbox v-model="checked" label-position="left">复选框</van-checkbox>
 ```
@@ -146,19 +123,12 @@ export default {
 ### 禁用文本点击
 设置 `label-disabled` 属性后，点击图标以外的内容不会触发复选框切换。
 
-<van-checkbox v-model="checked7" label-disabled>复选框</van-checkbox>
-
 ```html
 <van-checkbox v-model="checked" label-disabled>复选框</van-checkbox>
 ```
 
 ### 复选框组
 复选框可以与复选框组一起使用，复选框组通过 `v-model` 数组绑定复选框的勾选状态。
-
-<van-checkbox-group v-model="checked8">
-  <van-checkbox name="a">复选框 a</van-checkbox>
-  <van-checkbox name="b">复选框 b</van-checkbox>
-</van-checkbox-group>
 
 ```html
 <van-checkbox-group v-model="checked">
@@ -181,11 +151,6 @@ export default {
 ### 水平排列
 将 `direction` 属性设置为 `horizontal` 后，复选框组会变成水平排列。
 
-<van-checkbox-group v-model="checked9" direction="horizontal">
-  <van-checkbox name="a">复选框 a</van-checkbox>
-  <van-checkbox name="b">复选框 b</van-checkbox>
-</van-checkbox-group>
-
 ```html
 <van-checkbox-group v-model="checked" direction="horizontal">
   <van-checkbox name="a">复选框 a</van-checkbox>
@@ -207,12 +172,6 @@ export default {
 ### 限制最大可选数
 通过 `max` 属性可以限制复选框组的最大可选数。
 
-<van-checkbox-group v-model="checked10" :max="2">
-  <van-checkbox name="a">复选框 a</van-checkbox>
-  <van-checkbox name="b">复选框 b</van-checkbox>
-  <van-checkbox name="c">复选框 c</van-checkbox>
-</van-checkbox-group>
-
 ```html
 <van-checkbox-group v-model="checked" :max="2">
   <van-checkbox name="a">复选框 a</van-checkbox>
@@ -223,17 +182,6 @@ export default {
 
 ### 全选与反选
 通过 `CheckboxGroup` 实例上的 `toggleAll` 方法可以实现全选与反选。
-
-<van-checkbox-group v-model="checked11" ref="checkboxGroup">
-  <van-checkbox name="a">复选框 a</van-checkbox>
-  <van-checkbox name="b">复选框 b</van-checkbox>
-  <van-checkbox name="c">复选框 c</van-checkbox>
-</van-checkbox-group>
-
-<van-space>
-  <van-button type="primary" @click="checkAll">全选</van-button>
-  <van-button type="primary" @click="toggleAll">反选</van-button>
-</van-space>
 
 ```html
 <van-checkbox-group v-model="checked" ref="checkboxGroup">
@@ -272,26 +220,6 @@ export default {
 
 ### 搭配单元格组件使用
 搭配单元格组件使用时，需要再引入 `Cell` 和 `CellGroup` 组件，并通过 `Checkbox` 实例上的 toggle 方法触发切换。
-
-<van-checkbox-group v-model="checked12">
-  <van-cell-group inset>
-    <van-cell
-      v-for="(item, index) in list"
-      clickable
-      :key="item"
-      :title="`复选框 ${item}`"
-      @click="toggle(index)"
-    >
-      <template #right-icon>
-        <van-checkbox
-          :name="item"
-          :ref="el => checkboxRefs[index] = el"
-          @click.stop
-        />
-      </template>
-    </van-cell>
-  </van-cell-group>
-</van-checkbox-group>
 
 ```html
 <van-checkbox-group v-model="checked">
@@ -342,20 +270,6 @@ export default {
 
 ### 不确定状态
 通过 `indeterminate` 设置复选框是否为不确定状态。
-
-<van-checkbox
-  v-model="isCheckAll13"
-  :indeterminate="isIndeterminate"
-  @change="checkAllChange"
->
-  全选
-</van-checkbox>
-
-<van-checkbox-group v-model="checkedResult" @change="checkedResultChange">
-  <van-checkbox v-for="item in list13" :key="item" :name="item">
-    复选框 {{ item }}
-  </van-checkbox>
-</van-checkbox-group>
 
 ```html
 <van-checkbox
@@ -539,62 +453,3 @@ checkboxGroupRef.value?.toggleAll();
 | --van-checkbox-disabled-icon-color | `var(--van-gray-5)` | - |
 | --van-checkbox-disabled-label-color | `var(--van-text-color-3)` | - |
 | --van-checkbox-disabled-background | `var(--van-border-color)` | - |
-
-<script setup>
-import { ref,onBeforeUpdate } from 'vue'
-const checked = ref(true);
-const checked1 = ref(true);
-const checked2 = ref(['a']);
-const checked3 = ref(true);
-const checked4 = ref(true);
-const checked5 = ref(true);
-const checked6 = ref(true);
-const checked7 = ref(true);
-const checked8 = ref(['a', 'b']);
-const checked9 = ref([]);
-const checked10 = ref([]);
-const checked11 = ref([]);
-const checkboxGroup = ref(null);
-const checkAll = () => {
-  checkboxGroup.value.toggleAll(true);
-}
-const toggleAll = () => {
-  checkboxGroup.value.toggleAll();
-}
-
-const activeIcon = 'https://fastly.jsdelivr.net/npm/@vant/assets/user-active.png';
-const inactiveIcon = 'https://fastly.jsdelivr.net/npm/@vant/assets/user-inactive.png';
-
-const checked12 = ref([]);
-const list = ['a', 'b', 'c'];
-const checkboxRefs = ref([]);
-const toggle = (index) => {
-  checkboxRefs.value[index].toggle();
-};
-
-onBeforeUpdate(() => {
-  checkboxRefs.value = [];
-});
-
-const list13 = ['a', 'b', 'c', 'd']
-const isCheckAll13 = ref(false);
-const checkedResult = ref(['a', 'b', 'd']);
-const isIndeterminate = ref(true);
-
-const checkAllChange = (val) => {
-  checkedResult.value = val ? list13 : []
-  isIndeterminate.value = false
-}
-
-const checkedResultChange = (value) => {
-  const checkedCount = value.length
-  isCheckAll13.value = checkedCount === list13.length
-  isIndeterminate.value = checkedCount > 0 && checkedCount < list13.length
-}
-</script>
-
-<style scoped>
-  .img-icon {
-    height: 20px;
-  }
-</style>

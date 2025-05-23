@@ -20,18 +20,6 @@ app.use(NumberKeyboard);
 ### 基础用法
 搭配数字键盘组件来实现密码输入功能。
 
-<van-password-input
-  :value="value"
-  :focused="showKeyboard"
-  @focus="showKeyboard = true"
-/>
-
-<van-number-keyboard
-  v-model="value"
-  :show="showKeyboard"
-  @blur="showKeyboard = false"
-/>
-
 ```html
 <!-- 密码输入框 -->
 <van-password-input
@@ -66,19 +54,6 @@ export default {
 ### 自定义长度
 通过 `length` 属性来设置密码长度。
 
-<van-password-input
-  :value="value1"
-  :length="4"
-  :focused="showKeyboard1"
-  @focus="showKeyboard1 = true"
-/>
-
-<van-number-keyboard
-  v-model="value1"
-  :show="showKeyboard1"
-  @blur="showKeyboard1 = false"
-/>
-
 ```html
 <van-password-input
   :value="value"
@@ -90,19 +65,6 @@ export default {
 
 ### 格子间距
 通过 `gutter` 属性来设置格子之间的间距。
-
-<van-password-input
-  :value="value2"
-  :gutter="10"
-  :focused="showKeyboard2"
-  @focus="showKeyboard2 = true"
-/>
-
-<van-number-keyboard
-  v-model="value2"
-  :show="showKeyboard2"
-  @blur="showKeyboard2 = false"
-/>
 
 ```html
 <van-password-input
@@ -116,18 +78,6 @@ export default {
 ### 明文展示
 将 `mask` 设置为 `false` 可以明文展示输入的内容，适用于短信验证码等场景。
 
-<van-password-input
-  :value="value3"
-  :mask="false"
-  :focused="showKeyboard3"
-  @focus="showKeyboard3 = true"
-/>
-<van-number-keyboard
-  v-model="value3"
-  :show="showKeyboard3"
-  @blur="showKeyboard3 = false"
-/>
-
 ```html
 <van-password-input
   :value="value"
@@ -139,19 +89,6 @@ export default {
 
 ### 提示信息
 通过 `info` 属性设置提示信息，通过 `error-info` 属性设置错误提示，例如当输入六位时提示密码错误。
-
-<van-password-input
-  :value="value4"
-  info="密码为 6 位数字"
-  :error-info="errorInfo"
-  :focused="showKeyboard4"
-  @focus="showKeyboard4 = true"
-/>
-<van-number-keyboard
-  v-model="value4"
-  :show="showKeyboard4"
-  @blur="showKeyboard4 = false"
-/>
 
 ```html
 <van-password-input
@@ -244,46 +181,3 @@ import type { PasswordInputProps } from '@design-middle-center/fuse-design-mobil
 | --van-password-input-cursor-width | `1px` | - |
 | --van-password-input-cursor-height | `40%` | - |
 | --van-password-input-cursor-duration | `1s` | - |
-
-<script setup>
-import { ref, watch } from 'vue';
-
-const value = ref('123');
-const showKeyboard = ref(false);
-
-const value1 = ref('');
-const showKeyboard1 = ref(false);
-
-const value2 = ref('');
-const showKeyboard2 = ref(false);
-
-const value3 = ref('');
-const showKeyboard3 = ref(false);
-
-const value4 = ref('');
-const showKeyboard4 = ref(false);
-const errorInfo = ref('');
-
-watch(value4, (newVal) => {
-  if (newVal.length === 6 && newVal !== '123456') {
-    errorInfo.value = '密码错误';
-  } else {
-    errorInfo.value = '';
-  }
-})
-</script>
-
-<style scoped lang="scss">
-  :deep(.van-password-input__security){
-    margin: 0;
-    padding: 0;
-    li{
-      margin: 0;
-    }
-  }
-  :deep(.van-number-keyboard__header){
-    .van-number-keyboard__title{
-      margin: 0;
-    }
-  }
-</style>

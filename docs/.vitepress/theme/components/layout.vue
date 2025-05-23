@@ -1,6 +1,7 @@
 <!--.vitepress/theme/MyLayout.vue-->
 <script setup>
-import { watch, ref, nextTick } from 'vue'
+import { watch, ref, nextTick, onMounted, onUnmounted } from 'vue'
+import { useRouter } from 'vitepress'
 import VPDocAsideOutline from 'vitepress/dist/client/theme-default/components/VPDocAsideOutline.vue'
 import { useData } from 'vitepress'
 
@@ -11,6 +12,8 @@ const isShowNav = ref(true)
 const basicSrc = '/vitePress/mobileDevelopDoc/mobile/index.html'
 
 const iframeSrc = ref(basicSrc)
+
+const router = useRouter()
 
 watch(
   page,
@@ -49,6 +52,23 @@ watch(
     immediate: true
   }
 )
+
+const handleMessage = (event) => {
+  // 检查消息来源是否安全
+  if (event.origin !== window.location.origin) {
+      return
+    }
+    router.go(`vitePress${event.data}`)
+}
+
+onMounted(() => {
+  window.addEventListener('message', handleMessage)
+})
+
+onUnmounted(() => {
+  window.removeEventListener('message', handleMessage)
+})
+
 </script>
 
 <template>

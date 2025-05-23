@@ -29,8 +29,6 @@ showNotify({ message: '提示' });
 
 ### 基础用法
 
-<van-button @click="show">提示</van-button>
-
 ```js
 import { showNotify, closeNotify } from '@design-middle-center/fuse-design-mobile';
 
@@ -43,13 +41,6 @@ closeNotify();
 
 ### 通知类型
 支持 `primary`、`success`、`warning`、`danger` 四种通知类型，默认为 `danger`。
-
-<van-space>
-  <van-button @click="showNotify({ type: 'primary', message: '通知内容' })">主要通知</van-button>
-  <van-button @click="showNotify({ type: 'success', message: '通知内容' })">成功通知</van-button>
-  <van-button @click="showNotify({ type: 'danger', message: '通知内容' })">警告通知</van-button>
-  <van-button @click="showNotify({ type: 'warning', message: '通知内容' })">危险通知</van-button>
-</van-space>
 
 ```js
 import { showNotify } from '@design-middle-center/fuse-design-mobile';
@@ -69,12 +60,6 @@ showNotify({ type: 'warning', message: '通知内容' });
 
 ### 自定义通知
 自定义消息通知的颜色、位置和展示时长。
-
-<van-space>
-  <van-button @click="showNotify({ message: '自定义颜色', color: '#ad0000', background: '#ffe1e1' })">自定义颜色</van-button>
-  <van-button @click="showNotify({ message: '自定义位置', position: 'bottom' })">自定义位置</van-button>
-  <van-button @click="showNotify({ message: '自定义时长', duration: 1000 })">自定义时长</van-button>
-</van-space>
 
 ```js
 import { showNotify } from '@design-middle-center/fuse-design-mobile';
@@ -98,12 +83,6 @@ showNotify({
 
 ### 使用 Notify 组件
 如果需要在 Notify 内嵌入组件或其他自定义内容，可以直接使用 Notify 组件，并使用默认插槽进行定制。使用前需要通过 `app.use` 等方式注册组件。
-
-<van-button type="primary" text="组件调用" @click="showNotify1" />
-<van-notify v-model:show="show1" type="success">
-  <van-icon name="bell" style="margin-right: 4px;" />
-  <span>通知内容</span>
-</van-notify>
 
 ```html
 <van-button type="primary" text="组件调用" @click="showNotify" />
@@ -239,20 +218,3 @@ These dependencies were not found:
 * vant/es/show-notify in ./src/xxx.js
 * vant/es/show-notify/style in ./src/xxx.js
 ```
-
-<script setup>
-  import { ref } from 'vue';
-  import { showNotify, closeNotify } from '@design-middle-center/fuse-design-mobile';
-  const show = () => {
-    showNotify('通知内容');
-  };
-
-  const show1 = ref(false);
-
-  const showNotify1 = () => {
-    showNotify({
-      message: '通知内容',
-      type: 'success',
-    });
-  }
-</script>

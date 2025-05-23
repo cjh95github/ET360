@@ -24,14 +24,6 @@ Picker 组件通过 `columns` 属性配置选项数据，`columns` 是一个包�
 #### 顶部栏
 顶部栏包含标题、确认按钮和取消按钮，点击确认按钮触发 `confirm` 事件，点击取消按钮触发 `cancel` 事件。
 
-<van-picker
-  title="标题"
-  :columns="columns"
-  @confirm="onConfirm"
-  @cancel="onCancel"
-  @change="onChange"
-/>
-
 ```html
 <van-picker
   title="标题"
@@ -74,23 +66,6 @@ export default {
 
 ### 搭配弹出层使用
 在实际场景中，Picker 通常作为用于辅助表单填写，可以搭配 Popup 和 Field 实现该效果。
-
-<van-field
-  v-model="fieldValue1"
-  is-link
-  readonly
-  label="城市"
-  placeholder="选择城市"
-  @click="showPicker1 = true"
-/>
-<van-popup v-model:show="showPicker1" destroy-on-close round position="bottom">
-  <van-picker
-    :model-value="pickerValue1"
-    :columns="columns1"
-    @cancel="showPicker1 = false"
-    @confirm="onConfirm1"
-  />
-</van-popup>
 
 ```html
 <van-field
@@ -147,8 +122,6 @@ export default {
 
 `v-model` 的值是一个数组，数组的第一位对应第一列选中项的 `value`，第二位对应第二列选中项的 `value`，以此类推。
 
-<van-picker v-model="selectedValues2" title="标题" :columns="columns" />
-
 ```html
 <van-picker v-model="selectedValues" title="标题" :columns="columns" />
 ```
@@ -177,8 +150,6 @@ export default {
 
 ### 多列选择
 `columns` 属性可以通过二维数组的形式配置多列选择。
-
-<van-picker title="标题" :columns="columns2" />
 
 ```html
 <van-picker title="标题" :columns="columns" />
@@ -211,8 +182,6 @@ export default {
 
 ### 级联选择
 使用 `columns` 的 `children` 字段可以实现选项级联的效果。如果级联层级较多，推荐使用 `Cascader` 级联选项组件。
-
-<van-picker title="标题" :columns="columns3" />
 
 ```html
 <van-picker title="标题" :columns="columns" />
@@ -280,8 +249,6 @@ export default {
 ### 禁用选项
 选项可以为对象结构，通过设置 `disabled` 来禁用该选项。
 
-<van-picker :columns="columns4" />
-
 ```html
 <van-picker :columns="columns" />
 ```
@@ -301,8 +268,6 @@ export default {
 
 ### 加载状态
 若选择器数据是异步获取的，可以通过 `loading` 属性显示加载提示。
-
-<van-picker :columns="columns5" :loading="loading" />
 
 ```html
 <van-picker :columns="columns" :loading="loading" />
@@ -329,16 +294,6 @@ export default {
 ### 空状态
 当数据为空时，可以使用 `empty` 插槽自定义空状态内容。
 
-<van-picker title="标题">
-  <template #empty>
-    <van-empty
-      image="https://fastly.jsdelivr.net/npm/@vant/assets/custom-empty-image.png"
-      image-size="80"
-      description="No data"
-    />
-  </template>
-</van-picker>
-
 ```html
 <van-picker title="标题">
   <template #empty>
@@ -352,12 +307,6 @@ export default {
 ```
 
 ### 自定义 Columns 的结构
-
-<van-picker
-  title="标题"
-  :columns="columns6"
-  :columns-field-names="customFieldName"
-/>
 
 ```html
 <van-picker
@@ -523,150 +472,3 @@ pickerRef.value?.confirm();
 | --van-picker-mask-color | `linear-gradient` | - |
 | --van-picker-loading-icon-color | `var(--van-primary-color)` | - |
 | --van-picker-loading-mask-color | `rgba(255, 255, 255, 0.9)` | - |
-
-<script setup>
-import { ref } from 'vue';
-import { showToast } from '@design-middle-center/fuse-design-mobile';
-
-const columns = [
-  { text: '杭州', value: 'Hangzhou' },
-  { text: '宁波', value: 'Ningbo' },
-  { text: '温州', value: 'Wenzhou' },
-  { text: '绍兴', value: 'Shaoxing' },
-  { text: '湖州', value: 'Huzhou' },
-];
-const onConfirm = ({ selectedValues }) => {
-  showToast(`当前值: ${selectedValues.join(',')}`);
-};
-const onChange = ({ selectedValues }) => {
-  showToast(`当前值: ${selectedValues.join(',')}`);
-}
-const onCancel = () => showToast('取消');
-
-const fieldValue1 = ref('');
-const showPicker1 = ref(false);
-const pickerValue1 = ref([]);
-const onConfirm1 = ({ selectedValues, selectedOptions }) => {
-  showPicker1.value = false;
-  pickerValue1.value = selectedValues;
-  fieldValue1.value = selectedOptions[0].text;
-};
-const columns1 = [
-  { text: '杭州', value: 'Hangzhou' },
-  { text: '宁波', value: 'Ningbo' },
-  { text: '温州', value: 'Wenzhou' },
-  { text: '绍兴', value: 'Shaoxing' },
-  { text: '湖州', value: 'Huzhou' },
-];
-
-const selectedValues2 = ref(['Wenzhou']);
-
-const columns2 = [
-  // 第一列
-  [
-    { text: '周一', value: 'Monday' },
-    { text: '周二', value: 'Tuesday' },
-    { text: '周三', value: 'Wednesday' },
-    { text: '周四', value: 'Thursday' },
-    { text: '周五', value: 'Friday' },
-  ],
-  // 第二列
-  [
-    { text: '上午', value: 'Morning' },
-    { text: '下午', value: 'Afternoon' },
-    { text: '晚上', value: 'Evening' },
-  ],
-];
-
-const columns3 = [
-  {
-    text: '浙江',
-    value: 'Zhejiang',
-    children: [
-      {
-        text: '杭州',
-        value: 'Hangzhou',
-        children: [
-          { text: '西湖区', value: 'Xihu' },
-          { text: '余杭区', value: 'Yuhang' },
-        ],
-      },
-      {
-        text: '温州',
-        value: 'Wenzhou',
-        children: [
-          { text: '鹿城区', value: 'Lucheng' },
-          { text: '瓯海区', value: 'Ouhai' },
-        ],
-      },
-    ],
-  },
-  {
-    text: '福建',
-    value: 'Fujian',
-    children: [
-      {
-        text: '福州',
-        value: 'Fuzhou',
-        children: [
-          { text: '鼓楼区', value: 'Gulou' },
-          { text: '台江区', value: 'Taijiang' },
-        ],
-      },
-      {
-        text: '厦门',
-        value: 'Xiamen',
-        children: [
-          { text: '思明区', value: 'Siming' },
-          { text: '海沧区', value: 'Haicang' },
-        ],
-      },
-    ],
-  },
-];
-
-const columns4 = [
-  { text: '杭州', value: 'Hangzhou', disabled: true },
-  { text: '宁波', value: 'Ningbo' },
-  { text: '温州', value: 'Wenzhou' },
-];
-
-const columns5 = ref([]);
-const loading = ref(true);
-
-const columns6 = ref([
-  {
-    cityName: '浙江',
-    cities: [
-      {
-        cityName: '杭州',
-        cities: [{ cityName: '西湖区' }, { cityName: '余杭区' }],
-      },
-      {
-        cityName: '温州',
-        cities: [{ cityName: '鹿城区' }, { cityName: '瓯海区' }],
-      },
-    ],
-  },
-  {
-    cityName: '福建',
-    cities: [
-      {
-        cityName: '福州',
-        cities: [{ cityName: '鼓楼区' }, { cityName: '台江区' }],
-      },
-      {
-        cityName: '厦门',
-        cities: [{ cityName: '思明区' }, { cityName: '海沧区' }],
-      },
-    ],
-  },
-]);
-
-const customFieldName = {
-  text: 'cityName',
-  value: 'cityName',
-  children: 'cities',
-};
-
-</script>

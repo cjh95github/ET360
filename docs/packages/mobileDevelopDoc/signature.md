@@ -23,9 +23,6 @@ app.use(Signature);
 * `image`：签名对应的图片，为 base64 字符串格式。若签名为空，则返回空字符串。
 * `canvas`：Canvas 元素。
 
-<van-signature @submit="onSubmit" @clear="onClear" />
-<van-image v-if="image" :src="image" />
-
 ```html
 <van-signature @submit="onSubmit" @clear="onClear" />
 <van-image v-if="image" :src="image" />
@@ -55,9 +52,6 @@ export default {
 ### 自定义颜色
 通过 `pen-color` 来自定义笔触颜色。
 
-<van-signature pen-color="#ff0000" @submit="onSubmit1" @clear="onClear1" />
-<van-image v-if="image1" :src="image" />
-
 ```html
 <van-signature pen-color="#ff0000" @submit="onSubmit" @clear="onClear" />
 ```
@@ -65,18 +59,12 @@ export default {
 ### 自定义线宽
 通过 `line-width` 来自定义线条宽度。
 
-<van-signature :line-width="6" @submit="onSubmit2" @clear="onClear2" />
-<van-image v-if="image2" :src="image" />
-
 ```html
 <van-signature :line-width="6" @submit="onSubmit" @clear="onClear" /
 ```
 
 ### 自定义背景颜色
 通过 `background-color` 来自定义背景颜色。
-
-<van-signature background-color="#eee" @submit="onSubmit3" @clear="onClear3" />
-<van-image v-if="image3" :src="image3" />
 
 ```html
 <van-signature background-color="#eee" @submit="onSubmit" @clear="onClear" />
@@ -150,33 +138,3 @@ signatureRef.value?.resize();
 | --van-signature-content-height | `200px` | 画布高度 |
 | --van-signature-content-background | `var(--van-background-2)` |画布背景色 |
 | --van-signature-content-border | `1px dotted #dadada` | 画布边框样式 |
-
-
-<script setup>
-import { ref } from 'vue';
-import { showToast } from '@design-middle-center/fuse-design-mobile'
-
-const image = ref('');
-const onSubmit = (data) => {
-  image.value = data.image;
-};
-const onClear = () => showToast('clear');
-
-const image1 = ref('');
-const onSubmit1 = (data) => {
-  image1.value = data.image;
-};
-const onClear1 = () => showToast('clear');
-
-const image2 = ref('');
-const onSubmit2 = (data) => {
-  image2.value = data.image;
-};
-const onClear2 = () => showToast('clear');
-
-const image3 = ref('');
-const onSubmit3 = (data) => {
-  image3.value = data.image;
-};
-const onClear3 = () => showToast('clear');
-</script>

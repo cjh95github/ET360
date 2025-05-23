@@ -1,4 +1,5 @@
 <template>
+  <van-nav-bar title="actionSheet" />
   <div class="h2">基础用法</div>
   <van-cell-group>
     <van-cell title="基础用法" is-link @click="show = true" />

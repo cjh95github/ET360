@@ -21,11 +21,6 @@ app.use(RadioGroup);
 
 通过 `v-model` 绑定值当前选中项的 name。
 
-<van-radio-group v-model="checked">
-  <van-radio name="1">单选框 1</van-radio>
-  <van-radio name="2">单选框 2</van-radio>
-</van-radio-group>
-
 ```html
 <van-radio-group v-model="checked">
   <van-radio name="1">单选框 1</van-radio>
@@ -47,11 +42,6 @@ export default {
 ### 水平排列
 将 `direction` 属性设置为 `horizontal` 后，单选框组会变成水平排列。
 
-<van-radio-group v-model="checked1" direction="horizontal">
-  <van-radio name="1">单选框 1</van-radio>
-  <van-radio name="2">单选框 2</van-radio>
-</van-radio-group>
-
 ```html
 <van-radio-group v-model="checked" direction="horizontal">
   <van-radio name="1">单选框 1</van-radio>
@@ -62,11 +52,6 @@ export default {
 ### 禁用状态
 通过 `disabled` 属性禁止选项切换，在 `Radio` 上设置 `disabled` 可以禁用单个选项。
 
-<van-radio-group v-model="checked2" disabled>
-  <van-radio name="1">单选框 1</van-radio>
-  <van-radio name="2">单选框 2</van-radio>
-</van-radio-group>
-
 ```html
 <van-radio-group v-model="checked" disabled>
   <van-radio name="1">单选框 1</van-radio>
@@ -76,17 +61,6 @@ export default {
 
 ### 自定义形状
 `shape` 属性可选值为 `square` 和 `dot`，单选框形状分别对应方形和圆点形。
-
-<van-radio-group v-model="checked3" shape="square">
-  <van-radio name="1">单选框 1</van-radio>
-  <van-radio name="2">单选框 2</van-radio>
-</van-radio-group>
-
-<van-radio-group v-model="checked4" shape="dot">
-  <van-radio name="1">Radio 1</van-radio>
-  <van-radio name="2">Radio 2</van-radio>
-</van-radio-group>
-
 
 ```html
 <van-radio-group v-model="checked" shape="square">
@@ -103,12 +77,6 @@ export default {
 ### 自定义颜色
 通过 `checked-color` 属性设置选中状态的图标颜色。
 
-<van-radio-group v-model="checked5">
-  <van-radio name="1" checked-color="#ee0a24">单选框 1</van-radio>
-  <van-radio name="2" checked-color="#ee0a24">单选框 2</van-radio>
-</van-radio-group>
-
-
 ```html
 <van-radio-group v-model="checked">
   <van-radio name="1" checked-color="#ee0a24">单选框 1</van-radio>
@@ -119,12 +87,6 @@ export default {
 ### 自定义大小
 通过 `icon-size`属性可以自定义图标的大小。
 
-<van-radio-group v-model="checked6">
-  <van-radio name="1" icon-size="24px">单选框 1</van-radio>
-  <van-radio name="2" icon-size="24px">单选框 2</van-radio>
-</van-radio-group>
-
-
 ```html
 <van-radio-group v-model="checked">
   <van-radio name="1" icon-size="24px">单选框 1</van-radio>
@@ -134,21 +96,6 @@ export default {
 
 ### 自定义图标
 通过 `icon` 插槽自定义图标，并通过 `slotProps` 判断是否为选中状态。
-
-<van-radio-group v-model="checked7">
-  <van-radio name="1">
-    单选框 1
-    <template #icon="props">
-      <img class="img-icon" :src="props.checked ? activeIcon : inactiveIcon" />
-    </template>
-  </van-radio>
-  <van-radio name="2">
-    单选框 2
-    <template #icon="props">
-      <img class="img-icon" :src="props.checked ? activeIcon : inactiveIcon" />
-    </template>
-  </van-radio>
-</van-radio-group>
 
 ```html
 <van-radio-group v-model="checked7">
@@ -193,11 +140,6 @@ export default {
 ### 左侧文本
 将 `label-position` 属性设置为 `'left'`，可以将文本位置调整到单选框左侧。
 
-<van-radio-group v-model="checked8">
-  <van-radio name="1" label-position="left">单选框 1</van-radio>
-  <van-radio name="2" label-position="left">单选框 2</van-radio>
-</van-radio-group>
-
 ```html
 <van-radio-group v-model="checked">
   <van-radio name="1" label-position="left">单选框 1</van-radio>
@@ -208,11 +150,6 @@ export default {
 ### 禁用文本点击
 设置 `label-disabled` 属性后，点击图标以外的内容不会触发单选框切换。
 
-<van-radio-group v-model="checked9">
-  <van-radio name="1" label-disabled>单选框 1</van-radio>
-  <van-radio name="2" label-disabled>单选框 2</van-radio>
-</van-radio-group>
-
 ```html
 <van-radio-group v-model="checked">
   <van-radio name="1" label-disabled>单选框 1</van-radio>
@@ -222,22 +159,6 @@ export default {
 
 ### 搭配单元格组件使用
 搭配单元格组件使用时，需要再引入 `Cell` 和 `CellGroup` 组件。
-
-<van-radio-group v-model="checked10">
-  <van-cell-group inset>
-    <van-cell title="单选框 1" clickable @click="checked10 = '1'">
-      <template #right-icon>
-        <van-radio name="1" />
-      </template>
-    </van-cell>
-    <van-cell title="单选框 2" clickable @click="checked10 = '2'">
-      <template #right-icon>
-        <van-radio name="2" />
-      </template>
-    </van-cell>
-  </van-cell-group>
-</van-radio-group>
-
 
 ```html
 <van-radio-group v-model="checked">
@@ -332,34 +253,3 @@ import type {
 | --van-radio-disabled-icon-color | `var(--van-gray-5)` | - |
 | --van-radio-disabled-label-color | `var(--van-text-color-3)` | - |
 | --van-radio-disabled-background | `var(--van-border-color)` | - |
-
-<script setup>
-import { ref } from 'vue';
-
-const checked = ref('1');
-const checked1 = ref('1');
-const checked2 = ref('1');
-
-const checked3 = ref('1');
-const checked4 = ref('1');
-
-const checked5 = ref('1');
-
-const checked6 = ref('1');
-
-const checked7 = ref('1');
-const activeIcon = 'https://fastly.jsdelivr.net/npm/@vant/assets/user-active.png';
-const inactiveIcon = 'https://fastly.jsdelivr.net/npm/@vant/assets/user-inactive.png';
-
-const checked8 = ref('1');
-
-const checked9 = ref('1');
-
-const checked10 = ref('1');
-</script>
-
-<style scoped>
-  .img-icon {
-    height: 20px;
-  }
-</style>

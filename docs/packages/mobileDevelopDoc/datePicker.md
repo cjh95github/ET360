@@ -18,12 +18,6 @@ app.use(DatePicker);
 ### 基础用法
 通过 `v-model` 绑定当前选中的日期，通过 `min-date` 和 `max-date` 属性来设定可选的时间范围。
 
-<van-date-picker
-  v-model="currentDate"
-  title="选择日期"
-  :min-date="minDate"
-  :max-date="maxDate"/>
-
 ```html
 <van-date-picker
   v-model="currentDate"
@@ -57,14 +51,6 @@ export default {
 传入 `['year', 'month']` 来选择年份和月份。  
 传入 `['month', 'day']` 来选择月份和日期。  
 
-<van-date-picker
-  v-model="currentDate1"
-  title="选择年月"
-  :min-date="minDate1"
-  :max-date="maxDate1"
-  :columns-type="columnsType1"
-/>
-
 ```html
 <van-date-picker
   v-model="currentDate"
@@ -94,15 +80,6 @@ export default {
 
 ### 格式化选项
 通过传入 `formatter` 函数，可以对选项文字进行格式化处理。
-
-<van-date-picker
-  v-model="currentDate2"
-  title="选择年月"
-  :min-date="minDate2"
-  :max-date="maxDate2"
-  :formatter="formatter2"
-  :columns-type="columnsType2"
-/>
 
 ```html
 <van-date-picker
@@ -146,15 +123,6 @@ export default {
 
 ### 过滤选项
 通过传入 `filter` 函数，可以对选项数组进行过滤，实现自定义选项间隔。
-
-<van-date-picker
-  v-model="currentDate3"
-  title="选择年月"
-  :filter="filter3"
-  :min-date="minDate3"
-  :max-date="maxDate3"
-  :columns-type="columnsType3"
-/>
 
 ```html
 <van-date-picker
@@ -272,42 +240,3 @@ datePickerRef.value?.confirm();
 
 ### 在 iOS 系统上初始化组件失败？
 如果你遇到了在 iOS 上无法渲染组件的问题，请确认在创建 `Date` 对象时没有使用 `new Date('2020-01-01')` 这样的写法，iOS 不支持以中划线分隔的日期格式，正确写法是 `new Date('2020/01/01')`。
-
-<script setup>
-  import { ref } from 'vue';
-  const currentDate = ref(['2021', '01', '01']);
-  const minDate = new Date(2020, 0, 1);
-  const maxDate = new Date(2025, 5, 1);
-
-  const currentDate1 = ref(['2021', '01']);
-  const minDate1 = new Date(2020, 0, 1);
-  const maxDate1 = new Date(2025, 5, 1);
-  const columnsType1 = ['year', 'month'];
-
-  const currentDate2 = ref(['2021', '01']);
-  const minDate2 = new Date(2020, 0, 1);
-  const maxDate2 = new Date(2025, 5, 1);
-  const columnsType2 = ['year', 'month'];
-
-  const formatter2 = (type, option) => {
-    if (type === 'year') {
-      option.text += '年';
-    }
-    if (type === 'month') {
-      option.text += '月';
-    }
-    return option;
-  };
-
-  const currentDate3 = ref(['2021', '01']);
-  const minDate3 = new Date(2020, 0, 1);
-  const maxDate3 = new Date(2025, 5, 1);
-  const columnsType3 = ['year', 'month'];
-
-  const filter3 = (type, options) => {
-    if (type === 'month') {
-      return options.filter((option) => Number(option.value) % 6 === 0);
-    }
-    return options;
-  };
-</script>

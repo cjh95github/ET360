@@ -6,18 +6,6 @@ Vant 中默认包含了一些常用样式，可以直接通过 className 的方�
 ### 文字省略
 当文本内容长度超过容器最大宽度时，自动省略多余的文本。
 
-<div style="width: 100px;">
-  <div class="van-ellipsis">这是一段最多显示一行的文字，多余的内容会被省略</div>
-  <br>
-  <div class="van-multi-ellipsis--l2">
-    这是一段最多显示两行的文字，多余的内容会被省略
-  </div>
-  <br>
-  <div class="van-multi-ellipsis--l3">
-    这是一段最多显示三行的文字，多余的内容会被省略
-  </div>
-</div>
-
 ```html
 <!-- 最多显示一行 -->
 <div class="van-ellipsis">这是一段最多显示一行的文字，多余的内容会被省略</div>
@@ -35,9 +23,6 @@ Vant 中默认包含了一些常用样式，可以直接通过 className 的方�
 
 ### 1px 边框
 为元素添加 Retina 屏幕下的 1px 边框（即 hairline），基于伪类 transform 实现。
-
-<!-- 上边框 -->
-<div class="van-hairline--top"></div>
 
 ```html
 <!-- 上边框 -->
@@ -72,31 +57,6 @@ Vant 中默认包含了一些常用样式，可以直接通过 className 的方�
 
 ### 动画
 可以通过 `transition` 组件使用内置的动画类。
-
-<!-- 淡入 -->
-<transition name="van-fade">
-  <div v-show="visible1" @click="visible1 = false">Fade</div>
-</transition>
-
-<!-- 上滑进入 -->
-<transition name="van-slide-up">
-  <div v-show="visible2" @click="visible2 = false">Slide Up</div>
-</transition>
-
-<!-- 下滑进入 -->
-<transition name="van-slide-down">
-  <div v-show="visible3" @click="visible3 = false">Slide Down</div>
-</transition>
-
-<!-- 左滑进入 -->
-<transition name="van-slide-left">
-  <div v-show="visible4" @click="visible4 = false">Slide Left</div>
-</transition>
-
-<!-- 右滑进入 -->
-<transition name="van-slide-right">
-  <div v-show="visible5" @click="visible5 = false">Slide Right</div>
-</transition>
 
 ```html
 <!-- 淡入 -->
@@ -140,13 +100,3 @@ Vant 中默认包含了一些常用样式，可以直接通过 className 的方�
 ```html
 <div class="van-clearfix"></div>
 ```
-
-<script setup>
-import { ref } from 'vue';
-
-const visible1 = ref(true);
-const visible2 = ref(true);
-const visible3 = ref(true);
-const visible4 = ref(true);
-const visible5 = ref(true);
-</script>

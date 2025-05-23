@@ -20,12 +20,6 @@ app.use(VanImage);
 
 基础用法与原生 `img` 标签一致，可以设置 `src`、`width`、`height`、`alt` 等原生属性。
 
-<van-image
-  width="100"
-  height="100"
-  src="https://fastly.jsdelivr.net/npm/@vant/assets/cat.jpeg"
-/>
-
 ```html
 <van-image
   width="100"
@@ -37,13 +31,6 @@ app.use(VanImage);
 ### 填充模式
 
 通过 `fit` 属性可以设置图片填充模式，等同于原生的 `object-fit` 属性，可选值见下方表格。
-
-<van-image
-  width="10rem"
-  height="10rem"
-  fit="contain"
-  src="https://fastly.jsdelivr.net/npm/@vant/assets/cat.jpeg"
-/>
 
 ```html
 <van-image
@@ -57,14 +44,6 @@ app.use(VanImage);
 ### 图片位置
 通过 `position` 属性可以设置图片位置，结合 `fit` 属性使用，等同于原生的 `object-position` 属性。
 
-<van-image
-  width="10rem"
-  height="10rem"
-  fit="cover"
-  position="left"
-  src="https://fastly.jsdelivr.net/npm/@vant/assets/cat.jpeg"
-/>
-
 ```html
 <van-image
   width="10rem"
@@ -77,13 +56,6 @@ app.use(VanImage);
 
 ### 圆形图片
 通过 `round` 属性可以设置图片变圆，注意当图片宽高不相等且 `fit` 为 `contain` 或 `scale-down` 时，将无法填充一个完整的圆形。
-
-<van-image
-  round
-  width="10rem"
-  height="10rem"
-  src="https://fastly.jsdelivr.net/npm/@vant/assets/cat.jpeg"
-/>
 
 ```html
 <van-image
@@ -117,12 +89,6 @@ app.use(Lazyload);
 ### 加载中提示
 `Image` 组件提供了默认的加载中提示，支持通过 `loading` 插槽自定义内容。
 
-<van-image width="100px" height="100px">
-  <template v-slot:loading>
-    <van-loading type="spinner" size="20" />
-  </template>
-</van-image>
-
 ```html
 <van-image src="https://fastly.jsdelivr.net/npm/@vant/assets/cat.jpeg">
   <template v-slot:loading>
@@ -134,10 +100,6 @@ app.use(Lazyload);
 
 ### 加载失败提示
 `Image` 组件提供了默认的加载失败提示，支持通过 `error` 插槽自定义内容。
-
-<van-image src="https://fastly.jsdelivr.net/npm/@vant/assets/c.jpeg"  width="100px" height="100px">
-  <template v-slot:error>加载失败</template>
-</van-image>
 
 ```html
 <van-image src="https://fastly.jsdelivr.net/npm/@vant/assets/cat.jpeg">
