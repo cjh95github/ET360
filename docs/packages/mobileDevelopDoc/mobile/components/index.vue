@@ -16,6 +16,6 @@ if (Array.isArray(data['/mobileDevelopDoc/'])) {
 }
 
 const onCellClick = (link) => {
-  window.parent.postMessage(link);
+  window.parent.postMessage({type: 'FuseDM', link});
 }
 </script>
