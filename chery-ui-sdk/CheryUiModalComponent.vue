@@ -187,8 +187,9 @@ const darkMode = () => {
       brightness: 200,
       contrast: 100,
       sepia: 0,
-      ignoreInlineStyle: ['.ignore-inline-style']
-    })
+    },{
+        ignoreInlineStyle: ['.ignore-inline-style']
+      })
   } else {
     disable()
   }
@@ -306,7 +307,7 @@ defineExpose({
         </template>
         <div class="token-panel-pro-token-item-seed flex justify-between" v-if="showDarkModel">
           <div class="color-title" style="font-family: 'MiSansBoldSDK'">{{t('color')}}</div>
-          <div class="token-panel-pro-token-list-seed-block">
+          <div class="token-panel-pro-token-list-seed-block ignore-inline-style">
             <div
               class="theme-content"
               @click="toogleDarkMode(index)"
@@ -319,7 +320,7 @@ defineExpose({
             </div>
           </div>
         </div>
-        <div class="token-panel-pro-token-item-seed ignore-inline-style">
+        <div class="token-panel-pro-token-item-seed">
           <div class="color-title">{{t('colorPrimary')}}</div>
           <div class="mt-12">
             <Popover placement="bottomLeft" trigger="click">
@@ -332,7 +333,7 @@ defineExpose({
               </div>
             </Popover>
             <div class="mt-12">
-              <span v-for="color in colorsBtn" :style="{'backgroundColor': color}" class="color-btn"></span>
+              <span v-for="color in colorsBtn" :style="{'backgroundColor': color}" class="color-btn ignore-inline-style"></span>
             </div>
             <h5 class="color-desc">{{t('colorDesc')}}</h5>
           </div>
@@ -506,7 +507,7 @@ body {
   width: 64px; 
   height: 24px;
   border-radius: 2px; 
-  background: #F5F5F5;
+  background-color: #F5F5F5;
   align-items: center;
 }
 .flex {
@@ -628,6 +629,7 @@ body {
     width: 260px;
     align-items: center;
     padding: 4px;
+    background-color: #fff;
     .color-picker-container--btn {
       width: 88px;
       cursor: pointer;
