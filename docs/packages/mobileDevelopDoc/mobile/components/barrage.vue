@@ -29,7 +29,7 @@ const defaultList = [
   { id: 102, text: '移动端' },
   { id: 103, text: 'Vue' },
   { id: 104, text: '组件库' },
-  { id: 105, text: 'FuseMDUI' },
+  { id: 105, text: 'FuseDMUI' },
   { id: 106, text: '666' }
 ]
 

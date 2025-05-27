@@ -48,7 +48,7 @@ const areaList = {
 ```
 
 ### 中国省市区数据
-FuseMD 提供了一份中国省市区数据，你可以安装 @design-middle-center/fuse-design-mobile/dataArea.js npm 包来引入：
+FuseDM 提供了一份中国省市区数据，你可以安装 @design-middle-center/fuse-design-mobile/dataArea.js npm 包来引入：
 
 ```js
 import { areaList } from '@design-middle-center/fuse-design-mobile/dataArea.js';

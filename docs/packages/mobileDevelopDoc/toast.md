@@ -212,7 +212,7 @@ export default {
 ## API
 
 ### 方法
-FuseMD 中导出了以下 Toast 相关的辅助函数：
+FuseDM 中导出了以下 Toast 相关的辅助函数：
 
 | 方法名 | 说明 | 参数 | 返回值 |
 | --- | --- | --- | --- |

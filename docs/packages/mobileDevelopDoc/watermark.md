@@ -19,7 +19,7 @@ app.use(Watermark);
 通过 `content` 属性来设置水印的文字。
 
 ```html
-<van-watermark content="FuseMD" />
+<van-watermark content="FuseDM" />
 ```
 
 ## 图片水印
@@ -73,7 +73,7 @@ app.use(Watermark);
 <van-watermark :width="150">
   <template #content>
     <div style="background: linear-gradient(45deg, #000 0, #000 50%, #fff 50%)">
-      <p style="mix-blend-mode: difference; color: #fff">FuseMD watermark</p>
+      <p style="mix-blend-mode: difference; color: #fff">FuseDM watermark</p>
     </div>
   </template>
 </van-watermark>
