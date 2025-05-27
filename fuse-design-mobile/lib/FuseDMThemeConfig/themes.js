@@ -1,6 +1,9 @@
 export const themeVars = {
   borderRadius: 2,
-  colorPrimary: '#176BF8',
+  blue: '#176bf8',
+  red: '#ff3325',
+  orange: '#ff9100',
+  green: '#00b87a',
   baseFont: 'MiSans-Regular',
   radiusSm: '2px',
   radiusMd: '4px',

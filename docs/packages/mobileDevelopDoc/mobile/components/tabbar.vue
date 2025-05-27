@@ -1,5 +1,5 @@
 <template>
-  <van-nav-bar title="tab" />
+  <van-nav-bar title="tabbar" />
 
   <div class="h2">基础用法</div>
   <van-tabbar v-model="active">
@@ -79,7 +79,7 @@ const onChange = (index) => showToast(`标签 ${index}`);
 </script>
 
 <style lang="scss" scoped>
-:deep(.van-tabbar--fixed) {
+.van-tabbar--fixed {
   position: static;
 }
 </style>

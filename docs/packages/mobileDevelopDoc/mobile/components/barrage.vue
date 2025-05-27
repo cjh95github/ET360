@@ -13,7 +13,7 @@
     <div class="video" style="width: 100%; height: 150px"></div>
   </van-barrage>
   <van-space style="margin-top: 10px">
-    <van-button @click="add" type="primary" size="small" :disabled="!isPlay"> 弹幕 </van-button>
+    <van-button @click="add1" type="primary" size="small" :disabled="!isPlay"> 弹幕 </van-button>
     <van-button @click="toggle()" size="small">
       {{ isPlay ? '暂停' : '开始' }}
     </van-button>
@@ -41,6 +41,10 @@ const add = () => {
 const list1 = ref([...defaultList])
 const barrage = ref()
 const [isPlay, toggle] = useToggle(false)
+
+const add1 = () => {
+  list1.value.push({ id: Math.random(), text: 'Barrage' })
+}
 
 watch(isPlay, () => {
   if (isPlay.value) barrage.value?.play()

@@ -44,7 +44,7 @@ const onClickButton = () => showToast('点击按钮')
 </script>
 
 <style lang="scss" scoped>
-:deep(.van-action-bar.van-safe-area-bottom) {
+.van-action-bar {
   position: static;
 }
 </style>
