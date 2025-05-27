@@ -3,9 +3,9 @@ import { ConfigProvider } from 'vant'
 import { computed } from 'vue'
 import { themeVars, themeVarsDark, themeVarsLight } from './themes'
 const props = defineProps<{
-    themeVars?: object
-    themeVarsDark?: object
-    themeVarsLight?: object
+  themeVars?: object
+  themeVarsDark?: object
+  themeVarsLight?: object
 }>()
 
 const currentThemeVars = computed(() => {
@@ -32,6 +32,7 @@ const currentThemeVarsLight = computed(() => {
 
 <template>
   <config-provider
+    theme-vars-scope="global"
     v-bind="$attrs"
     :themeVars="currentThemeVars"
     :themeVarsDark="currentThemeVarsDark"
@@ -40,8 +41,3 @@ const currentThemeVarsLight = computed(() => {
     <slot></slot>
   </config-provider>
 </template>
-<style>
-@import './miSans-Bold.css';
-@import './miSans-Regular.css';
-@import './miSans-Thin.css';
-</style>
