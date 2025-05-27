@@ -17,13 +17,15 @@ import { generate } from '@ant-design/colors'
 import 'vue3-colorpicker/style.css'
 import { disable, enable } from 'darkreader'
 import DraggableImage from './components/DraggableImage.vue'
+import { useLang } from './components/lang'
+const { t, setLocale, locale } = useLang()
+
 const props = defineProps({
   options: {
     type: Object,
     default: () => {}
   }
 })
-console.log(props.top, 'props')
 const isShowModal = ref(false)
 const openConfirmModal = ref(false)
 const showDarkModel = ref(!props.options.closeDarkMode)
@@ -31,7 +33,7 @@ const showSizeOption = ref(!props.options.closeSizeOption)
 const showFontOption = ref(!props.options.closeFontOption)
 const showBorderOption = ref(!props.options.closeBorderOption)
 const formToken = reactive({
-  colorPrimary: '#0079FF',
+  colorPrimary: '#165DFF',
   theme: 0,
   paddingSizeStep: 4,
   marginSizeStep: 4,
@@ -40,24 +42,25 @@ const formToken = reactive({
   fontSize: 14,
   tableFontSize: 14,
   borderRadius: 2,
-  hideHeader: false
+  hideHeader: false,
+  locale: 'zh'
 })
 const showModal = (val) => {
   isShowModal.value = val
 }
 const theme = [
   {
-    img: 'https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/lightTheme222.png',
-    title: '默认'
+    img: 'https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/sun-theme.svg',
+    title: 'defaultTheme'
   },
   {
-    img: 'https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/darkTheme.png',
-    title: '暗黑'
+    img: 'https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/moon-theme.svg',
+    title: 'dark'
   }
 ]
 const themeIndex = ref(0)
-const colors = ['#0079FF', '#5B54FF', '#AC27A4', '#FF2894', '#F4001F', '#FF7800']
-const skinColor = ref('#0079FF')
+const colors = ['#165DFF', '#5B54FF', '#AC27A4', '#FF2894', '#F4001F', '#FF7800']
+const skinColor = ref('#165DFF')
 const colorComputed = computed(() => {
   const { colorPrimary } = formToken
   return typeof colorPrimary === 'object' ? colorPrimary.hex8 : colorPrimary
@@ -115,12 +118,21 @@ const setPrimaryThemeSeries = (color) => {
     const target = index < 5 ? colorPlatte[index] : colorPlatte[indexMap[index] || index]
     formToken[key] = target
   })
-  console.log(formToken, 'hhhhhhh')
 }
+const colorsBtn = ref([])
 const changeColor = (color: string) => {
   skinColor.value = color
   formToken.colorPrimary = color
   setPrimaryThemeSeries(color)
+  getGenerate(color)
+}
+const onChangeColor = (color: string) => {
+  formToken.colorPrimary = color.hex
+  setPrimaryThemeSeries(color.hex)
+  getGenerate(color.hex)
+}
+const getGenerate = (color) => {
+  colorsBtn.value = generate(color);
 }
 const genSizeMapToken2 = (token2) => {
   const { sizeUnit, marginSizeStep, paddingSizeStep } = token2
@@ -174,7 +186,8 @@ const darkMode = () => {
     enable({
       brightness: 200,
       contrast: 100,
-      sepia: 0
+      sepia: 0,
+      ignoreInlineStyle: ['.ignore-inline-style']
     })
   } else {
     disable()
@@ -197,7 +210,8 @@ const save = () => {
   const finalConfig = {
     ...formToken,
     ...sizeConfig,
-    colorPrimary: transformColor
+    colorPrimary: transformColor,
+    // locale: locale.locale
   }
   if (!showFontOption.value) {
     delete finalConfig.fontSize
@@ -218,7 +232,7 @@ const save = () => {
 }
 
 const reset = () => {
-  const defaultColor = '#0079FF'
+  const defaultColor = '#165DFF'
   setPrimaryThemeSeries(defaultColor)
   const defaultConfig = JSON.stringify({
     ...formToken,
@@ -239,9 +253,9 @@ const setSkinConfig = (configObj, isPublish) => {
     } else {
       toogleDarkMode(getThemeConfig.theme)
     }
-    skinColor.value = colors.includes(getThemeConfig.colorPrimary)
-      ? getThemeConfig.colorPrimary
-      : ''
+    // skinColor.value = colors.includes(getThemeConfig.colorPrimary)
+    //   ? getThemeConfig.colorPrimary
+    //   : ''
     radiofontSize.value = `${getThemeConfig.fontSize}`
     formToken.borderRadius = getThemeConfig.borderRadius
     formToken.fontSize = getThemeConfig.fontSize
@@ -250,12 +264,28 @@ const setSkinConfig = (configObj, isPublish) => {
     formToken.tableFontSize = getThemeConfig.tableFontSize
     formToken.paddingSizeStep = getThemeConfig.paddingSizeStep
     formToken.marginSizeStep = getThemeConfig.marginSizeStep
+    getGenerate(getThemeConfig.colorPrimary)
+    // locale.locale = getThemeConfig.locale
+    // setLocale(getThemeConfig.locale)
+  } else {
+    getGenerate('#165DFF')
   }
 }
 
 onBeforeMount(() => {
   const configObj = localStorage.getItem('fuseDesignThemeConfig')
   setSkinConfig(configObj, true)
+  // getGenerate('#165DFF')
+})
+const setLocaleFun = (language) => {
+  if(language) {
+   locale.locale = language
+   setLocale(language)
+  }
+}
+
+defineExpose({
+  setLocaleFun
 })
 </script>
 
@@ -267,15 +297,15 @@ onBeforeMount(() => {
         zIndex="1001"
         v-model:open="isShowModal"
         @close="showModal(false)"
-        title="主题配置"
+        :title="t('themeEditor')"
         class="panel-wrap"
         rootClassName="skin-panel-wrap"
       >
         <template v-slot:closeIcon>
           <img src="https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/CloseOutlined.svg" alt="" @click="showModal(false)" class="config-close">
         </template>
-        <div class="token-panel-pro-token-item-seed" v-if="showDarkModel">
-          <div class="color-title">主题色</div>
+        <div class="token-panel-pro-token-item-seed flex justify-between" v-if="showDarkModel">
+          <div class="color-title" style="font-family: 'MiSansBoldSDK'">{{t('color')}}</div>
           <div class="token-panel-pro-token-list-seed-block">
             <div
               class="theme-content"
@@ -286,36 +316,30 @@ onBeforeMount(() => {
               <div :class="{ themeActive: themeIndex == index }" class="theme-border">
                 <img :src="item.img" alt="" class="theme" />
               </div>
-              <h5>{{ item.title }}</h5>
             </div>
           </div>
         </div>
-        <div class="token-panel-pro-token-item-seed">
-          <div class="color-title">主色</div>
-          <div class="">
-            <div class="color-content">
-              <div
-                class="color-bg"
-                :class="{ 'color-bg-active': skinColor === color }"
-                v-for="color in colors"
-                :key="color"
-                :style="{ background: color }"
-                @click="changeColor(color)"
-              ></div>
-              <Popover placement="bottomRight" trigger="click">
-                <template #content>
-                  <Sketch v-model="formToken.colorPrimary" />
-                </template>
-                <div @click.stop="changeColor('')" :class="{ 'color-bg-active': skinColor == '' }">
-                  <img src="./images/colorPanel.png" alt="" class="color-panel" />
-                </div>
-              </Popover>
+        <div class="token-panel-pro-token-item-seed ignore-inline-style">
+          <div class="color-title">{{t('colorPrimary')}}</div>
+          <div class="mt-12">
+            <Popover placement="bottomLeft" trigger="click">
+              <template #content>
+                <Sketch v-model="formToken.colorPrimary" @update:modelValue="onChangeColor" class="color-pick-wrap" />
+              </template>
+              <div class="color-picker-container">
+                <div class="color-picker-container--btn" :style="{'backgroundColor': formToken.colorPrimary}"></div>
+                <div class="color-picker-container--text">{{formToken.colorPrimary}}</div>
+              </div>
+            </Popover>
+            <div class="mt-12">
+              <span v-for="color in colorsBtn" :style="{'backgroundColor': color}" class="color-btn"></span>
             </div>
-            <Input v-model:value="colorComputed" placeholder="" class="mt-12 color-input" />
+            <h5 class="color-desc">{{t('colorDesc')}}</h5>
           </div>
         </div>
+        <div class="contain-size">{{t('size')}}</div>
         <div v-if="showBorderOption" class="token-panel-pro-token-item-seed">
-          <div class="color-title">圆角</div>
+          <div class="color-title">{{t('borderRadius')}}</div>
           <div class="flex-align-center">
             <Slider
               style="width: 170px"
@@ -337,7 +361,7 @@ onBeforeMount(() => {
           </div>
         </div>
         <div v-if="props.options.systemName === 'odin'" class="token-panel-pro-token-item-seed">
-          <div class="color-title">表格行高</div>
+          <div class="color-title">{{t('rowHeight')}}</div>
           <div class="flex-align-center">
             <Slider
               style="width: 170px"
@@ -354,7 +378,7 @@ onBeforeMount(() => {
           </div>
         </div>
         <div v-if="props.options.systemName === 'odin'" class="token-panel-pro-token-item-seed">
-          <div class="color-title">表格字体大小</div>
+          <div class="color-title">{{t('tableFontSize')}}</div>
           <div class="flex-align-center">
             <Slider
               style="width: 170px"
@@ -371,7 +395,7 @@ onBeforeMount(() => {
           </div>
         </div>
         <div class="token-panel-pro-token-item-seed" v-if="showSizeOption">
-          <div class="color-title">内间距</div>
+          <div class="color-title">{{t('padding')}}</div>
           <div class="flex-align-center">
             <Slider
               style="width: 170px"
@@ -389,7 +413,7 @@ onBeforeMount(() => {
           </div>
         </div>
         <div class="token-panel-pro-token-item-seed" v-if="showSizeOption">
-          <div class="color-title">外间距</div>
+          <div class="color-title">{{t('margin')}}</div>
           <div class="flex-align-center">
             <Slider
               style="width: 170px"
@@ -407,31 +431,25 @@ onBeforeMount(() => {
           </div>
         </div>
         <div class="token-panel-pro-token-item-seed" v-if="showFontOption">
-          <div class="color-title">字体大小</div>
-          <div class="flex-align-center">
+          <div class="color-title">{{t('fontSize')}}</div>
+          <div>
             <Radio.Group v-model:value="radiofontSize" name="radioGroup" @change="setRadioSize">
-              <Radio value="14">默认</Radio>
-              <Radio value="16">大号</Radio>
-              <Radio value="12">小号</Radio>
+              <Radio value="14">{{t('default')}}(14px)</Radio>
+              <Radio value="16">{{t('large')}}(16px)</Radio>
+              <Radio value="12">{{t('small')}}(12px)</Radio>
             </Radio.Group>
-            <Input
-              v-model:value.number="formToken.fontSize"
-              placeholder=""
-              class="size-input"
-              suffix="px"
-            />
           </div>
         </div>
         <template v-slot:footer>
-          <Button @click="saveConfirm" type="primary">保存</Button>
-          <Button @click="reset" class="button-reset">重置</Button>
+          <Button @click="saveConfirm" type="primary">{{t('save')}}</Button>
+          <Button @click="reset" class="button-reset">{{t('reset')}}</Button>
         </template>
       </Drawer>
       <Modal
-        okText="确认"
-        cancelText="取消"
+        :okText="t('confirm')"
+        :cancelText="t('cancel')"
         v-model:open="openConfirmModal"
-        title="保存配置"
+        :title="t('saveSettings')"
         @ok="save"
         @cancel="
           () => {
@@ -439,7 +457,7 @@ onBeforeMount(() => {
           }
         "
       >
-        <p>是否确认保存配置？</p>
+        <p>{{t('isSave')}}</p>
       </Modal>
     </div>
   </FusedThemeConfig>
@@ -447,19 +465,14 @@ onBeforeMount(() => {
 
 <style scoped>
 .token-panel-pro-token-item-seed {
-  padding-top:;
-  /* display: flex; */
   margin-bottom: 24px;
-  /* align-content: center;
-  width: 100%;
-  justify-content: space-between; */
 }
 .color-title {
   line-height: 22px;
   font-size: 14px;
-  font-weight: 380;
+  font-weight: 600;
   color: rgba(0, 0, 0, 0.88);
-  font-family: MiSans-Medium;
+  font-family: "MiSansRegularSDK", sans-serif; 
 }
 .flex-align-center {
   display: flex;
@@ -490,12 +503,23 @@ body {
 }
 .token-panel-pro-token-list-seed-block {
   display: flex;
-  margin-top: 12px;
+  width: 64px; 
+  height: 24px;
+  border-radius: 2px; 
+  background: #F5F5F5;
+  align-items: center;
+}
+.flex {
+  display: flex;
+}
+.justify-between {
+  justify-content: space-between;
 }
 .theme-content {
   text-align: center;
   .theme {
-    width: 58px;
+    width: 14px;
+    height: 14px;
     display: block;
     object-fit: cover;
   }
@@ -504,24 +528,28 @@ body {
     font-weight: 305;
     line-height: 1.4;
     margin-top: 4px;
-    font-family: MiSans-Regular;
+    font-family: "MiSansRegularSDK", sans-serif;
   }
   .themeActive {
-    box-shadow: 0 0 0 2px #1677ff;
-    /* border: 2px solid #1677ff; */
-    border-radius: 2px;
-    transform: none !important;
+    border-radius: 2px; 
+    background: #FFFFFF; 
+    box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.03),0px 1px 6px -1px rgba(0, 0, 0, 0.02),0px 2px 4px 0px rgba(0, 0, 0, 0.02);
   }
   .theme-border {
     transition: all 0.3s;
     cursor: pointer !important;
-  }
-  .theme-border:hover {
-    transform: scale(1.1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 30px;
+    height: 20px;
   }
 }
 .theme-content:first-child {
-  margin-right: 16px;
+  margin-left: 2px;
+}
+.theme-content:last-child {
+  margin-right: 2px;
 }
 .color-content {
   margin-top: 12px;
@@ -559,7 +587,7 @@ body {
 .color-input {
   height: 28px;
   font-size: 14px;
-  font-family: MiSans-Regular;
+  font-family: "MiSansRegularSDK", sans-serif;
   width: 100%;
   border: 1px solid #d9d9d9;
   text-align: center;
@@ -574,6 +602,9 @@ body {
 .ant-radio-wrapper {
   padding-right: 6px !important;
   margin-inline-end: 0 !important;
+  display: flex;
+  height: 22px;
+  margin-top: 12px;
 }
 .button-reset {
   margin-left: 12px;
@@ -582,17 +613,80 @@ body {
   width: 16px;
   height: 16px;
 }
+.color-btn {
+  width: 26px; 
+  height: 26px;
+  display: inline-block;
+}
+.color-picker-container {
+    cursor: pointer;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    pointer-events: auto;
+    height: 32px;
+    border-radius: 2px;
+    display: flex;
+    width: 260px;
+    align-items: center;
+    padding: 4px;
+    .color-picker-container--btn {
+      width: 88px;
+      cursor: pointer;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      height: 24px;
+      border-radius: 2px;
+    }
+    .color-picker-container--text {
+      font-family: "MiSansRegularSDK", sans-serif; 
+      font-size: 14px; 
+      font-weight: 330; 
+      line-height: 22px; 
+      color: rgba(0, 0, 0, 0.88);
+      margin-inline-start: 8px;
+      margin-inline-end: 8px;
+    }
+}
+.color-desc {
+  font-family: "MiSansRegularSDK", sans-serif;
+  font-size: 12px; 
+  line-height: 20px;
+  color: rgba(0, 0, 0, 0.45);
+  margin-top: 4px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  padding-bottom: 24px;
+}
+.contain-size {
+  font-size: 14px;
+  color: rgba(0, 0, 0, 0.88);
+  line-height: 22px;
+  font-family: "MiSansBoldSDK", sans-serif;
+  margin-bottom: 24px;
+}
 </style>
 <style>
+@font-face {
+  font-family: "MiSansNormalSDK";
+  src: url(https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/MiSans-Normal.woff2);
+  font-weight: 305;
+  font-display: swap;
+}
+@font-face {
+  font-family: "MiSansRegularSDK";
+  src: url(https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/MiSans-Regular.woff2);
+  font-weight: 330;
+  font-display: swap;
+}
+@font-face {
+  font-family: "MiSansBoldSDK";
+  src: url(https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/MiSans-Semibold.woff2);
+  font-weight: 520;
+  font-display: swap;
+}
 .size-input .ant-input-suffix {
   margin-left: 2px;
 }
 .size-input .ant-input {
   width: 34%;
   text-align: right;
-}
-.panel-wrap {
-  font-family: MiSans-normal;
 }
 .panel-wrap .ant-drawer-header {
   align-items: end;
@@ -601,6 +695,7 @@ body {
 .panel-wrap .ant-drawer-title {
   font-size: 16px;
   font-weight: 520;
+  font-family: "MiSansBoldSDK", sans-serif;
 }
 .panel-wrap .ant-drawer-close {
   color: #081225;
@@ -610,7 +705,7 @@ body {
   padding-top: 24px !important;
 }
 .skin-panel-wrap .ant-drawer-content-wrapper {
-  width: 302px !important;
+  width: 308px !important;
 }
 .panel-wrap .ant-slider .ant-slider-track {
   background-color: #7fccff !important;
@@ -636,5 +731,9 @@ body {
 }
 .panel-wrap .ant-radio-wrapper span.ant-radio + * {
   padding-inline-start: 6px !important;
+}
+.color-pick-wrap {
+  box-shadow: unset !important;
+  padding: 0 !important;
 }
 </style>

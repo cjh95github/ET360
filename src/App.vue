@@ -1,8 +1,8 @@
 <script setup>
 import { FusedThemeConfig } from '@design-middle-center/fuse-design-vue'
 import Layout from '@/layouts/layout.vue'
-import { ref, onMounted } from 'vue'
-import { initSDK } from '/chery-ui-sdk/chery-ui-sdk'
+import { ref, onMounted, nextTick } from 'vue'
+import { initSDK, changeLocale } from '/chery-ui-sdk/chery-ui-sdk'
 // const defaultData = {
 //   colorPrimary: '#ff0000'
 // }
@@ -38,6 +38,7 @@ onMounted(async () => {
       }
     }
   )
+  changeLocale('en')
   // window.FuseThemeSDK.initSDK((val, isInit) => {
   //   if (isInit) {
   //     console.log(val, 'initSDK初始化回调=============')
@@ -62,15 +63,25 @@ onMounted(async () => {
   //   closeSizeOption: false,
   //   style: {
   //     marginRight: '10px'
-  //   }
+  //   },
+  //   systemName: 'odin'
   // })
+  // window.FuseThemeSDK.changeLocale('en')
+
   // window.FuseThemeSDK.initSDK((val) => {
   //   theme.value = { ...theme.value, ...val }
   // })
 })
+
+const setluange = (luanage) => {
+  changeLocale(luanage)
+  // window.FuseThemeSDK.changeLocale(luanage)
+}
 </script>
 
 <template>
+  <!-- <div style="color:red;font-size: 30px;position: absolute;z-index: 10;top:30%" @click="setluange('zh')">切换语言中文</div>
+  <div style="color:red;font-size: 30px;position: absolute;z-index: 10;top:40%" @click="setluange('en')">切换语言英文</div> -->
   <FusedThemeConfig
     :theme="{
       ...theme,
