@@ -1,5 +1,5 @@
 <template>
-  <van-nav-bar title="FuseMD" />
+  <van-nav-bar title="FuseDM" />
   <template v-for="item in list">
     <div class="h2">{{ item.text }}</div>
     <van-cell v-for="i in item.items" :title="i.text" is-link @click="onCellClick(i.link)" />

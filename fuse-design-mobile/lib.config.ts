@@ -14,7 +14,7 @@ export default defineConfig({
       output: {
         globals: {
           vue: 'Vue',
-          vant: 'FuseMD'
+          vant: 'FuseDM'
         }
       }
     }

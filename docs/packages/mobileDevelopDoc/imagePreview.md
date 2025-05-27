@@ -15,7 +15,7 @@ app.use(ImagePreview);
 ```
 
 ### 函数调用
-为了便于使用 `ImagePreview`，FuseMD 提供了一系列辅助函数，通过辅助函数可以快速唤起全局的图片预览组件。
+为了便于使用 `ImagePreview`，FuseDM 提供了一系列辅助函数，通过辅助函数可以快速唤起全局的图片预览组件。
 
 比如使用 `showImagePreview` 函数，调用后会直接在页面中渲染对应的图片预览组件。
 
@@ -192,7 +192,7 @@ export default {
 ### API
 
 ## 方法
-FuseMD 中导出了以下 `ImagePreview` 相关的辅助函数：
+FuseDM 中导出了以下 `ImagePreview` 相关的辅助函数：
 
 | 方法名 | 说明 |	参数 | 返回值 |
 | --- | --- | --- | --- |
