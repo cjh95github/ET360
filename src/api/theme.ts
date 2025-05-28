@@ -2,7 +2,7 @@
  * @Author: panchen panchen1@mychery.com
  * @Date: 2025-04-14 15:23:48
  * @LastEditors: panchen panchen1@mychery.com
- * @LastEditTime: 2025-05-08 09:01:13
+ * @LastEditTime: 2025-05-28 10:52:53
  * @Description:
  */
 import service from './service'
@@ -14,7 +14,7 @@ export default {
       data,
       method: 'post',
       headers: {
-        token: data.token || sessionStorage.getItem('token')
+        token: data.token || localStorage.getItem('fuse-skin-token')
       }
     })
   },
@@ -24,7 +24,7 @@ export default {
       data,
       method: 'post',
       headers: {
-        token: data.token || sessionStorage.getItem('token')
+        token: data.token || localStorage.getItem('fuse-skin-token')
       }
     })
   },

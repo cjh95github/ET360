@@ -2,7 +2,7 @@
  * @Author: panchen panchen1@mychery.com
  * @Date: 2025-04-01 09:23:57
  * @LastEditors: panchen panchen1@mychery.com
- * @LastEditTime: 2025-05-14 16:11:04
+ * @LastEditTime: 2025-05-28 10:26:57
  * @Description: 
 -->
 <template>
@@ -96,6 +96,11 @@ const ossConfigs = [
   {
     key: 'exeedGlobalUatOssConfig',
     label: '星途国际（华为云）',
+    api: 'uploadImg'
+  },
+  {
+    key: 'icarOssConfig',
+    label: 'icar(华为云)',
     api: 'uploadImg'
   },
   {
