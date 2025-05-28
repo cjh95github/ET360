@@ -2,7 +2,7 @@
  * @Author: panchen panchen1@mychery.com
  * @Date: 2025-03-25 10:54:24
  * @LastEditors: panchen panchen1@mychery.com
- * @LastEditTime: 2025-04-27 10:23:25
+ * @LastEditTime: 2025-05-28 10:49:04
  * @FilePath: /fused-design/src/views/themeConfigPage/editTheme.vue
  * @Description: 
 -->
@@ -35,6 +35,7 @@
               :action="apiUrl"
               :before-upload="(file) => beforeUpload(file, 1)"
               :maxCount="1"
+              :data="uploadConfig"
               @change="(info) => handleChange(info, 'iconList')"
               @preview="handlePreview"
             >
@@ -86,6 +87,7 @@
                     :action="apiUrl"
                     :before-upload="(file) => beforeUpload(file, 1)"
                     :maxCount="1"
+                    :data="uploadConfig"
                     @change="(info) => handleChange(info, `bottomIconList-${key}-${index}-url`)"
                     @preview="handlePreview"
                   >
@@ -115,6 +117,7 @@
               :action="apiUrl"
               :before-upload="(file) => beforeUpload(file, 3)"
               :maxCount="1"
+              :data="uploadConfig"
               @change="(info) => handleChange(info, image.key)"
               @preview="handlePreview"
             >
@@ -191,6 +194,8 @@ const previewImage = ref('')
 const tokenVisible = ref(false)
 
 const formState = reactive({ token: '' })
+
+const uploadConfig = { oss: 'icarOssConfig' }
 
 const bottomIconMap = {
   default: {
@@ -403,7 +408,7 @@ const submitData = async (token?: string) => {
 const submit = () => {
   validate()
     .then(async () => {
-      if (!sessionStorage.getItem('token')) {
+      if (!localStorage.getItem('fuse-skin-token')) {
         tokenVisible.value = true
         return
       }
@@ -419,8 +424,8 @@ const setToken = async () => {
   if (!formState.token) return
   await submitData(formState.token)
   tokenVisible.value = false
-  // 请求成功之后将token写入sessionStorage中 后续操作不需要再次输入
-  sessionStorage.setItem('token', formState.token)
+  // 请求成功之后将token写入localStorage中 后续操作不需要再次输入
+  localStorage.setItem('fuse-skin-token', formState.token)
   returnBack(true)
 }
 

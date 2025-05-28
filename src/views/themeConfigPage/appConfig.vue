@@ -2,7 +2,7 @@
  * @Author: panchen panchen1@mychery.com
  * @Date: 2025-03-24 09:08:57
  * @LastEditors: panchen panchen1@mychery.com
- * @LastEditTime: 2025-05-20 14:02:30
+ * @LastEditTime: 2025-05-28 10:55:16
  * @FilePath: /fused-design/src/views/themeConfigPage/appConfig.vue
  * @Description: 
 -->
@@ -94,7 +94,9 @@
                     </Button>
                     <Button type="link" v-else @click="startUse(record)">启用</Button>
                     <Button type="link" @click="view(record)">查看</Button>
-                    <Button type="link" @click="edit(record)">编辑</Button>
+                    <Button type="link" @click="edit(record)" :disabled="record.status === '1'"
+                      >编辑</Button
+                    >
                     <Button type="link" @click="preview(record)">预览</Button>
                     <Button type="link" @click="viewLog(record)">操作日志</Button>
                   </template>
@@ -132,7 +134,6 @@
 
 <script setup lang="ts">
 import { ref, computed, onMounted, reactive, shallowRef, createVNode, h } from 'vue'
-import { getAssetsFile } from '@/utils/util.js'
 import { SearchOutlined } from '@ant-design/icons-vue'
 import {
   message,
@@ -184,8 +185,8 @@ const setToken = async () => {
   if (!formState.token) return
   await changeThemeStatus(formState.token)
   tokenVisible.value = false
-  // 请求成功之后将token写入sessionStorage中 后续操作不需要再次输入
-  sessionStorage.setItem('token', formState.token)
+  // 请求成功之后将token写入localStorage中 后续操作不需要再次输入
+  localStorage.setItem('fuse-skin-token', formState.token)
 }
 
 const appList = ref(appIds)
@@ -300,7 +301,8 @@ const curComponent = computed(() => {
 
 const setNewEnv = (val) => {
   developmentEnv.value = val
-  //   TODO 调用接口重新获取列表数据
+  // 调用接口重新获取列表数据
+  getThemeList()
 }
 
 /**
@@ -362,7 +364,12 @@ const viewLog = (record) => {
 }
 
 const changeThemeStatus = (token?: string) => {
-  ThemeApi.editTheme({ ...themeState, token: token || undefined }).then(() => {
+  ThemeApi.editTheme({
+    ...themeState,
+    // TODO 后面接入其他app时需要根据配置来定
+    oss: 'icarOssConfig',
+    token: token || undefined
+  }).then(() => {
     message.success('操作成功')
     getThemeList()
   })
@@ -379,7 +386,7 @@ const modalConfirm = (record, title, content, status) => {
     cancelText: '取消',
     okText: '确认',
     onOk() {
-      if (!sessionStorage.getItem('token')) {
+      if (!localStorage.getItem('fuse-skin-token')) {
         tokenVisible.value = true
         return
       }
@@ -394,12 +401,12 @@ const modalConfirm = (record, title, content, status) => {
 
 const stopUse = (record) => {
   Object.assign(themeState, { id: record.id, status: '2', appId: curApp.value.key })
-  modalConfirm(record, '确认停用？', `停用后该皮肤将不在${curApp.value.label} app展示`, '2')
+  modalConfirm(record, '确认停用？', `停用后该皮肤将不在${curApp.value.label}展示`, '2')
 }
 
 const startUse = (record) => {
   Object.assign(themeState, { id: record.id, status: '1', appId: curApp.value.key })
-  modalConfirm(record, '确认启用？', `启用后该皮肤将在${curApp.value.label} app展示`, '1')
+  modalConfirm(record, '确认启用？', `启用后该皮肤将在${curApp.value.label}展示`, '1')
 }
 
 const preview = (record) => {
