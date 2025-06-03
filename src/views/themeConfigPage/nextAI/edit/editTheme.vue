@@ -2,7 +2,7 @@
  * @Author: panchen panchen1@mychery.com
  * @Date: 2025-03-25 10:54:24
  * @LastEditors: panchen panchen1@mychery.com
- * @LastEditTime: 2025-05-20 10:54:35
+ * @LastEditTime: 2025-05-28 10:49:18
  * @FilePath: /fused-design/src/views/themeConfigPage/editTheme.vue
  * @Description: 
 -->
@@ -330,7 +330,7 @@ const submitData = async (token?: string) => {
 const submit = () => {
   validate()
     .then(async () => {
-      if (!sessionStorage.getItem('token')) {
+      if (!localStorage.getItem('fuse-skin-token')) {
         tokenVisible.value = true
         return
       }
@@ -346,8 +346,8 @@ const setToken = async () => {
   if (!formState.token) return
   await submitData(formState.token)
   tokenVisible.value = false
-  // 请求成功之后将token写入sessionStorage中 后续操作不需要再次输入
-  sessionStorage.setItem('token', formState.token)
+  // 请求成功之后将token写入localStorage中 后续操作不需要再次输入
+  localStorage.setItem('fuse-skin-token', formState.token)
   returnBack(true)
 }
 
