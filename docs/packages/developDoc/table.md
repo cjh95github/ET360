@@ -74,6 +74,7 @@
 
 ### API
 1. **Table**
+
 |参数|说明|类型|默认值|版本|
 |---|---|---|---|---|
 |bodyCell|个性化单元格|v-slot:bodyCell="{text, record, index, column}"|-|3.0|
@@ -118,13 +119,16 @@
 |title|表格标题|Function(currentPageData)\|v-slot:title="currentPageData"|-|-|
 |transformCellText|数据渲染前再次改变数据，一般用于空数据的默认配置，可通过ConfigProvider全局统一配置|Function({ text, column, record, index }) => any|-|1.5.4|
 2. **事件**
+
 |事件名称|说明|回调参数|
 |---|---|---|
 |change|分页、排序、筛选变化时触发|Function(pagination, filters, sorter, { action, currentDataSource })|
 |expand|点击展开图标时触发|Function(expanded, record)|
 |expandedRowsChange|展开的行变化时触发|Function(expandedRows)|
 |resizeColumn|拖动列时触发|Function(width, column)|
+
 3. **Column**：列描述数据对象，是`columns`中的一项
+
 |参数|说明|类型|默认值|版本|
 |---|---|---|---|---|
 |align|设置列的对齐方式|`left` \| `right` \| `center`|`left`|-|
@@ -137,7 +141,7 @@
 |defaultFilteredValue|默认筛选值|string[]|-|1.5.0|
 |filterResetToDefaultFilteredValue|点击重置按钮时，是否恢复默认筛选值|boolean|false|3.3.0|
 |defaultSortOrder|默认排序顺序|`ascend` \| `descend`|-|-|
-|ellipsis|超过宽度自动省略，暂不支持与排序筛选一起使用，设置为`true`或`{ showTitle?: boolean }`时，表格布局变为`tableLayout="fixed"`|boolean \| { showTitle?: boolean }|false|3.0|
+|ellipsis|超过宽度自动省略，暂不支持与排序筛选一起使用，设置为`true`或`{ showTitle?: boolean }`时，表格布局变为`tableLayout="fixed"`|`boolean` \| `{ showTitle?: boolean }`|false|3.0|
 |filterDropdown|自定义筛选菜单|VNode \| (props: FilterDropdownProps) => VNode|-|-|
 |filterDropdownOpen|控制自定义筛选菜单是否可见|boolean|-|-|
 |filtered|标识数据是否经过过滤，筛选图标会高亮|boolean|false|-|
@@ -163,14 +167,17 @@
 |onFilter|本地模式下，确定筛选的运行函数|Function|-|-|
 |onFilterDropdownOpenChange|自定义筛选菜单可见变化时调用|function(open) {}|-|4.0|
 4. **ColumnGroup**
+
 |参数|说明|类型|默认值|
 |---|---|---|---|
 |title|列头显示文字|string|slot|-|
 5. **pagination**：分页的配置项
+
 |参数|说明|类型|默认值|
 |---|---|---|---|
 |position|指定分页显示的位置|Array|`['bottomRight']`|
 6. **rowSelection**：选择功能的配置
+
 |参数|说明|类型|默认值|版本|
 |---|---|---|---|---|
 |checkStrictly|checkable状态下节点选择完全受控|boolean|true|3.0|
@@ -190,12 +197,14 @@
 |onSelectInvert|用户手动选择反选的回调|Function(selectedRows)|-|-|
 |onSelectNone|用户清空选择的回调|function()|-|3.0|
 7. **scroll**
+
 |参数|说明|类型|默认值|
 |---|---|---|---|
 |scrollToFirstRowOnChange|分页、排序、筛选变化后是否滚动到表格顶部|boolean|-|
 |x|设置横向滚动|string | number | true|-|
 |y|设置纵向滚动|string | number|-|
 8. **selection**：自定义选择配置项
+
 |参数|说明|类型|默认值|
 |---|---|---|---|
 |key|Vue需要的key|string|-|
