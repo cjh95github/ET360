@@ -2,7 +2,7 @@
  * @Author: panchen panchen1@mychery.com
  * @Date: 2025-03-24 09:08:57
  * @LastEditors: panchen panchen1@mychery.com
- * @LastEditTime: 2025-05-28 10:55:16
+ * @LastEditTime: 2025-06-04 20:10:40
  * @FilePath: /fused-design/src/views/themeConfigPage/appConfig.vue
  * @Description: 
 -->
@@ -156,6 +156,7 @@ import zhCN from 'ant-design-vue/es/locale/zh_CN'
 import ThemeApi from '@/api/theme'
 import LogModal from './logModal.vue'
 import { appIds } from '@/appEnum'
+
 
 // 国内1 国际2
 const marketEnv = ref('1')
