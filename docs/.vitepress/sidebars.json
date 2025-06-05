@@ -179,6 +179,70 @@
         {
           "text": "Calendar",
           "link": "/developDoc/calendar"
+        },
+        {
+          "text": "Carousel",
+          "link": "/developDoc/carousel"
+        },
+        {
+          "text": "Collapse",
+          "link": "/developDoc/collapse"
+        },
+        {
+          "text": "Empty",
+          "link": "/developDoc/empty"
+        },
+        {
+          "text": "Image",
+          "link": "/developDoc/image"
+        },
+        {
+          "text": "Popover",
+          "link": "/developDoc/popover"
+        },
+        {
+          "text": "Tabs",
+          "link": "/developDoc/tabs"
+        },
+        {
+          "text": "Tag",
+          "link": "/developDoc/tag"
+        },
+        {
+          "text": "Tooltip",
+          "link": "/developDoc/tooltip"
+        },
+        {
+          "text": "Tree",
+          "link": "/developDoc/tree"
+        },
+        {
+          "text": "Alert",
+          "link": "/developDoc/alert"
+        },
+        {
+          "text": "Drawer",
+          "link": "/developDoc/drawer"
+        },
+        {
+          "text": "Message",
+          "link": "/developDoc/message"
+        },
+        {
+          "text": "Notification",
+          "link": "/developDoc/notification"
+        },
+        {
+          "text": "PopConfirm",
+          "link": "/developDoc/popConfirm"
+        },
+        {
+          "text": "Skeleton",
+          "link": "/developDoc/skeleton"
+        },
+        {
+          "text": "Spin",
+          "link": "/developDoc/spin"
         }
       ]
     }
