@@ -62,7 +62,8 @@ onMounted(async () => {
           levelStr = "1.0";
         }
         const num = row * 16 + col;
-        return `https://oj-gloudb.omodaglobal.com/images/interior/j8/res_${levelStr}_tile_${col}_${row}.jpg`;
+        const HOST_URL = import.meta.env.VITE_HOST_URL;
+        return `${HOST_URL}/interior/j8/res_${levelStr}_tile_${col}_${row}.jpg`;
       },
     },
   });
