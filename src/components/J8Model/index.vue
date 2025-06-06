@@ -63,7 +63,7 @@
               <span class="text-16">{{ item.title }}</span>
               <div 
                 class="drive-mode--line" 
-                :class="{ '!block': activeMode === item }"
+                :class="{ 'showline': activeMode === item.title }"
               ></div>
             </div>
           </SwiperSlide>
@@ -291,7 +291,7 @@
         position: relative;
       }
       .drive-mode--line {
-        background-color: #000;
+        background-color: rgba(103, 176, 196,1);
         width: 100%;
         height: 3px;
         display: none;
@@ -356,5 +356,8 @@
         width: .48rem;
       }
     }
+  }
+  .showline {
+    display: block !important;
   }
 </style>

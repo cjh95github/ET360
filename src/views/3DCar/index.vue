@@ -11,7 +11,7 @@
   <J8Model class="car-page" />
 </template>
 <script setup>
-  import { ref } from "vue";
+  import { ref, onMounted } from "vue";
   import J8Model from '@/components/J8Model/index.vue';
   import { useRouter } from 'vue-router';
   const router = useRouter();
@@ -23,11 +23,20 @@
     const HOST_URL = import.meta.env.VITE_HOST_URL
     location.href = HOST_URL
   }
+  onMounted(() => {
+    setTimeout(() => {
+      const bottomFont = document.querySelector('.copyright');
+      
+      bottomFont.style.display = 'none';
+    },500)
+  })
 </script>
 <style scoped lang="scss">
   .car-page {
     width: 100%;
     height: 100vh;
+    background: rgba(0, 0, 0, 0.9);
+    overflow: hidden;
   }
   .unity-header {
     position: fixed;
@@ -44,7 +53,7 @@
     }
     &--title {
       color: #FFFFFF;
-      font-family: 'MiSans-Regular';
+      font-family: 'MiSans-Bold';
       font-size: 24px; 
       font-weight: 520;
     }
@@ -52,22 +61,24 @@
       color: #A5A5A5;
       font-size: 14px; 
       font-weight: 330;
-      font-family: MiSans-normal;
+      font-family: 'MiSans-Regular';
       display: flex;
       &--item {
         margin-right: 60px;
+        cursor: not-allowed;
       }
     }
     .light {
       color: #FFFFFF;
       border-bottom: 2px solid #fff;
-      border-radius: 2px;
       padding-bottom: 2px;
+      cursor: pointer;
+      opacity: 1;
     }
   }
   .header-back {
-    width: 39px;
-    height: 39px;
+    width: 18px;
+    height: 18px;
     cursor: pointer;
   }
 </style>

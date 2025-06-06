@@ -33,6 +33,18 @@ const headerList = [
     alertInfo: '敬请期待'
   },
   {
+    title: '3D设计技术',
+    url: '/3DCar',
+    disable: false,
+    alertInfo: '敬请期待'
+  },
+  {
+    title: '用户调研',
+    url: `${VITE_HOST_URL}/fuseResearch`,
+    disable: false,
+    alertInfo: '敬请期待'
+  },
+  {
     title: '智能网页',
     url: ``,
     disable: true,
@@ -44,18 +56,7 @@ const headerList = [
     disable: true,
     alertInfo: '敬请期待'
   },
-  {
-    title: '用户调研',
-    url: ``,
-    disable: true,
-    alertInfo: '敬请期待'
-  },
-  {
-    title: '3D设计技术',
-    url: '/3DCar',
-    disable: false,
-    alertInfo: '敬请期待'
-  }
+  
 ]
 
 //底部数据
