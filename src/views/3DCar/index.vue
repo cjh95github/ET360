@@ -1,7 +1,10 @@
 <template>
   <div class="unity-header">
     <div class="unity-header--wrap">
-      <h1 class="unity-header--title">Fuse.3D 设计平台</h1>
+      <div class="flex items-end">
+        <h1 class="unity-header--title">Fuse. 3D</h1>
+        <h1 class="unity-header--subtitle">3D设计平台</h1>
+      </div>
       <div class="unity-header--content">
         <h5 v-for="(item,index) in carList" :class="{'light': activeIndex == index}" class="unity-header--content--item">{{ item }}</h5>
       </div>
@@ -11,7 +14,7 @@
   <J8Model class="car-page" />
 </template>
 <script setup>
-  import { ref, onMounted } from "vue";
+  import { ref, onMounted, onBeforeMount } from "vue";
   import J8Model from '@/components/J8Model/index.vue';
   import { useRouter } from 'vue-router';
   const router = useRouter();
@@ -19,19 +22,26 @@
   const activeIndex = ref(0);
   const carList = ['3D 看车','3D可视化','AR看车','AR游戏','AR游戏']
   const goHome = () => {
-    document.documentElement.style.fontSize = 'unset';
     const HOST_URL = import.meta.env.VITE_HOST_URL
     location.href = HOST_URL
   }
   onMounted(() => {
     setTimeout(() => {
       const bottomFont = document.querySelector('.copyright');
-      
       bottomFont.style.display = 'none';
     },500)
   })
+  onBeforeMount(() => {
+    document.documentElement.style.fontSize = 'unset';
+  })
 </script>
 <style scoped lang="scss">
+  .flex {
+    display: flex;
+  }
+  .items-end {
+    align-items: flex-end;
+  }
   .car-page {
     width: 100%;
     height: 100vh;
@@ -54,8 +64,17 @@
     &--title {
       color: #FFFFFF;
       font-family: 'MiSans-Bold';
-      font-size: 24px; 
+      font-size: 18px;
       font-weight: 520;
+      padding-right: 12px;
+    }
+    &--subtitle {
+      color: rgba(255,255,255,0.8);;
+      font-family: MiSans;
+      font-weight: 380 !important;
+      border-left: 1px solid rgba(255,255,255,0.7);
+      padding-left: 12px;
+      font-size: 16px;
     }
     &--content {
       color: #A5A5A5;
