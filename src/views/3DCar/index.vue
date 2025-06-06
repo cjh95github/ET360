@@ -20,7 +20,7 @@
   const router = useRouter();
   import back from '@/assets/images/common/back.svg';
   const activeIndex = ref(0);
-  const carList = ['3D 看车','3D可视化','AR看车','AR游戏','AR游戏']
+  const carList = ['3D 看车','3D可视化','AR看车','AR游戏','3D手势交互']
   const goHome = () => {
     const HOST_URL = import.meta.env.VITE_HOST_URL
     location.href = HOST_URL
