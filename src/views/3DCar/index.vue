@@ -1,0 +1,73 @@
+<template>
+  <div class="unity-header">
+    <div class="unity-header--wrap">
+      <h1 class="unity-header--title">Fuse.3D 设计平台</h1>
+      <div class="unity-header--content">
+        <h5 v-for="(item,index) in carList" :class="{'light': activeIndex == index}" class="unity-header--content--item">{{ item }}</h5>
+      </div>
+      <img :src="back" alt="" class="header-back" @click="goHome">
+    </div>
+  </div>
+  <J8Model class="car-page" />
+</template>
+<script setup>
+  import { ref } from "vue";
+  import J8Model from '@/components/J8Model/index.vue';
+  import { useRouter } from 'vue-router';
+  const router = useRouter();
+  import back from '@/assets/images/common/back.svg';
+  const activeIndex = ref(0);
+  const carList = ['3D 看车','3D可视化','AR看车','AR游戏','AR游戏']
+  const goHome = () => {
+    document.documentElement.style.fontSize = 'unset';
+    const HOST_URL = import.meta.env.VITE_HOST_URL
+    location.href = HOST_URL
+  }
+</script>
+<style scoped lang="scss">
+  .car-page {
+    width: 100%;
+    height: 100vh;
+  }
+  .unity-header {
+    position: fixed;
+    top:0.29rem;
+    padding-left:107px;
+    padding-right: 99px;
+    width: 100%;
+    z-index: 10;
+    &--wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding-top: 18px;
+    }
+    &--title {
+      color: #FFFFFF;
+      font-family: 'MiSans-Regular';
+      font-size: 24px; 
+      font-weight: 520;
+    }
+    &--content {
+      color: #A5A5A5;
+      font-size: 14px; 
+      font-weight: 330;
+      font-family: MiSans-normal;
+      display: flex;
+      &--item {
+        margin-right: 60px;
+      }
+    }
+    .light {
+      color: #FFFFFF;
+      border-bottom: 2px solid #fff;
+      border-radius: 2px;
+      padding-bottom: 2px;
+    }
+  }
+  .header-back {
+    width: 39px;
+    height: 39px;
+    cursor: pointer;
+  }
+</style>

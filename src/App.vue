@@ -71,12 +71,20 @@ onMounted(async () => {
   // window.FuseThemeSDK.initSDK((val) => {
   //   theme.value = { ...theme.value, ...val }
   // })
+  // const API_HOST = import.meta.env.VITE_HOST_URL;
+  // console.log(API_HOST, '获取当前路径================');
+  // nextTick(() => {
+  //   const script = document.createElement('script');
+  //   script.src = `${API_HOST}/public/unity/Build/433fc06e22c5a0c77cc7e1f7e8435f17.loader.js`;
+  //   document.head.appendChild(script);
+  // })
 })
 
 const setluange = (luanage) => {
   changeLocale(luanage)
   // window.FuseThemeSDK.changeLocale(luanage)
 }
+
 </script>
 
 <template>

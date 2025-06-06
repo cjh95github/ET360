@@ -10,6 +10,7 @@ import HomeView from '../views/HomeView.vue'
 import ThemeConfigPage from '../views/themeConfigPage/index.vue'
 import uploadPage from '../views/uploadPage/index.vue'
 import skinTest from '../views/test.vue'
+import unityCar from '../views/3DCar/index.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -43,6 +44,11 @@ const router = createRouter({
       path: '/animationTest',
       name: 'skinTest',
       component: () => import('../views/exeedAnimation.vue')
+    },
+    {
+      path: '/3DCar',
+      name: '3DCar',
+      component: unityCar
     }
   ]
 })

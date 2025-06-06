@@ -52,8 +52,8 @@ const headerList = [
   },
   {
     title: '3D设计技术',
-    url: ``,
-    disable: true,
+    url: '/3DCar',
+    disable: false,
     alertInfo: '敬请期待'
   }
 ]
