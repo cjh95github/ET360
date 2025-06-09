@@ -200,10 +200,11 @@
     return findItem || null;
   })
   const activeVideoUrl = computed(() => {
-    const API_HOST = import.meta.env.VITE_HOST_URL
-    console.log(import.meta.env, 'import.meta.env=========');
+    return `https://cms-uat.obs.ap-southeast-1.myhuaweicloud.com/design-middle-center/${activeMode.value}.mp4`
+    // const API_HOST = import.meta.env.VITE_HOST_URL
+    // console.log(import.meta.env, 'import.meta.env=========');
     
-    return `${API_HOST}/videos/mode/${activeMode.value}.mp4`
+    // return `${API_HOST}/videos/mode/${activeMode.value}.mp4`
   })
 
   const activeComponent = computed(() => {
