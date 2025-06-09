@@ -1,10 +1,7 @@
 <template>
   <div class="unity-header">
     <div class="unity-header--wrap">
-      <div class="flex items-end">
-        <h1 class="unity-header--title">Fuse. 3D</h1>
-        <h1 class="unity-header--subtitle">3D设计平台</h1>
-      </div>
+      <img :src="bigTitle" alt="" class="unity-header--img">
       <div class="unity-header--content">
         <h5 v-for="(item,index) in carList" :class="{'light': activeIndex == index}" class="unity-header--content--item">{{ item }}</h5>
       </div>
@@ -19,6 +16,7 @@
   import { useRouter } from 'vue-router';
   const router = useRouter();
   import back from '@/assets/images/common/back.svg';
+  import bigTitle from '@/assets/images/common/bigTitle.png';
   const activeIndex = ref(0);
   const carList = ['3D 看车','3D可视化','AR看车','AR游戏','3D手势交互']
   const goHome = () => {
@@ -55,6 +53,11 @@
     padding-right: 99px;
     width: 100%;
     z-index: 10;
+    &--img {
+      height: 19px;
+      width: 140.5px;
+      object-fit: cover;
+    }
     &--wrap {
       display: flex;
       justify-content: space-between;

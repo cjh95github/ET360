@@ -10,35 +10,35 @@ import { initSDK, changeLocale } from '/chery-ui-sdk/chery-ui-sdk'
 
 const theme = ref({})
 onMounted(async () => {
-  initSDK(
-    (val, isInit) => {
-      if (isInit) {
-        console.log(val, 'initSDK初始化回调=============')
-        if (val) {
-          theme.value = { ...theme.value, ...val }
-        } else {
-          const configObj = JSON.parse(localStorage.getItem('fuseDesignThemeConfig'))
-          theme.value = { ...theme.value, ...{ token: configObj } }
-        }
-      } else {
-        window.location.reload()
-      }
-    },
-    {
-      bottom: '10%',
-      allowDrag: false,
-      domElement: '.leftContainer',
-      left: '50%',
-      closeDarkMode: false,
-      closeBorderOption: false,
-      closeFontOption: false,
-      closeSizeOption: false,
-      style: {
-        marginRight: '10px'
-      }
-    }
-  )
-  changeLocale('en')
+  // initSDK(
+  //   (val, isInit) => {
+  //     if (isInit) {
+  //       console.log(val, 'initSDK初始化回调=============')
+  //       if (val) {
+  //         theme.value = { ...theme.value, ...val }
+  //       } else {
+  //         const configObj = JSON.parse(localStorage.getItem('fuseDesignThemeConfig'))
+  //         theme.value = { ...theme.value, ...{ token: configObj } }
+  //       }
+  //     } else {
+  //       window.location.reload()
+  //     }
+  //   },
+  //   {
+  //     bottom: '10%',
+  //     allowDrag: false,
+  //     domElement: '.leftContainer',
+  //     left: '50%',
+  //     closeDarkMode: false,
+  //     closeBorderOption: false,
+  //     closeFontOption: false,
+  //     closeSizeOption: false,
+  //     style: {
+  //       marginRight: '10px'
+  //     }
+  //   }
+  // )
+  // changeLocale('en')
   // window.FuseThemeSDK.initSDK((val, isInit) => {
   //   if (isInit) {
   //     console.log(val, 'initSDK初始化回调=============')
