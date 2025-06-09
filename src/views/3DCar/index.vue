@@ -48,9 +48,8 @@
   }
   .unity-header {
     position: fixed;
-    top:0.29rem;
-    padding-left:107px;
-    padding-right: 99px;
+    padding-left: 56px;
+    padding-right: 56px;
     width: 100%;
     z-index: 10;
     &--img {
@@ -62,7 +61,7 @@
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
-      padding-top: 18px;
+      padding-top: 20.5px;
     }
     &--title {
       color: #FFFFFF;
