@@ -305,7 +305,7 @@ body {
 }
 
 .logo {
-  width: 181px;
+  width: auto;
   height: 22px !important;
 }
 
