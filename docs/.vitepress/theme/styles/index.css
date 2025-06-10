@@ -334,11 +334,10 @@ body {
 @media (min-width: 960px) {
   .VPSidebar {
     padding-top: 12px !important;
-    padding-left: 10px !important;
     margin-top: 60px;
   }
   .VPSidebar .item[role='button'] {
-    padding-left: 10px;
+    padding-left: 0px;
     padding-right: 10px;
   }
 
@@ -366,6 +365,7 @@ body {
 
 @media (min-width: 1440px) {
   .VPSidebar {
+    padding-left: 20px !important;
     width: var(--vp-sidebar-width) !important;
   }
 
