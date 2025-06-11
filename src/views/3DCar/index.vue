@@ -60,7 +60,7 @@
     &--wrap {
       display: flex;
       justify-content: space-between;
-      align-items: flex-end;
+      align-items: center;
       padding-top: 20.5px;
     }
     &--title {
@@ -80,13 +80,14 @@
     }
     &--content {
       color: #A5A5A5;
-      font-size: 14px; 
+      font-size: 14px !important; 
       font-weight: 330;
       font-family: 'MiSans-Regular';
       display: flex;
       &--item {
         margin-right: 60px;
         cursor: not-allowed;
+        font-size: 14px !important; 
       }
     }
     .light {
