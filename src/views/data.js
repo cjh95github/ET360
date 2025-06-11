@@ -3,7 +3,7 @@ const HOST_URL = import.meta.env.VITE_HOST_URL
 const isDev = process.env.NODE_ENV === 'development'
 const designUrl = isDev ? `${HOST_URL}/vitePress/developDoc` : `${HOST_URL}/vitePress/developDoc`
 const skinUrl = isDev ? `${HOST_URL}/themeConfigPage` : `${HOST_URL}/themeConfigPage`
-const editorUrl = isDev ? `https://fuse.mychery.com/fuseEditor/#/` : `${HOST_URL}/fuseEditor/#/`
+const editorUrl = isDev ? `https://sit-fuse.mychery.com/fuseEditor/#/` : `${HOST_URL}/fuseEditor/#/`
 
 const toolsList = [
   {
