@@ -10,7 +10,7 @@
 import imgUrl from '/web-home.png'
 import imgUrlWhite from '/web_home_white.png'
 const env = import.meta.env.MODE === 'development' ? 'development' : process.env.VP_MODE
-const hostUrl = env === 'production' ? 'https://fuse.mychery.com' : 'https://fuse.omodaglobal.com'
+const hostUrl = env === 'production' ? 'https://fuse.mychery.com' : 'https://fuse.mychery.com'
 console.log('hostUrl', hostUrl, import.meta.env.MODE)
 </script>
 <style scoped>
