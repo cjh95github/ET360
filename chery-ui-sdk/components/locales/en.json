@@ -13,7 +13,7 @@
   "reset": "Reset",
   "margin": "Margin",
   "padding": "Padding",
-  "fontSize": "Font Size",
+  "fontSize": "Global Font Size",
   "small": "Small",
   "large": "Large",
   "default": "Default",
@@ -22,5 +22,8 @@
   "confirm": "Confirm",
   "cancel": "Cancel",
   "submit": "Submit",
-  "save": "Save"
+  "save": "Save",
+  "font": "Font",
+  "fontSwitchTooltip": "Show The System Default Font After Closing.",
+  "closeFontSwitchTooltip": "Show the Fusefont font after opening."
 }

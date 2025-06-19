@@ -8,6 +8,7 @@ import {
   Switch,
   message,
   Input,
+  InputNumber,
   Radio,
   FusedThemeConfig
 } from '@design-middle-center/fuse-design-vue'
@@ -32,6 +33,7 @@ const showDarkModel = ref(!props.options.closeDarkMode)
 const showSizeOption = ref(!props.options.closeSizeOption)
 const showFontOption = ref(!props.options.closeFontOption)
 const showBorderOption = ref(!props.options.closeBorderOption)
+const showFontFamilyOption = ref(!props.options.closeFontFamilyOption)
 const formToken = reactive({
   colorPrimary: '#165DFF',
   theme: 0,
@@ -43,7 +45,8 @@ const formToken = reactive({
   tableFontSize: 14,
   borderRadius: 2,
   hideHeader: false,
-  locale: 'zh'
+  locale: 'zh',
+  fontFamilyConfig: 1
 })
 const showModal = (val) => {
   isShowModal.value = val
@@ -224,6 +227,9 @@ const save = () => {
     delete finalConfig.sizeStep
     delete finalConfig.sizeUnit
   }
+  if (!showFontFamilyOption.value) {
+    delete finalConfig.fontFamilyConfig
+  }
   props.options.systemName === 'odin' && handleOdinConfig(finalConfig)
   darkMode()
   localStorage.setItem('fuseDesignThemeConfig', JSON.stringify(finalConfig))
@@ -265,6 +271,7 @@ const setSkinConfig = (configObj, isPublish) => {
     formToken.tableFontSize = getThemeConfig.tableFontSize
     formToken.paddingSizeStep = getThemeConfig.paddingSizeStep
     formToken.marginSizeStep = getThemeConfig.marginSizeStep
+    formToken.fontFamilyConfig = getThemeConfig.fontFamilyConfig
     getGenerate(getThemeConfig.colorPrimary)
     // locale.locale = getThemeConfig.locale
     // setLocale(getThemeConfig.locale)
@@ -274,9 +281,11 @@ const setSkinConfig = (configObj, isPublish) => {
 }
 
 onBeforeMount(() => {
+  if(showFontFamilyOption && props.options.systemName === 'odin') {
+    formToken.fontFamilyConfig = 0
+  }
   const configObj = localStorage.getItem('fuseDesignThemeConfig')
   setSkinConfig(configObj, true)
-  // getGenerate('#165DFF')
 })
 const setLocaleFun = (language) => {
   if(language) {
@@ -284,6 +293,10 @@ const setLocaleFun = (language) => {
    setLocale(language)
   }
 }
+
+const fontRegularClass = computed(() =>
+  formToken.fontFamilyConfig === 1 ? 'font-misans-regular' : 'font-yahei'
+)
 
 defineExpose({
   setLocaleFun
@@ -300,13 +313,31 @@ defineExpose({
         @close="showModal(false)"
         :title="t('themeEditor')"
         class="panel-wrap"
+        :class="[formToken.fontFamilyConfig == 1 ? 'font-misans-wrap' : 'font-yahei-wrap']"
         rootClassName="skin-panel-wrap"
       >
         <template v-slot:closeIcon>
           <img src="https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/CloseOutlined.svg" alt="" @click="showModal(false)" class="config-close">
         </template>
+        <div class="token-panel-pro-token-item-seed" v-if="showFontFamilyOption">
+          <div class="color-title" :class="[formToken.fontFamilyConfig == 1 ? 'font-misans-bolder' : 'font-yahei font-bold']">{{t('font')}}</div>
+          <div class="flex-align-center justify-between">
+            <h5 class="color-title" :class="fontRegularClass">Fusefont</h5>
+            <Popover placement="topRight" color="rgba(0, 0, 0, 0.88)" trigger="hover">
+              <template #content>
+                <div class="font-tooltip-title" :class="fontRegularClass">{{formToken.fontFamilyConfig == 1 ? t('fontSwitchTooltip') : t('closeFontSwitchTooltip') }}</div>
+              </template>
+               <!-- font:0 微软雅黑、1表示misans字体 -->
+                <Switch 
+                  v-model:checked="formToken.fontFamilyConfig" 
+                  :checked-value="1"
+                  :unCheckedValue="0"
+                />
+             </Popover>
+          </div>
+        </div>
         <div class="token-panel-pro-token-item-seed flex justify-between" v-if="showDarkModel">
-          <div class="color-title" style="font-family: 'MiSansBoldSDK'">{{t('color')}}</div>
+          <div class="color-title" :class="[formToken.fontFamilyConfig == 1 ? 'font-misans-bolder' : 'font-yahei font-bold']">{{t('color')}}</div>
           <div class="token-panel-pro-token-list-seed-block ignore-inline-style">
             <div
               class="theme-content"
@@ -321,7 +352,7 @@ defineExpose({
           </div>
         </div>
         <div class="token-panel-pro-token-item-seed">
-          <div class="color-title">{{t('colorPrimary')}}</div>
+          <div class="color-title" :class="[formToken.fontFamilyConfig == 1 ? 'font-misans-bolder' : 'font-yahei font-bold']">{{t('colorPrimary')}}</div>
           <div class="mt-12">
             <Popover placement="bottomLeft" trigger="click">
               <template #content>
@@ -329,18 +360,18 @@ defineExpose({
               </template>
               <div class="color-picker-container">
                 <div class="color-picker-container--btn" :style="{'backgroundColor': formToken.colorPrimary}"></div>
-                <div class="color-picker-container--text">{{formToken.colorPrimary}}</div>
+                <div class="color-picker-container--text" :class="fontRegularClass">{{formToken.colorPrimary}}</div>
               </div>
             </Popover>
             <div class="mt-12">
               <span v-for="color in colorsBtn" :style="{'backgroundColor': color}" class="color-btn ignore-inline-style"></span>
             </div>
-            <h5 class="color-desc">{{t('colorDesc')}}</h5>
+            <h5 class="color-desc" :class="fontRegularClass">{{t('colorDesc')}}</h5>
           </div>
         </div>
-        <div class="contain-size">{{t('size')}}</div>
+        <div class="contain-size" :class="[formToken.fontFamilyConfig == 1 ? 'font-misans-bolder' : 'font-yahei']">{{t('size')}}</div>
         <div v-if="showBorderOption" class="token-panel-pro-token-item-seed">
-          <div class="color-title">{{t('borderRadius')}}</div>
+          <div class="color-title" :class="fontRegularClass">{{t('borderRadius')}}</div>
           <div class="flex-align-center">
             <Slider
               style="width: 170px"
@@ -350,19 +381,18 @@ defineExpose({
             ></Slider>
             <!-- <InputNumber v-model:value="formToken.borderRadius" prefix="px" /> -->
             <!-- suffix="px" -->
-            <Input
+            <InputNumber
               v-model:value="formToken.borderRadius"
               placeholder=""
               class="size-input"
+              :class="fontRegularClass"
+              :min="1"
             >
-            <template #suffix>
-              <span class="custom-suffix">px</span>
-            </template>
-            </Input>
+            </InputNumber>
           </div>
         </div>
         <div v-if="props.options.systemName === 'odin'" class="token-panel-pro-token-item-seed">
-          <div class="color-title">{{t('rowHeight')}}</div>
+          <div class="color-title" :class="fontRegularClass">{{t('rowHeight')}}</div>
           <div class="flex-align-center">
             <Slider
               style="width: 170px"
@@ -370,16 +400,17 @@ defineExpose({
               :min="10"
               :max="50"
             ></Slider>
-            <Input
+            <InputNumber
               v-model:value="formToken.tableLineHeight"
               placeholder=""
               class="size-input"
-              suffix="px"
+              :class="fontRegularClass"
+              :min="1"
             />
           </div>
         </div>
         <div v-if="props.options.systemName === 'odin'" class="token-panel-pro-token-item-seed">
-          <div class="color-title">{{t('tableFontSize')}}</div>
+          <div class="color-title" :class="fontRegularClass">{{t('tableFontSize')}}</div>
           <div class="flex-align-center">
             <Slider
               style="width: 170px"
@@ -387,16 +418,17 @@ defineExpose({
               :min="12"
               :max="18"
             ></Slider>
-            <Input
+            <InputNumber
               v-model:value="formToken.tableFontSize"
               placeholder=""
               class="size-input"
-              suffix="px"
+              :class="fontRegularClass"
+              :min="1"
             />
           </div>
         </div>
         <div class="token-panel-pro-token-item-seed" v-if="showSizeOption">
-          <div class="color-title">{{t('padding')}}</div>
+          <div class="color-title" :class="fontRegularClass">{{t('padding')}}</div>
           <div class="flex-align-center">
             <Slider
               style="width: 170px"
@@ -405,16 +437,17 @@ defineExpose({
               :max="10"
             ></Slider>
             <!-- <InputNumber v-model:value="formToken.borderRadius" prefix="px" /> -->
-            <Input
+            <InputNumber
               v-model:value="formToken.paddingSizeStep"
               placeholder=""
               class="size-input"
-              suffix="px"
+              :class="fontRegularClass"
+              :min="1"
             />
           </div>
         </div>
         <div class="token-panel-pro-token-item-seed" v-if="showSizeOption">
-          <div class="color-title">{{t('margin')}}</div>
+          <div class="color-title" :class="fontRegularClass">{{t('margin')}}</div>
           <div class="flex-align-center">
             <Slider
               style="width: 170px"
@@ -423,16 +456,17 @@ defineExpose({
               :max="10"
             ></Slider>
             <!-- <InputNumber v-model:value="formToken.borderRadius" prefix="px" /> -->
-            <Input
+            <InputNumber
               v-model:value="formToken.marginSizeStep"
               placeholder=""
               class="size-input"
-              suffix="px"
+              :class="fontRegularClass"
+              :min="1"
             />
           </div>
         </div>
         <div class="token-panel-pro-token-item-seed" v-if="showFontOption">
-          <div class="color-title">{{t('fontSize')}}</div>
+          <div class="color-title" :class="fontRegularClass">{{t('fontSize')}}</div>
           <div>
             <Radio.Group v-model:value="radiofontSize" name="radioGroup" @change="setRadioSize">
               <Radio value="14">{{t('default')}}(14px)</Radio>
@@ -465,15 +499,26 @@ defineExpose({
 </template>
 
 <style scoped>
+.font-misans-regular {
+  font-family: "MiSansRegularSDK", sans-serif; 
+}
+.font-misans-bolder {
+  font-family: "MiSansBoldSDK", sans-serif;
+}
+.font-yahei {
+  font-family: "Microsoft YaHei", sans-serif;
+}
+.font-bold {
+  font-weight: 520 !important;
+}
 .token-panel-pro-token-item-seed {
   margin-bottom: 24px;
 }
 .color-title {
   line-height: 22px;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 380;
   color: rgba(0, 0, 0, 0.88);
-  font-family: "MiSansRegularSDK", sans-serif; 
 }
 .flex-align-center {
   display: flex;
@@ -529,7 +574,6 @@ body {
     font-weight: 305;
     line-height: 1.4;
     margin-top: 4px;
-    font-family: "MiSansRegularSDK", sans-serif;
   }
   .themeActive {
     border-radius: 2px; 
@@ -588,7 +632,6 @@ body {
 .color-input {
   height: 28px;
   font-size: 14px;
-  font-family: "MiSansRegularSDK", sans-serif;
   width: 100%;
   border: 1px solid #d9d9d9;
   text-align: center;
@@ -638,7 +681,6 @@ body {
       border-radius: 2px;
     }
     .color-picker-container--text {
-      font-family: "MiSansRegularSDK", sans-serif; 
       font-size: 14px; 
       font-weight: 330; 
       line-height: 22px; 
@@ -648,7 +690,6 @@ body {
     }
 }
 .color-desc {
-  font-family: "MiSansRegularSDK", sans-serif;
   font-size: 12px; 
   line-height: 20px;
   color: rgba(0, 0, 0, 0.45);
@@ -660,8 +701,13 @@ body {
   font-size: 14px;
   color: rgba(0, 0, 0, 0.88);
   line-height: 22px;
-  font-family: "MiSansBoldSDK", sans-serif;
   margin-bottom: 24px;
+  font-weight: 520;
+}
+.font-tooltip-title {
+  color: #fff;
+  font-size: 14px;
+  line-height: 1.5;
 }
 </style>
 <style>
@@ -683,13 +729,6 @@ body {
   font-weight: 520;
   font-display: swap;
 }
-.size-input .ant-input-suffix {
-  margin-left: 2px;
-}
-.size-input .ant-input {
-  width: 34%;
-  text-align: right;
-}
 .panel-wrap .ant-drawer-header {
   align-items: end;
   padding-bottom: 10px;
@@ -697,7 +736,12 @@ body {
 .panel-wrap .ant-drawer-title {
   font-size: 16px;
   font-weight: 520;
+}
+.font-misans-wrap .ant-drawer-title {
   font-family: "MiSansBoldSDK", sans-serif;
+}
+.font-yahei-wrap .ant-drawer-title {
+  font-family: "Microsoft YaHei", sans-serif;
 }
 .panel-wrap .ant-drawer-close {
   color: #081225;
@@ -729,13 +773,23 @@ body {
 }
 .panel-wrap .ant-radio-wrapper span.ant-radio + * {
   font-size: 12px;
-  font-weight: 305;
+  font-weight: 330;
 }
+.font-misans-wrap .ant-radio-wrapper span.ant-radio + * {
+  font-family: "MiSansRegularSDK", sans-serif; 
+}
+.font-yahei-wrap .ant-radio-wrapper span.ant-radio + * {
+  font-family: "Microsoft YaHei", sans-serif;
+} 
 .panel-wrap .ant-radio-wrapper span.ant-radio + * {
   padding-inline-start: 6px !important;
 }
 .color-pick-wrap {
   box-shadow: unset !important;
   padding: 0 !important;
+}
+.size-input input {
+  height: 28px !important;
+  line-height: 28px;
 }
 </style>
