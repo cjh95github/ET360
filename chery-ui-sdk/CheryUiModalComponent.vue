@@ -772,7 +772,7 @@ body {
   height: 2px !important;
 }
 .panel-wrap .ant-radio-wrapper span.ant-radio + * {
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 330;
 }
 .font-misans-wrap .ant-radio-wrapper span.ant-radio + * {
