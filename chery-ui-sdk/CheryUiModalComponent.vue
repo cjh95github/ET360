@@ -321,7 +321,7 @@ defineExpose({
         </template>
         <div class="token-panel-pro-token-item-seed" v-if="showFontFamilyOption">
           <div class="color-title" :class="[formToken.fontFamilyConfig == 1 ? 'font-misans-bolder' : 'font-yahei font-bold']">{{t('font')}}</div>
-          <div class="flex-align-center justify-between">
+          <div class="flex-align-center justify-between switch-content">
             <h5 class="color-title" :class="fontRegularClass">Fusefont</h5>
             <Popover placement="topRight" color="rgba(0, 0, 0, 0.88)" trigger="hover">
               <template #content>
@@ -391,7 +391,7 @@ defineExpose({
             </InputNumber>
           </div>
         </div>
-        <div v-if="props.options.systemName === 'odin'" class="token-panel-pro-token-item-seed">
+        <div v-if="['odin','odin_global'].includes(props.options.systemName)" class="token-panel-pro-token-item-seed">
           <div class="color-title" :class="fontRegularClass">{{t('rowHeight')}}</div>
           <div class="flex-align-center">
             <Slider
@@ -409,7 +409,7 @@ defineExpose({
             />
           </div>
         </div>
-        <div v-if="props.options.systemName === 'odin'" class="token-panel-pro-token-item-seed">
+        <div v-if="['odin','odin_global'].includes(props.options.systemName)" class="token-panel-pro-token-item-seed">
           <div class="color-title" :class="fontRegularClass">{{t('tableFontSize')}}</div>
           <div class="flex-align-center">
             <Slider
@@ -638,7 +638,7 @@ body {
 }
 .size-input {
   width: 64px;
-  height: 28px;
+  height: 32px;
   border: 1px solid #d9d9d9;
   font-size: 14px;
   margin-left: 8px;
@@ -708,6 +708,10 @@ body {
   color: #fff;
   font-size: 14px;
   line-height: 1.5;
+}
+.switch-content {
+  align-items: center;
+  height: 22px;
 }
 </style>
 <style>
@@ -789,7 +793,7 @@ body {
   padding: 0 !important;
 }
 .size-input input {
-  height: 28px !important;
-  line-height: 28px;
+  height: 32px !important;
+  line-height: 32px;
 }
 </style>

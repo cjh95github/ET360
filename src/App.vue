@@ -37,7 +37,7 @@ onMounted(async () => {
   //     style: {
   //       marginRight: '10px'
   //     },
-  //     systemName: 'odin'
+  //     systemName: 'odin_global'
   //   }
   // )
   // changeLocale('en')
@@ -55,7 +55,7 @@ onMounted(async () => {
     }
   },
   {
-    closeFontFamilyOption: false,
+    closeFontFamilyOption: true,
     bottom: '10%',
     allowDrag: false,
     domElement: '.leftContainer',
@@ -67,7 +67,7 @@ onMounted(async () => {
     style: {
       marginRight: '10px'
     },
-    systemName: 'odin'
+    systemName: 'odin_global'
   })
   // window.FuseThemeSDK.changeLocale('en')
 
