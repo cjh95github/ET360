@@ -73,6 +73,7 @@ onMounted(() => {
       allowDrag: false,
       domElement: '.leftContainer',
       left: '50%',
+      closeFontFamilyOption: false,
       closeDarkMode: false,
       closeBorderOption: false,
       closeFontOption: false,
@@ -94,20 +95,21 @@ onMounted(() => {
 > [!TIP]
 > 1.sdk的露出按钮默认为悬浮状态，可通过配置top等参数控制悬浮位置，也可通过配置父元素的类名，将按钮嵌入到自己的节点元素中，但是必须保证初始化方法执行时，该节点已经渲染完毕！。2.多语言使用说明多语言，默认为中文，切换方法：window.FuseThemeSDK.changeLocale(luanage) luanage：'zh'为中文，'en'为英文
 
-| 属性名            | 类型    | 默认值 | 说明                                                                               |
-| ----------------- | ------- | ------ | ---------------------------------------------------------------------------------- |
-| domElement        | string  | 'body' | 可选，填入项将通过querySelector查询到的元素作为sdk按钮的父元素，此时不再为悬浮模式 |
-| allowDrag         | boolean | false  | 可选，且仅在悬浮模式下生效，是否允许拖拽，移动按钮位置                             |
-| top               | string  | ''     | 可选，且仅在悬浮模式下生效，配置为按钮距离屏幕顶部的值，可为百分比或者px           |
-| left              | string  | ''     | 可选，且仅在悬浮模式下生效，配置为按钮距离屏幕左侧的值，可为百分比或者px           |
-| right             | string  | ''     | 可选，且仅在悬浮模式下生效，配置为按钮距离屏幕右侧的值，可为百分比或者px           |
-| bottom            | string  | ''     | 可选，且仅在悬浮模式下生效，配置为按钮距离屏幕底部的值，可为百分比或者px           |
-| style             | object  | ''     | 可选，按钮的其他style的配置，如在style中再次配置top等参数，则拖拽功能失效          |
-| closeDarkMode     | boolean | false  | 可选，是否显示主色配置                                                             |
-| closeBorderOption | boolean | false  | 可选，是否显示圆角配置                                                             |
-| closeFontOption   | boolean | false  | 可选，是否显示字号大小配置                                                         |
-| closeSizeOption   | boolean | false  | 可选，是否显示间距配置                                                             |
-| systemName        | string  | ''     | 可选，不同产品的系统名称，定制特殊换肤功能时需要提供该字段                         |
+| 属性名                | 类型    | 默认值 | 说明                                                                                                                                                                      |
+| --------------------- | ------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| domElement            | string  | 'body' | 可选，填入项将通过querySelector查询到的元素作为sdk按钮的父元素，此时不再为悬浮模式                                                                                        |
+| allowDrag             | boolean | false  | 可选，且仅在悬浮模式下生效，是否允许拖拽，移动按钮位置                                                                                                                    |
+| top                   | string  | ''     | 可选，且仅在悬浮模式下生效，配置为按钮距离屏幕顶部的值，可为百分比或者px                                                                                                  |
+| left                  | string  | ''     | 可选，且仅在悬浮模式下生效，配置为按钮距离屏幕左侧的值，可为百分比或者px                                                                                                  |
+| right                 | string  | ''     | 可选，且仅在悬浮模式下生效，配置为按钮距离屏幕右侧的值，可为百分比或者px                                                                                                  |
+| bottom                | string  | ''     | 可选，且仅在悬浮模式下生效，配置为按钮距离屏幕底部的值，可为百分比或者px                                                                                                  |
+| style                 | object  | ''     | 可选，按钮的其他style的配置，如在style中再次配置top等参数，则拖拽功能失效                                                                                                 |
+| closeDarkMode         | boolean | false  | 可选，是否显示主色配置                                                                                                                                                    |
+| closeBorderOption     | boolean | false  | 可选，是否显示圆角配置                                                                                                                                                    |
+| closeFontOption       | boolean | false  | 可选，是否显示字号大小配置                                                                                                                                                |
+| closeSizeOption       | boolean | false  | 可选，是否显示间距配置                                                                                                                                                    |
+| systemName            | string  | ''     | 可选，不同产品的系统名称，定制特殊换肤功能时需要提供该字段                                                                                                                |
+| closeFontFamilyOption | boolean | false  | 可选，是否显示字体切换功能，默认打开，显示misans字体，关闭后显示微软雅黑字体(奥丁的系统相反);备注：localstorage中字段fontFamilyConfig：0表示微软雅黑字体 1表示misans 字体 |
 
 ## 护眼（暗黑）模式介绍
 

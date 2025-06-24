@@ -41,34 +41,34 @@ onMounted(async () => {
   //   }
   // )
   // changeLocale('en')
-  window.FuseThemeSDK.initSDK((val, isInit) => {
-    if (isInit) {
-      console.log(val, 'initSDK初始化回调=============')
-      if (val) {
-        theme.value = { ...theme.value, ...val }
-      } else {
-        const configObj = JSON.parse(localStorage.getItem('fuseDesignThemeConfig'))
-        theme.value = { ...theme.value, ...{ token: configObj } }
-      }
-    } else {
-      window.location.reload()
-    }
-  },
-  {
-    closeFontFamilyOption: true,
-    bottom: '10%',
-    allowDrag: false,
-    domElement: '.leftContainer',
-    left: '50%',
-    closeDarkMode: false,
-    closeBorderOption: false,
-    closeFontOption: false,
-    closeSizeOption: false,
-    style: {
-      marginRight: '10px'
-    },
-    systemName: 'odin_global'
-  })
+  // window.FuseThemeSDK.initSDK((val, isInit) => {
+  //   if (isInit) {
+  //     console.log(val, 'initSDK初始化回调=============')
+  //     if (val) {
+  //       theme.value = { ...theme.value, ...val }
+  //     } else {
+  //       const configObj = JSON.parse(localStorage.getItem('fuseDesignThemeConfig'))
+  //       theme.value = { ...theme.value, ...{ token: configObj } }
+  //     }
+  //   } else {
+  //     window.location.reload()
+  //   }
+  // },
+  // {
+  //   closeFontFamilyOption: true,
+  //   bottom: '10%',
+  //   allowDrag: false,
+  //   domElement: '.leftContainer',
+  //   left: '50%',
+  //   closeDarkMode: false,
+  //   closeBorderOption: false,
+  //   closeFontOption: false,
+  //   closeSizeOption: false,
+  //   style: {
+  //     marginRight: '10px'
+  //   },
+  //   systemName: 'odin_global'
+  // })
   // window.FuseThemeSDK.changeLocale('en')
 
   // window.FuseThemeSDK.initSDK((val) => {
