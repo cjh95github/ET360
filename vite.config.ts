@@ -3,21 +3,11 @@ import { fileURLToPath, URL } from 'node:url'
 import { defineConfig, loadEnv } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import vueJsx from '@vitejs/plugin-vue-jsx'
-import replace from '@rollup/plugin-replace'
 export default ({ mode }) => {
   const env = loadEnv(mode, process.cwd())
   console.log('current-mode:', mode)
   return defineConfig({
-    plugins: [
-      vue(),
-      vueJsx(),
-      replace({
-        preventAssign: true,
-        values: {
-          __PLUS__: '+'
-        }
-      })
-    ],
+    plugins: [vue(),vueJsx()],
     resolve: {
       alias: {
         '@': fileURLToPath(new URL('./src', import.meta.url))
