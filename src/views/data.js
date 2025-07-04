@@ -1,11 +1,10 @@
 import { getAssetsFile } from '@/utils/util.js'
 const HOST_URL = import.meta.env.VITE_HOST_URL
-const VITE_HOST_URL = import.meta.env.VITE_HOST_URL
 const isDev = process.env.NODE_ENV === 'development'
 const designUrl = isDev ? `${HOST_URL}/vitePress/developDoc` : `${HOST_URL}/vitePress/developDoc`
 const skinUrl = isDev ? `${HOST_URL}/themeConfigPage` : `${HOST_URL}/themeConfigPage`
 const editorUrl = isDev ? `https://sit-fuse.mychery.com/fuseEditor/#/` : `${HOST_URL}/fuseEditor/#/`
-const researchUrlUrl = `${VITE_HOST_URL}/fuseEditor/#/`
+const researchUrl = `${HOST_URL}/fuseResearch/`
 
 const toolsList = [
   {
@@ -75,7 +74,7 @@ const toolsList = [
         btnText: '立即体验',
         iconUrl: getAssetsFile('images/arrow_white.png'),
         iconBlackUrl: getAssetsFile('images/arrow_black.png'),
-        pcUrl: researchUrlUrl
+        pcUrl: researchUrl
       }
     },
     footer: {
