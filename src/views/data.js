@@ -1,9 +1,11 @@
 import { getAssetsFile } from '@/utils/util.js'
 const HOST_URL = import.meta.env.VITE_HOST_URL
+const VITE_HOST_URL = import.meta.env.VITE_HOST_URL
 const isDev = process.env.NODE_ENV === 'development'
 const designUrl = isDev ? `${HOST_URL}/vitePress/developDoc` : `${HOST_URL}/vitePress/developDoc`
 const skinUrl = isDev ? `${HOST_URL}/themeConfigPage` : `${HOST_URL}/themeConfigPage`
 const editorUrl = isDev ? `https://sit-fuse.mychery.com/fuseEditor/#/` : `${HOST_URL}/fuseEditor/#/`
+const researchUrlUrl = `${VITE_HOST_URL}/fuseEditor/#/`
 
 const toolsList = [
   {
@@ -65,6 +67,24 @@ const toolsList = [
   },
   {
     header: {
+      main: 'Fuse.Research',
+      sub: '用户调研',
+      divide: true,
+      text: '专业用户研究平台，深度挖掘需求，为设计决策提供依据。',
+      experience: {
+        btnText: '立即体验',
+        iconUrl: getAssetsFile('images/arrow_white.png'),
+        iconBlackUrl: getAssetsFile('images/arrow_black.png'),
+        pcUrl: researchUrlUrl
+      }
+    },
+    footer: {
+      animationUrl: getAssetsFile('webp/66_000_iSpt.webp'),
+      animationDarkUrl: getAssetsFile('webp/6_000_iSpt.webp')
+    }
+  },
+  {
+    header: {
       main: 'Fuse.Web',
       sub: '智能网页',
       divide: true,
@@ -97,24 +117,6 @@ const toolsList = [
     footer: {
       animationUrl: getAssetsFile('webp/55_000_iSpt.webp'),
       animationDarkUrl: getAssetsFile('webp/5_000_iSpt.webp')
-    }
-  },
-  {
-    header: {
-      main: 'Fuse.Research',
-      sub: '用户调研',
-      divide: true,
-      text: '专业用户研究平台，深度挖掘需求，为设计决策提供依据。',
-      experience: {
-        btnText: '敬请期待'
-        // iconUrl: getAssetsFile('images/arrow_white.png'),
-        // iconBlackUrl: getAssetsFile('images/arrow_black.png'),
-        // pcUrl: editorUrl
-      }
-    },
-    footer: {
-      animationUrl: getAssetsFile('webp/66_000_iSpt.webp'),
-      animationDarkUrl: getAssetsFile('webp/6_000_iSpt.webp')
     }
   },
   {
