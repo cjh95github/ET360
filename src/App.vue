@@ -2,7 +2,7 @@
 import { FusedThemeConfig } from '@design-middle-center/fuse-design-vue'
 import Layout from '@/layouts/layout.vue'
 import { ref, onMounted, nextTick } from 'vue'
-import { initSDK, changeLocale } from '/chery-ui-sdk/chery-ui-sdk'
+// import { initSDK, changeLocale } from '/chery-ui-sdk/chery-ui-sdk'
 // const defaultData = {
 //   colorPrimary: '#ff0000'
 // }
