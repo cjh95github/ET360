@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>360 Viewer - Vue + CDN + useMouseDrag</title>
+    <script src="./360/vue.global.prod.js"></script>
+    <script src="./360/tailwind.cdn.js"></script>
+    <link href="./360/fonts.css" rel="stylesheet">
+    <link rel="icon" href="./images/favicon.ico" />
+    <style>
+        .color-label {
+            font-family: 'Saira', sans-serif;
+            font-size: 20px;
+            font-weight: normal;
+            line-height: 32px;
+            text-align: center;
+            letter-spacing: normal;
+            color: #FFFFFF;
+            width: 250px;
+        }
+    </style>
+    <script src="./360/three.min.js"></script>
+    <script src="./360/panolens.min.js"></script>
+</head>
+
+<body class="m-0 p-0 overflow-hidden">
+    <div id="app">
+        <!-- 全局拖拽状态 -->
+        <!-- 按钮等都用 v-show="!dragging" 控制显示 -->
+        <!-- 全局 Loading -->
+        <div v-if="globalLoading" class="fixed inset-0 z-[200] bg-black flex items-center justify-center">
+          <img src="./images/360/loading.gif" alt="Loading" class="w-96 h-48" />
+        </div>
+
+        <!-- 遮罩层，z-[140] 比按钮低，不影响交互 -->
+        <div v-show="!dragging" class="fixed inset-0 z-[140] pointer-events-none">
+          <img src="./images/360/mask.png" class="w-full h-full object-cover" alt="mask" />
+        </div>
+        <!-- 外观/内饰切换按钮 -->
+        <div v-show="!dragging" class="fixed left-1/2 -translate-x-1/2 top-[80px] z-[150] flex">
+          <button @click="showPano = false" 
+            @mouseenter="colorHover = true" @mouseleave="colorHover = false"
+            :class="['px-6 py-2 rounded-l border border-white w-32', showPano ? 'bg-transparent text-white' : 'bg-white text-black']">
+            Appearance
+          </button>
+          <button @click="showPano = true" 
+            @mouseenter="colorHover = true" @mouseleave="colorHover = false"
+            :class="['px-6 py-2 rounded-r border border-white w-32', showPano ? 'bg-white text-black' : 'bg-transparent text-white']">
+            Interior
+          </button>
+        </div>
+        <!-- 外观颜色切换按钮 -->
+        <!-- <transition name="fade-scale" appear @mouseenter="colorHover = true" @mouseleave="colorHover = false">
+          <div v-show="!dragging && !showPano" class="flex gap-[20px] p-4 absolute left-1/2 -translate-x-1/2 bottom-[80px] z-[150] transition-all duration-300">
+            <button v-for="color in colors" :key="color.value" @click="switchColor(color.value)"
+                style="padding:0; border:none; background:none; display: flex; flex-direction: column; align-items: center; position: relative; cursor: pointer;">
+                <span v-if="currentColor === color.value"
+                      class="color-label mb-2"
+                      style="position: absolute; top: -40px; left: 50%; transform: translateX(-50%); white-space: nowrap;">
+                  {{ color.label }}
+                </span>
+                <div :class="[currentColor === color.value ? 'rounded-full ring-2 ring-white p-[3px]' : 'rounded-full p-[3px]']">
+                  <img :src="`./images/360/colors/${color.value}.png`" :alt="color.label" class="w-8 h-8 object-cover" />
+                </div>
+            </button>
+          </div>
+        </transition> -->
+        <transition name="fade-scale" appear @mouseenter="colorHover = true" @mouseleave="colorHover = false">
+            <div v-show="!dragging && !showPano" class="flex gap-[20px] p-4 absolute left-1/2 -translate-x-1/2 bottom-[60px] z-[150] transition-all duration-300">
+          
+              <!-- ✅ 中央 label，独立显示 -->
+              <span v-if="currentColor"
+                    class="color-label absolute top-[-30px] left-1/2 transform -translate-x-1/2 z-[150] pointer-events-none">
+                {{ colors.find(c => c.value === currentColor)?.label }}
+              </span>
+          
+              <!-- 颜色选择按钮 -->
+              <button v-for="color in colors" :key="color.value" @click="switchColor(color.value)"
+                  style="padding:0; border:none; background:none; display: flex; flex-direction: column; align-items: center; position: relative; cursor: pointer;">
+                <div :class="[currentColor === color.value ? 'rounded-full ring-2 ring-white p-[3px]' : 'rounded-full p-[3px]']">
+                  <img :src="`./images/360/colors/${color.value}.png`" :alt="color.label" class="w-8 h-8 object-cover" />
+                </div>
+              </button>
+          
+            </div>
+          </transition>
+          
+        <!-- 360 视图区域，响应式 16:9 比例 -->
+        <div class="car-trigger relative cursor-none w-full" ref="carTriggerRef" style="aspect-ratio: 16/9;">
+          <div class="absolute inset-0">
+            <img src="./images/360/et/black/1.png" class="w-full h-full opacity-0 pointer-events-none" />
+            <canvas class="absolute left-0 top-0 w-full h-full canvas" ref="canvasRef"></canvas>
+          </div>
+          <!-- 360 icon -->
+          <img v-show="!colorHover" class="absolute pointer-events-none -translate-x-1/2 -translate-y-1/2 w-16" :style="iconStyle"
+              src="./images/360/360.png" />
+        </div>
+        <!-- 全景容器 -->
+        <div v-show="showPano" id="pano-overlay" class="fixed left-0 top-0 w-screen h-screen z-[100] bg-black/90">
+            <!-- 内饰颜色切换按钮 -->
+            <transition name="fade-scale" appear>
+              <div v-show="!dragging && showPano" class="flex gap-[20px] absolute left-1/2 -translate-x-1/2 bottom-[80px] z-110 transition-all duration-300">
+                <span v-if="panoCurrentColor"
+                class="color-label absolute top-[-45px] left-1/2 transform -translate-x-1/2 z-[160] pointer-events-none">
+            {{ panoColors.find(c => c.value === panoCurrentColor)?.label }}
+          </span>              
+                
+                <button v-for="color in panoColors" :key="color.value" @click="switchPanoColor(color.value)"
+                    @mouseenter="colorHover = true" @mouseleave="colorHover = false"
+                    style="padding:0; border:none; background:none; display: flex; flex-direction: column; align-items: center; position: relative; cursor: pointer;">
+                  <!-- <span v-if="panoCurrentColor === color.value"
+                        class="color-label mb-2"
+                        style="position: absolute; top: -40px; left: 50%; transform: translateX(-50%); white-space: nowrap;">
+                    {{ color.label }}
+                  </span> -->
+                  <div :class="[panoCurrentColor === color.value ? 'rounded-full ring-2 ring-white p-[3px]' : 'rounded-full p-[3px]']">
+                    <img :src="`./images/360/colors/${color.value}.png`" :alt="color.label" class="w-8 h-8 object-cover" />
+                  </div>
+                </button>
+              </div>
+            </transition>
+            <div id="pano" class="w-screen h-screen"></div>
+        </div>
+    </div>
+
+    <script>
+        const { createApp, ref, onMounted, onUnmounted, computed, watch } = Vue;
+
+        function useMouseDrag(elName, unitDistance = 10, maxNum = 72) {
+            const startX = ref(0)
+            const startY = ref(0)
+            const deltaX = ref(0)
+            const deltaY = ref(0)
+            const pageX = ref(0)
+            const pageY = ref(0)
+            const isDragging = ref(false)
+            const idx = ref(0)
+            const lastIdx = ref(0)
+            let targetRef;
+
+            const onMouseDown = (event) => {
+                startX.value = event.clientX
+                startY.value = event.clientY
+                isDragging.value = true
+                window.addEventListener('mousemove', onMouseMove)
+                window.addEventListener('mouseup', onMouseUp)
+            }
+
+            const onMouseMove = (event) => {
+                if (isDragging.value) {
+                    deltaX.value = event.clientX - startX.value
+                    deltaY.value = event.clientY - startY.value
+                    const movement = Math.floor(deltaX.value / unitDistance)
+                    idx.value = (lastIdx.value - movement) % maxNum
+                    if (idx.value < 0) {
+                        idx.value += maxNum
+                    }
+                }
+                pageX.value = event.clientX
+                pageY.value = event.clientY
+            }
+
+            const onMouseUp = () => {
+                isDragging.value = false
+                lastIdx.value = idx.value
+                window.removeEventListener('mousemove', onMouseMove)
+                window.removeEventListener('mouseup', onMouseUp)
+            }
+            const handleFetchPagePosition = (event) => {
+                pageX.value = event.clientX;
+                pageY.value = event.clientY;
+            }
+
+            onMounted(() => {
+                targetRef = document.querySelector(elName);
+                if (targetRef) {
+                    targetRef.addEventListener('mousedown', onMouseDown)
+                    window.addEventListener('mousemove', handleFetchPagePosition)
+                }
+            })
+
+            onUnmounted(() => {
+                if (targetRef) {
+                    targetRef.removeEventListener('mousedown', onMouseDown)
+                    window.removeEventListener('mousemove', handleFetchPagePosition)
+                }
+            })
+
+            return {
+                deltaX,
+                deltaY,
+                isDragging,
+                idx,
+                pageX,
+                pageY
+            }
+        }
+
+        createApp({
+            setup() {
+                // 颜色相关
+                const colors = [
+                    { label: 'Sahara Mirage Black', value: 'black' },
+                    { label: 'Kailash Mystic Green', value: 'green' },
+                    { label: 'Viking Fjords Gray', value: 'gray' },
+                    { label: 'Pilbara Ore Silver', value: 'silvery' },
+                    { label: 'Patagonian Ice White', value: 'white' }
+                ];
+                const currentColor = ref('black');
+                // 图片数量
+                const count = 72;
+                // 图片路径生成
+                const getBaseUrl = (color) => `./images/360/et/${color}`;
+                let urls = [];
+                const updateUrls = (color) => {
+                    urls.length = 0;
+                    for (let i = 1; i <= count; i++) {
+                        // let cur = i < 10 ? `0${i}` : `${i}`;
+                        const url = `${getBaseUrl(color)}/${i}.png`;
+                        urls.push(url);
+                    }
+                };
+                updateUrls(currentColor.value);
+                const imgMap = new Map();
+                const carTriggerRef = ref();
+                const canvasRef = ref();
+                let ctx;
+
+                // const config = useRuntimeConfig();
+                // 拖拽状态
+                const dragging = ref(false);
+                // 鼠标拖动事件
+                const { idx: curIdx, isDragging } = useMouseDrag('.canvas', 3);
+                const pageX = ref(-999);
+                const pageY = ref(-999);
+                const iconStyle = computed(() => {
+                    const rect = carTriggerRef.value?.getBoundingClientRect();
+                    return {
+                        left: `${pageX.value - (rect?.x || 0)}px`,
+                        top: `${pageY.value - (rect?.y || 0)}px`
+                    }
+                })
+
+                watch(
+                    () => curIdx.value,
+                    (_) => handleRender()
+                )
+
+                // 监听拖拽状态
+                watch(isDragging, (val) => {
+                  dragging.value = val;
+                });
+
+                onMounted(() => {
+                    handleImgInit();
+                    initCanvas();
+                    window.addEventListener('mousemove', evt => {
+                        pageX.value = evt.clientX;
+                        pageY.value = evt.clientY;
+                    })
+                })
+                // 切换颜色
+                const switchColor = (color) => {
+                    if (currentColor.value === color) return;
+                    globalLoading.value = true;
+                    currentColor.value = color;
+                    imgMap.clear();
+                    updateUrls(color);
+                    handleImgInit();
+                };
+                // init canvas
+                const initCanvas = () => {
+                    if (!carTriggerRef.value || !canvasRef.value) return;
+
+                    const width = carTriggerRef.value.offsetWidth;
+                    const height = carTriggerRef.value.offsetHeight;
+                    canvasRef.value.width = width;
+                    canvasRef.value.height = height;
+                    if (canvasRef.value) {
+                         ctx = canvasRef.value.getContext('2d');
+                    }
+
+                }
+
+                // 初始化加载所有图片
+                const handleImgInit = () => {
+                    globalLoading.value = true;
+                    let loaded = 0;
+                    urls.forEach((url, idx, arr) => {
+                        const img = new Image();
+                        img.crossOrigin = 'anonymous';
+                        // img.src = `${baseUrl}/${url}`;
+                        img.src = url;
+                        img.onload = () => {
+                            imgMap.set(idx, img);
+                            loaded++;
+                            if (loaded === arr.length) {
+                                globalLoading.value = false;
+                                handleRender();
+                            }
+                        }
+                        img.onerror = () => {
+                            loaded++;
+                            if (loaded === arr.length) {
+                                // loading.value = false;
+                                globalLoading.value = false;
+                                handleRender();
+                            }
+                        }
+                    })
+                }
+
+                const handleRender = () => {
+                    if (!ctx) return;
+                    const width = canvasRef.value?.width;
+                    const height = canvasRef.value?.height;
+
+                    ctx.clearRect(0, 0, width, height);
+                    let img = imgMap.get(curIdx.value || 0);
+                    if (!img) return;
+                    const imgWidth = img.width;
+                    const imgHeight = img.height;
+                    const aspectRatio = imgWidth / imgHeight;
+                    const canvasAspectRatio = width / height;
+                    let drawWidth, drawHeight;
+                    if (canvasAspectRatio > aspectRatio) {
+                        drawHeight = height;
+                        drawWidth = height * aspectRatio;
+                    } else {
+                        drawWidth = width;
+                        drawHeight = width / aspectRatio;
+                    }
+                    const x = (width - drawWidth) / 2;
+                    const y = (height - drawHeight) / 2;
+
+                    ctx.drawImage(img, x, y, drawWidth, drawHeight); // 使用计算后的宽高绘制图像
+                }
+
+                // 内饰全景相关
+                const showPano = ref(false);
+                const globalLoading = ref(true);
+                let panoViewer = null;
+                let panorama = null;
+                const panoColors = [
+                  { label: 'Andes Starlit Black', value: 'black' },
+                  { label: 'Arizona Canyon Brown', value: 'brown' },
+                  { label: 'Altai Stone Gray', value: 'gray' }
+                ];
+                const panoCurrentColor = ref('black');
+                const getPanoImg = (color) => `./images/360/${color}.jpg`;
+                let panoImg = getPanoImg(panoCurrentColor.value);
+                const closePano = () => {
+                    showPano.value = false;
+                };
+                // 设置 panolens canvas 鼠标指针和拖拽清屏
+                function setPanoCursorAndDrag() {
+                  const panoCanvas = panoViewer?.container?.querySelector('canvas');
+                  if (panoCanvas) {
+                    // panoCanvas.style.cursor = "url('./images/360/360.cur')16 16, auto";
+                    // 拖拽清屏
+                    let isPanoDragging = false;
+                    const onDown = () => { dragging.value = true; isPanoDragging = true; };
+                    const onUp = () => { if (isPanoDragging) { dragging.value = false; isPanoDragging = false; } };
+                    panoCanvas.addEventListener('mousedown', onDown);
+                    panoCanvas.addEventListener('touchstart', onDown);
+                    window.addEventListener('mouseup', onUp);
+                    window.addEventListener('touchend', onUp);
+                  }
+                }
+                const switchPanoColor = (color) => {
+                  if (panoCurrentColor.value === color) return;
+                  globalLoading.value = true;
+                  panoCurrentColor.value = color;
+                  panoImg = getPanoImg(color);
+                  if (panorama && panoViewer) {
+                    panorama.dispose();
+                    panoViewer.remove(panorama);
+                    panorama = new PANOLENS.ImagePanorama(panoImg);
+                    panorama.addEventListener('load', () => {
+                      globalLoading.value = false;
+                      setPanoCursorAndDrag();
+                    });
+                    panorama.addEventListener('error', () => {
+                      globalLoading.value = false;
+                      setPanoCursorAndDrag();
+                    });
+                    panoViewer.add(panorama);
+                    setPanoCursorAndDrag();
+                  }
+                };
+                watch(showPano, (val) => {
+                    if (val) {
+                        globalLoading.value = true;
+                        setTimeout(() => {
+                            if (!panoViewer) {
+                                panorama = new PANOLENS.ImagePanorama(getPanoImg(panoCurrentColor.value));
+                                panorama.addEventListener('load', () => {
+                                    globalLoading.value = false;
+                                    setPanoCursorAndDrag();
+                                });
+                                panorama.addEventListener('error', () => {
+                                    globalLoading.value = false;
+                                    setPanoCursorAndDrag();
+                                });
+                                panoViewer = new PANOLENS.Viewer({
+                                    container: document.getElementById('pano'),
+                                    controlBar: true,
+                                    autoHideInfospot: false,
+                                    controlButtons: [], // 不显示任何控制按钮
+                                });
+                                panoViewer.add(panorama);
+                                setPanoCursorAndDrag();
+                            } else {
+                                document.getElementById('pano').style.display = 'block';
+                                panoViewer.container.style.display = 'block';
+                                globalLoading.value = false;
+                                setPanoCursorAndDrag();
+                            }
+                        }, 100);
+                    } else {
+                        // 切换到外观时，确保 loading 隐藏
+                        globalLoading.value = false;
+                        if (panoViewer && panoViewer.container) {
+                            panoViewer.container.style.display = 'none';
+                        }
+                    }
+                });
+
+                // 颜色按钮 hover 状态
+                const colorHover = ref(false);
+                return {
+                    carTriggerRef,
+                    canvasRef,
+                    pageX,
+                    pageY,
+                    iconStyle,
+                    colors,
+                    currentColor,
+                    switchColor,
+                    showPano,
+                    closePano,
+                    panoColors,
+                    panoCurrentColor,
+                    switchPanoColor,
+                    globalLoading,
+                    dragging,
+                    colorHover
+                }
+            }
+        }).mount('#app');
+    </script>
+    <style>
+      .fade-scale-enter-active, .fade-scale-leave-active {
+        transition: opacity 0.3s cubic-bezier(0.4,0,0.2,1);
+      }
+      .fade-scale-enter-from, .fade-scale-leave-to {
+        opacity: 0;
+      }
+      .fade-scale-enter-to, .fade-scale-leave-from {
+        opacity: 1;
+      }
+
+
+    </style>
+</body>
+
+</html>
