@@ -34,7 +34,7 @@
         </div>
 
         <!-- 遮罩层，z-[140] 比按钮低，不影响交互 -->
-        <div v-show="!dragging" class="fixed inset-0 z-[140] pointer-events-none">
+        <div class="fixed inset-0 z-[140] pointer-events-none">
           <img src="./images/360/mask.png" class="w-full h-full object-cover" alt="mask" />
         </div>
         <!-- 外观/内饰切换按钮 -->
@@ -50,26 +50,10 @@
             Interior
           </button>
         </div>
-        <!-- 外观颜色切换按钮 -->
-        <!-- <transition name="fade-scale" appear @mouseenter="colorHover = true" @mouseleave="colorHover = false">
-          <div v-show="!dragging && !showPano" class="flex gap-[20px] p-4 absolute left-1/2 -translate-x-1/2 bottom-[80px] z-[150] transition-all duration-300">
-            <button v-for="color in colors" :key="color.value" @click="switchColor(color.value)"
-                style="padding:0; border:none; background:none; display: flex; flex-direction: column; align-items: center; position: relative; cursor: pointer;">
-                <span v-if="currentColor === color.value"
-                      class="color-label mb-2"
-                      style="position: absolute; top: -40px; left: 50%; transform: translateX(-50%); white-space: nowrap;">
-                  {{ color.label }}
-                </span>
-                <div :class="[currentColor === color.value ? 'rounded-full ring-2 ring-white p-[3px]' : 'rounded-full p-[3px]']">
-                  <img :src="`./images/360/colors/${color.value}.png`" :alt="color.label" class="w-8 h-8 object-cover" />
-                </div>
-            </button>
-          </div>
-        </transition> -->
         <transition name="fade-scale" appear @mouseenter="colorHover = true" @mouseleave="colorHover = false">
             <div v-show="!dragging && !showPano" class="flex gap-[20px] p-4 absolute left-1/2 -translate-x-1/2 bottom-[60px] z-[150] transition-all duration-300">
           
-              <!-- ✅ 中央 label，独立显示 -->
+              <!--  label，独立显示 -->
               <span v-if="currentColor"
                     class="color-label absolute top-[-30px] left-1/2 transform -translate-x-1/2 z-[150] pointer-events-none">
                 {{ colors.find(c => c.value === currentColor)?.label }}
@@ -109,11 +93,6 @@
                 <button v-for="color in panoColors" :key="color.value" @click="switchPanoColor(color.value)"
                     @mouseenter="colorHover = true" @mouseleave="colorHover = false"
                     style="padding:0; border:none; background:none; display: flex; flex-direction: column; align-items: center; position: relative; cursor: pointer;">
-                  <!-- <span v-if="panoCurrentColor === color.value"
-                        class="color-label mb-2"
-                        style="position: absolute; top: -40px; left: 50%; transform: translateX(-50%); white-space: nowrap;">
-                    {{ color.label }}
-                  </span> -->
                   <div :class="[panoCurrentColor === color.value ? 'rounded-full ring-2 ring-white p-[3px]' : 'rounded-full p-[3px]']">
                     <img :src="`./images/360/colors/${color.value}.png`" :alt="color.label" class="w-8 h-8 object-cover" />
                   </div>
@@ -377,6 +356,9 @@
                     panorama.dispose();
                     panoViewer.remove(panorama);
                     panorama = new PANOLENS.ImagePanorama(panoImg);
+                    panorama.addEventListener('enter', () => {
+                      panoViewer && panoViewer.tweenControlCenter(new THREE.Vector3(Math.sin(Math.PI * 5 / 180), 0, Math.cos(Math.PI * 5 / 180)), 0);
+                    });
                     panorama.addEventListener('load', () => {
                       globalLoading.value = false;
                       setPanoCursorAndDrag();
@@ -395,6 +377,9 @@
                         setTimeout(() => {
                             if (!panoViewer) {
                                 panorama = new PANOLENS.ImagePanorama(getPanoImg(panoCurrentColor.value));
+                                panorama.addEventListener('enter', () => {
+                                  panoViewer && panoViewer.tweenControlCenter(new THREE.Vector3(Math.sin(Math.PI * 5 / 180), 0, Math.cos(Math.PI * 5 / 180)), 0);
+                                });
                                 panorama.addEventListener('load', () => {
                                     globalLoading.value = false;
                                     setPanoCursorAndDrag();
