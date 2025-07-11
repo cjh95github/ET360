@@ -28,7 +28,7 @@ const headerList = [
   // },
   {
     title: '创意设计',
-    url: `${VITE_HOST_URL}/fuseEditor/#/`,
+    url: `${VITE_HOST_URL}/fuseEditor`,
     disable: false,
     alertInfo: '敬请期待'
   },
@@ -55,8 +55,7 @@ const headerList = [
     url: ``,
     disable: true,
     alertInfo: '敬请期待'
-  },
-  
+  }
 ]
 
 //底部数据
@@ -70,7 +69,7 @@ const formatUrl = isDev ? `${HOST_URL}/vitePress/designDoc/` : `${HOST_URL}/vite
 //生态产品
 const designUrl = isDev ? `${HOST_URL}/vitePress/developDoc` : `${HOST_URL}/vitePress/developDoc`
 const skinUrl = isDev ? `${HOST_URL}/themeConfigPage` : `${HOST_URL}/themeConfigPage`
-const editorUrl = isDev ? `${HOST_URL}/bannerEditor/#` : `${HOST_URL}/bannerEditor/#`
+const editorUrl = isDev ? `${HOST_URL}/fuseEditor` : `${HOST_URL}/fuseEditor`
 
 //资源
 const web_mastergo_url = isDev
@@ -119,7 +118,7 @@ const footerList = [
       {
         title: 'Fues.Editor',
         url: editorUrl,
-        disable: true,
+        disable: false,
         alertInfo: '敬请期待'
       }
     ]
