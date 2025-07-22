@@ -3,7 +3,7 @@
     <div class="maskBg"></div>
     <!-- <div class="headerBg"></div> -->
     <img
-      src="https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/headerBg.png"
+      src="https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/fuse-home-mb.png"
       alt="Image"
       class="headerBg"
     />
