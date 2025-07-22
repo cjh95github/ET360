@@ -49,7 +49,12 @@ const router = createRouter({
       path: '/3DCar',
       name: '3DCar',
       component: unityCar
-    }
+    },
+    {
+      path: '/requirementPage',
+      name: 'requirementPage',
+      component: () => import('../views/requirementPage/index.vue')
+    },
   ]
 })
 

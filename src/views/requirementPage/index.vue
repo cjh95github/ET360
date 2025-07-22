@@ -1,0 +1,183 @@
+<template>
+  <div class="requirement-page">
+    <!--高效高质-->
+    <div class="page-quality">
+      <div class="page-quality--bkg">
+        <img :src="requirementPageBkg" alt="" class="common-img">
+      </div>
+      <div class="page-quality--content">
+        <div class="page-quality--wrap">
+          <div class="page-quality--title">
+            高效高质&nbsp;&nbsp;助力业务增长
+          </div>
+          <div class="page-quality--desc">
+            我们是集团的设计体验中枢，连接品牌、产品与用户，用体验设计赋能商业成长。
+          </div>
+          <div class="page-quality--submit">
+            <a-button type="primary" size="large" class="btn-quality" @click="handleSubmit">提交设计需求</a-button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!--能力矩阵-->
+    <div class="page-competency">
+      <div class="page-competency--title">能力矩阵</div>
+      <div class="page-competency--content">
+        <div class="card-item" v-for="(item, idx) in competencyCardList" :key="`#${idx}`">
+          <div class="card-item--img-box">
+            <img :src="item.imgSrc" alt="" class="common-img">
+          </div>
+          <div class="card-item--footer">
+            <div class="title">{{item.title}}</div>
+            <div class="sub-title">{{item.subTitle}}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+<script setup>
+import { ref, onUnmounted} from "vue";
+import requirementPageBkg from '@/assets/images/requirement/requirement-page-bkg.webp';
+import design from '@/assets/images/requirement/design.webp';
+import innovation from '@/assets/images/requirement/innovation.webp';
+import ai from '@/assets/images/requirement/ai.webp';
+import brand from '@/assets/images/requirement/brand.webp';
+import { useMainStore } from '@/stores/main.ts'
+const useMain = useMainStore()
+const competencyCardList = ref([
+  {
+    imgSrc: design,
+    title: 'UI设计',
+    subTitle: '网站&APP设计'
+  },
+  {
+    imgSrc: innovation,
+    title: '内容创意',
+    subTitle: '短视频/KV视觉/视觉脚本'
+  },
+  {
+    imgSrc: ai,
+    title: 'AI赋能',
+    subTitle: '插件开发/智能走查/AIGC工具'
+  },
+  {
+    imgSrc: brand,
+    title: '品牌视觉',
+    subTitle: '包装设计/品牌规范/KV系统'
+  }
+])
+const handleSubmit = ()=>{
+  window.open('https://project.feishu.cn/ijt0yo/story/create?parentUrl=%2Fijt0yo%2Fstory%2Fhomepage', "_blank")
+}
+useMain.setAllBlackStatus(true)
+onUnmounted(()=>{
+  useMain.setAllBlackStatus(false)
+})
+</script>
+<style scoped lang="scss">
+.requirement-page{
+  position: relative;
+  min-height: 100vh;
+  background: #fff;
+}
+.page-quality{
+  position: relative;
+  height: 100vh;
+  &--bkg{
+    position: absolute;
+    display: inline-block;
+    width: 100%;
+    height: 100%;
+    .common-img{
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+  &--content{
+    position: absolute;
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    margin: 0 110px;
+
+  }
+  &--wrap{
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+  }
+  &--title{
+    font-size:64px;
+    font-weight: bold;
+    line-height: 1.5;
+    color: rgba(0, 0, 0, 0.9);
+  }
+  &--desc{
+    font-size: 24px;
+    line-height: 1.5;
+    color: rgba(0, 0, 0, 0.7);
+    margin-top: 36px;
+  }
+  &--submit{
+    margin-top: 56px;
+
+    .btn-quality{
+      border-radius: 4px !important;
+      padding: 0 72px
+    }
+  }
+}
+.page-competency{
+  position: relative;
+  height: auto;
+  background-color: rgb(250,250,250);
+  padding: 100px 32px 120px;
+  &--title{
+    font-size: 36px;
+    line-height: 1.5;
+    padding-bottom: 64px;
+    text-align: center;
+  }
+  &--content{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    .card-item{
+      flex: 1;
+      width: 100%;
+      background-color: #fff;
+      padding-left: 32px;
+
+      &--img-box{
+        display: block;
+        width: 42px;
+        height: 42px;
+        margin-top: 72px;
+      }
+      &--footer{
+        .title{
+          font-size: 24px;
+          font-weight: 380;
+          margin-top: 64px;
+          color: rgba(0, 0, 0, 0.9);
+        }
+        .sub-title{
+          font-size: 14px;;
+          margin-top: 12px;
+          margin-bottom: 78px;
+          color: #3D3D3D;
+        }
+      }
+    }
+  }
+}
+</style>

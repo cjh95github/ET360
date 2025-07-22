@@ -1,7 +1,7 @@
 <template>
-  <div class="header" :class="[blackHeader ? 'blackHeader' : '']" :style="cssStyle">
+  <div class="header" :class="[useMain.headBlackStatus||useMain.handleAllBlackStatus ? 'blackHeader' : '']" :style="cssStyle">
     <div class="leftContainer">
-      <div class="front" :class="{ black: blackHeader }"></div>
+      <div class="front" :class="{ black: useMain.headBlackStatus || useMain.handleAllBlackStatus }"></div>
     </div>
     <div class="menuList">
       <a
@@ -23,7 +23,9 @@ import { headerList as _headerList } from './data.js'
 defineProps({
   cssStyle: Object
 })
-const blackHeader = ref(false)
+import { useMainStore } from '@/stores/main.ts'
+
+const useMain = useMainStore()
 const headerList = ref(_headerList)
 
 // const router = useRouter()
@@ -49,7 +51,7 @@ const goPage = (item) => {
 onMounted(() => {
   // console.log('headerList', headerList)
   document.addEventListener('scroll', function () {
-    blackHeader.value = window.scrollY > 50
+    useMain.setHeadStatus(window.scrollY > 50)
   })
 })
 </script>

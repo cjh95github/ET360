@@ -40,7 +40,7 @@ onBeforeUnmount(() => {
   window.removeEventListener('resize', handleResize)
 })
 
-showHeadFoot.value = location.pathname === '/'
+showHeadFoot.value = location.pathname === '/' || location.pathname === '/requirementPage'
 </script>
 
 <template>

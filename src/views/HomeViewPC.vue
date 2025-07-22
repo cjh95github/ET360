@@ -3,8 +3,7 @@
     <div class="container" id="container">
       <!--      <div class="videoBg" :style="{ visibility: isVideoReady ? 'visible' : 'hidden' }"></div>-->
       <video
-        poster="https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/poster.png"
-        src="https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/home.mp4"
+        src="https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/fuse-home.mp4"
         class="homeVideo"
         autoplay
         muted
@@ -408,7 +407,7 @@ const onVideoReady = () => {
     object-fit: cover;
   }
 }
-.video-mask{
+.video-mask {
   position: absolute;
   top: 0;
   left: 0;
