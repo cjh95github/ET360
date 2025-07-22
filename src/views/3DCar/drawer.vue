@@ -3,11 +3,12 @@
     <!-- 侧边栏遮罩层 -->
     <div v-if="isOpen" class="drawer-overlay" @click="isOpen = false" :class="{ 'overlay-visible': isOpen }"></div>
 
+    <div v-if="showThemeStyle" class="drawer-overlay" @click="showThemeStyle = false" :class="{ 'overlay-visible': showThemeStyle }"></div>
 
     <!-- 侧边栏内容 -->
     <div class="drawer" :class="{ 'drawer-open': isOpen }">
         <a-tabs v-model:activeKey="activeKey" style="padding: 0 16px" centered>
-            <a-tab-pane key="1" tab="图片生成" force-render>
+            <a-tab-pane key="1" tab="图片生成" style="overflow-y: auto;height: 92vh;" force-render>
 
                 <div style="display: flex; flex-direction: column;justify-content: start;">
                     <!-- 图片集合 -->
@@ -36,9 +37,9 @@
 
                     <!-- 主题风格 -->
 
-                    <div>
+                    <div class="ai-theme-style">
                         <div class="ai-titile" style="color:#908F99">主题风格</div>
-                        <div class="ai-theme-content">
+                        <div class="ai-theme-content" @click="showThemeStyle = false">
                             <div style="display: flex; align-items: center;">
                                 <img :src="ai_theme_1" loading="lazy"><span class="ai-theme-text">电影胶片</span>
                             </div>
@@ -182,16 +183,25 @@
                             </div>
                         </div>
                     </div>
+
+                    <!-- 确认按钮 -->
+                    <div
+                        style="background-color:#0B0B0D;position: absolute;width: 100%;bottom: 16px;display: flex;flex-direction: column;justify-content: end;padding-left: 16px;padding-right: 16px;padding-top: 16px;">
+                        <button class="generate-btn" @click="createAi()">再次生成</button>
+                        <button class="return-btn" @click="isOpen = false">返回</button>
+                    </div>
+
+
                 </div>
 
 
 
             </a-tab-pane>
 
-            <a-tab-pane key="2" tab="视频生成" force-render>
+            <a-tab-pane key="2" tab="视频生成" style="overflow-y: auto;height: 92vh;" force-render>
                 <div style="display: flex; flex-direction: column;justify-content: start;">
                     <!-- 图片集合 -->
-                    <div class="image-grid">
+                    <div v-if="showImages" class="image-grid">
                         <div v-for="(image, index) in images" :key="index" class="image-item"
                             :style="{ animationDelay: `${index * 0.1}s` }">
                             <div class="image-status" @click="isModalOpen = true">
@@ -324,7 +334,7 @@
                                         <div
                                             :class="{ 'ai-nodes-active': inputValue1 > 1, 'ai-nodes': inputValue1 <= 1 }">
                                         </div>
-            
+
                                         <div :class="{ 'ai-nodes-active': inputValue1 > 3, 'ai-nodes': inputValue1 <= 2 }"
                                             style="margin-right: 3px;"></div>
                                     </div>
@@ -360,17 +370,25 @@
                             </div>
                         </div>
                     </div>
+
+
+                    <!-- 确认按钮 -->
+                    <div
+                        style="background-color:#0B0B0D;position: absolute;width: 100%;bottom: 16px;display: flex;flex-direction: column;justify-content: end;padding-left: 16px;padding-right: 16px;padding-top: 16px;">
+                        <button class="generate-btn" @click="createAi()">再次生成</button>
+                        <button class="return-btn" @click="isOpen = false">返回</button>
+                    </div>
                 </div>
             </a-tab-pane>
-       
+
         </a-tabs>
 
         <!-- 确认按钮 -->
-        <div
+        <!-- <div
             style="position: absolute;width: 100%;bottom: 16px;display: flex;flex-direction: column;justify-content: end;padding-left: 16px;padding-right: 16px;">
             <button class="generate-btn" @click="createAi()">再次生成</button>
             <button class="return-btn" @click="isOpen = false">返回</button>
-        </div>
+        </div> -->
     </div>
 
     <div v-if="isModalOpen" class="modal-content" :class="{ 'modal-content-active': isModalOpen }">
@@ -399,13 +417,17 @@
 
             <!-- 轮播控制按钮 -->
             <button @click="prevSlide" class="carousel-control prev-control">
-                <img :src="ai_left" alt="Previous" class="icon-prev" style="transform: rotate(180deg);">
+                <img :src="ai_left" alt="Previous" class="icon-prev" >
             </button>
             <button @click="nextSlide" class="carousel-control next-control">
-               <img :src="ai_left" alt="Previous" class="icon-prev">
+                <img :src="ai_left" alt="Previous" class="icon-prev" style="transform: rotate(180deg);">
             </button>
         </div>
 
+    </div>
+
+    <div v-if="showThemeStyle" class="drawer" :class="{ 'drawer-open': showThemeStyle }">
+          
     </div>
 
 </template>
@@ -430,10 +452,11 @@ const activeKey = ref('1');
 const isModalOpen = ref(false);
 const currentIndex = ref(0);
 const showImages = ref(false);
+const showThemeStyle = ref(false);
 
 const images = [
-    '/src/assets/images/common/pre_ai_img.png',
-    '/src/assets/images/common/pre_ai_img.png',
+    // '/src/assets/images/common/pre_ai_img.png',
+    // '/src/assets/images/common/pre_ai_img.png',
     // '/src/assets/images/common/pre_ai_img.png',
 ];
 
@@ -441,7 +464,7 @@ const ai_test_images = [
     '/src/assets/images/common/pre_ai_img.png',
     '/src/assets/images/common/ai_text_img.png',
     '/src/assets/images/common/ai_text_img.png',
-     '/src/assets/images/common/pre_ai_img.png',
+    '/src/assets/images/common/pre_ai_img.png',
     '/src/assets/images/common/ai_text_img.png',
 ];
 
@@ -491,6 +514,12 @@ const selectRatio = (ratio) => {
 const createAi = () => {
     // 这里可以添加生成AI图片的逻辑
     console.log('生成AI图片');
+    showImages.value = false;
+    images.length = 0;
+    for (let index = 0; index < inputValue1.value; index++) {
+        images.push('/src/assets/images/common/pre_ai_img.png')
+    }
+    console.log('图片数量' + images.length)
     showImages.value = true;
 };
 // 选择比例的方法
@@ -555,6 +584,35 @@ onBeforeMount(() => {
     font-variation-settings: "opsz" auto;
     font-feature-settings: "kern" on;
     color: #FFFFFF;
+    cursor: pointer
+}
+
+.generate-btn:hover {
+    border-color: #3498db;
+}
+
+.generate-btn:active {
+    transform: scale(0.95) translateZ(0);
+    box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.1);
+}
+
+.generate-btn:hover {
+    filter: brightness(0.95);
+}
+
+.generate-btn-primary {
+    background-color: #3b82f6;
+    color: white;
+}
+
+.generate-btn-secondary {
+    background-color: #10b981;
+    color: white;
+}
+
+.generate-btn-accent {
+    background-color: #8b5cf6;
+    color: white;
 }
 
 /* “返回”按钮样式 */
@@ -577,13 +635,40 @@ onBeforeMount(() => {
     font-variation-settings: "opsz" auto;
     font-feature-settings: "kern" on;
     color: #FFFFFF;
+    cursor: pointer
 }
+
+.return-btn:active {
+    transform: scale(0.95) translateZ(0);
+    box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.1);
+}
+
+.return-btn:hover {
+    filter: brightness(0.95);
+}
+
+.greturn-btn-primary {
+    background-color: #3b82f6;
+    color: white;
+}
+
+.return-btn-secondary {
+    background-color: #10b981;
+    color: white;
+}
+
+.return-btn-accent {
+    background-color: #8b5cf6;
+    color: white;
+}
+
+
 .icon-prev::before {
-  content: "<";
+    content: "<";
 }
 
 .icon-next::before {
-  content: ">";
+    content: ">";
 }
 
 /* 轮播容器 */
@@ -1065,6 +1150,10 @@ textarea:focus {
     flex-direction: row;
     justify-content: space-between;
     padding: 0 12px;
+     cursor: pointer
+}
+.ai-theme-content:hover {
+    border-color: #0066cc;
 }
 
 .ai-tips-input {
@@ -1079,6 +1168,15 @@ textarea:focus {
     background: #272727;
     margin-top: 12px;
     position: relative;
+    font-family: MiSans;
+    font-size: 14px;
+    font-weight: 330;
+    line-height: 22px;
+    letter-spacing: 0em;
+
+    font-variation-settings: "opsz" auto;
+    font-feature-settings: "kern" on;
+    color: #FFFFFF;
 }
 
 .ai-titile {
@@ -1236,9 +1334,14 @@ image-item {
 }
 
 :deep(.ant-slider-rail) {
-    background-color: #272727;
+    background-color: #272727 !important;
 }
-
+:deep(.ant-slider-rail:hover) {
+    background-color: #272727 !important;
+}
+// :deep(.ant-slider:hover) {
+//     background-color: #272727;
+// }
 :deep(.ant-slider-track) {
     background-color: #7569FF;
 }

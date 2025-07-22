@@ -40,9 +40,9 @@
     // @ts-ignore
     createUnityInstance(canvasEl, {
       arguments: [],
-      dataUrl: "unity/Build/eb3b9687356dcd46f87438f6d6d2fb1e.data.unityweb",
-      frameworkUrl: "unity/Build/ae23ceba763a9416b2239b38f533ffb8.framework.js.unityweb",
-      codeUrl: "unity/Build/a216c7790814cb977bf58dce1cb9fc80.wasm.unityweb",
+      dataUrl: "unity/Build/70dd3e0881389b13995a9af3ab25b288.data.unityweb",
+      frameworkUrl: "unity/Build/e26ac795fc920da504c2d0c11dfa7d83.framework.js.unityweb",
+      codeUrl: "unity/Build/56dce1cb37ab56e29b40c88800ee7de3.wasm.unityweb",
       streamingAssetsUrl: "unity/StreamingAssets",
       companyName: "Chery",
       productName: "OJ",
@@ -55,6 +55,8 @@
   }
 
   const setColor = (index: number) => {
+    //inst.pause();
+    console.log('setColor paused', index);
     if (!inst) return;
     const data = { index };
     const messageData = {
