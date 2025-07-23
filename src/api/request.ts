@@ -1,7 +1,8 @@
 import axios from 'axios'
 
 export const service = axios.create({
-  baseURL: import.meta.env.VITE_API_URL
+  //baseURL: import.meta.env.VITE_API_URL
+  baseURL: 'https://sit-fuse.mychery.com', // Assuming the API is served from the same origin
 })
 
 service.interceptors.request.use((config) => {
@@ -29,6 +30,7 @@ const get = (url, params = {}, config = {}) => {
 
 // 封装 POST 请求
 const post = (url, data = {}, config = {}) => {
+  console.log("发出请求:"+config);
   return service.post(url, data, config)
 }
 

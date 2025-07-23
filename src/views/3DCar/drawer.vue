@@ -3,7 +3,8 @@
     <!-- 侧边栏遮罩层 -->
     <div v-if="isOpen" class="drawer-overlay" @click="isOpen = false" :class="{ 'overlay-visible': isOpen }"></div>
 
-    <div v-if="showThemeStyle" class="drawer-overlay" @click="showThemeStyle = false" :class="{ 'overlay-visible': showThemeStyle }"></div>
+    <div v-if="showThemeStyle" class="drawer-overlay" @click="showThemeStyle = false"
+        :class="{ 'overlay-visible': showThemeStyle }"></div>
 
     <!-- 侧边栏内容 -->
     <div class="drawer" :class="{ 'drawer-open': isOpen }">
@@ -17,7 +18,7 @@
                             :style="{ animationDelay: `${index * 0.1}s` }">
                             <div class="image-status" @click="isModalOpen = true">
                                 <div class="ai-loading">
-                                    <img :src="ai_loading" :alt="image.alt" class="ai-loading-img" loading="lazy">
+                                    <img v-if="showLoading" :src="ai_loading" :alt="image.alt" class="ai-loading-img" loading="lazy">
                                 </div>
                                 <img :src="image" :alt="image.alt" class="grid-image" loading="lazy">
                             </div>
@@ -29,7 +30,7 @@
                         <div class="ai-titile" style="color:#908F99">提示词<span style="color:#EE1C1C">*</span>
                         </div>
 
-                        <textarea class="ai-tips-input" id="tips" placeholder="请输入提示词" />
+                        <textarea v-model="messageTips"  class="ai-tips-input" id="tips" placeholder="请输入提示词" />
 
                         <div class="ai-tips-btn" @click="giveTips"><img :src="ai_tips_img" loading="lazy"><span
                                 style="margin-left: 2px;">生成灵感</span></div>
@@ -183,6 +184,8 @@
                             </div>
                         </div>
                     </div>
+
+                    <!-- <img :src="data.base64" loading="lazy" /> -->
 
                     <!-- 确认按钮 -->
                     <div
@@ -410,14 +413,14 @@
         <!-- 轮播图片区域 -->
         <div class="carousel-container">
             <div class="carousel-wrapper" :style="{ transform: `translateX(-${currentIndex * 100}%)` }">
-                <div class="carousel-slide" v-for="(slide, index) in ai_test_images" :key="index">
+                <div class="carousel-slide" v-for="(slide, index) in images" :key="index">
                     <img :src="slide" :alt="slide.alt" class="carousel-image">
                 </div>
             </div>
 
             <!-- 轮播控制按钮 -->
             <button @click="prevSlide" class="carousel-control prev-control">
-                <img :src="ai_left" alt="Previous" class="icon-prev" >
+                <img :src="ai_left" alt="Previous" class="icon-prev">
             </button>
             <button @click="nextSlide" class="carousel-control next-control">
                 <img :src="ai_left" alt="Previous" class="icon-prev" style="transform: rotate(180deg);">
@@ -427,7 +430,7 @@
     </div>
 
     <div v-if="showThemeStyle" class="drawer" :class="{ 'drawer-open': showThemeStyle }">
-          
+
     </div>
 
 </template>
@@ -444,7 +447,10 @@ import ai_img_num from '@/assets/images/common/ai_img_num.svg';
 import ai_downing from '@/assets/images/common/ai_downing.svg';
 import ai_left from '@/assets/images/common/ai_left.svg';
 import ai_loading from '@/assets/images/common/ai_loading.png';
-
+import { data } from './testData.js';
+import api from '@/api/index.ts'
+import axios from 'axios';
+import base64ToFile from '../../utils/base64ToFile.js'
 
 const inputValue1 = ref(1);
 const isOpen = ref(false);
@@ -452,7 +458,11 @@ const activeKey = ref('1');
 const isModalOpen = ref(false);
 const currentIndex = ref(0);
 const showImages = ref(false);
+const showLoading = ref(true)
 const showThemeStyle = ref(false);
+const taskId = ref(null);
+const pollInterval = ref(null);
+const messageTips = ref('')
 
 const images = [
     // '/src/assets/images/common/pre_ai_img.png',
@@ -497,11 +507,11 @@ const showAiContent = () => {
     isOpen.value = !isOpen.value;
 }
 const nextSlide = () => {
-    currentIndex.value = (currentIndex.value + 1) % ai_test_images.length;
+    currentIndex.value = (currentIndex.value + 1) % images.length;
 };
 
 const prevSlide = () => {
-    currentIndex.value = (currentIndex.value + 1) % ai_test_images.length;
+    currentIndex.value = (currentIndex.value + 1) % images.length;
 };
 
 
@@ -521,7 +531,142 @@ const createAi = () => {
     }
     console.log('图片数量' + images.length)
     showImages.value = true;
+    showLoading.value = true;
+    createAiImage();
 };
+
+
+function createAiImage() {
+
+    let imageUrl = "https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/fuseEditor/editor_1753149905141.png";
+
+    const savePath = 'fuseEditor'; // 示例文件路径
+
+    if(!messageTips.value || messageTips.value.trim() === ''){
+         // 处理错误
+            alert('输入提示词');
+    }
+
+    // 调用上传函数
+    uploadImageWithPath(data.base64, savePath, 'avatar.png')
+        .then(async data => {
+            console.log('上传图片成功:', data);
+            const formData = new FormData();
+            formData.append('text', messageTips.value);
+            formData.append('imgUrl', data.data.url); // 假设data.files是上传后返回的文件数组
+            const response = await axios.post('https://sit-fuse.mychery.com/api/carPromptToImage', formData);
+            console.log('上传描述响应:', response);
+            if (response.data && response.data.data.generateUuid) {
+                taskId.value = response.data.data.generateUuid; // 保存任务ID
+                console.log('开始轮询generateUuid:', +taskId.value);
+                startPolling(); // 开始轮询获取进度
+            } else {
+                alert('生成失败，请稍后再试');
+            }
+        })
+        .catch(err => {
+            // 处理错误
+            alert('上传失败: ' + err.message);
+        });
+}
+
+// 开始轮询获取进度
+function startPolling() {
+    // 立即执行一次，然后定期执行
+    checkProgress();
+
+    // 设置轮询间隔（3秒一次）
+    pollInterval.value = setInterval(() => {
+        checkProgress();
+    }, 4000);
+}
+
+// 检查图片生成进度
+async function checkProgress() {
+    if (!taskId.value) return;
+
+    try {
+        // 调用第二个接口：获取任务进度
+        const response = await axios.post('https://sit-fuse.mychery.com/api/queryStatus', {
+            generateUuid: taskId.value
+        });
+        const data = response.data.data;
+
+        // 如果完成且成功，获取图片
+        if (data.percentCompleted >= 1 && data.images.length > 0) {
+            stopPolling();
+            console.log('生成AI图片');
+            showImages.value = false;
+            images.length = 0;
+            for (let index = 0; index < inputValue1.value; index++) {
+                console.log("ai 图片链接:"+data.images[0].imageUrl)
+                images.push(data.images[0].imageUrl)
+            }
+            console.log('图片数量' + images.length)
+            showImages.value = true;
+            showLoading.value = false;
+        }
+    } catch (error) {
+        stopPolling();
+        console.log("生成报错:" + error)
+        //resetProcessingState();
+    }
+}
+
+// 停止轮询
+function stopPolling() {
+    if (pollInterval.value) {
+        clearInterval(pollInterval.value);
+        pollInterval.value = null;
+    }
+}
+
+
+/**
+ * 上传 Base64 图片（转为二进制），包含files和filePath参数
+ * @param {string} base64String - Base64图片字符串
+ * @param {string} filePath - 文件路径参数（如"images/user-avatar/"）
+ * @param {string} filename - 文件名（可选）
+ */
+async function uploadImageWithPath(base64String, filePath, filename = 'image.png') {
+    try {
+        // 1. 转换Base64为Blob二进制对象
+        const blob = base64ToFile(base64String, 'aaaa.png');
+        console.log('转换后的Blob对象:', blob);
+
+        // 创建FormData对象
+        const formData = new FormData();
+        // 添加文件参数，注意这里的参数名要和后端接口要求的一致
+        formData.append('files', blob);
+
+        // 添加文件路径参数，这里假设上传到src/assets/image目录
+        // 注意：实际项目中filePath的具体值需要根据后端要求设置
+        formData.append('filePath', filePath);
+
+        // 3. 发送上传请求
+        const response = await axios.post('https://sit-fuse.mychery.com/api/uploadImg', formData, {
+            headers: {
+                'Content-Type': 'multipart/form-data'  // 重要：设置正确的内容类型
+            }
+        });
+        console.log('上传响应:', response);
+
+        if (!response || response.status !== 200) {
+            throw new Error(`上传失败: ${response.statusText}`);
+        }
+
+        const result = await response.data;
+        console.log('上传成功:', result);
+        return result;
+
+    } catch (error) {
+        console.error('上传出错:', error);
+        throw error;
+    }
+}
+
+
+
 // 选择比例的方法
 const selectTimeFun = (time) => {
     selectedTime.value = time;
@@ -1150,8 +1295,9 @@ textarea:focus {
     flex-direction: row;
     justify-content: space-between;
     padding: 0 12px;
-     cursor: pointer
+    cursor: pointer
 }
+
 .ai-theme-content:hover {
     border-color: #0066cc;
 }
@@ -1254,6 +1400,7 @@ image-item {
     width: 156px;
     height: 156px;
     object-fit: cover;
+    border-radius: 8px;
     /* 保持图片比例并填充容器 */
     transition: transform 0.3s ease;
 }
@@ -1336,9 +1483,11 @@ image-item {
 :deep(.ant-slider-rail) {
     background-color: #272727 !important;
 }
+
 :deep(.ant-slider-rail:hover) {
     background-color: #272727 !important;
 }
+
 // :deep(.ant-slider:hover) {
 //     background-color: #272727;
 // }
