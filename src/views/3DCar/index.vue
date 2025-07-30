@@ -11,14 +11,14 @@
 
      
 
-     <Drawer :isOpen = "isOpen"/>
+     <Drawer @callBMethod="handleCallModel"/>
 
     </div>
 
   </div>
-  <J8Model class="car-page" />
+  <J8Model class="car-page" ref="J8ModelRef" />
 </template>
-<script setup>
+<script lang="ts" setup>
 import { ref, onMounted, onBeforeMount } from "vue";
 import J8Model from '@/components/J8Model/index.vue';
 import Drawer from '@/views/3DCar/drawer.vue';
@@ -26,17 +26,28 @@ import { useRouter } from 'vue-router';
 const router = useRouter();
 import back from '@/assets/images/common/back.svg';
 import bigTitle from '@/assets/images/common/bigTitle.png';
-
+//import type J8ModelIns from '@/components/J8Model/index.vue';
+//import type { J8ModelIns } from '@/components/J8Model/index.vue';
 
 
 const activeIndex = ref(0);
-const isOpen = ref(false);
+
 const carList = ['3D 看车', '3D可视化', 'AR看车', 'AR游戏', '3D手势交互']
+// 获取ComponentB的引用
+const J8ModelRef = ref<InstanceType<typeof J8Model>>();
 
 const goHome = () => {
   const HOST_URL = import.meta.env.VITE_HOST_URL
   location.href = HOST_URL
 }
+
+const handleCallModel = () => {
+  console.log('Received model from drawer:');
+   if (!J8ModelRef.value) return;
+  J8ModelRef.value.setShotScreen()
+  // You can handle the model data here if needed
+}
+
 onMounted(() => {
   setTimeout(() => {
     const bottomFont = document.querySelector('.copyright');

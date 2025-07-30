@@ -117,6 +117,10 @@
   import mud from '@/assets/images/drive-mode/mud.png';
   import nor from '@/assets/images/drive-mode/nor.png';
 
+  defineOptions({
+    name: 'J8Model'
+  })
+
   type TabType = 'appearance' | 'interior' | 'mode'
 
   interface TabItem {
@@ -231,6 +235,11 @@
     BaseModelRef.value.setColor(idx);
   }
 
+  const setShotScreen = () => {
+    if (!BaseModelRef.value) return;
+    BaseModelRef.value.setShotScreen();
+  }
+
   const toggleTab = (data: TabType) => {
     activeTab.value = data;
     if (activeTab.value !== 'mode') {
@@ -253,6 +262,10 @@
     currentSwiperIndex.value = swiperInst.activeIndex;
     console.log('currentSwiperIndex', currentSwiperIndex.value, slidePreviewCount.value);
   }
+  // 暴露方法和类型，供父组件调用
+defineExpose({
+  setShotScreen
+});
 </script>
 <style scoped lang='scss'>
   .drive-mode-wrap {

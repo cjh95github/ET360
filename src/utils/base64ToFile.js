@@ -17,6 +17,26 @@
     };
 
 /**
+ * 将字节数据转换为File对象
+ * @param {Uint8Array} byteArray - 字节数组
+ * @param {string} fileName - 文件名，包含扩展名
+ * @param {string} mimeType - 文件的MIME类型
+ * @returns {File} 转换后的File对象
+ */
+const byteToFile = (byteArray, fileName, mimeType) => {
+    // 确保输入是Uint8Array类型
+    if (!(byteArray instanceof Uint8Array)) {
+        throw new Error('输入必须是Uint8Array类型');
+    }
+    
+    // 创建Blob对象，然后转换为File对象
+    const blob = new Blob([byteArray], { type: mimeType });
+    const file = new File([blob], fileName, { type: mimeType });
+    
+    return file;
+}    
+
+/**
 * Base64转Blob
 * @param base64 String base64格式字符串
 * @param contentType String blob对象的文件类型，如："image/png"
@@ -66,5 +86,5 @@ export function blobToBase64(blob){
      })
 }
 
-export default base64ToFile
+export default byteToFile
 

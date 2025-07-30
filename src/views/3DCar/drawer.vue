@@ -18,7 +18,8 @@
                             :style="{ animationDelay: `${index * 0.1}s` }">
                             <div class="image-status" @click="isModalOpen = true">
                                 <div class="ai-loading">
-                                    <img v-if="showLoading" :src="ai_loading" :alt="image.alt" class="ai-loading-img" loading="lazy">
+                                    <img v-if="showLoading" :src="ai_loading" :alt="image.alt" class="ai-loading-img"
+                                        loading="lazy">
                                 </div>
                                 <img :src="image" :alt="image.alt" class="grid-image" loading="lazy">
                             </div>
@@ -30,7 +31,7 @@
                         <div class="ai-titile" style="color:#908F99">提示词<span style="color:#EE1C1C">*</span>
                         </div>
 
-                        <textarea v-model="messageTips"  class="ai-tips-input" id="tips" placeholder="请输入提示词" />
+                        <textarea v-model="messageTips" class="ai-tips-input" id="tips" placeholder="请输入提示词" />
 
                         <div class="ai-tips-btn" @click="giveTips"><img :src="ai_tips_img" loading="lazy"><span
                                 style="margin-left: 2px;">生成灵感</span></div>
@@ -185,7 +186,7 @@
                         </div>
                     </div>
 
-                    <!-- <img :src="data.base64" loading="lazy" /> -->
+                    <img :src="testUrl" loading="lazy" />
 
                     <!-- 确认按钮 -->
                     <div
@@ -435,7 +436,7 @@
 
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { ref, onMounted, onBeforeMount } from "vue";
 import ai_img from '@/assets/images/common/ai_img.svg';
 import ai_tips_img from '@/assets/images/common/ai_tips_img.svg';
@@ -450,7 +451,9 @@ import ai_loading from '@/assets/images/common/ai_loading.png';
 import { data } from './testData.js';
 import api from '@/api/index.ts'
 import axios from 'axios';
-import base64ToFile from '../../utils/base64ToFile.js'
+import byteToFile from '../../utils/base64ToFile.js'
+//import BaseAppearance from '../../components/J8Model/BaseAppearance.vue';
+
 
 const inputValue1 = ref(1);
 const isOpen = ref(false);
@@ -462,8 +465,14 @@ const showLoading = ref(true)
 const showThemeStyle = ref(false);
 const taskId = ref(null);
 const pollInterval = ref(null);
-const messageTips = ref('')
-
+const messageTips = ref('');
+const imageByteData = ref(null);
+const testUrl = ref('')
+const canvas = ref<HTMLCanvasElement | null>(null);
+const emit = defineEmits(['callBMethod']);
+//const BaseModelRef = ref<InstanceType<typeof BaseAppearance>>();
+//const HOST_URL = import.meta.env.VITE_HOST_URL
+const HOST_URL = 'https://sit-fuse.mychery.com';
 const images = [
     // '/src/assets/images/common/pre_ai_img.png',
     // '/src/assets/images/common/pre_ai_img.png',
@@ -503,9 +512,20 @@ const isOpenRatios = ref(false);
 const isOpenTime = ref(false);
 const selectedRatio = ref(squareRatio);
 const selectedTime = ref('5s');
+
 const showAiContent = () => {
     isOpen.value = !isOpen.value;
+    if (isOpen.value) {
+        console.log("打开AI侧边栏");
+        emit('callBMethod')
+    }
 }
+
+// 接收从Unity发送的图片并显示
+window.receiveRenderImage = function (byteView, width, height) {
+   // console.log("接收到Unity发送的图片数据");
+}
+
 const nextSlide = () => {
     currentIndex.value = (currentIndex.value + 1) % images.length;
 };
@@ -524,6 +544,12 @@ const selectRatio = (ratio) => {
 const createAi = () => {
     // 这里可以添加生成AI图片的逻辑
     console.log('生成AI图片');
+     if (!messageTips.value || messageTips.value.trim() === '') {
+        // 处理错误
+        alert('输入提示词');
+        return;
+    }
+
     showImages.value = false;
     images.length = 0;
     for (let index = 0; index < inputValue1.value; index++) {
@@ -538,23 +564,18 @@ const createAi = () => {
 
 function createAiImage() {
 
-    let imageUrl = "https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/fuseEditor/editor_1753149905141.png";
+   // let imageUrl = "https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/fuseEditor/editor_1753149905141.png";
 
     const savePath = 'fuseEditor'; // 示例文件路径
 
-    if(!messageTips.value || messageTips.value.trim() === ''){
-         // 处理错误
-            alert('输入提示词');
-    }
-
     // 调用上传函数
-    uploadImageWithPath(data.base64, savePath, 'avatar.png')
+    uploadImageWithPath(imageByteData.value, savePath, 'avatar.png')
         .then(async data => {
             console.log('上传图片成功:', data);
             const formData = new FormData();
             formData.append('text', messageTips.value);
             formData.append('imgUrl', data.data.url); // 假设data.files是上传后返回的文件数组
-            const response = await axios.post('https://sit-fuse.mychery.com/api/carPromptToImage', formData);
+            const response = await axios.post(HOST_URL+'/api/carPromptToImage', formData);
             console.log('上传描述响应:', response);
             if (response.data && response.data.data.generateUuid) {
                 taskId.value = response.data.data.generateUuid; // 保存任务ID
@@ -587,7 +608,7 @@ async function checkProgress() {
 
     try {
         // 调用第二个接口：获取任务进度
-        const response = await axios.post('https://sit-fuse.mychery.com/api/queryStatus', {
+        const response = await axios.post(HOST_URL+'/api/queryStatus', {
             generateUuid: taskId.value
         });
         const data = response.data.data;
@@ -599,7 +620,7 @@ async function checkProgress() {
             showImages.value = false;
             images.length = 0;
             for (let index = 0; index < inputValue1.value; index++) {
-                console.log("ai 图片链接:"+data.images[0].imageUrl)
+                console.log("ai 图片链接:" + data.images[0].imageUrl)
                 images.push(data.images[0].imageUrl)
             }
             console.log('图片数量' + images.length)
@@ -628,35 +649,28 @@ function stopPolling() {
  * @param {string} filePath - 文件路径参数（如"images/user-avatar/"）
  * @param {string} filename - 文件名（可选）
  */
-async function uploadImageWithPath(base64String, filePath, filename = 'image.png') {
+async function uploadImageWithPath(byteView, filePath, filename = 'image.png') {
     try {
-        // 1. 转换Base64为Blob二进制对象
-        const blob = base64ToFile(base64String, 'aaaa.png');
-        console.log('转换后的Blob对象:', blob);
-
+        const file = await canvasToFile(canvas.value, filename, 'image/png', 0.92);
         // 创建FormData对象
         const formData = new FormData();
         // 添加文件参数，注意这里的参数名要和后端接口要求的一致
-        formData.append('files', blob);
-
-        // 添加文件路径参数，这里假设上传到src/assets/image目录
-        // 注意：实际项目中filePath的具体值需要根据后端要求设置
+        formData.append('files', file);
         formData.append('filePath', filePath);
-
         // 3. 发送上传请求
-        const response = await axios.post('https://sit-fuse.mychery.com/api/uploadImg', formData, {
+        const response = await axios.post(HOST_URL+'/api/uploadImg', formData, {
             headers: {
                 'Content-Type': 'multipart/form-data'  // 重要：设置正确的内容类型
             }
         });
-        console.log('上传响应:', response);
+       // console.log('上传响应:', response);
 
         if (!response || response.status !== 200) {
             throw new Error(`上传失败: ${response.statusText}`);
         }
 
         const result = await response.data;
-        console.log('上传成功:', result);
+       // console.log('上传成功:', result);
         return result;
 
     } catch (error) {
@@ -681,12 +695,47 @@ const handleClickOutside = (event) => {
     }
 };
 
+// 将Canvas转换为File对象
+function canvasToFile(canvas, filename = 'canvas-image.png', type = 'image/png', quality = 0.92) {
+  return new Promise((resolve, reject) => {
+    // 将Canvas转换为Blob
+    canvas.toBlob((blob) => {
+      if (!blob) {
+        reject(new Error('无法创建Blob对象'));
+        return;
+      }
+      
+      // 从Blob创建File对象
+      const file = new File([blob], filename, {
+        type: type,
+        lastModified: Date.now()
+      });
+      
+      resolve(file);
+    }, type, quality);
+  });
+}
+
+
 
 
 onMounted(() => {
     document.addEventListener('click', handleClickOutside);
+     window.receiveRenderImage = function (byteView, width, height) {
+        console.log("接收到Unity发送的图片数据");
+        imageByteData.value = byteView;
+        canvas.value = document.createElement('canvas');
+        canvas.value.width = width;
+        canvas.value.height = height;
+        const ctx = canvas.value.getContext('2d');
+        
+        if (ctx) {
+            ctx.putImageData(new ImageData(new Uint8ClampedArray(byteView), width, height), 0, 0);
+            //testUrl.value = canvas.value.toDataURL('image/png');
+            // 这里可以处理接收到的图片数据
+        }
+    }
 });
-
 
 
 
@@ -1400,7 +1449,7 @@ image-item {
     width: 156px;
     height: 156px;
     object-fit: cover;
-    border-radius: 8px;
+    border-radius: 12px;
     /* 保持图片比例并填充容器 */
     transition: transform 0.3s ease;
 }
