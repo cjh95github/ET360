@@ -565,10 +565,9 @@ const handleThemeClick = (index: number) => {
 
 const showAiContent = () => {
     isOpen.value = !isOpen.value;
-    if (isOpen.value) {
-        console.log("打开AI侧边栏");
-        emit('callBMethod')
-    }
+    // if (isOpen.value) {
+    //     console.log("打开AI侧边栏");
+    // }
 }
 
 // 计算属性判断输入是否有效
@@ -616,7 +615,8 @@ const createAi = () => {
     console.log('图片数量' + images.length)
     showImages.value = true;
     showLoading.value = true;
-    createAiImage();
+    //createAiImage();
+    emit('callBMethod')// 调用父组件的方法去 调用Unity的函数 截图
 };
 
 
@@ -790,6 +790,8 @@ onMounted(() => {
 
         if (ctx) {
             ctx.putImageData(new ImageData(new Uint8ClampedArray(byteView), width, height), 0, 0);
+            // 接受到Unity的图片数据后，调用创建AI图片函数
+            createAiImage();
             //testUrl.value = canvas.value.toDataURL('image/png');
             // 这里可以处理接收到的图片数据
         }
