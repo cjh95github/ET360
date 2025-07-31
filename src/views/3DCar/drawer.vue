@@ -16,7 +16,7 @@
                     <div v-if="showImages" class="image-grid">
                         <div v-for="(image, index) in images" :key="index" class="image-item"
                             :style="{ animationDelay: `${index * 0.1}s` }">
-                            <div class="image-status" @click="isModalOpen = true">
+                            <div class="image-status" @click="showLoading?isModalOpen = false:isModalOpen = true">
                                 <div class="ai-loading">
                                     <img v-if="showLoading" :src="ai_loading" :alt="image.alt" class="ai-loading-img"
                                         loading="lazy">
@@ -186,13 +186,16 @@
                         </div>
                     </div>
 
-                    <img :src="testUrl" loading="lazy" />
+                    <!-- <img :src="testUrl" loading="lazy" /> -->
 
                     <!-- 确认按钮 -->
                     <div
-                        style="background-color:#0B0B0D;position: absolute;width: 100%;bottom: 16px;display: flex;flex-direction: column;justify-content: end;padding-left: 16px;padding-right: 16px;padding-top: 16px;">
-                        <button class="generate-btn" @click="createAi()">再次生成</button>
-                        <button class="return-btn" @click="isOpen = false">返回</button>
+                        style="background-color:#0B0B0D;position: absolute;width: 100%;bottom: 16px;display: flex;flex-direction: column;justify-content: end;padding-top: 16px;">
+                        <button class="generate-btn"
+                            :class="{ 'generate-btn': isInputValid, 'generate-btn-disable': !isInputValid }"
+                            @click="createAi()">{{
+                                showImages ? "再次生成" : "生成图片" }}</button>
+                        <button v-if="showImages" class="return-btn" @click="isOpen = false">返回</button>
                     </div>
 
 
@@ -400,8 +403,8 @@
             <div class="modal-header-title">AI生成结果</div>
             <div style="display: flex; flex-direction: row; align-items: center;">
                 <div class="modal-header-icon">
-                    <img :src="ai_downing" alt="下载" @click="isModalOpen = false"
-                        style="cursor: pointer;width: 14px;height: 14px;">
+                    <!-- 使用下载按钮组件 -->
+                    <ImageDownloadButton :imageUrl="currentImage" fileName="" fileType="png" />
                 </div>
 
                 <div class="modal-header-icon" style="margin-left: 16px;">
@@ -437,7 +440,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, onBeforeMount } from "vue";
+import { ref, onMounted, onBeforeMount, computed } from "vue";
 import ai_img from '@/assets/images/common/ai_img.svg';
 import ai_tips_img from '@/assets/images/common/ai_tips_img.svg';
 import close from '@/assets/images/common/close_white.svg';
@@ -445,13 +448,15 @@ import ai_theme_1 from '@/assets/images/common/ai_theme_1.svg';
 import arrow from '@/assets/images/common/arrow.svg';
 import ai_ratios from '@/assets/images/common/ai_ratios.svg';
 import ai_img_num from '@/assets/images/common/ai_img_num.svg';
-import ai_downing from '@/assets/images/common/ai_downing.svg';
+
 import ai_left from '@/assets/images/common/ai_left.svg';
 import ai_loading from '@/assets/images/common/ai_loading.png';
+import pre_ai_img from '@/assets/images/common/pre_ai_img.png';
 import { data } from './testData.js';
 import api from '@/api/index.ts'
 import axios from 'axios';
 import byteToFile from '../../utils/base64ToFile.js'
+import ImageDownloadButton from './ImageDownloadButton.vue';
 //import BaseAppearance from '../../components/J8Model/BaseAppearance.vue';
 
 
@@ -467,7 +472,8 @@ const taskId = ref(null);
 const pollInterval = ref(null);
 const messageTips = ref('');
 const imageByteData = ref(null);
-const testUrl = ref('')
+const testUrl = ref('https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/fuseEditor/avatar.png')
+const currentImage = ref('');
 const canvas = ref<HTMLCanvasElement | null>(null);
 const emit = defineEmits(['callBMethod']);
 //const BaseModelRef = ref<InstanceType<typeof BaseAppearance>>();
@@ -521,17 +527,25 @@ const showAiContent = () => {
     }
 }
 
+// 计算属性判断输入是否有效
+const isInputValid = computed<boolean>(() => {
+    // 去除前后空格后判断是否为空
+    return messageTips.value.trim() !== '';
+});
+
 // 接收从Unity发送的图片并显示
 window.receiveRenderImage = function (byteView, width, height) {
-   // console.log("接收到Unity发送的图片数据");
+    // console.log("接收到Unity发送的图片数据");
 }
 
 const nextSlide = () => {
     currentIndex.value = (currentIndex.value + 1) % images.length;
+    currentImage.value = images[currentIndex.value];
 };
 
 const prevSlide = () => {
     currentIndex.value = (currentIndex.value + 1) % images.length;
+    currentImage.value = images[currentIndex.value];
 };
 
 
@@ -544,7 +558,7 @@ const selectRatio = (ratio) => {
 const createAi = () => {
     // 这里可以添加生成AI图片的逻辑
     console.log('生成AI图片');
-     if (!messageTips.value || messageTips.value.trim() === '') {
+    if (!messageTips.value || messageTips.value.trim() === '') {
         // 处理错误
         alert('输入提示词');
         return;
@@ -553,7 +567,7 @@ const createAi = () => {
     showImages.value = false;
     images.length = 0;
     for (let index = 0; index < inputValue1.value; index++) {
-        images.push('/src/assets/images/common/pre_ai_img.png')
+        images.push(pre_ai_img)
     }
     console.log('图片数量' + images.length)
     showImages.value = true;
@@ -564,7 +578,7 @@ const createAi = () => {
 
 function createAiImage() {
 
-   // let imageUrl = "https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/fuseEditor/editor_1753149905141.png";
+    // let imageUrl = "https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/fuseEditor/editor_1753149905141.png";
 
     const savePath = 'fuseEditor'; // 示例文件路径
 
@@ -575,7 +589,7 @@ function createAiImage() {
             const formData = new FormData();
             formData.append('text', messageTips.value);
             formData.append('imgUrl', data.data.url); // 假设data.files是上传后返回的文件数组
-            const response = await axios.post(HOST_URL+'/api/carPromptToImage', formData);
+            const response = await axios.post(HOST_URL + '/api/carPromptToImage', formData);
             console.log('上传描述响应:', response);
             if (response.data && response.data.data.generateUuid) {
                 taskId.value = response.data.data.generateUuid; // 保存任务ID
@@ -608,7 +622,7 @@ async function checkProgress() {
 
     try {
         // 调用第二个接口：获取任务进度
-        const response = await axios.post(HOST_URL+'/api/queryStatus', {
+        const response = await axios.post(HOST_URL + '/api/queryStatus', {
             generateUuid: taskId.value
         });
         const data = response.data.data;
@@ -622,6 +636,7 @@ async function checkProgress() {
             for (let index = 0; index < inputValue1.value; index++) {
                 console.log("ai 图片链接:" + data.images[0].imageUrl)
                 images.push(data.images[0].imageUrl)
+                currentImage.value = data.images[0].imageUrl;
             }
             console.log('图片数量' + images.length)
             showImages.value = true;
@@ -658,19 +673,19 @@ async function uploadImageWithPath(byteView, filePath, filename = 'image.png') {
         formData.append('files', file);
         formData.append('filePath', filePath);
         // 3. 发送上传请求
-        const response = await axios.post(HOST_URL+'/api/uploadImg', formData, {
+        const response = await axios.post(HOST_URL + '/api/uploadImg', formData, {
             headers: {
                 'Content-Type': 'multipart/form-data'  // 重要：设置正确的内容类型
             }
         });
-       // console.log('上传响应:', response);
+        // console.log('上传响应:', response);
 
         if (!response || response.status !== 200) {
             throw new Error(`上传失败: ${response.statusText}`);
         }
 
         const result = await response.data;
-       // console.log('上传成功:', result);
+        // console.log('上传成功:', result);
         return result;
 
     } catch (error) {
@@ -697,23 +712,23 @@ const handleClickOutside = (event) => {
 
 // 将Canvas转换为File对象
 function canvasToFile(canvas, filename = 'canvas-image.png', type = 'image/png', quality = 0.92) {
-  return new Promise((resolve, reject) => {
-    // 将Canvas转换为Blob
-    canvas.toBlob((blob) => {
-      if (!blob) {
-        reject(new Error('无法创建Blob对象'));
-        return;
-      }
-      
-      // 从Blob创建File对象
-      const file = new File([blob], filename, {
-        type: type,
-        lastModified: Date.now()
-      });
-      
-      resolve(file);
-    }, type, quality);
-  });
+    return new Promise((resolve, reject) => {
+        // 将Canvas转换为Blob
+        canvas.toBlob((blob) => {
+            if (!blob) {
+                reject(new Error('无法创建Blob对象'));
+                return;
+            }
+
+            // 从Blob创建File对象
+            const file = new File([blob], filename, {
+                type: type,
+                lastModified: Date.now()
+            });
+
+            resolve(file);
+        }, type, quality);
+    });
 }
 
 
@@ -721,14 +736,14 @@ function canvasToFile(canvas, filename = 'canvas-image.png', type = 'image/png',
 
 onMounted(() => {
     document.addEventListener('click', handleClickOutside);
-     window.receiveRenderImage = function (byteView, width, height) {
+    window.receiveRenderImage = function (byteView, width, height) {
         console.log("接收到Unity发送的图片数据");
         imageByteData.value = byteView;
         canvas.value = document.createElement('canvas');
         canvas.value.width = width;
         canvas.value.height = height;
         const ctx = canvas.value.getContext('2d');
-        
+
         if (ctx) {
             ctx.putImageData(new ImageData(new Uint8ClampedArray(byteView), width, height), 0, 0);
             //testUrl.value = canvas.value.toDataURL('image/png');
@@ -779,6 +794,13 @@ onBeforeMount(() => {
     font-feature-settings: "kern" on;
     color: #FFFFFF;
     cursor: pointer
+}
+
+.generate-btn-disable {
+    background-color: #232326;
+    /* 灰色背景，表示不可点击 */
+    color: rgba(255, 255, 255, 0.4);
+    cursor: not-allowed;
 }
 
 .generate-btn:hover {
