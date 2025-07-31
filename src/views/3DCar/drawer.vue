@@ -16,7 +16,7 @@
                     <div v-if="showImages" class="image-grid">
                         <div v-for="(image, index) in images" :key="index" class="image-item"
                             :style="{ animationDelay: `${index * 0.1}s` }">
-                            <div class="image-status" @click="showLoading?isModalOpen = false:isModalOpen = true">
+                            <div class="image-status" @click="showLoading ? isModalOpen = false : isModalOpen = true">
                                 <div class="ai-loading">
                                     <img v-if="showLoading" :src="ai_loading" :alt="image.alt" class="ai-loading-img"
                                         loading="lazy">
@@ -41,9 +41,9 @@
 
                     <div class="ai-theme-style">
                         <div class="ai-titile" style="color:#908F99">主题风格</div>
-                        <div class="ai-theme-content" @click="showThemeStyle = false">
+                        <div class="ai-theme-content" @click="showThemeStyle = true">
                             <div style="display: flex; align-items: center;">
-                                <img :src="ai_theme_1" loading="lazy"><span class="ai-theme-text">电影胶片</span>
+                                <img :src="ai_theme_1" loading="lazy"><span class="ai-theme-text">{{ styleDatas[confirmedIndex].name }}</span>
                             </div>
                             <img :src="close" loading="lazy">
                         </div>
@@ -237,7 +237,7 @@
                         <div class="ai-titile" style="color:#908F99">主题风格</div>
                         <div class="ai-theme-content">
                             <div style="display: flex; align-items: center;">
-                                <img :src="ai_theme_1" loading="lazy"><span class="ai-theme-text">电影胶片</span>
+                                <img :src="ai_theme_1" loading="lazy"><span class="ai-theme-text">{{ styleDatas[confirmedIndex].name }}</span>
                             </div>
                             <img :src="close" loading="lazy">
                         </div>
@@ -434,6 +434,19 @@
     </div>
 
     <div v-if="showThemeStyle" class="drawer" :class="{ 'drawer-open': showThemeStyle }">
+        <div class="drawer-header">
+            <img :src="arrow_white" alt="关闭" @click="showThemeStyle = false" class="drawer-close-icon">
+            <div class="drawer-title">主题风格</div>
+        </div>
+
+        <div class="drawer-content">
+            <div :class="['theme-style-item', index === confirmedIndex ? 'confirmed' : index === hoverIndex ? 'hovered' : '']"
+                @mouseenter="handleMouseenter(index)" @mouseleave="handleMouseleave(index)" @click="handleThemeClick(index)"
+                v-for="(style, index) in styleDatas" :key="index">
+                <img :src="style.img" alt="" class="theme-style-image">
+                <div class="drawer-item-title">{{ style.name }}</div>
+            </div>
+        </div>
 
     </div>
 
@@ -448,7 +461,8 @@ import ai_theme_1 from '@/assets/images/common/ai_theme_1.svg';
 import arrow from '@/assets/images/common/arrow.svg';
 import ai_ratios from '@/assets/images/common/ai_ratios.svg';
 import ai_img_num from '@/assets/images/common/ai_img_num.svg';
-
+import arrow_white from '@/assets/images/common/arrow_white.svg';
+import ai_theme_img_1 from '@/assets/images/common/ai_theme_img_1.svg';
 import ai_left from '@/assets/images/common/ai_left.svg';
 import ai_loading from '@/assets/images/common/ai_loading.png';
 import pre_ai_img from '@/assets/images/common/pre_ai_img.png';
@@ -485,6 +499,17 @@ const images = [
     // '/src/assets/images/common/pre_ai_img.png',
 ];
 
+// 状态定义，使用ref并指定类型
+const confirmedIndex = ref<number>(0); // 已确认的选中项索引，默认第一条
+const hoverIndex = ref<number>(-1);    // 鼠标悬停项索引
+const tempSelectedIndex = ref<number>(0); // 临时选中项索引（未确认）
+const styleDatas = [
+    { img: ai_theme_img_1, name: '电影胶片' },
+    { img: ai_theme_img_1, name: '复古风格' },
+    { img: ai_theme_img_1, name: '未来科技' },
+    { img: ai_theme_img_1, name: '自然风光' },
+];
+
 const ai_test_images = [
     '/src/assets/images/common/pre_ai_img.png',
     '/src/assets/images/common/ai_text_img.png',
@@ -518,6 +543,25 @@ const isOpenRatios = ref(false);
 const isOpenTime = ref(false);
 const selectedRatio = ref(squareRatio);
 const selectedTime = ref('5s');
+
+const handleMouseenter = (index: number) => {
+    hoverIndex.value = index;
+    confirmedIndex.value = index; // 更新当前索引
+};
+const handleMouseleave = (index: number) => {
+    hoverIndex.value = -1;
+    if (tempSelectedIndex.value !== -1) {
+        confirmedIndex.value = tempSelectedIndex.value; // 如果有临时选中项，更新已确认索引
+    }
+};
+const handleThemeClick = (index: number) => {
+    if (hoverIndex.value === index) {
+        // 如果鼠标悬停在当前项上，确认选择
+        confirmedIndex.value = index;
+         // 如果点击的是其他项，设置为临时选中状态
+        tempSelectedIndex.value = index;
+    }
+};
 
 const showAiContent = () => {
     isOpen.value = !isOpen.value;
@@ -587,7 +631,7 @@ function createAiImage() {
         .then(async data => {
             console.log('上传图片成功:', data);
             const formData = new FormData();
-            formData.append('text', messageTips.value);
+            formData.append('text', messageTips.value+"," + styleDatas[confirmedIndex.value].name+"主题"); // 添加提示词
             formData.append('imgUrl', data.data.url); // 假设data.files是上传后返回的文件数组
             const response = await axios.post(HOST_URL + '/api/carPromptToImage', formData);
             console.log('上传描述响应:', response);
@@ -767,6 +811,52 @@ onBeforeMount(() => {
 .items-end {
     align-items: flex-end;
 }
+
+.theme-style-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-radius: 8px;
+    padding: 12px;
+    gap: 10px;
+    background: #272727;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    border: 1px solid #272727;
+}
+
+.theme-style-item:active {
+    /* 缩放效果 - 模拟按下 */
+    transform: scale(0.97);
+
+    /* 阴影变化 - 模拟物体下沉 */
+    box-shadow: 0 2px 0 #2980b9, 0 2px 5px rgba(0, 0, 0, 0.1);
+
+    /* 位置微调 - 增强按压感 */
+    transform: translateY(2px);
+}
+
+.theme-style-item:hover {
+    border: 1px solid #7569FF;
+    /* 蓝色边框 */
+    //box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.theme-style-item.confirmed {
+    border: 1px solid #7569FF;
+    ;
+    /* 蓝色边框 */
+    // box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* 临时选中状态 - 交互效果 */
+.theme-style-item:not(.confirmed) {
+    &:hover {
+        //transform: translateY(-2px);
+        //box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+}
+
 
 /* “再次生成”按钮样式 */
 .generate-btn {
@@ -1423,6 +1513,17 @@ textarea:focus {
     width: 100%;
 }
 
+.drawer-content {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    /* 3列 */
+    //grid-template-rows: repeat(3, 1fr);    /* 2行 */
+    gap: 16px;
+    /* 图片间距 */
+    width: 100%;
+    padding: 16px;
+}
+
 image-item {
     position: relative;
     border-radius: 8px;
@@ -1520,11 +1621,52 @@ image-item {
     z-index: 1000;
     display: flex;
     flex-direction: column;
-    justify-items: center;
+    justify-items: start;
 }
 
 .drawer-open {
     transform: translateX(0);
+}
+
+.drawer-header {
+    display: flex;
+    justify-content: start;
+    align-items: center;
+    padding: 16px;
+    border-bottom: 1px solid #35353B;
+}
+
+.drawer-title {
+    margin-left: 12px;
+    font-family: MiSans;
+    font-size: 16px;
+    font-weight: 380;
+    line-height: 24px;
+    letter-spacing: 0em;
+
+    font-variation-settings: "opsz" auto;
+    font-feature-settings: "kern" on;
+    color: #FFFFFF;
+
+}
+
+.drawer-item-title {
+    font-family: MiSans;
+    font-size: 14px;
+    font-weight: 330;
+    line-height: 22px;
+    letter-spacing: 0em;
+
+    font-variation-settings: "opsz" auto;
+    font-feature-settings: "kern" on;
+    color: #FFFFFF;
+}
+
+.drawer-close-icon {
+    width: 16px;
+    height: 16px;
+    transform: rotate(180deg);
+    cursor: pointer;
 }
 
 /* 遮罩层样式 */
