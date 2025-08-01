@@ -498,6 +498,7 @@ const images = [
     // '/src/assets/images/common/pre_ai_img.png',
     // '/src/assets/images/common/pre_ai_img.png',
 ];
+const imageUrl = ref('')// 上传图片URL
 
 // 状态定义，使用ref并指定类型
 const confirmedIndex = ref<number>(0); // 已确认的选中项索引，默认第一条
@@ -627,12 +628,14 @@ function createAiImage() {
     const savePath = 'fuseEditor'; // 示例文件路径
 
     // 调用上传函数
-    uploadImageWithPath(imageByteData.value, savePath, 'avatar.png')
+    uploadImageWithPath(imageByteData.value, savePath, `up-image-${new Date().getTime()}`+'.png')
         .then(async data => {
             console.log('上传图片成功:', data);
+            imageUrl.value = data.data.url; // 假设data.data.url是上传后返回的图片URL
             const formData = new FormData();
             formData.append('text', messageTips.value+"," + styleDatas[confirmedIndex.value].name+"主题"); // 添加提示词
             formData.append('imgUrl', data.data.url); // 假设data.files是上传后返回的文件数组
+            //formData.append('isDeletelmg', savePath); // 添加文件路径参数
             const response = await axios.post(HOST_URL + '/api/carPromptToImage', formData);
             console.log('上传描述响应:', response);
             if (response.data && response.data.data.generateUuid) {
@@ -667,7 +670,9 @@ async function checkProgress() {
     try {
         // 调用第二个接口：获取任务进度
         const response = await axios.post(HOST_URL + '/api/queryStatus', {
-            generateUuid: taskId.value
+            generateUuid: taskId.value,
+            isDeletelmg: true,
+            imgUrl: imageUrl.value// 添加文件路径参数
         });
         const data = response.data.data;
 
