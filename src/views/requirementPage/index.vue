@@ -138,7 +138,7 @@ onUnmounted(()=>{
   position: relative;
   height: auto;
   background-color: rgb(250,250,250);
-  padding: 100px 32px 120px;
+  padding: 100px 56px 120px;
   &--title{
     font-size: 36px;
     line-height: 1.5;
@@ -154,6 +154,7 @@ onUnmounted(()=>{
     .card-item{
       flex: 1;
       width: 100%;
+      height: 322px;
       background-color: #fff;
       padding-left: 32px;
 
@@ -162,6 +163,12 @@ onUnmounted(()=>{
         width: 42px;
         height: 42px;
         margin-top: 72px;
+        .common-img{
+          display: inline-block;
+          width: 100%;
+          height: 100%;
+          object-fit: contain;
+        }
       }
       &--footer{
         .title{
