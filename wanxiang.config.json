@@ -1,0 +1,80 @@
+{
+  "root": "src",
+  "libs": [{
+    "name": "@design-middle-center/fuse-design-vue",
+    "url": "https://devsecops.mychery.com:8443/pkg/chery/npm/npm/release/",
+    "type": "npm"
+  }],
+  "output": "./component-stats.json",
+  "statistics": {
+    "fileExtensions": [
+      ".vue",
+      ".js",
+      ".ts",
+      ".jsx",
+      ".tsx"
+    ],
+    "scanDirectories": [
+      "src"
+    ],
+    "excludeDirectories": [
+      "node_modules",
+      "dist",
+      ".git"
+    ],
+    "includeDev": false,
+    "detailLevel": "basic"
+  },
+  "plugins": {
+    "autoStats": true,
+    "statsInterval": 5000,
+    "realTimeMonitor": false
+  },
+  "hooks": {
+    "preCommit": true,
+    "prePush": false,
+    "postCommit": false
+  },
+  "recommendedLibraries": [
+    {
+      "name": "@wanxiang/chery-b-ui",
+      "alias": "CheryBUI",
+      "description": "B端组件库",
+      "category": "ui",
+      "platform": "web",
+      "framework": "vue",
+      "version": "latest",
+      "recommended": true
+    },
+    {
+      "name": "@wanxiang/chery-c-ui",
+      "alias": "CheryCUI",
+      "description": "C端组件库",
+      "category": "ui",
+      "platform": "web",
+      "framework": "vue",
+      "version": "latest",
+      "recommended": true
+    },
+    {
+      "name": "@design-middle-center/fuse-design-vue",
+      "alias": "FuseDesignVue",
+      "description": "设计中台Fuse平台统一B端组件库规范",
+      "category": "design-system",
+      "platform": "web",
+      "framework": "vue",
+      "version": "latest",
+      "recommended": true
+    },
+    {
+      "name": "@design-middle-center/fuse-design-mobile",
+      "alias": "FuseDesignMobile",
+      "description": "设计中台Fuse平台统一C端组件库规范",
+      "category": "design-system",
+      "platform": "mobile",
+      "framework": "vue",
+      "version": "latest",
+      "recommended": true
+    }
+  ]
+}

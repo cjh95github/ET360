@@ -17,6 +17,10 @@ const api = {
   },
   getThemeConfig(data) {
     return request.get('/api/getThemeConfig', data)
+  },
+  uploadImage(data,config) {
+    console.log('Uploading image with data:', data,config);
+    return request.post('/api/uploadImg', data,config)
   }
 }
 export default api

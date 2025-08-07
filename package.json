@@ -16,18 +16,21 @@
     "dev": "vite --mode development",
     "build-check": "run-p type-check \"build-only {@}\" --",
     "preview": "vite preview",
-    "build:test": "vite build --mode test",
+    "build:test": "vite build --mode test && npm run prebuild",
     "build:production": "vite build --mode production",
     "type-check": "vue-tsc --build --force",
     "lint": "eslint . --ext .vue,.js,.jsx,.cjs,.mjs,.ts,.tsx,.cts,.mts --fix --ignore-path .gitignore",
-    "format": "prettier --write src/"
+    "format": "prettier --write src/",
+    "prebuild": "node -e \"const fs=require('fs');const path=require('path');const configPath=path.join(process.cwd(),'wanxiang.config.json');if(fs.existsSync(configPath)){const config=JSON.parse(fs.readFileSync(configPath,'utf8'));if(Array.isArray(config.libs)&&config.libs.length===0){console.error('❌ wanxiang.config.json 中的 libs 字段为空数组，请先配置组件库');process.exit(1);}}\" && wanxiang-mcp analyze"
   },
   "dependencies": {
     "@ant-design/icons-vue": "^7.0.1",
     "@design-middle-center/fuse-design-mobile": "workspace:*",
     "@design-middle-center/fuse-design-vue": "workspace:*",
+    "@design-middle-center/web-tracing-vue": "2.1.1",
     "@photo-sphere-viewer/core": "5.11.5",
     "@photo-sphere-viewer/equirectangular-tiles-adapter": "5.11.5",
+    "@web-tracing/core": "^2.1.0",
     "ant-design-vue": "^4.2.6",
     "canvas": "^3.1.0",
     "crypto-js": "^4.2.0",
@@ -40,6 +43,7 @@
     "vant": "^4.9.19",
     "vue": "^3.5.13",
     "vue-router": "^4.5.0",
+    "wanxiang-mcp": "^1.0.17",
     "web-streams-polyfill": "^4.1.0"
   },
   "devDependencies": {
@@ -68,5 +72,6 @@
     "vitepress": "^1.5.0",
     "vue-tsc": "^2.2.0",
     "vue3-colorpicker": "^2.3.0"
-  }
+  },
+  "packageManager": "pnpm@10.10.0+sha512.d615db246fe70f25dcfea6d8d73dee782ce23e2245e3c4f6f888249fb568149318637dca73c2c5c8ef2a4ca0d5657fb9567188bfab47f566d1ee6ce987815c39"
 }
