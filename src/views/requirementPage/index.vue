@@ -14,7 +14,13 @@
             我们是集团的设计体验中枢，连接品牌、产品与用户，用体验设计赋能商业成长。
           </div>
           <div class="page-quality--submit">
-            <a-button type="primary" size="large" class="btn-quality" @click="handleSubmit">提交设计需求</a-button>
+            <div class="btn-wrap">
+              <a-button type="primary" size="large" class="btn-quality" @click="handleSubmit">提交设计需求</a-button>
+              <span class="btn-link" @click="handleOpenDia" @mouseover="handleHover">
+                <span class="link-title">视频教程</span>
+                <span class="arrow-right"/>
+              </span>
+            </div>
           </div>
         </div>
       </div>
@@ -34,15 +40,23 @@
         </div>
       </div>
     </div>
+    <Modal title="视频教程"  v-model:open="diaVisible" width="800px" >
+      <div class="dialog-content" style="height: 600px;">
+        <video src="https://fusedesign.oss-cn-beijing.aliyuncs.com/requirement/requirement-video.mp4" controls></video>
+      </div>
+    </Modal>
   </div>
 </template>
 <script setup>
 import { ref, onUnmounted} from "vue";
+import { Modal } from '@design-middle-center/fuse-design-vue'
 import requirementPageBkg from '@/assets/images/requirement/requirement-page-bkg.webp';
 import design from '@/assets/images/requirement/design.webp';
 import innovation from '@/assets/images/requirement/innovation.webp';
 import ai from '@/assets/images/requirement/ai.webp';
 import brand from '@/assets/images/requirement/brand.webp';
+import arrowRight from '@/assets/images/requirement/arrow-right.webp';
+import arrowRightHover from '@/assets/images/requirement/arrow-right-hover.webp';
 import { useMainStore } from '@/stores/main.ts'
 const useMain = useMainStore()
 const competencyCardList = ref([
@@ -67,12 +81,21 @@ const competencyCardList = ref([
     subTitle: '包装设计/品牌规范/KV系统'
   }
 ])
+const diaVisible = ref(false);
 const handleSubmit = ()=>{
   window.open('https://project.feishu.cn/ijt0yo/story/create?parentUrl=%2Fijt0yo%2Fstory%2Fhomepage', "_blank")
 }
-useMain.setAllBlackStatus(true)
+initData()
+const handleOpenDia = ()=>{
+  diaVisible.value = true
+}
+function initData (){
+  useMain.setAllBlackStatus(true)
+  useMain.setHeaderLogoClass('requirement-page-header-logo')
+}
 onUnmounted(()=>{
   useMain.setAllBlackStatus(false)
+  useMain.setHeaderLogoClass('')
 })
 </script>
 <style scoped lang="scss">
@@ -127,10 +150,43 @@ onUnmounted(()=>{
   }
   &--submit{
     margin-top: 56px;
-
-    .btn-quality{
-      border-radius: 4px !important;
-      padding: 0 72px
+    .btn-wrap{
+      .btn-quality{
+        border-radius: 4px !important;
+        padding: 0 72px
+      }
+      .btn-link{
+        .link-title{
+          font-size: 20px;
+          font-weight: 330;
+          line-height: normal;
+          letter-spacing: 0;
+          color: #000000;
+          border-bottom: 2px solid #000000;
+          cursor: pointer;
+          margin-left: 46px;
+        }
+        .arrow-right{
+          background-image: url('/src/assets/images/requirement/arrow-right.webp');
+          background-repeat: no-repeat;
+          background-position: center;
+          background-size: cover;
+          display: inline-block;
+          margin-left: 14px;
+          width:15px ;
+          height:4px ;
+          cursor: pointer;
+        }
+        &:hover{
+          .link-title{
+            color: #176BF8;
+            border-bottom-color: #176BF8;
+          }
+          .arrow-right{
+            background-image: url('/src/assets/images/requirement/arrow-right-hover.webp');
+          }
+        }
+      }
     }
   }
 }

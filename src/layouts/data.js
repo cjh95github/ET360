@@ -5,6 +5,12 @@ const HOST_URL = import.meta.env.VITE_HOST_URL
 // 头部数据
 const headerList = [
   {
+    title: '提交需求',
+    url: '/requirementPage',
+    disable: false,
+    alertInfo: '敬请期待'
+  },
+  {
     title: '设计组件',
     url: `${VITE_HOST_URL}/vitePress/designDoc`,
     disable: false
@@ -56,12 +62,6 @@ const headerList = [
     disable: true,
     alertInfo: '敬请期待'
   },
-  {
-    title: '提交需求',
-    url: '/requirementPage',
-    disable: false,
-    alertInfo: '敬请期待'
-  }
 ]
 
 //底部数据
