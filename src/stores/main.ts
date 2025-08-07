@@ -3,6 +3,7 @@ import { defineStore } from 'pinia'
 
 export const useMainStore = defineStore('main', () => {
   const headBlackStatus = ref(false)
+  const headLogoClass = ref('')
   const handleAllBlackStatus = ref(false)
   function setHeadStatus(status: boolean) {
     headBlackStatus.value = status
@@ -10,5 +11,8 @@ export const useMainStore = defineStore('main', () => {
   function setAllBlackStatus(status: boolean) {
     handleAllBlackStatus.value = status
   }
-  return { headBlackStatus, handleAllBlackStatus, setHeadStatus, setAllBlackStatus }
+  function setHeaderLogoClass(logoClass: string) {
+    headLogoClass.value = logoClass
+  }
+  return { headBlackStatus, headLogoClass, handleAllBlackStatus, setHeadStatus, setAllBlackStatus, setHeaderLogoClass }
 })

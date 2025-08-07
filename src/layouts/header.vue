@@ -1,7 +1,7 @@
 <template>
-  <div class="header" :class="[useMain.headBlackStatus||useMain.handleAllBlackStatus ? 'blackHeader' : '']" :style="cssStyle">
-    <div class="leftContainer">
-      <div class="front" :class="{ black: useMain.headBlackStatus || useMain.handleAllBlackStatus }"></div>
+  <div class="header" :class="[useMain.headBlackStatus || useMain.handleAllBlackStatus ? 'blackHeader' : '']" :style="cssStyle">
+    <div class="leftContainer" @click="handleLeftIconWrapClick">
+      <div class="front" :class="[useMain.headBlackStatus || useMain.handleAllBlackStatus ? 'black': '', useMain.headLogoClass]"></div>
     </div>
     <div class="menuList">
       <a
@@ -19,6 +19,8 @@
 
 <script setup>
 import { ref, onMounted } from 'vue'
+import { useRouter } from 'vue-router';
+const router = useRouter();
 import { headerList as _headerList } from './data.js'
 defineProps({
   cssStyle: Object
@@ -47,7 +49,9 @@ const goPage = (item) => {
   // 切换方式改成打开新窗口
   window.open(item?.url)
 }
-
+const handleLeftIconWrapClick = () => {
+  router.push('/')
+}
 onMounted(() => {
   // console.log('headerList', headerList)
   document.addEventListener('scroll', function () {

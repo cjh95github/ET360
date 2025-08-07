@@ -3,6 +3,14 @@
 *,body{
   margin:0;
   box-sizing: border-box;
+  font-family: MiSans-Normal, -apple-system, /* macOS/iOS 系统字体（San Francisco） */
+  BlinkMacSystemFont, /* Chrome在macOS上的系统字体 */
+  "Segoe UI", /* Windows系统字体 */
+  Roboto, /* Android系统字体 */
+  "Helvetica Neue", /* 通用无衬线字体 */
+  Arial, /* 广泛兼容的无衬线字体 */
+  "Noto Sans", /* 谷歌无衬线字体（多语言支持） */
+  sans-serif; /* 最终降级 */;
 }
 body{
   /* min-width: 1200px; */
