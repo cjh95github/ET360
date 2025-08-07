@@ -17,8 +17,7 @@ export const service = axios.create({
 service.interceptors.request.use((config) => {
   // @ts-ignore
   config.headers = {
-    ...config.headers,
-    'Content-Type': 'application/json; charset=UTF-8'
+     'Content-Type': 'multipart/form-data'
   }
   return config
 })

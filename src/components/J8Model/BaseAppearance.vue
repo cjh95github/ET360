@@ -40,13 +40,13 @@
     // @ts-ignore
     createUnityInstance(canvasEl, {
       arguments: [],
-      dataUrl: "unity/Build/eb3b9687356dcd46f87438f6d6d2fb1e.data.unityweb",
-      frameworkUrl: "unity/Build/ae23ceba763a9416b2239b38f533ffb8.framework.js.unityweb",
-      codeUrl: "unity/Build/a216c7790814cb977bf58dce1cb9fc80.wasm.unityweb",
+      dataUrl: "unity/Build/c1efa323c0e09fb766558d10b6e81d42.data.unityweb",
+      frameworkUrl: "unity/Build/844a3c46ce49a25ca7b4c195ffce7d43.framework.js.unityweb",
+      codeUrl: "unity/Build/abbb6e575e922a85e35bdc139fbcafd1.wasm.unityweb",
       streamingAssetsUrl: "unity/StreamingAssets",
       companyName: "Chery",
       productName: "OJ",
-      productVersion: "0.1",
+      productVersion: "1.1.1",
       // matchWebGLToCanvasSize: false, // Uncomment this to separately control WebGL canvas render size and DOM element size.
       // devicePixelRatio: 1, // Uncomment this to override low DPI rendering on high DPI displays.
     }).then((instance: any)=>{
@@ -55,6 +55,8 @@
   }
 
   const setColor = (index: number) => {
+    //inst.pause();
+    console.log('setColor paused', index);
     if (!inst) return;
     const data = { index };
     const messageData = {
@@ -64,8 +66,15 @@
     inst.SendMessage("PlatformMessager", "JsonReceiver", JSON.stringify(messageData));
   }
 
+  const setShotScreen = () => {
+    if (!inst) return;
+    console.log('开启截图setShotScreen paused');
+    inst.SendMessage("ShotScreenPlugin", "ScreenShot");
+  }
+
   defineExpose({
-    setColor
+    setColor,
+    setShotScreen
   })
 </script>
 <style scoped lang='scss'>
