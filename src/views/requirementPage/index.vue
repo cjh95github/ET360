@@ -138,12 +138,13 @@ onUnmounted(()=>{
   }
   &--title{
     font-size:64px;
-    font-weight: bold;
+    font-weight: 520;
     line-height: 1.5;
     color: rgba(0, 0, 0, 0.9);
   }
   &--desc{
     font-size: 24px;
+    font-weight: 330;
     line-height: 1.5;
     color: rgba(0, 0, 0, 0.7);
     margin-top: 36px;
@@ -161,8 +162,8 @@ onUnmounted(()=>{
           font-weight: 330;
           line-height: normal;
           letter-spacing: 0;
-          color: #000000;
-          border-bottom: 2px solid #000000;
+          color: rgba(0,0,0,0.7);
+          border-bottom: 2px solid rgba(0,0,0,0.7);
           cursor: pointer;
           margin-left: 46px;
         }
@@ -173,8 +174,8 @@ onUnmounted(()=>{
           background-size: cover;
           display: inline-block;
           margin-left: 14px;
-          width:15px ;
-          height:4px ;
+          width:20px ;
+          height:7px ;
           cursor: pointer;
         }
         &:hover{
