@@ -153,8 +153,10 @@ onUnmounted(()=>{
     margin-top: 56px;
     .btn-wrap{
       .btn-quality{
+        height: 54px;
+        font-size: 20px;
+        padding: 0 72px;
         border-radius: 4px !important;
-        padding: 0 72px
       }
       .btn-link{
         .link-title{
