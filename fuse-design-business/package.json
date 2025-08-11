@@ -10,7 +10,7 @@
   "scripts": {
     "dev": "vite build --config lib.config.js --watch --mode development",
     "build:component": "vite build --config lib.config.js",
-    "prepublishOnly": "pnpm build"
+    "prepublishOnly": "pnpm build:component"
   },
   "repository": {
     "type": "git",
