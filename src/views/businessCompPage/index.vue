@@ -1,7 +1,9 @@
 <template>
 <div class="business-page">
   <h1>业务组件</h1>
-
+  <MyButton>测试按钮1</MyButton>
+  <br>
+  <my-button>测试按钮2</my-button>
 </div>
 </template>
 <script setup>

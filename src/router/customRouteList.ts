@@ -1,8 +1,8 @@
 import businessCompPageTest from '../views/businessCompPage/test.vue'
 import businessCompPage from '../views/businessCompPage/index.vue'
-const isProd = process.env.NODE_ENV === 'production'
+const isDev = process.env.NODE_ENV === 'development'
 let customRouteList = []
-if (!isProd) {
+if (isDev) {
   customRouteList = [
     {
       path: '/businessCompTest',
