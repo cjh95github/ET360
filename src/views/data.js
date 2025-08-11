@@ -154,6 +154,24 @@ const toolsList = [
       animationDarkUrl: getAssetsFile('webp/6_000_iSpt.webp')
     }
   },
+  {
+    header: {
+      main: 'Fuse.Research',
+      sub: '业务组件',
+      divide: true,
+      text: '专业用户研究平台，深度挖掘需求，为设计决策提供依据。',
+      experience: {
+        btnText: '立即体验',
+        iconUrl: getAssetsFile('images/arrow_white.png'),
+        iconBlackUrl: getAssetsFile('images/arrow_black.png'),
+        pcUrl: researchUrl
+      }
+    },
+    footer: {
+      animationUrl: getAssetsFile('webp/66_000_iSpt.webp'),
+      animationDarkUrl: getAssetsFile('webp/6_000_iSpt.webp')
+    }
+  },
 ]
 
 const explainWords = '行业领先的设计解决方案提供者'

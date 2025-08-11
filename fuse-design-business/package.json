@@ -1,0 +1,26 @@
+{
+  "name": "@design-middle-center/fuse-design-business",
+  "version": "0.0.1",
+  "description": "A business components Library with vue3 by Chery middle design team",
+  "module": "dist/fuse-design-business.es.js",
+  "main": "dist/fuse-design-business.umd.js",
+  "license": "MIT",
+  "author": "Aire <zhouxiaoping@mychery.com>",
+  "files": ["dist"],
+  "scripts": {
+    "dev": "vite build --config lib.config.js --watch --mode development",
+    "build:component": "vite build --config lib.config.js",
+    "prepublishOnly": "pnpm build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "http://paas-gitlab.mychery.com/design-middle-center/chery-ui-demo.git"
+  },
+  "peerDependencies": {
+    "vue": "^3.2.0"
+  },
+  "devDependencies": {
+    "vite": "^4.0.0",
+    "@vitejs/plugin-vue": "^4.0.0"
+  }
+}

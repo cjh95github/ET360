@@ -39,8 +39,8 @@ onMounted(mounted)
 onBeforeUnmount(() => {
   window.removeEventListener('resize', handleResize)
 })
-
-showHeadFoot.value = location.pathname === '/' || location.pathname === '/requirementPage'
+const showHeadFootList = ['/', '/requirementPage', '/businessCompTest', '/businessComp']
+showHeadFoot.value = showHeadFootList.includes(location.pathname)
 </script>
 
 <template>

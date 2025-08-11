@@ -25,6 +25,7 @@
   },
   "dependencies": {
     "@ant-design/icons-vue": "^7.0.1",
+    "@design-middle-center/fuse-design-business": "workspace:*",
     "@design-middle-center/fuse-design-mobile": "workspace:*",
     "@design-middle-center/fuse-design-vue": "workspace:*",
     "@design-middle-center/web-tracing-vue": "2.1.1",
@@ -68,6 +69,7 @@
     "prettier": "^3.4.2",
     "sass-embedded": "^1.83.0",
     "typescript": "~5.4.5",
+    "unplugin-vue-components": "^29.0.0",
     "vite": "^5.4.11",
     "vitepress": "^1.5.0",
     "vue-tsc": "^2.2.0",

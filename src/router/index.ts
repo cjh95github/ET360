@@ -11,50 +11,54 @@ import ThemeConfigPage from '../views/themeConfigPage/index.vue'
 import uploadPage from '../views/uploadPage/index.vue'
 import skinTest from '../views/test.vue'
 import unityCar from '../views/3DCar/index.vue'
-
+import { customRouteList } from './customRouteList'
+const routes = [
+  {
+    path: '/',
+    name: 'home',
+    component: HomeView
+  },
+  {
+    path: '/themeConfigPage',
+    name: 'themeConfigPage',
+    component: ThemeConfigPage
+  },
+  {
+    path: '/uploadPage',
+    name: 'uploadPage',
+    component: uploadPage
+  },
+  {
+    path: '/tokenPage',
+    name: 'tokenPage',
+    component: () => import('@/views/tokenPage/index.vue')
+  },
+  {
+    path: '/skinTest',
+    name: 'skinTest2',
+    component: skinTest
+  },
+  {
+    path: '/animationTest',
+    name: 'skinTest',
+    component: () => import('../views/exeedAnimation.vue')
+  },
+  {
+    path: '/3DCar',
+    name: '3DCar',
+    component: unityCar
+  },
+  {
+    path: '/requirementPage',
+    name: 'requirementPage',
+    component: () => import('../views/requirementPage/index.vue')
+  },
+]
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
-    {
-      path: '/',
-      name: 'home',
-      component: HomeView
-    },
-    {
-      path: '/themeConfigPage',
-      name: 'themeConfigPage',
-      component: ThemeConfigPage
-    },
-    {
-      path: '/uploadPage',
-      name: 'uploadPage',
-      component: uploadPage
-    },
-    {
-      path: '/tokenPage',
-      name: 'tokenPage',
-      component: () => import('@/views/tokenPage/index.vue')
-    },
-    {
-      path: '/skinTest',
-      name: 'skinTest2',
-      component: skinTest
-    },
-    {
-      path: '/animationTest',
-      name: 'skinTest',
-      component: () => import('../views/exeedAnimation.vue')
-    },
-    {
-      path: '/3DCar',
-      name: '3DCar',
-      component: unityCar
-    },
-    {
-      path: '/requirementPage',
-      name: 'requirementPage',
-      component: () => import('../views/requirementPage/index.vue')
-    },
+    ...routes,
+    ...customRouteList
   ]
 })
 
