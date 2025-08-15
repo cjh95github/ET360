@@ -1,6 +1,6 @@
 {
   "name": "@design-middle-center/fuse-design-business",
-  "version": "0.0.1",
+  "version": "0.0.1-alpha",
   "description": "A business components Library with vue3 by Chery middle design team",
   "module": "dist/fuse-design-business.es.js",
   "main": "dist/fuse-design-business.umd.js",
