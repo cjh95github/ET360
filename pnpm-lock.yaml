@@ -26,6 +26,9 @@ importers:
       '@photo-sphere-viewer/equirectangular-tiles-adapter':
         specifier: 5.11.5
         version: 5.11.5(@photo-sphere-viewer/core@5.11.5)
+      '@wanxiang/wanxiang-mcp':
+        specifier: ^1.0.37
+        version: 1.0.37(@types/node@20.19.9)(@vue/composition-api@1.7.2(vue@3.5.18(typescript@5.4.5)))(typescript@5.4.5)(vue@3.5.18(typescript@5.4.5))
       ant-design-vue:
         specifier: ^4.2.6
         version: 4.2.6(vue@3.5.18(typescript@5.4.5))
@@ -62,9 +65,6 @@ importers:
       vue-router:
         specifier: ^4.5.0
         version: 4.5.1(vue@3.5.18(typescript@5.4.5))
-      wanxiang-mcp:
-        specifier: ^1.0.36
-        version: 1.0.36(@vue/composition-api@1.7.2(vue@3.5.18(typescript@5.4.5)))(typescript@5.4.5)(vue@3.5.18(typescript@5.4.5))
       web-streams-polyfill:
         specifier: ^4.1.0
         version: 4.1.0
@@ -472,8 +472,8 @@ packages:
   '@drauu/core@0.4.3':
     resolution: {integrity: sha512-MmFKN0DEIS+78wtfag7DiQDuE7eSpHRt4tYh0m8bEUnxbH1v2pieQ6Ir+1WZ3Xxkkf5L5tmDfeYQtCSwUz1Hyg==, tarball: https://devsecops.mychery.com:8443/mirrors/npm/pkgproxy?proxy=964476165317263397&pkgName=@drauu/core&version=0.4.3&remote=aHR0cHM6Ly9yZWdpc3RyeS5ucG1taXJyb3IuY29tL0BkcmF1dS9jb3JlLy0vY29yZS0wLjQuMy50Z3o=}
 
-  '@element-plus/icons-vue@2.3.1':
-    resolution: {integrity: sha512-XxVUZv48RZAd87ucGS48jPf6pKu0yV5UCg9f4FFwtrYxXOwWuVJo6wOvSLKEoMQKjv8GsX/mhP6UsC1lRwbUWg==, tarball: https://devsecops.mychery.com:8443/mirrors/npm/pkgproxy?proxy=964476165317263397&pkgName=@element-plus/icons-vue&version=2.3.1&remote=aHR0cHM6Ly9yZWdpc3RyeS5ucG1taXJyb3IuY29tL0BlbGVtZW50LXBsdXMvaWNvbnMtdnVlLy0vaWNvbnMtdnVlLTIuMy4xLnRneg==}
+  '@element-plus/icons-vue@2.3.2':
+    resolution: {integrity: sha512-OzIuTaIfC8QXEPmJvB4Y4kw34rSXdCJzxcD1kFStBvr8bK6X1zQAYDo0CNMjojnfTqRQCJ0I7prlErcoRiET2A==, tarball: https://devsecops.mychery.com:8443/mirrors/npm/pkgproxy?proxy=964476165317263397&pkgName=@element-plus/icons-vue&version=2.3.2&remote=aHR0cHM6Ly9yZWdpc3RyeS5ucG1taXJyb3IuY29tL0BlbGVtZW50LXBsdXMvaWNvbnMtdnVlLy0vaWNvbnMtdnVlLTIuMy4yLnRneg==}
     peerDependencies:
       vue: ^3.2.0
 
@@ -798,6 +798,12 @@ packages:
 
   '@iconify/types@2.0.0':
     resolution: {integrity: sha512-+wluvCrRhXrhyOmRDJ3q8mux9JkKy5SJ/v8ol2tu4FVjyYvtEzkc/3pK15ET6RKg4b4w4BmTk1+gsCUhf21Ykg==, tarball: https://devsecops.mychery.com:8443/mirrors/npm/pkgproxy?proxy=964476165317263397&pkgName=@iconify/types&version=2.0.0&remote=aHR0cHM6Ly9yZWdpc3RyeS5ucG1taXJyb3IuY29tL0BpY29uaWZ5L3R5cGVzLy0vdHlwZXMtMi4wLjAudGd6}
+
+  '@inquirer/external-editor@1.0.1':
+    resolution: {integrity: sha512-Oau4yL24d2B5IL4ma4UpbQigkVhzPDXLoqy1ggK4gnHg/stmkffJE4oOXHXF3uz0UEpywG68KcyXsyYpA1Re/Q==, tarball: https://devsecops.mychery.com:8443/mirrors/npm/pkgproxy?proxy=964476165317263397&pkgName=@inquirer/external-editor&version=1.0.1&remote=aHR0cHM6Ly9yZWdpc3RyeS5ucG1taXJyb3IuY29tL0BpbnF1aXJlci9leHRlcm5hbC1lZGl0b3IvLS9leHRlcm5hbC1lZGl0b3ItMS4wLjEudGd6}
+    engines: {node: '>=18'}
+    peerDependencies:
+      '@types/node': '>=18'
 
   '@isaacs/cliui@8.0.2':
     resolution: {integrity: sha512-O8jcjabXaleOG9DQ0+ARXWZBTfnP4WNAqzuiJK7ll44AmxGKv/J2M4TPjxjY3znBCfvBXFzucm1twdyFybFqEA==, tarball: https://devsecops.mychery.com:8443/mirrors/npm/pkgproxy?proxy=964476165317263397&pkgName=@isaacs/cliui&version=8.0.2&remote=aHR0cHM6Ly9yZWdpc3RyeS5ucG1taXJyb3IuY29tL0Bpc2FhY3MvY2xpdWkvLS9jbGl1aS04LjAuMi50Z3o=}
@@ -1425,6 +1431,11 @@ packages:
   '@vueuse/shared@9.13.0':
     resolution: {integrity: sha512-UrnhU+Cnufu4S6JLCPZnkWh0WwZGUp72ktOF2DFptMlOs3TOdVv8xJN53zhHGARmVOsz5KqOls09+J1NR6sBKw==, tarball: https://devsecops.mychery.com:8443/mirrors/npm/pkgproxy?proxy=964476165317263397&pkgName=@vueuse/shared&version=9.13.0&remote=aHR0cHM6Ly9yZWdpc3RyeS5ucG1taXJyb3IuY29tL0B2dWV1c2Uvc2hhcmVkLy0vc2hhcmVkLTkuMTMuMC50Z3o=}
 
+  '@wanxiang/wanxiang-mcp@1.0.37':
+    resolution: {integrity: sha512-JEfQ1c5Uim7Lo5pgWbABLe2wtbK3ndshFBvs6GCTk2gzdbgciVk02ZYjQsOiBjzp8D2dKm+t7iejxaWfq98aJQ==, tarball: https://devsecops.mychery.com:8443/pkg/chery/npm/npm/release/@wanxiang/wanxiang-mcp/-/@wanxiang/wanxiang-mcp-1.0.37.tgz}
+    engines: {node: '>=16.0.0'}
+    hasBin: true
+
   '@xmldom/xmldom@0.9.8':
     resolution: {integrity: sha512-p96FSY54r+WJ50FIOsCOjyj/wavs8921hG5+kVMmZgKcvIKxMXHTrjNJvRgWa/zuX3B6t2lijLNFaOyuxUH+2A==, tarball: https://devsecops.mychery.com:8443/mirrors/npm/pkgproxy?proxy=964476165317263397&pkgName=@xmldom/xmldom&version=0.9.8&remote=aHR0cHM6Ly9yZWdpc3RyeS5ucG1taXJyb3IuY29tL0B4bWxkb20veG1sZG9tLy0veG1sZG9tLTAuOS44LnRneg==}
     engines: {node: '>=14.6'}
@@ -1609,8 +1620,8 @@ packages:
   character-entities-legacy@3.0.0:
     resolution: {integrity: sha512-RpPp0asT/6ufRm//AJVwpViZbGM/MkjQFxJccQRHmISF/22NBtsHqAWmL+/pmkPWoIUJdWyeVleTl1wydHATVQ==, tarball: https://devsecops.mychery.com:8443/mirrors/npm/pkgproxy?proxy=964476165317263397&pkgName=character-entities-legacy&version=3.0.0&remote=aHR0cHM6Ly9yZWdpc3RyeS5ucG1taXJyb3IuY29tL2NoYXJhY3Rlci1lbnRpdGllcy1sZWdhY3kvLS9jaGFyYWN0ZXItZW50aXRpZXMtbGVnYWN5LTMuMC4wLnRneg==}
 
-  chardet@0.7.0:
-    resolution: {integrity: sha512-mT8iDcrh03qDGRRmoA2hmBJnxpllMR+0/0qlzjqZES6NdiWDcZkCNAk4rPFZ9Q85r27unkiNNg8ZOiwZXBHwcA==, tarball: https://devsecops.mychery.com:8443/mirrors/npm/pkgproxy?proxy=964476165317263397&pkgName=chardet&version=0.7.0&remote=aHR0cHM6Ly9yZWdpc3RyeS5ucG1taXJyb3IuY29tL2NoYXJkZXQvLS9jaGFyZGV0LTAuNy4wLnRneg==}
+  chardet@2.1.0:
+    resolution: {integrity: sha512-bNFETTG/pM5ryzQ9Ad0lJOTa6HWD/YsScAR3EnCPZRPlQh77JocYktSHOUHelyhm8IARL+o4c4F1bP5KVOjiRA==, tarball: https://devsecops.mychery.com:8443/mirrors/npm/pkgproxy?proxy=964476165317263397&pkgName=chardet&version=2.1.0&remote=aHR0cHM6Ly9yZWdpc3RyeS5ucG1taXJyb3IuY29tL2NoYXJkZXQvLS9jaGFyZGV0LTIuMS4wLnRneg==}
 
   cheerio-select@1.6.0:
     resolution: {integrity: sha512-eq0GdBvxVFbqWgmCm7M3XGs1I8oLy/nExUnh6oLqmBditPO9AqQJrkslDpMun/hZ0yyTs8L0m85OHp4ho6Qm9g==, tarball: https://devsecops.mychery.com:8443/mirrors/npm/pkgproxy?proxy=964476165317263397&pkgName=cheerio-select&version=1.6.0&remote=aHR0cHM6Ly9yZWdpc3RyeS5ucG1taXJyb3IuY29tL2NoZWVyaW8tc2VsZWN0Ly0vY2hlZXJpby1zZWxlY3QtMS42LjAudGd6}
@@ -1899,8 +1910,8 @@ packages:
   electron-to-chromium@1.5.194:
     resolution: {integrity: sha512-SdnWJwSUot04UR51I2oPD8kuP2VI37/CADR1OHsFOUzZIvfWJBO6q11k5P/uKNyTT3cdOsnyjkrZ+DDShqYqJA==, tarball: https://devsecops.mychery.com:8443/mirrors/npm/pkgproxy?proxy=964476165317263397&pkgName=electron-to-chromium&version=1.5.194&remote=aHR0cHM6Ly9yZWdpc3RyeS5ucG1taXJyb3IuY29tL2VsZWN0cm9uLXRvLWNocm9taXVtLy0vZWxlY3Ryb24tdG8tY2hyb21pdW0tMS41LjE5NC50Z3o=}
 
-  element-plus@2.10.5:
-    resolution: {integrity: sha512-O9wTDu3Tm51ACVByWrThtBhH4Ygefg1HGY5pyAaxnoIrj8uMN0GtZ4IREwR3Yw/6sM2HyxjrsGI/D46iUVP97A==, tarball: https://devsecops.mychery.com:8443/mirrors/npm/pkgproxy?proxy=964476165317263397&pkgName=element-plus&version=2.10.5&remote=aHR0cHM6Ly9yZWdpc3RyeS5ucG1taXJyb3IuY29tL2VsZW1lbnQtcGx1cy8tL2VsZW1lbnQtcGx1cy0yLjEwLjUudGd6}
+  element-plus@2.10.7:
+    resolution: {integrity: sha512-bL4yhepL8/0NEQA5+N2Q6ZVKLipIDkiQjK2mqtSmGh6CxJk1yaBMdG5HXfYkbk1htNcT3ULk9g23lzT323JGcA==, tarball: https://devsecops.mychery.com:8443/mirrors/npm/pkgproxy?proxy=964476165317263397&pkgName=element-plus&version=2.10.7&remote=aHR0cHM6Ly9yZWdpc3RyeS5ucG1taXJyb3IuY29tL2VsZW1lbnQtcGx1cy8tL2VsZW1lbnQtcGx1cy0yLjEwLjcudGd6}
     peerDependencies:
       vue: ^3.2.0
 
@@ -2092,10 +2103,6 @@ packages:
   exsolve@1.0.7:
     resolution: {integrity: sha512-VO5fQUzZtI6C+vx4w/4BWJpg3s/5l+6pRQEHzFRM8WFi4XffSP1Z+4qi7GbjWbvRQEbdIco5mIMq+zX4rPuLrw==, tarball: https://devsecops.mychery.com:8443/mirrors/npm/pkgproxy?proxy=964476165317263397&pkgName=exsolve&version=1.0.7&remote=aHR0cHM6Ly9yZWdpc3RyeS5ucG1taXJyb3IuY29tL2V4c29sdmUvLS9leHNvbHZlLTEuMC43LnRneg==}
 
-  external-editor@3.1.0:
-    resolution: {integrity: sha512-hMQ4CX1p1izmuLYyZqLMO/qGNw10wSv9QDCPfzXfyFrOaCSSoRfqE1Kf1s5an66J5JZC62NewG+mK49jOCtQew==, tarball: https://devsecops.mychery.com:8443/mirrors/npm/pkgproxy?proxy=964476165317263397&pkgName=external-editor&version=3.1.0&remote=aHR0cHM6Ly9yZWdpc3RyeS5ucG1taXJyb3IuY29tL2V4dGVybmFsLWVkaXRvci8tL2V4dGVybmFsLWVkaXRvci0zLjEuMC50Z3o=}
-    engines: {node: '>=4'}
-
   fast-deep-equal@3.1.3:
     resolution: {integrity: sha512-f3qQ9oQy9j2AhBe/H9VC91wLmKBCCU/gDOnKNAYG5hswO7BLKj09Hc5HYNz9cGI++xlpDCIgDaitVs03ATR84Q==, tarball: https://devsecops.mychery.com:8443/mirrors/npm/pkgproxy?proxy=964476165317263397&pkgName=fast-deep-equal&version=3.1.3&remote=aHR0cHM6Ly9yZWdpc3RyeS5ucG1taXJyb3IuY29tL2Zhc3QtZGVlcC1lcXVhbC8tL2Zhc3QtZGVlcC1lcXVhbC0zLjEuMy50Z3o=}
 
@@ -2188,8 +2195,8 @@ packages:
   fs-constants@1.0.0:
     resolution: {integrity: sha512-y6OAwoSIf7FyjMIv94u+b5rdheZEjzR63GTyZJm5qh4Bi+2YgwLCcI/fPFZkL5PSixOt6ZNKm+w+Hfp/Bciwow==, tarball: https://devsecops.mychery.com:8443/mirrors/npm/pkgproxy?proxy=964476165317263397&pkgName=fs-constants&version=1.0.0&remote=aHR0cHM6Ly9yZWdpc3RyeS5ucG1taXJyb3IuY29tL2ZzLWNvbnN0YW50cy8tL2ZzLWNvbnN0YW50cy0xLjAuMC50Z3o=}
 
-  fs-extra@11.3.0:
-    resolution: {integrity: sha512-Z4XaCL6dUDHfP/jT25jJKMmtxvuwbkrD1vNSMFlo9lNLY2c5FHYSQgHPRZUjAB26TpDEoW9HCOgplrdbaPV/ew==, tarball: https://devsecops.mychery.com:8443/mirrors/npm/pkgproxy?proxy=964476165317263397&pkgName=fs-extra&version=11.3.0&remote=aHR0cHM6Ly9yZWdpc3RyeS5ucG1taXJyb3IuY29tL2ZzLWV4dHJhLy0vZnMtZXh0cmEtMTEuMy4wLnRneg==}
+  fs-extra@11.3.1:
+    resolution: {integrity: sha512-eXvGGwZ5CL17ZSwHWd3bbgk7UUpF6IFHtP57NYYakPvHOs8GDgDe5KJI36jIJzDkJ6eJjuzRA8eBQb6SkKue0g==, tarball: https://devsecops.mychery.com:8443/mirrors/npm/pkgproxy?proxy=964476165317263397&pkgName=fs-extra&version=11.3.1&remote=aHR0cHM6Ly9yZWdpc3RyeS5ucG1taXJyb3IuY29tL2ZzLWV4dHJhLy0vZnMtZXh0cmEtMTEuMy4xLnRneg==}
     engines: {node: '>=14.14'}
 
   fs.realpath@1.0.0:
@@ -2319,10 +2326,6 @@ packages:
     resolution: {integrity: sha512-AXcZb6vzzrFAUE61HnN4mpLqd/cSIwNQjtNWR0euPm6y0iqx3G4gOXaIDdtdDwZmhwe82LA6+zinmW4UBWVePQ==, tarball: https://devsecops.mychery.com:8443/mirrors/npm/pkgproxy?proxy=964476165317263397&pkgName=human-signals&version=5.0.0&remote=aHR0cHM6Ly9yZWdpc3RyeS5ucG1taXJyb3IuY29tL2h1bWFuLXNpZ25hbHMvLS9odW1hbi1zaWduYWxzLTUuMC4wLnRneg==}
     engines: {node: '>=16.17.0'}
 
-  iconv-lite@0.4.24:
-    resolution: {integrity: sha512-v3MXnZAcvnywkTUEZomIActle7RXXeedOR31wwl7VlyoXO4Qi9arvSenNQWne1TcRwhCL1HwLI21bEqdpj8/rA==, tarball: https://devsecops.mychery.com:8443/mirrors/npm/pkgproxy?proxy=964476165317263397&pkgName=iconv-lite&version=0.4.24&remote=aHR0cHM6Ly9yZWdpc3RyeS5ucG1taXJyb3IuY29tL2ljb252LWxpdGUvLS9pY29udi1saXRlLTAuNC4yNC50Z3o=}
-    engines: {node: '>=0.10.0'}
-
   iconv-lite@0.6.3:
     resolution: {integrity: sha512-4fCk79wshMdzMp2rH06qWrJE4iolqLhCUH+OiuIgU++RB0+94NlDL81atO7GX55uUKueo0txHNtvEyI6D7WdMw==, tarball: https://devsecops.mychery.com:8443/mirrors/npm/pkgproxy?proxy=964476165317263397&pkgName=iconv-lite&version=0.6.3&remote=aHR0cHM6Ly9yZWdpc3RyeS5ucG1taXJyb3IuY29tL2ljb252LWxpdGUvLS9pY29udi1saXRlLTAuNi4zLnRneg==}
     engines: {node: '>=0.10.0'}
@@ -2370,8 +2373,8 @@ packages:
   ini@1.3.8:
     resolution: {integrity: sha512-JV/yugV2uzW5iMRSiZAyDtQd+nxtUnjeLt0acNdw98kKLrvuRVyB80tsREOE7yvGVgalhZ6RNXCmEHkUKBKxew==, tarball: https://devsecops.mychery.com:8443/mirrors/npm/pkgproxy?proxy=964476165317263397&pkgName=ini&version=1.3.8&remote=aHR0cHM6Ly9yZWdpc3RyeS5ucG1taXJyb3IuY29tL2luaS8tL2luaS0xLjMuOC50Z3o=}
 
-  inquirer@8.2.6:
-    resolution: {integrity: sha512-M1WuAmb7pn9zdFRtQYk26ZBoY043Sse0wVDdk4Bppr+JOXyQYybdtvK+l9wUibhtjdjvtoiNy8tk+EgsYIUqKg==, tarball: https://devsecops.mychery.com:8443/mirrors/npm/pkgproxy?proxy=964476165317263397&pkgName=inquirer&version=8.2.6&remote=aHR0cHM6Ly9yZWdpc3RyeS5ucG1taXJyb3IuY29tL2lucXVpcmVyLy0vaW5xdWlyZXItOC4yLjYudGd6}
+  inquirer@8.2.7:
+    resolution: {integrity: sha512-UjOaSel/iddGZJ5xP/Eixh6dY1XghiBw4XK13rCCIJcJfyhhoul/7KhLLUGtebEj6GDYM6Vnx/mVsjx2L/mFIA==, tarball: https://devsecops.mychery.com:8443/mirrors/npm/pkgproxy?proxy=964476165317263397&pkgName=inquirer&version=8.2.7&remote=aHR0cHM6Ly9yZWdpc3RyeS5ucG1taXJyb3IuY29tL2lucXVpcmVyLy0vaW5xdWlyZXItOC4yLjcudGd6}
     engines: {node: '>=12.0.0'}
 
   ipaddr.js@1.9.1:
@@ -2480,8 +2483,8 @@ packages:
     engines: {node: '>=6'}
     hasBin: true
 
-  jsonfile@6.1.0:
-    resolution: {integrity: sha512-5dgndWOriYSm5cnYaJNhalLNDKOqFwyDB/rr1E9ZsGciGvKPs8R2xYGCacuf3z6K1YKDz182fd+fY3cn3pMqXQ==, tarball: https://devsecops.mychery.com:8443/mirrors/npm/pkgproxy?proxy=964476165317263397&pkgName=jsonfile&version=6.1.0&remote=aHR0cHM6Ly9yZWdpc3RyeS5ucG1taXJyb3IuY29tL2pzb25maWxlLy0vanNvbmZpbGUtNi4xLjAudGd6}
+  jsonfile@6.2.0:
+    resolution: {integrity: sha512-FGuPw30AdOIUTRMC2OMRtQV+jkVj2cfPqSeWXv1NEAJ1qZ5zb1X6z1mFhbfOB/iy3ssJCD+3KuZ8r8C3uVFlAg==, tarball: https://devsecops.mychery.com:8443/mirrors/npm/pkgproxy?proxy=964476165317263397&pkgName=jsonfile&version=6.2.0&remote=aHR0cHM6Ly9yZWdpc3RyeS5ucG1taXJyb3IuY29tL2pzb25maWxlLy0vanNvbmZpbGUtNi4yLjAudGd6}
 
   juice@8.1.0:
     resolution: {integrity: sha512-FLzurJrx5Iv1e7CfBSZH68dC04EEvXvvVvPYB7Vx1WAuhCp1ZPIMtqxc+WTWxVkpTIC2Ach/GAv0rQbtGf6YMA==, tarball: https://devsecops.mychery.com:8443/mirrors/npm/pkgproxy?proxy=964476165317263397&pkgName=juice&version=8.1.0&remote=aHR0cHM6Ly9yZWdpc3RyeS5ucG1taXJyb3IuY29tL2p1aWNlLy0vanVpY2UtOC4xLjAudGd6}
@@ -2884,10 +2887,6 @@ packages:
   ora@5.4.1:
     resolution: {integrity: sha512-5b6Y85tPxZZ7QytO+BQzysW31HJku27cRIlkbAXaNx+BdcVi+LlRFmVXzeF6a7JCwJpyw5c4b+YSVImQIrBpuQ==, tarball: https://devsecops.mychery.com:8443/mirrors/npm/pkgproxy?proxy=964476165317263397&pkgName=ora&version=5.4.1&remote=aHR0cHM6Ly9yZWdpc3RyeS5ucG1taXJyb3IuY29tL29yYS8tL29yYS01LjQuMS50Z3o=}
     engines: {node: '>=10'}
-
-  os-tmpdir@1.0.2:
-    resolution: {integrity: sha512-D2FR03Vir7FIu45XBY20mTb+/ZSWB00sjU9jdQXt83gDrI4Ztz5Fs7/yy74g2N5SVQY4xY1qDr4rNddwYRVX0g==, tarball: https://devsecops.mychery.com:8443/mirrors/npm/pkgproxy?proxy=964476165317263397&pkgName=os-tmpdir&version=1.0.2&remote=aHR0cHM6Ly9yZWdpc3RyeS5ucG1taXJyb3IuY29tL29zLXRtcGRpci8tL29zLXRtcGRpci0xLjAuMi50Z3o=}
-    engines: {node: '>=0.10.0'}
 
   p-limit@2.3.0:
     resolution: {integrity: sha512-//88mFWSJx8lxCzwdAABTJL2MyWB12+eIY7MDL2SqLmAkeKU9qxRvWuSyTjm3FUmpBEMuFfckAIqEaVGUDxb6w==, tarball: https://devsecops.mychery.com:8443/mirrors/npm/pkgproxy?proxy=964476165317263397&pkgName=p-limit&version=2.3.0&remote=aHR0cHM6Ly9yZWdpc3RyeS5ucG1taXJyb3IuY29tL3AtbGltaXQvLS9wLWxpbWl0LTIuMy4wLnRneg==}
@@ -3441,6 +3440,10 @@ packages:
     resolution: {integrity: sha512-RwNA9Z/7PrK06rYLIzFMlaF+l73iwpzsqRIFgbMLbTcLD6cOao82TaWefPXQvB2fOC4AjuYSEndS7N/mTCbkdQ==, tarball: https://devsecops.mychery.com:8443/mirrors/npm/pkgproxy?proxy=964476165317263397&pkgName=statuses&version=2.0.1&remote=aHR0cHM6Ly9yZWdpc3RyeS5ucG1taXJyb3IuY29tL3N0YXR1c2VzLy0vc3RhdHVzZXMtMi4wLjEudGd6}
     engines: {node: '>= 0.8'}
 
+  statuses@2.0.2:
+    resolution: {integrity: sha512-DvEy55V3DB7uknRo+4iOGT5fP1slR8wQohVdknigZPMpMstaKJQWhwiYBACJE3Ul2pTnATihhBYnRhZQHGBiRw==, tarball: https://devsecops.mychery.com:8443/mirrors/npm/pkgproxy?proxy=964476165317263397&pkgName=statuses&version=2.0.2&remote=aHR0cHM6Ly9yZWdpc3RyeS5ucG1taXJyb3IuY29tL3N0YXR1c2VzLy0vc3RhdHVzZXMtMi4wLjIudGd6}
+    engines: {node: '>= 0.8'}
+
   std-env@3.9.0:
     resolution: {integrity: sha512-UGvjygr6F6tpH7o2qyqR6QYpwraIjKSdtzyBdyytFOHmPZY917kwdwLG0RbOjWOnKmnm3PeHjaoLLMie7kPLQw==, tarball: https://devsecops.mychery.com:8443/mirrors/npm/pkgproxy?proxy=964476165317263397&pkgName=std-env&version=3.9.0&remote=aHR0cHM6Ly9yZWdpc3RyeS5ucG1taXJyb3IuY29tL3N0ZC1lbnYvLS9zdGQtZW52LTMuOS4wLnRneg==}
 
@@ -3560,10 +3563,6 @@ packages:
   tinyglobby@0.2.14:
     resolution: {integrity: sha512-tX5e7OM1HnYr2+a2C/4V0htOcSQcoSTH9KgJnVvNm5zm/cyEWKJ7j7YutsH9CxMdtOkkLFy2AHrMci9IM8IPZQ==, tarball: https://devsecops.mychery.com:8443/mirrors/npm/pkgproxy?proxy=964476165317263397&pkgName=tinyglobby&version=0.2.14&remote=aHR0cHM6Ly9yZWdpc3RyeS5ucG1taXJyb3IuY29tL3RpbnlnbG9iYnkvLS90aW55Z2xvYmJ5LTAuMi4xNC50Z3o=}
     engines: {node: '>=12.0.0'}
-
-  tmp@0.0.33:
-    resolution: {integrity: sha512-jRCJlojKnZ3addtTOjdIqoRuPEKBvNXcGYqzO6zWZX8KfKEpnGY5jfggJQ3EjKuu8D4bJRr0y+cYJFmYbImXGw==, tarball: https://devsecops.mychery.com:8443/mirrors/npm/pkgproxy?proxy=964476165317263397&pkgName=tmp&version=0.0.33&remote=aHR0cHM6Ly9yZWdpc3RyeS5ucG1taXJyb3IuY29tL3RtcC8tL3RtcC0wLjAuMzMudGd6}
-    engines: {node: '>=0.6.0'}
 
   to-regex-range@5.0.1:
     resolution: {integrity: sha1-FkjESq58jZiKMmAY7XL1tN0DkuQ=}
@@ -3837,11 +3836,6 @@ packages:
     peerDependenciesMeta:
       typescript:
         optional: true
-
-  wanxiang-mcp@1.0.36:
-    resolution: {integrity: sha512-I82cbPFnecgCdELkv/TIKCAMRnM0MIabcJFjkvapMXH7YSKhlI7UYCcnP1EuG60wuhmxf43Bekgh8lvvu8i45w==}
-    engines: {node: '>=16.0.0'}
-    hasBin: true
 
   warning@4.0.3:
     resolution: {integrity: sha512-rpJyN222KWIvHJ/F53XSZv0Zl/accqHR8et1kpaMTD/fLCRxtV8iX8czMzY7sVZupTI3zcUTg8eycS2kNF9l6w==, tarball: https://devsecops.mychery.com:8443/mirrors/npm/pkgproxy?proxy=964476165317263397&pkgName=warning&version=4.0.3&remote=aHR0cHM6Ly9yZWdpc3RyeS5ucG1taXJyb3IuY29tL3dhcm5pbmcvLS93YXJuaW5nLTQuMC4zLnRneg==}
@@ -4282,7 +4276,7 @@ snapshots:
   '@drauu/core@0.4.3':
     optional: true
 
-  '@element-plus/icons-vue@2.3.1(vue@3.5.18(typescript@5.4.5))':
+  '@element-plus/icons-vue@2.3.2(vue@3.5.18(typescript@5.4.5))':
     dependencies:
       vue: 3.5.18(typescript@5.4.5)
 
@@ -4476,6 +4470,12 @@ snapshots:
       '@iconify/types': 2.0.0
 
   '@iconify/types@2.0.0': {}
+
+  '@inquirer/external-editor@1.0.1(@types/node@20.19.9)':
+    dependencies:
+      '@types/node': 20.19.9
+      chardet: 2.1.0
+      iconv-lite: 0.6.3
 
   '@isaacs/cliui@8.0.2':
     dependencies:
@@ -5169,6 +5169,33 @@ snapshots:
       - '@vue/composition-api'
       - vue
 
+  '@wanxiang/wanxiang-mcp@1.0.37(@types/node@20.19.9)(@vue/composition-api@1.7.2(vue@3.5.18(typescript@5.4.5)))(typescript@5.4.5)(vue@3.5.18(typescript@5.4.5))':
+    dependencies:
+      '@babel/core': 7.28.0
+      '@babel/parser': 7.28.0
+      '@babel/traverse': 7.28.0
+      '@modelcontextprotocol/sdk': 1.17.3
+      '@vue/compiler-dom': 3.5.18
+      '@vue/compiler-sfc': 3.5.18
+      ajv: 8.17.1
+      axios: 1.11.0
+      chokidar: 3.6.0
+      commander: 11.1.0
+      cosmiconfig: 8.3.6(typescript@5.4.5)
+      element-plus: 2.10.7(@vue/composition-api@1.7.2(vue@3.5.18(typescript@5.4.5)))(vue@3.5.18(typescript@5.4.5))
+      execa: 8.0.1
+      fast-glob: 3.3.3
+      fs-extra: 11.3.1
+      inquirer: 8.2.7(@types/node@20.19.9)
+      picocolors: 1.1.1
+    transitivePeerDependencies:
+      - '@types/node'
+      - '@vue/composition-api'
+      - debug
+      - supports-color
+      - typescript
+      - vue
+
   '@xmldom/xmldom@0.9.8':
     optional: true
 
@@ -5399,7 +5426,7 @@ snapshots:
 
   character-entities-legacy@3.0.0: {}
 
-  chardet@0.7.0: {}
+  chardet@2.1.0: {}
 
   cheerio-select@1.6.0:
     dependencies:
@@ -5682,10 +5709,10 @@ snapshots:
 
   electron-to-chromium@1.5.194: {}
 
-  element-plus@2.10.5(@vue/composition-api@1.7.2(vue@3.5.18(typescript@5.4.5)))(vue@3.5.18(typescript@5.4.5)):
+  element-plus@2.10.7(@vue/composition-api@1.7.2(vue@3.5.18(typescript@5.4.5)))(vue@3.5.18(typescript@5.4.5)):
     dependencies:
       '@ctrl/tinycolor': 3.6.1
-      '@element-plus/icons-vue': 2.3.1(vue@3.5.18(typescript@5.4.5))
+      '@element-plus/icons-vue': 2.3.2(vue@3.5.18(typescript@5.4.5))
       '@floating-ui/dom': 1.7.3
       '@popperjs/core': '@sxzz/popperjs-es@2.11.7'
       '@types/lodash': 4.17.20
@@ -5976,19 +6003,13 @@ snapshots:
       router: 2.2.0
       send: 1.2.0
       serve-static: 2.2.0
-      statuses: 2.0.1
+      statuses: 2.0.2
       type-is: 2.0.1
       vary: 1.1.2
     transitivePeerDependencies:
       - supports-color
 
   exsolve@1.0.7: {}
-
-  external-editor@3.1.0:
-    dependencies:
-      chardet: 0.7.0
-      iconv-lite: 0.4.24
-      tmp: 0.0.33
 
   fast-deep-equal@3.1.3: {}
 
@@ -6035,7 +6056,7 @@ snapshots:
       escape-html: 1.0.3
       on-finished: 2.4.1
       parseurl: 1.3.3
-      statuses: 2.0.1
+      statuses: 2.0.2
     transitivePeerDependencies:
       - supports-color
 
@@ -6084,10 +6105,10 @@ snapshots:
 
   fs-constants@1.0.0: {}
 
-  fs-extra@11.3.0:
+  fs-extra@11.3.1:
     dependencies:
       graceful-fs: 4.2.11
-      jsonfile: 6.1.0
+      jsonfile: 6.2.0
       universalify: 2.0.1
 
   fs.realpath@1.0.0: {}
@@ -6249,10 +6270,6 @@ snapshots:
 
   human-signals@5.0.0: {}
 
-  iconv-lite@0.4.24:
-    dependencies:
-      safer-buffer: 2.1.2
-
   iconv-lite@0.6.3:
     dependencies:
       safer-buffer: 2.1.2
@@ -6291,13 +6308,13 @@ snapshots:
 
   ini@1.3.8: {}
 
-  inquirer@8.2.6:
+  inquirer@8.2.7(@types/node@20.19.9):
     dependencies:
+      '@inquirer/external-editor': 1.0.1(@types/node@20.19.9)
       ansi-escapes: 4.3.2
       chalk: 4.1.2
       cli-cursor: 3.1.0
       cli-width: 3.0.0
-      external-editor: 3.1.0
       figures: 3.2.0
       lodash: 4.17.21
       mute-stream: 0.0.8
@@ -6308,6 +6325,8 @@ snapshots:
       strip-ansi: 6.0.1
       through: 2.3.8
       wrap-ansi: 6.2.0
+    transitivePeerDependencies:
+      - '@types/node'
 
   ipaddr.js@1.9.1: {}
 
@@ -6381,7 +6400,7 @@ snapshots:
 
   json5@2.2.3: {}
 
-  jsonfile@6.1.0:
+  jsonfile@6.2.0:
     dependencies:
       universalify: 2.0.1
     optionalDependencies:
@@ -6793,8 +6812,6 @@ snapshots:
       log-symbols: 4.1.0
       strip-ansi: 6.0.1
       wcwidth: 1.0.1
-
-  os-tmpdir@1.0.2: {}
 
   p-limit@2.3.0:
     dependencies:
@@ -7245,7 +7262,7 @@ snapshots:
       ms: 2.1.3
       on-finished: 2.4.1
       range-parser: 1.2.1
-      statuses: 2.0.1
+      statuses: 2.0.2
     transitivePeerDependencies:
       - supports-color
 
@@ -7358,6 +7375,8 @@ snapshots:
     optional: true
 
   statuses@2.0.1: {}
+
+  statuses@2.0.2: {}
 
   std-env@3.9.0:
     optional: true
@@ -7489,10 +7508,6 @@ snapshots:
     dependencies:
       fdir: 6.4.6(picomatch@4.0.2)
       picomatch: 4.0.2
-
-  tmp@0.0.33:
-    dependencies:
-      os-tmpdir: 1.0.2
 
   to-regex-range@5.0.1:
     dependencies:
@@ -7805,32 +7820,6 @@ snapshots:
       '@vue/shared': 3.5.18
     optionalDependencies:
       typescript: 5.4.5
-
-  wanxiang-mcp@1.0.36(@vue/composition-api@1.7.2(vue@3.5.18(typescript@5.4.5)))(typescript@5.4.5)(vue@3.5.18(typescript@5.4.5)):
-    dependencies:
-      '@babel/core': 7.28.0
-      '@babel/parser': 7.28.0
-      '@babel/traverse': 7.28.0
-      '@modelcontextprotocol/sdk': 1.17.3
-      '@vue/compiler-dom': 3.5.18
-      '@vue/compiler-sfc': 3.5.18
-      ajv: 8.17.1
-      axios: 1.11.0
-      chokidar: 3.6.0
-      commander: 11.1.0
-      cosmiconfig: 8.3.6(typescript@5.4.5)
-      element-plus: 2.10.5(@vue/composition-api@1.7.2(vue@3.5.18(typescript@5.4.5)))(vue@3.5.18(typescript@5.4.5))
-      execa: 8.0.1
-      fast-glob: 3.3.3
-      fs-extra: 11.3.0
-      inquirer: 8.2.6
-      picocolors: 1.1.1
-    transitivePeerDependencies:
-      - '@vue/composition-api'
-      - debug
-      - supports-color
-      - typescript
-      - vue
 
   warning@4.0.3:
     dependencies:
