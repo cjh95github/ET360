@@ -1,13 +1,21 @@
 <script setup>
 import { FusedThemeConfig } from '@design-middle-center/fuse-design-vue'
 import Layout from '@/layouts/layout.vue'
-import { ref, onMounted, nextTick } from 'vue'
+import ManageLayout from '@/layouts/manageLayout.vue'
+import { ref, onMounted, nextTick, computed } from 'vue'
+import { useRoute } from 'vue-router'
 // import { initSDK, changeLocale } from '/chery-ui-sdk/chery-ui-sdk'
 // const defaultData = {
 //   colorPrimary: '#ff0000'
 // }
 // const data = ref(defaultData)
-
+const route = useRoute()
+console.log(route, 'ssssssss')
+// 计算当前路由是否在特定数组中
+const useManageLayout = computed(() => {
+  return managePage.value.some((name) => route.path?.toString().includes(name))
+})
+const managePage = ref(['compReuseOverview', 'businessComp'])
 const theme = ref({})
 onMounted(async () => {
   // initSDK(
@@ -70,7 +78,6 @@ onMounted(async () => {
   //   systemName: 'odin_global'
   // })
   // window.FuseThemeSDK.changeLocale('en')
-
   // window.FuseThemeSDK.initSDK((val) => {
   //   theme.value = { ...theme.value, ...val }
   // })
@@ -87,7 +94,6 @@ const setluange = (luanage) => {
   changeLocale(luanage)
   // window.FuseThemeSDK.changeLocale(luanage)
 }
-
 </script>
 
 <template>
@@ -99,7 +105,7 @@ const setluange = (luanage) => {
       token: { ...theme.token }
     }"
   >
-    <Layout />
+    <component :is="useManageLayout ? ManageLayout : Layout" />
   </FusedThemeConfig>
 </template>
 
