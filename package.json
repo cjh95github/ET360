@@ -16,7 +16,7 @@
     "dev": "vite --mode development",
     "build-check": "run-p type-check \"build-only {@}\" --",
     "preview": "vite preview",
-    "build:test": "vite build --mode test && npm run prebuild",
+    "build:test": "npm run prebuild && vite build --mode test",
     "build:production": "vite build --mode production",
     "type-check": "vue-tsc --build --force",
     "lint": "eslint . --ext .vue,.js,.jsx,.cjs,.mjs,.ts,.tsx,.cts,.mts --fix --ignore-path .gitignore",
