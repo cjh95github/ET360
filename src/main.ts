@@ -6,7 +6,6 @@ import { createPinia } from 'pinia'
 import Fused from '../fuse-design-vue/index.js'
 import App from './App.vue'
 import router from './router'
-import WebTracing from '@design-middle-center/web-tracing-vue'
 import { notification } from '../fuse-design-vue/index.js'
 import FusedBusiness from '../fuse-design-business/index.js'
 const app = createApp(App)
