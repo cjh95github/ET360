@@ -1,0 +1,49 @@
+/*
+ * @Author: panchen panchen1@mychery.com
+ * @Date: 2025-05-09 15:32:05
+ * @LastEditors: error: error: git config user.name & please set dead value or install git && error: git config user.email & please set dead value or install git & please set dead value or install git
+ * @LastEditTime: 2025-05-22 14:03:17
+ * @Description:
+ */
+import service from './service'
+const basePath = `/api/lib-stats`
+const baseMap = {
+  dev: 'https://superstar.mychery.com:6443' + basePath,
+  sit: 'https://superstar.mychery.com:6443' + basePath,
+  uat: 'https://superstar.mychery.com:6443' + basePath,
+  prod:'https://superstar.mychery.com:6443' + basePath,
+}
+export default {
+  /**
+   * 获取所有项目的组件库使用情况
+   * @param params
+   */
+  getAllProjectsLibUsages: (params) => {
+    return service({
+      url:  `${baseMap.dev}/getAllProjectsLibUsages`,
+      params,
+      method: 'get'
+    })
+  },
+  addToken: (data) => {
+    return service({
+      url: '/api/addToken',
+      data,
+      method: 'post'
+    })
+  },
+  updateToken: (data) => {
+    return service({
+      url: '/api/updateToken',
+      data,
+      method: 'post'
+    })
+  },
+  removeToken: (data) => {
+    return service({
+      url: '/api/removeToken',
+      data,
+      method: 'post'
+    })
+  },
+}
