@@ -43,6 +43,7 @@
     <Modal title="视频教程" v-model:open="diaVisible" width="800px">
       <div class="dialog-content" style="height: 600px">
         <video
+          style="width: 100%"
           src="https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/iChery20250829-144923.mp4"
           controls
         ></video>
