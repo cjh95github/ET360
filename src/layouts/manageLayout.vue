@@ -62,7 +62,7 @@ const onMenuClick = (e) => {
         />
       </Sider>
       <Layout style="padding: 24px">
-        <Content style="background: #fff; min-height: 280px">
+        <Content style="min-height: 280px">
           <RouterView />
         </Content>
       </Layout>

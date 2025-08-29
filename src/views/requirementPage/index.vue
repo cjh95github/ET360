@@ -3,22 +3,22 @@
     <!--高效高质-->
     <div class="page-quality">
       <div class="page-quality--bkg">
-        <img :src="requirementPageBkg" alt="" class="common-img">
+        <img :src="requirementPageBkg" alt="" class="common-img" />
       </div>
       <div class="page-quality--content">
         <div class="page-quality--wrap">
-          <div class="page-quality--title">
-            高效高质&nbsp;&nbsp;助力业务增长
-          </div>
+          <div class="page-quality--title">高效高质&nbsp;&nbsp;助力业务增长</div>
           <div class="page-quality--desc">
             我们是集团的设计体验中枢，连接品牌、产品与用户，用体验设计赋能商业成长。
           </div>
           <div class="page-quality--submit">
             <div class="btn-wrap">
-              <a-button type="primary" size="large" class="btn-quality" @click="handleSubmit">提交设计需求</a-button>
+              <a-button type="primary" size="large" class="btn-quality" @click="handleSubmit"
+                >提交设计需求</a-button
+              >
               <span class="btn-link" @click="handleOpenDia" @mouseover="handleHover">
                 <span class="link-title">视频教程</span>
-                <span class="arrow-right"/>
+                <span class="arrow-right" />
               </span>
             </div>
           </div>
@@ -31,32 +31,35 @@
       <div class="page-competency--content">
         <div class="card-item" v-for="(item, idx) in competencyCardList" :key="`#${idx}`">
           <div class="card-item--img-box">
-            <img :src="item.imgSrc" alt="" class="common-img">
+            <img :src="item.imgSrc" alt="" class="common-img" />
           </div>
           <div class="card-item--footer">
-            <div class="title">{{item.title}}</div>
-            <div class="sub-title">{{item.subTitle}}</div>
+            <div class="title">{{ item.title }}</div>
+            <div class="sub-title">{{ item.subTitle }}</div>
           </div>
         </div>
       </div>
     </div>
-    <Modal title="视频教程"  v-model:open="diaVisible" width="800px" >
-      <div class="dialog-content" style="height: 600px;">
-        <video src="https://fusedesign.oss-cn-beijing.aliyuncs.com/requirement/requirement-video.mp4" controls></video>
+    <Modal title="视频教程" v-model:open="diaVisible" width="800px">
+      <div class="dialog-content" style="height: 600px">
+        <video
+          src="https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/iChery20250829-144923.mp4"
+          controls
+        ></video>
       </div>
     </Modal>
   </div>
 </template>
 <script setup>
-import { ref, onUnmounted} from "vue";
+import { ref, onUnmounted } from 'vue'
 import { Modal } from '@design-middle-center/fuse-design-vue'
-import requirementPageBkg from '@/assets/images/requirement/requirement-page-bkg.webp';
-import design from '@/assets/images/requirement/design.webp';
-import innovation from '@/assets/images/requirement/innovation.webp';
-import ai from '@/assets/images/requirement/ai.webp';
-import brand from '@/assets/images/requirement/brand.webp';
-import arrowRight from '@/assets/images/requirement/arrow-right.webp';
-import arrowRightHover from '@/assets/images/requirement/arrow-right-hover.webp';
+import requirementPageBkg from '@/assets/images/requirement/requirement-page-bkg.webp'
+import design from '@/assets/images/requirement/design.webp'
+import innovation from '@/assets/images/requirement/innovation.webp'
+import ai from '@/assets/images/requirement/ai.webp'
+import brand from '@/assets/images/requirement/brand.webp'
+import arrowRight from '@/assets/images/requirement/arrow-right.webp'
+import arrowRightHover from '@/assets/images/requirement/arrow-right-hover.webp'
 import { useMainStore } from '@/stores/main.ts'
 const useMain = useMainStore()
 const competencyCardList = ref([
@@ -81,44 +84,47 @@ const competencyCardList = ref([
     subTitle: '包装设计/品牌规范/KV系统'
   }
 ])
-const diaVisible = ref(false);
-const handleSubmit = ()=>{
-  window.open('https://project.feishu.cn/ijt0yo/story/create?parentUrl=%2Fijt0yo%2Fstory%2Fhomepage', "_blank")
+const diaVisible = ref(false)
+const handleSubmit = () => {
+  window.open(
+    'https://project.feishu.cn/ijt0yo/story/create?parentUrl=%2Fijt0yo%2Fstory%2Fhomepage',
+    '_blank'
+  )
 }
 initData()
-const handleOpenDia = ()=>{
+const handleOpenDia = () => {
   diaVisible.value = true
 }
-function initData (){
+function initData() {
   useMain.setAllBlackStatus(true)
   useMain.setHeaderLogoClass('requirement-page-header-logo')
 }
-onUnmounted(()=>{
+onUnmounted(() => {
   useMain.setAllBlackStatus(false)
   useMain.setHeaderLogoClass('')
 })
 </script>
 <style scoped lang="scss">
-.requirement-page{
+.requirement-page {
   position: relative;
   min-height: 100vh;
   background: #fff;
 }
-.page-quality{
+.page-quality {
   position: relative;
   height: 100vh;
-  &--bkg{
+  &--bkg {
     position: absolute;
     display: inline-block;
     width: 100%;
     height: 100%;
-    .common-img{
+    .common-img {
       width: 100%;
       height: 100%;
       object-fit: cover;
     }
   }
-  &--content{
+  &--content {
     position: absolute;
     display: flex;
     height: 100%;
@@ -126,9 +132,8 @@ onUnmounted(()=>{
     justify-content: center;
     align-items: flex-start;
     margin: 0 110px;
-
   }
-  &--wrap{
+  &--wrap {
     width: 100%;
     height: 100%;
     display: flex;
@@ -136,56 +141,56 @@ onUnmounted(()=>{
     justify-content: center;
     align-items: flex-start;
   }
-  &--title{
-    font-size:64px;
+  &--title {
+    font-size: 64px;
     font-weight: 520;
     line-height: 1.5;
     color: rgba(0, 0, 0, 0.9);
   }
-  &--desc{
+  &--desc {
     font-size: 24px;
     font-weight: 330;
     line-height: 1.5;
     color: rgba(0, 0, 0, 0.7);
     margin-top: 36px;
   }
-  &--submit{
+  &--submit {
     margin-top: 56px;
-    .btn-wrap{
-      .btn-quality{
+    .btn-wrap {
+      .btn-quality {
         height: 54px;
         font-size: 20px;
         padding: 0 72px;
         border-radius: 4px !important;
       }
-      .btn-link{
-        .link-title{
+      .btn-link {
+        .link-title {
           font-size: 20px;
           font-weight: 330;
           line-height: normal;
           letter-spacing: 0;
-          color: rgba(0,0,0,0.7);
-          border-bottom: 2px solid rgba(0,0,0,0.7);
+          color: rgba(0, 0, 0, 0.7);
+          border-bottom: 2px solid rgba(0, 0, 0, 0.7);
           cursor: pointer;
           margin-left: 46px;
         }
-        .arrow-right{
+        .arrow-right {
           background-image: url('/src/assets/images/requirement/arrow-right.webp');
           background-repeat: no-repeat;
           background-position: center;
           background-size: cover;
           display: inline-block;
           margin-left: 14px;
-          width:20px ;
-          height:7px ;
+          width: 20px;
+          height: 7px;
           cursor: pointer;
         }
-        &:hover{
-          .link-title{
-            color: #176BF8;
-            border-bottom-color: #176BF8;
+        &:hover {
+          .link-title {
+            color: #176bf8;
+            border-bottom-color: #176bf8;
           }
-          .arrow-right{
+          .arrow-right {
             background-image: url('/src/assets/images/requirement/arrow-right-hover.webp');
           }
         }
@@ -193,54 +198,54 @@ onUnmounted(()=>{
     }
   }
 }
-.page-competency{
+.page-competency {
   position: relative;
   height: auto;
-  background-color: rgb(250,250,250);
+  background-color: rgb(250, 250, 250);
   padding: 100px 56px 120px;
-  &--title{
+  &--title {
     font-size: 36px;
     line-height: 1.5;
     padding-bottom: 64px;
     text-align: center;
   }
-  &--content{
+  &--content {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
     gap: 14px;
-    .card-item{
+    .card-item {
       flex: 1;
       width: 100%;
       height: 322px;
       background-color: #fff;
       padding-left: 32px;
 
-      &--img-box{
+      &--img-box {
         display: block;
         width: 42px;
         height: 42px;
         margin-top: 72px;
-        .common-img{
+        .common-img {
           display: inline-block;
           width: 100%;
           height: 100%;
           object-fit: contain;
         }
       }
-      &--footer{
-        .title{
+      &--footer {
+        .title {
           font-size: 24px;
           font-weight: 380;
           margin-top: 64px;
           color: rgba(0, 0, 0, 0.9);
         }
-        .sub-title{
-          font-size: 14px;;
+        .sub-title {
+          font-size: 14px;
           margin-top: 12px;
           margin-bottom: 78px;
-          color: #3D3D3D;
+          color: #3d3d3d;
         }
       }
     }
