@@ -38,8 +38,5 @@ onUnmounted(()=>{
   min-height: 100vh;
   width: 100%;
   background-color: #f5f5f5;
-  h1{
-    margin-top: 80px;
-  }
 }
 </style>
