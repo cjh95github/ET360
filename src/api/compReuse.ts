@@ -11,7 +11,7 @@ const baseMap = {
   dev: 'https://superstar.mychery.com:6443' + basePath,
   sit: 'https://superstar.mychery.com:6443' + basePath,
   uat: 'https://superstar.mychery.com:6443' + basePath,
-  prod:'https://superstar.mychery.com:6443' + basePath,
+  prod: 'https://superstar.mychery.com:6443' + basePath
 }
 export default {
   /**
@@ -20,11 +20,34 @@ export default {
    */
   getAllProjectsLibUsages: (params) => {
     return service({
-      url:  `${baseMap.dev}/getAllProjectsLibUsages`,
+      url: `${baseMap.dev}/getAllProjectsLibUsages`,
       params,
       method: 'get'
     })
   },
+  /**
+   * 根据组件库名称获取所有项目最近一次提交的统计数据
+   * @param params
+   */
+  getLatestStatsByLibName: (params) => {
+    return service({
+      url: `${baseMap.dev}/getLatestStatsByLibName`,
+      params,
+      method: 'get'
+    })
+  },
+  /**
+   * 获取所有项目的数据
+   * @param params
+   */
+  getAllProjectsData: (params) => {
+    return service({
+      url: `${baseMap.dev}/getAllProjectsData`,
+      params,
+      method: 'get'
+    })
+  },
+
   addToken: (data) => {
     return service({
       url: '/api/addToken',
@@ -45,5 +68,5 @@ export default {
       data,
       method: 'post'
     })
-  },
+  }
 }

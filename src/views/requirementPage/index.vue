@@ -43,16 +43,18 @@
     <Modal title="视频教程" v-model:open="diaVisible" width="800px">
       <div class="dialog-content" style="height: 600px">
         <video
+          ref="videoPlayer"
+          controls
+          autoplay
           style="width: 100%"
           src="https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/iChery20250829-144923.mp4"
-          controls
         ></video>
       </div>
     </Modal>
   </div>
 </template>
 <script setup>
-import { ref, onUnmounted } from 'vue'
+import { ref, onUnmounted, watch, nextTick } from 'vue'
 import { Modal } from '@design-middle-center/fuse-design-vue'
 import requirementPageBkg from '@/assets/images/requirement/requirement-page-bkg.webp'
 import design from '@/assets/images/requirement/design.webp'
@@ -63,6 +65,7 @@ import arrowRight from '@/assets/images/requirement/arrow-right.webp'
 import arrowRightHover from '@/assets/images/requirement/arrow-right-hover.webp'
 import { useMainStore } from '@/stores/main.ts'
 const useMain = useMainStore()
+const videoPlayer = ref(null)
 const competencyCardList = ref([
   {
     imgSrc: design,
@@ -96,6 +99,25 @@ initData()
 const handleOpenDia = () => {
   diaVisible.value = true
 }
+watch(diaVisible, (newValue) => {
+  nextTick(() => {
+    if (newValue && videoPlayer.value) {
+      videoPlayer.value.play()
+      if (videoPlayer.value.requestFullscreen) {
+        videoPlayer.value.requestFullscreen()
+      } else if (videoPlayer.value.mozRequestFullScreen) {
+        /* Firefox */
+        videoPlayer.value.mozRequestFullScreen()
+      } else if (videoPlayer.value.webkitRequestFullscreen) {
+        /* Chrome, Safari & Opera */
+        videoPlayer.value.webkitRequestFullscreen()
+      } else if (videoPlayer.value.msRequestFullscreen) {
+        /* IE/Edge */
+        videoPlayer.value.msRequestFullscreen()
+      }
+    }
+  })
+})
 function initData() {
   useMain.setAllBlackStatus(true)
   useMain.setHeaderLogoClass('requirement-page-header-logo')
