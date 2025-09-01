@@ -9,7 +9,6 @@
 <script setup>
 import { onUnmounted } from 'vue'
 import { useMainStore } from '@/stores/main.ts'
-// import { MyButton } from '@design-middle-center/fuse-design-business'
 const useMain = useMainStore()
 initData()
 function initData (){
