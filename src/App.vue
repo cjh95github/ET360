@@ -15,7 +15,7 @@ console.log(route, 'ssssssss')
 const useManageLayout = computed(() => {
   return managePage.value.some((name) => route.path?.toString().includes(name))
 })
-const managePage = ref(['compReuseOverview', 'businessComp'])
+const managePage = ref(['compReuseOverview', 'businessComp','buriedPoint'])
 const theme = ref({})
 onMounted(async () => {
   // initSDK(
