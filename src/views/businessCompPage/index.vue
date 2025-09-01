@@ -1,13 +1,10 @@
 <template>
-<div class="business-page">
-  <h1>业务组件</h1>
-  <MyButton>测试按钮1</MyButton>
-  <br>
-  <my-button>测试按钮2</my-button>
-</div>
+  <div class="configQuestionnaire">
+  </div>
 </template>
-<script setup>
-import { onUnmounted } from 'vue'
+<script setup lang="ts">
+import { onMounted, onUnmounted } from "vue";
+import { initSDK } from '/chery-questionnaire-sdk/chery-questionnaire-sdk';
 import { useMainStore } from '@/stores/main.ts'
 const useMain = useMainStore()
 initData()
@@ -19,15 +16,18 @@ onUnmounted(()=>{
   useMain.setAllBlackStatus(false)
   useMain.setHeaderLogoClass('')
 })
+onMounted(() => { 
+  initSDK('ConfigQuestionnaire', (data) => {
+      console.log('Drawer1 数据变化', data)
+  }, { domElement: ".configQuestionnaire" })
+})
 </script>
-<style scoped lang="scss">
-.business-page {
-  position: relative;
-  min-height: 100vh;
+<style scoped>
+.skin-test {
   width: 100%;
-  background-color: #f5f5f5;
-  h1{
-    margin-top: 80px;
-  }
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 </style>
