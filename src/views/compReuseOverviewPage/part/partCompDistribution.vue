@@ -26,6 +26,7 @@
 <script setup>
 import { onMounted, ref, reactive, onBeforeUnmount } from 'vue'
 import { Chart } from '@antv/g2'
+import api from '@/api/compReuse.ts'
 const refLeftChat = ref(null)
 const refRightChat = ref(null)
 let refLeftChatInstance = reactive(null)
@@ -33,6 +34,7 @@ let refRightChatInstance = reactive(null)
 const selectValue = ref('')
 const selectOptions = ref([])
 const initData = () => {
+  api.getAllProjectsLibUsages()
   selectOptions.value = [
     {
       value: '"@wanxiang/wanxiang-website"',

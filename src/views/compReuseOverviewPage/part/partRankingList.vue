@@ -15,6 +15,8 @@
 <script setup>
 import { onMounted, ref, reactive, onBeforeUnmount } from 'vue'
 import { Chart } from '@antv/g2'
+import { Pie } from '@antv/g2plot'
+import api from '@/api/compReuse.ts'
 const refLeftChat = ref(null)
 const refRightChat = ref(null)
 let refLeftChatInstance = reactive(null)
@@ -24,10 +26,6 @@ const chartInit = () => {
     container: refLeftChat.value,
     autoFit: true
   })
-  refRightChatInstance = new Chart({
-    container: refRightChat.value,
-    autoFit: true
-  })
 }
 const destroyChart = () => {
   refLeftChatInstance.destroy()
@@ -35,121 +33,184 @@ const destroyChart = () => {
 }
 const setLeftChartData = () => {
   refLeftChatInstance.coordinate({ transform: [{ type: 'transpose' }] })
-  const data = [
+  // api.getAllProjectsLibUsages()
+  const originData = [
     {
-      "projectName": "@wanxiang/wanxiang-website",
-      "libName": "@wanxiang/chery-b-ui",
-      "libVersion": "unknown",
-      "totalLibUsages": 651,
-      "latestCreateAt": "2025-08-18T10:24:25.000Z"
+      projectName: '@wanxiang/wanxiang-website',
+      libName: '@wanxiang/chery-b-ui',
+      libVersion: 'unknown',
+      totalLibUsages: 651,
+      latestCreateAt: '2025-08-18T10:24:25.000Z'
     },
     {
-      "projectName": "@wanxiang/wanxiang-website",
-      "libName": "ant-design-vue",
-      "libVersion": "4.2.6",
-      "totalLibUsages": 32,
-      "latestCreateAt": "2025-08-18T09:49:59.000Z"
+      projectName: '@wanxiang/wanxiang-website',
+      libName: 'ant-design-vue',
+      libVersion: '4.2.6',
+      totalLibUsages: 32,
+      latestCreateAt: '2025-08-18T09:49:59.000Z'
     },
     {
-      "projectName": "fused-design",
-      "libName": "@design-middle-center/fuse-design-vue",
-      "libVersion": "0.0.17",
-      "totalLibUsages": 613,
-      "latestCreateAt": "2025-08-18T12:22:30.000Z"
+      projectName: 'fused-design',
+      libName: '@design-middle-center/fuse-design-vue',
+      libVersion: '0.0.17',
+      totalLibUsages: 671,
+      latestCreateAt: '2025-08-21T11:10:04.000Z'
+    },
+    {
+      projectName: 'icar-official-website',
+      libName: '@design-middle-center/fuse-design-vue',
+      libVersion: '0.0.17',
+      totalLibUsages: 928,
+      latestCreateAt: '2025-08-22T02:37:28.000Z'
     }
   ]
-  console.log("getAllProjectsLibUsages:", data)
+  const data = filterAndSumByKey(originData, 'libName', 'totalLibUsages')
+  console.log('getAllProjectsLibUsages:', data)
   refLeftChatInstance
     .interval()
     .data(data)
     .transform({ type: 'sortX', reverse: true })
-    .encode({ x: "libName", y: "totalLibUsages" })
+    .encode({ x: 'libName', y: 'totalLibUsages' })
     .axis('x', {
       title: '组件包名称',
-      labelFormatter: (text) => text.slice(0, 10) + '...', // 仅显示前5个字符
+      labelFormatter: (text) => text.slice(0, 10) + '...' // 仅显示前5个字符
     })
     .axis('y', {
-      title: '使用次数(次)',
+      title: '所有项目总使用次数(次)',
       label: {
-        formatter: (text) => text.slice(0, 5) + '...', // 仅显示前5个字符
-      },
+        formatter: (text) => text.slice(0, 5) + '...' // 仅显示前5个字符
+      }
     })
     .label({
       text: 'totalLibUsages',
       textAlign: (d) => (+d.totalLibUsages > 100 ? 'right' : 'start'),
       fill: (d) => (+d.totalLibUsages > 100 ? '#fff' : '#000'),
-      dx: (d) => (+d.totalLibUsages >100? -5 : 5)
+      dx: (d) => (+d.totalLibUsages > 100 ? -5 : 5)
     })
     .tooltip({
       items: [
         (d, i, data, column) => ({
-          name: '使用总数',
-          value: column.y.value[i],
-        }),
-      ],
+          name: '使用总次数',
+          value: column.y.value[i]
+        })
+      ]
     })
   refLeftChatInstance.render()
 }
 const setRightChartData = () => {
-  refRightChatInstance.coordinate({ transform: [{ type: 'transpose' }] })
-  const data = [
+  // const data = [
+  //   { projectName: '分类一', totalLibUsages: 27 },
+  //   { projectName: '分类二', totalLibUsages: 25 },
+  //   { projectName: '分类三', totalLibUsages: 18 },
+  //   { projectName: '分类四', totalLibUsages: 15 },
+  //   { projectName: '分类五', totalLibUsages: 10 },
+  //   { projectName: '其他', totalLibUsages: 5 },
+  // ];
+  const originData = [
     {
-      "projectName": "@wanxiang/wanxiang-website",
-      "libName": "@wanxiang/chery-b-ui",
-      "libVersion": "unknown",
-      "totalLibUsages": 1,
-      "latestCreateAt": "2025-08-18T10:24:25.000Z"
+      projectName: '@wanxiang/wanxiang-website',
+      libName: '@wanxiang/chery-b-ui',
+      libVersion: 'unknown',
+      totalLibUsages: 651,
+      latestCreateAt: '2025-08-18T10:24:25.000Z'
     },
     {
-      "projectName": "@wanxiang/wanxiang-website",
-      "libName": "ant-design-vue",
-      "libVersion": "4.2.6",
-      "totalLibUsages": 2,
-      "latestCreateAt": "2025-08-18T09:49:59.000Z"
+      projectName: '@wanxiang/wanxiang-website',
+      libName: 'ant-design-vue',
+      libVersion: '4.2.6',
+      totalLibUsages: 32,
+      latestCreateAt: '2025-08-18T09:49:59.000Z'
     },
     {
-      "projectName": "fused-design",
-      "libName": "@design-middle-center/fuse-design-vue",
-      "libVersion": "0.0.17",
-      "totalLibUsages": 1,
-      "latestCreateAt": "2025-08-18T12:22:30.000Z"
+      projectName: 'fused-design',
+      libName: '@design-middle-center/fuse-design-vue',
+      libVersion: '0.0.17',
+      totalLibUsages: 671,
+      latestCreateAt: '2025-08-21T11:10:04.000Z'
+    },
+    {
+      projectName: 'icar-official-website',
+      libName: '@design-middle-center/fuse-design-vue',
+      libVersion: '0.0.17',
+      totalLibUsages: 928,
+      latestCreateAt: '2025-08-22T02:37:28.000Z'
     }
   ]
-  refRightChatInstance
-    .interval()
-    .data(data)
-    .transform({ type: 'sortX', reverse: true })
-    .encode({ x: "libName", y: "totalLibUsages" })
-    .axis('x', {
-      title: '组件包名称',
-      labelFormatter: (text) => text.slice(0, 10) + '...', // 仅显示前5个字符
-    })
-    .axis('y', {
-      title: '项目数(次)',
-      label: {
-        formatter: (text) => text.slice(0, 5) + '...', // 仅显示前5个字符
+  const data = calculatePercentages(originData)
+  console.log('getAllProjectsLibUsages:', data)
+  const piePlot = new Pie(refRightChat.value, {
+    appendPadding: 10,
+    data,
+    angleField: 'useTimer',
+    colorField: 'projectName',
+    radius: 0.75,
+    label: {
+      type: 'spider',
+      labelHeight: 28,
+      content: '{name}\n{percentage}'
+    },
+    interactions: [{ type: 'pie-legend-active' }, { type: 'element-active' }],
+    tooltip: {
+      // 明确指定需要哪些字段到 tooltip 中
+      fields: ['projectName', 'useTimer'],
+      // 对字段进行格式化
+      formatter: (datum) => {
+        // datum 是原始数据记录
+        return { name: '项目：', value: `${datum.projectName}使用了${datum.useTimer} 次` };
       },
+    },
+  })
+
+  piePlot.render()
+}
+const filterAndSumByKey = (array, groupKey, sumKey) => {
+  const result = {}
+
+  // 遍历数组，按groupKey分组并求和
+  array.forEach((item) => {
+    const groupValue = item[groupKey]
+
+    if (!result[groupValue]) {
+      // 如果是新分组，创建新对象（复制原对象的所有属性）
+      result[groupValue] = { ...item }
+    } else {
+      // 如果分组已存在，累加sumKey的值
+      result[groupValue][sumKey] = (result[groupValue][sumKey] || 0) + (item[sumKey] || 0)
+    }
+  })
+
+  // 将结果对象转换为数组
+  return Object.values(result)
+}
+const calculatePercentages = (data) => {
+  // 计算总和
+  // 使用次数
+  const dataTimerMap = data.reduce((map, item) => {
+    const { projectName, libName } = item
+    // 如果Map中还没有这个userId，就初始化一个空的Set
+    if (!map.has(projectName)) {
+      map.set(projectName, new Set())
+    }
+    // 将当前商品添加到对应用户的Set中（Set会自动去重）
+    map.get(projectName).add(libName)
+    return map
+  }, new Map()) // 初始值是一个空的Map
+  // 2. 将Map转换为易于阅读的对象形式
+  // console.log(dataTimerMap)
+  const result = []
+  for (let [userId, productSet] of dataTimerMap) {
+    result.push({
+      projectName: userId,
+      useTimer: productSet.size
     })
-    .scale('y', {
-      type: 'linear', // 使用线性比例尺
-      nice: true,
-      domain: [0, 100], // 自定义设置比例尺的范围，需要显式设置
-    })
-    .label({
-      text: 'totalLibUsages',
-      textAlign: (d) => (+d.totalLibUsages > 100 ? 'right' : 'start'),
-      fill: (d) => (+d.totalLibUsages > 100 ? '#fff' : '#000'),
-      dx: (d) => (+d.totalLibUsages >100? -5 : 5)
-    })
-    .tooltip({
-      items: [
-        (d, i, data, column) => ({
-          name: '项目使用总数',
-          value: column.y.value[i].toFixed(1),
-        }),
-      ],
-    })
-  refRightChatInstance.render()
+  }
+  const total = result.reduce((sum, item) => sum + item.useTimer, 0)
+
+  // 计算每个元素的百分比
+  return result.map((item) => ({
+    ...item,
+    percentage: Number(total === 0 ? 0 : ((item.useTimer / total) * 100).toFixed(2))
+  }))
 }
 onMounted(() => {
   chartInit()
