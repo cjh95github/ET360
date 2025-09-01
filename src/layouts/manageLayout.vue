@@ -34,10 +34,18 @@ const menuItems = ref([
   {
     key: '3',
     icon: () => h(NotificationOutlined),
-    label: '埋点中心'
+    label: '埋点中心',
+    children: [
+      {
+        key: '3-1',
+        label: '埋点统计',
+        path: '/buriedPoint'
+      }
+    ]
   }
 ])
 const onMenuClick = (e) => {
+  console.log('Menu item clicked:', e)
   if (e.item.path) {
     router.push({ path: e.item.path })
   }
