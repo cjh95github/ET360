@@ -53,7 +53,7 @@ const onMenuClick = (e) => {
 </script>
 
 <template>
-  <Layout style="min-height: 100vh">
+  <Layout style="min-height: 100vh; min-width: 1440px">
     <Header
       style="background: #001529; color: white; padding: 0 20px; display: flex; align-items: center"
     >

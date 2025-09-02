@@ -1,14 +1,14 @@
 <!--项目使用组件分布-->
 <template>
-  <div class="part-header">
-    <h1>组件使用排行榜</h1>
-  </div>
-  <div class="part-content">
+  <div class="ranking-container">
     <div class="left">
-      <div ref="refLeftChat"></div>
+      <div class="part-header">
+        <h1>组件库复用排行榜</h1>
+      </div>
+      <div ref="refLeftChat" style="height: 400px"></div>
     </div>
     <div class="right">
-      <div ref="refRightChat"></div>
+      <div ref="refRightChat" style="height: 400px"></div>
     </div>
   </div>
 </template>
@@ -69,14 +69,14 @@ const setLeftChartData = () => {
   refLeftChatInstance
     .interval()
     .data(data)
-    .transform({ type: 'sortX', reverse: true })
+    .transform({ type: 'sortX', by: 'y', reverse: true })
     .encode({ x: 'libName', y: 'totalLibUsages' })
     .axis('x', {
       title: '组件包名称',
       labelFormatter: (text) => text.slice(0, 10) + '...' // 仅显示前5个字符
     })
     .axis('y', {
-      title: '所有项目总使用次数(次)',
+      title: '项目总使用次数(次)',
       label: {
         formatter: (text) => text.slice(0, 5) + '...' // 仅显示前5个字符
       }
@@ -90,7 +90,7 @@ const setLeftChartData = () => {
     .tooltip({
       items: [
         (d, i, data, column) => ({
-          name: '使用总次数',
+          name: '复用总次数',
           value: column.y.value[i]
         })
       ]
@@ -125,15 +125,15 @@ const setRightChartData = () => {
       projectName: 'fused-design',
       libName: '@design-middle-center/fuse-design-vue',
       libVersion: '0.0.17',
-      totalLibUsages: 671,
-      latestCreateAt: '2025-08-21T11:10:04.000Z'
+      totalLibUsages: 787,
+      latestCreateAt: '2025-08-29T07:23:05.000Z'
     },
     {
       projectName: 'icar-official-website',
       libName: '@design-middle-center/fuse-design-vue',
       libVersion: '0.0.17',
-      totalLibUsages: 928,
-      latestCreateAt: '2025-08-22T02:37:28.000Z'
+      totalLibUsages: 1044,
+      latestCreateAt: '2025-08-28T12:10:26.000Z'
     }
   ]
   const data = calculatePercentages(originData)
@@ -141,6 +141,7 @@ const setRightChartData = () => {
   const piePlot = new Pie(refRightChat.value, {
     appendPadding: 10,
     data,
+    color: ['#E4F5FF', '#E1FFED', '#EDECFF'],
     angleField: 'useTimer',
     colorField: 'projectName',
     radius: 0.75,
@@ -149,6 +150,17 @@ const setRightChartData = () => {
       labelHeight: 28,
       content: '{name}\n{percentage}'
     },
+    state: {
+      active: {
+        style: {
+          stroke: '#f0f0f0',
+          lineWidth: 2
+        }
+      }
+    },
+    legend: {
+      position: 'bottom'
+    },
     interactions: [{ type: 'pie-legend-active' }, { type: 'element-active' }],
     tooltip: {
       // 明确指定需要哪些字段到 tooltip 中
@@ -156,9 +168,9 @@ const setRightChartData = () => {
       // 对字段进行格式化
       formatter: (datum) => {
         // datum 是原始数据记录
-        return { name: '项目：', value: `${datum.projectName}使用了${datum.useTimer} 次` };
-      },
-    },
+        return { name: '项目', value: `${datum.projectName}使用了${datum.useTimer} 次` }
+      }
+    }
   })
 
   piePlot.render()
@@ -222,24 +234,24 @@ onBeforeUnmount(() => {
 })
 </script>
 <style scoped lang="scss">
+.ranking-container {
+  width: 100%;
+  padding: 16px;
+  background: #fff;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  .left {
+    width: calc(50% - 8px);
+  }
+  .right {
+    width: calc(50% - 8px);
+  }
+}
 .part-header {
   h1 {
     padding: 8px;
-  }
-}
-.part-content {
-  height: 100%;
-  width: 100%;
-  display: flex;
-  padding-top: 8px;
-
-  .left {
-    height: 600px;
-    width: 50%;
-  }
-  .right {
-    height: 600px;
-    width: 50%;
   }
 }
 </style>

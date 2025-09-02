@@ -40,21 +40,22 @@
         </div>
       </div>
     </div>
-    <Modal title="视频教程" v-model:open="diaVisible" width="800px">
-      <div class="dialog-content" style="height: 600px">
+    <div v-show="diaVisible" class="dialog-mask">
+      <div class="close-icon" @click="diaVisible = false">X</div>
+      <div class="dialog-content">
         <video
           ref="videoPlayer"
           controls
           autoplay
-          style="width: 100%"
+          style="width: 100%; height: 100%"
           src="https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/iChery20250829-144923.mp4"
         ></video>
       </div>
-    </Modal>
+    </div>
   </div>
 </template>
 <script setup>
-import { ref, onUnmounted, watch, nextTick } from 'vue'
+import { ref, onUnmounted, nextTick } from 'vue'
 import { Modal } from '@design-middle-center/fuse-design-vue'
 import requirementPageBkg from '@/assets/images/requirement/requirement-page-bkg.webp'
 import design from '@/assets/images/requirement/design.webp'
@@ -99,25 +100,7 @@ initData()
 const handleOpenDia = () => {
   diaVisible.value = true
 }
-watch(diaVisible, (newValue) => {
-  nextTick(() => {
-    if (newValue && videoPlayer.value) {
-      videoPlayer.value.play()
-      if (videoPlayer.value.requestFullscreen) {
-        videoPlayer.value.requestFullscreen()
-      } else if (videoPlayer.value.mozRequestFullScreen) {
-        /* Firefox */
-        videoPlayer.value.mozRequestFullScreen()
-      } else if (videoPlayer.value.webkitRequestFullscreen) {
-        /* Chrome, Safari & Opera */
-        videoPlayer.value.webkitRequestFullscreen()
-      } else if (videoPlayer.value.msRequestFullscreen) {
-        /* IE/Edge */
-        videoPlayer.value.msRequestFullscreen()
-      }
-    }
-  })
-})
+
 function initData() {
   useMain.setAllBlackStatus(true)
   useMain.setHeaderLogoClass('requirement-page-header-logo')
@@ -272,6 +255,33 @@ onUnmounted(() => {
         }
       }
     }
+  }
+}
+.dialog-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 99999;
+  background-color: rgba(0, 0, 0, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  .close-icon {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 24px;
+    color: #fff;
+    cursor: pointer;
+  }
+  .dialog-content {
+    background: #000000;
+    video {
+      max-height: 80vh;
+    }
+    width: 80vw;
   }
 }
 </style>

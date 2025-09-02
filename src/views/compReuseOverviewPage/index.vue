@@ -1,8 +1,11 @@
 <template>
   <div class="reuse-overview-page">
-   <div>
-     <partRankingList></partRankingList>
-   </div>
+    <div>
+      <partOverview></partOverview>
+    </div>
+    <div>
+      <partRankingList></partRankingList>
+    </div>
     <div>
       <partCompDistribution></partCompDistribution>
     </div>
@@ -16,6 +19,7 @@
 </template>
 <script setup>
 import partRankingList from './part/partRankingList.vue'
+import partOverview from './part/partOverview.vue'
 import partCompDistribution from './part/partCompDistribution.vue'
 import partDeepAnalysis from './part/partDeepAnalysis.vue'
 import partTrendAnalysis from './part/partTrendAnalysis.vue'
@@ -23,11 +27,11 @@ import { onUnmounted } from 'vue'
 import { useMainStore } from '@/stores/main.ts'
 const useMain = useMainStore()
 initData()
-function initData (){
+function initData() {
   // useMain.setAllBlackStatus(true)
   // useMain.setHeaderLogoClass('requirement-page-header-logo')
 }
-onUnmounted(()=>{
+onUnmounted(() => {
   // useMain.setAllBlackStatus(false)
   // useMain.setHeaderLogoClass('')
 })
