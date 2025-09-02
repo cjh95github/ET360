@@ -8,15 +8,21 @@
       <div ref="refLeftChat" style="height: 400px"></div>
     </div>
     <div class="right">
+      <div class="part-header">
+        <h1>组件库参与项目统计</h1>
+      </div>
       <div ref="refRightChat" style="height: 400px"></div>
     </div>
   </div>
 </template>
-<script setup>
-import { onMounted, ref, reactive, onBeforeUnmount } from 'vue'
+<script setup lang="ts">
+import { onMounted, ref, reactive, onBeforeUnmount, computed } from 'vue'
 import { Chart } from '@antv/g2'
 import { Pie } from '@antv/g2plot'
 import api from '@/api/compReuse.ts'
+const props = defineProps<{
+  originData: object
+}>()
 const refLeftChat = ref(null)
 const refRightChat = ref(null)
 let refLeftChatInstance = reactive(null)
@@ -34,37 +40,7 @@ const destroyChart = () => {
 const setLeftChartData = () => {
   refLeftChatInstance.coordinate({ transform: [{ type: 'transpose' }] })
   // api.getAllProjectsLibUsages()
-  const originData = [
-    {
-      projectName: '@wanxiang/wanxiang-website',
-      libName: '@wanxiang/chery-b-ui',
-      libVersion: 'unknown',
-      totalLibUsages: 651,
-      latestCreateAt: '2025-08-18T10:24:25.000Z'
-    },
-    {
-      projectName: '@wanxiang/wanxiang-website',
-      libName: 'ant-design-vue',
-      libVersion: '4.2.6',
-      totalLibUsages: 32,
-      latestCreateAt: '2025-08-18T09:49:59.000Z'
-    },
-    {
-      projectName: 'fused-design',
-      libName: '@design-middle-center/fuse-design-vue',
-      libVersion: '0.0.17',
-      totalLibUsages: 671,
-      latestCreateAt: '2025-08-21T11:10:04.000Z'
-    },
-    {
-      projectName: 'icar-official-website',
-      libName: '@design-middle-center/fuse-design-vue',
-      libVersion: '0.0.17',
-      totalLibUsages: 928,
-      latestCreateAt: '2025-08-22T02:37:28.000Z'
-    }
-  ]
-  const data = filterAndSumByKey(originData, 'libName', 'totalLibUsages')
+  const data = filterAndSumByKey(props.originData, 'libName', 'totalLibUsages')
   console.log('getAllProjectsLibUsages:', data)
   refLeftChatInstance
     .interval()
@@ -106,37 +82,8 @@ const setRightChartData = () => {
   //   { projectName: '分类五', totalLibUsages: 10 },
   //   { projectName: '其他', totalLibUsages: 5 },
   // ];
-  const originData = [
-    {
-      projectName: '@wanxiang/wanxiang-website',
-      libName: '@wanxiang/chery-b-ui',
-      libVersion: 'unknown',
-      totalLibUsages: 651,
-      latestCreateAt: '2025-08-18T10:24:25.000Z'
-    },
-    {
-      projectName: '@wanxiang/wanxiang-website',
-      libName: 'ant-design-vue',
-      libVersion: '4.2.6',
-      totalLibUsages: 32,
-      latestCreateAt: '2025-08-18T09:49:59.000Z'
-    },
-    {
-      projectName: 'fused-design',
-      libName: '@design-middle-center/fuse-design-vue',
-      libVersion: '0.0.17',
-      totalLibUsages: 787,
-      latestCreateAt: '2025-08-29T07:23:05.000Z'
-    },
-    {
-      projectName: 'icar-official-website',
-      libName: '@design-middle-center/fuse-design-vue',
-      libVersion: '0.0.17',
-      totalLibUsages: 1044,
-      latestCreateAt: '2025-08-28T12:10:26.000Z'
-    }
-  ]
-  const data = calculatePercentages(originData)
+
+  const data = calculatePercentages(props.originData)
   console.log('getAllProjectsLibUsages:', data)
   const piePlot = new Pie(refRightChat.value, {
     appendPadding: 10,
@@ -168,7 +115,7 @@ const setRightChartData = () => {
       // 对字段进行格式化
       formatter: (datum) => {
         // datum 是原始数据记录
-        return { name: '项目', value: `${datum.projectName}使用了${datum.useTimer} 次` }
+        return { name: `${datum.projectName}`, value: `${datum.useTimer}次` }
       }
     }
   })
@@ -200,11 +147,11 @@ const calculatePercentages = (data) => {
   const dataTimerMap = data.reduce((map, item) => {
     const { projectName, libName } = item
     // 如果Map中还没有这个userId，就初始化一个空的Set
-    if (!map.has(projectName)) {
-      map.set(projectName, new Set())
+    if (!map.has(libName)) {
+      map.set(libName, new Set())
     }
     // 将当前商品添加到对应用户的Set中（Set会自动去重）
-    map.get(projectName).add(libName)
+    map.get(libName).add(projectName)
     return map
   }, new Map()) // 初始值是一个空的Map
   // 2. 将Map转换为易于阅读的对象形式
@@ -250,6 +197,7 @@ onBeforeUnmount(() => {
   }
 }
 .part-header {
+  text-align: center;
   h1 {
     padding: 8px;
   }
