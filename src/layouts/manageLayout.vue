@@ -1,10 +1,12 @@
 <script setup>
-import { RouterView, useRouter } from 'vue-router'
-import { ref, h } from 'vue'
+import { RouterView, useRouter, useRoute } from 'vue-router'
+import { ref, computed, h } from 'vue'
 import { Layout, Menu } from 'ant-design-vue'
 import { UserOutlined, LaptopOutlined, NotificationOutlined } from '@ant-design/icons-vue'
 const router = useRouter()
+const route = useRoute()
 const { Header, Sider, Content } = Layout
+const showLayout = computed(() => !route.query.hideMenu)
 
 const menuItems = ref([
   {
@@ -53,29 +55,40 @@ const onMenuClick = (e) => {
 </script>
 
 <template>
-  <Layout style="min-height: 100vh; min-width: 1440px">
-    <Header
-      style="background: #001529; color: white; padding: 0 20px; display: flex; align-items: center"
-    >
-      <div style="color: white; font-size: 20px; font-weight: bold">Fuse体验管理平台</div>
-    </Header>
-    <Layout>
-      <Sider width="200" style="background: #fff">
-        <Menu
-          @click="onMenuClick"
-          :items="menuItems"
-          mode="inline"
-          defaultSelectedKeys="['1']"
-          style="height: 100%; border-right: 0"
-        />
-      </Sider>
-      <Layout style="padding: 24px">
-        <Content style="min-height: 280px">
-          <RouterView />
-        </Content>
+  <template v-if="showLayout">
+    <Layout style="min-height: 100vh; min-width: 1440px">
+      <Header
+        style="
+          background: #001529;
+          color: white;
+          padding: 0 20px;
+          display: flex;
+          align-items: center;
+        "
+      >
+        <div style="color: white; font-size: 20px; font-weight: bold">Fuse体验管理平台</div>
+      </Header>
+      <Layout>
+        <Sider width="200" style="background: #fff">
+          <Menu
+            @click="onMenuClick"
+            :items="menuItems"
+            mode="inline"
+            defaultSelectedKeys="['1']"
+            style="height: 100%; border-right: 0"
+          />
+        </Sider>
+        <Layout style="padding: 24px">
+          <Content style="min-height: 280px">
+            <RouterView />
+          </Content>
+        </Layout>
       </Layout>
     </Layout>
-  </Layout>
+  </template>
+  <template v-else>
+    <RouterView />
+  </template>
 </template>
 
 <style scoped lang="scss"></style>

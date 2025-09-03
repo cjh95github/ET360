@@ -66,7 +66,7 @@
   </div>
 </template>
 <script setup>
-import { ref, onUnmounted, nextTick } from 'vue'
+import { ref, onUnmounted, nextTick, onMounted } from 'vue'
 import { Modal } from '@design-middle-center/fuse-design-vue'
 import requirementPageBkg from '@/assets/images/requirement/requirement-page-bkg.webp'
 import design from '@/assets/images/requirement/design.webp'
@@ -76,6 +76,8 @@ import brand from '@/assets/images/requirement/brand.webp'
 import arrowRight from '@/assets/images/requirement/arrow-right.webp'
 import arrowRightHover from '@/assets/images/requirement/arrow-right-hover.webp'
 import { useMainStore } from '@/stores/main.ts'
+import { useMeta } from '../../composables/useMeta'
+const { setDescription, setTitle } = useMeta()
 const useMain = useMainStore()
 const videoPlayer = ref(null)
 const competencyCardList = ref([
@@ -107,7 +109,12 @@ const handleSubmit = () => {
     '_blank'
   )
 }
-initData()
+onMounted(() => {
+  setDescription('需求页面 - 提交设计需求，快速生成定制化组件配置方案，提升开发效率与用户体验。')
+  setTitle('需求页面 - Fuse.')
+  initData()
+})
+
 const handleOpenDia = () => {
   diaVisible.value = true
 }

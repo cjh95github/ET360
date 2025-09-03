@@ -8,9 +8,10 @@
           <div style="text-align: left">
             <span>项目：</span>
             <a-select
+              placeholder="请选择项目"
               v-model:value="selectProjectValue"
               @change="getLibData"
-              style="width: 200px; margin-top: 16px"
+              style="width: 300px; margin-top: 16px"
             >
               <a-select-option
                 v-for="(item, idx) in selectProjectOptions"
@@ -23,9 +24,10 @@
           <div style="text-align: left; margin-left: 10px">
             <span>组件库：</span>
             <a-select
+              placeholder="请选择组件库"
               v-model:value="selectValue"
               @change="getLibComponentData"
-              style="width: 200px; margin-top: 16px"
+              style="width: 300px; margin-top: 16px"
             >
               <a-select-option
                 v-for="(item, idx) in selectOptions"
@@ -37,25 +39,54 @@
           </div>
         </div>
       </div>
-      <div ref="refLeftChat"></div>
+      <div ref="refLeftChat">
+        <Empty
+          description="暂无数据"
+          v-if="!showLeftChart"
+          style="margin-top: 100px; margin-bottom: 100px"
+        />
+      </div>
     </div>
     <div class="right">
-      <div ref="refRightChat"></div>
+      <Empty
+        description="暂无数据"
+        v-if="!tableData.length"
+        style="margin-top: 100px; margin-bottom: 100px"
+      />
+      <div v-else ref="refRightChat">
+        <div class="part-header">
+          <h1>组件库使用统计</h1>
+        </div>
+        <a-table :columns="columns" :data-source="tableData" :pagination="{ pageSize: 10 }">
+          <template #bodyCell="{ column, record }">
+            <template v-if="column.key === 'sort'">
+              <img class="sortImg" v-if="record.sort === 1" :src="goldenImg" alt="Gold" />
+              <img class="sortImg" v-else-if="record.sort === 2" :src="silveryImg" alt="Silver" />
+              <span v-else>{{ record.sort }}</span>
+            </template>
+          </template>
+        </a-table>
+      </div>
     </div>
   </div>
 </template>
 <script setup>
-import { onMounted, ref, reactive, onBeforeUnmount } from 'vue'
+import { onMounted, ref, reactive, onBeforeUnmount, computed, watch } from 'vue'
 import { Chart } from '@antv/g2'
 import api from '@/api/compReuse.ts'
+import { Empty } from 'ant-design-vue'
+import { calculateTotalCostReduction, getComplexityByComponentName } from '@/utils/costCalculation'
+import goldenImg from '@/assets/images/jinpai.png'
+import silveryImg from '@/assets/images/yinpai.png'
 const refLeftChat = ref(null)
 const refRightChat = ref(null)
 let refLeftChatInstance = reactive(null)
 let refRightChatInstance = reactive(null)
-const selectValue = ref('')
-const selectProjectValue = ref('')
+const selectValue = ref()
+const selectProjectValue = ref()
+const showLeftChart = ref(false)
+const showRightChart = ref(false)
 const selectOptions = ref([])
-const selectProjectOptions = ref([])
 
 const props = defineProps({
   libList: {
@@ -65,14 +96,61 @@ const props = defineProps({
   projectList: {
     type: Array,
     default: () => []
+  },
+  originData: {
+    type: Array,
+    default: () => []
   }
 })
-const initData = () => {
-  api.getAllProjectsLibUsages()
-  selectProjectOptions.value = props.projectList.map((item) => ({
+const lib = ref(null)
+const project = ref(null)
+
+const tableData = ref([])
+
+const columns = [
+  {
+    title: '排名',
+    dataIndex: 'sort',
+    key: 'sort',
+    align: 'center'
+  },
+  {
+    title: '组件库名称',
+    dataIndex: 'libName',
+    key: 'libName',
+    align: 'center'
+  },
+  {
+    title: '总复用次数',
+    dataIndex: 'totalLibUsages',
+    key: 'totalLibUsages',
+    sorter: (a, b) => a.totalLibUsages - b.totalLibUsages,
+    align: 'center'
+  },
+  {
+    title: '总降本工时',
+    dataIndex: 'totalCostSaving',
+    key: 'totalCostSaving',
+    sorter: (a, b) => a.totalCostSaving - b.totalCostSaving,
+    align: 'center'
+  },
+  {
+    title: '引入项目数',
+    dataIndex: 'projectCount',
+    key: 'projectCount',
+    sorter: (a, b) => a.projectCount - b.projectCount,
+    align: 'center'
+  }
+]
+
+const selectProjectOptions = computed(() =>
+  props.projectList.map((item) => ({
     value: item,
     label: item
   }))
+)
+const initData = () => {
+  api.getAllProjectsLibUsages()
 }
 const chartInit = () => {
   refLeftChatInstance = new Chart({
@@ -88,11 +166,20 @@ const destroyChart = () => {
   refLeftChatInstance.destroy()
   refRightChatInstance.destroy()
 }
-const getLibData = (val) => {}
+const getLibData = (val) => {
+  selectOptions.value = props.originData
+    .filter((item) => item.projectName === val)
+    .map((item) => ({
+      value: item.libName,
+      label: item.libName
+    }))
+  selectValue.value = undefined
+}
 const getLibComponentData = async (val) => {
   console.log(val)
   const data = await api.getLatestStatsByLibName({ libName: val })
   const result = new Map()
+  showLeftChart.value = true
   data.map((item) => {
     if (item.detail) {
       const detail = JSON.parse(item.detail)
@@ -110,59 +197,95 @@ const getLibComponentData = async (val) => {
 const setLeftChartData = (datas) => {
   refLeftChatInstance?.clear()
   datas.sort((a, b) => b.count - a.count)
-  const data = datas.splice(0, 10)
+  const data = datas.splice(0, 20)
 
-  refLeftChatInstance.coordinate({ type: 'theta', innerRadius: 0.6 })
+  // refLeftChatInstance.coordinate({ type: 'theta', innerRadius: 0.6 })
   refLeftChatInstance
     .interval()
-    .transform({ type: 'stackY' })
+    // .transform({ type: 'stackY' })
     .data(data)
+    .encode('x', 'name')
     .encode('y', 'count')
     .encode('color', 'name')
-    .style('stroke', 'white')
-    .style('inset', 1)
-    .style('radius', 10)
     .scale('color', {
       palette: 'spectral',
       offset: (t) => t * 0.8 + 0.1
     })
-    .label({ text: 'name', fontSize: 10, fontWeight: 'bold' })
+    .axis('x', {
+      title: '组件名称',
+      labelFormatter: (text) => (text.length > 10 ? text.slice(0, 10) + '...' : text),
+      labelTransform: 'rotate(45)'
+    })
+    .axis('y', {
+      title: '使用次数(次)'
+    })
     .label({
-      text: (d, i, data) => `${d.count}次`,
-      fontSize: 9,
-      dy: 12
+      text: 'count',
+      position: 'top',
+      style: {
+        dy: 0,
+        fill: '#ffffff',
+        fontSize: 12,
+        fontWeight: 'bold'
+      }
     })
     .animate('enter', { type: 'waveIn' })
     .legend(false)
 
   refLeftChatInstance.render()
 }
-const setRightChartData = (data) => {
-  refRightChatInstance.coordinate({ transform: [{ type: 'transpose' }] })
-  refRightChatInstance
-    .interval()
-    .data({
-      type: 'fetch',
-      value: 'https://gw.alipayobjects.com/os/bmw-prod/fb9db6b7-23a5-4c23-bbef-c54a55fee580.csv',
-      format: 'csv'
-    })
-    .transform({ type: 'sortX', reverse: true })
-    .encode('x', 'letter')
-    .encode('y', 'frequency')
-    .axis('y', { labelFormatter: '.0%' })
-    .label({
-      text: 'frequency',
-      formatter: '.1%',
-      textAlign: (d) => (+d.frequency > 0.008 ? 'right' : 'start'),
-      fill: (d) => (+d.frequency > 0.008 ? '#fff' : '#000'),
-      dx: (d) => (+d.frequency > 0.008 ? -5 : 5)
-    })
-  refRightChatInstance.render()
+const processTableData = (data) => {
+  const libDataMap = new Map()
+
+  data.forEach((item) => {
+    if (!libDataMap.has(item.libName)) {
+      libDataMap.set(item.libName, {
+        libName: item.libName,
+        totalLibUsages: 0,
+        totalCostSaving: 0,
+        projectSet: new Set()
+      })
+    }
+
+    const currentLib = libDataMap.get(item.libName)
+    currentLib.totalLibUsages += Number(item.totalLibUsages)
+    // currentLib.totalCostSaving += Number(item.totalCostSaving || 0)
+
+    const complexity = getComplexityByComponentName(item.libName)
+    const costReduction = calculateTotalCostReduction(item.totalLibUsages, complexity, 'middle')
+    currentLib.totalCostSaving += costReduction.development
+
+    currentLib.projectSet.add(item.projectName)
+  })
+
+  const processedData = Array.from(libDataMap.values()).map((item) => ({
+    libName: item.libName,
+    totalLibUsages: item.totalLibUsages,
+    totalCostSaving: Math.round(item.totalCostSaving),
+    projectCount: item.projectSet.size
+  }))
+
+  processedData.sort((a, b) => b.totalLibUsages - a.totalLibUsages)
+
+  return processedData.map((item, index) => ({
+    ...item,
+    sort: index + 1
+  }))
 }
+watch(
+  () => props.originData,
+  (newData) => {
+    if (newData && newData.length > 0) {
+      tableData.value = processTableData(newData)
+    }
+  },
+  { immediate: true, deep: true }
+)
+
 onMounted(() => {
   initData()
   chartInit()
-  getLibComponentData(props.libList[0])
+  // getLibComponentData(props.libList[0])
   // setLeftChartData()
   // setRightChartData()
 })
@@ -180,10 +303,10 @@ onBeforeUnmount(() => {
   justify-content: space-between;
   margin-bottom: 16px;
   .left {
-    width: calc(50% - 8px);
+    width: calc(60% - 8px);
   }
   .right {
-    width: calc(50% - 8px);
+    width: calc(40% - 8px);
   }
 }
 .part-header {
@@ -194,5 +317,8 @@ onBeforeUnmount(() => {
 }
 .select-container {
   display: flex;
+}
+.sortImg {
+  width: 20px;
 }
 </style>

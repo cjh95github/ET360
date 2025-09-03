@@ -16,7 +16,7 @@
   </div>
 </template>
 <script setup lang="ts">
-import { onMounted, ref, reactive, onBeforeUnmount, computed } from 'vue'
+import { onMounted, ref, reactive, onBeforeUnmount, watch } from 'vue'
 import { Chart } from '@antv/g2'
 import { Pie } from '@antv/g2plot'
 import api from '@/api/compReuse.ts'
@@ -42,6 +42,12 @@ const setLeftChartData = () => {
   // api.getAllProjectsLibUsages()
   const data = filterAndSumByKey(props.originData, 'libName', 'totalLibUsages')
   console.log('getAllProjectsLibUsages:', data)
+  refLeftChatInstance.scale({
+    y: {
+      type: 'linear',
+      domainMin: 0
+    }
+  })
   refLeftChatInstance
     .interval()
     .data(data)
@@ -49,12 +55,15 @@ const setLeftChartData = () => {
     .encode({ x: 'libName', y: 'totalLibUsages' })
     .axis('x', {
       title: '组件包名称',
-      labelFormatter: (text) => text.slice(0, 10) + '...' // 仅显示前5个字符
+      labelFormatter: (text) => (text.length > 10 ? text.slice(0, 10) + '...' : text)
     })
     .axis('y', {
       title: '项目总使用次数(次)',
       label: {
-        formatter: (text) => text.slice(0, 5) + '...' // 仅显示前5个字符
+        formatter: (text) => {
+          const str = String(text)
+          return str.length > 5 ? str.slice(0, 5) + '...' : str
+        }
       }
     })
     .label({
@@ -173,9 +182,14 @@ const calculatePercentages = (data) => {
 }
 onMounted(() => {
   chartInit()
-  setLeftChartData()
-  setRightChartData()
 })
+watch(
+  () => props.originData,
+  (newVal) => {
+    setLeftChartData()
+    setRightChartData()
+  }
+)
 onBeforeUnmount(() => {
   destroyChart()
 })

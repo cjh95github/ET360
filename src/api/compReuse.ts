@@ -8,11 +8,13 @@
 import service from './service'
 const basePath = `/api/lib-stats`
 const baseMap = {
-  dev: 'https://superstar.mychery.com:6443' + basePath,
+  dev: 'http://172.25.169.20:32991' + basePath,
   sit: 'https://superstar.mychery.com:6443' + basePath,
   uat: 'https://superstar.mychery.com:6443' + basePath,
   prod: 'https://superstar.mychery.com:6443' + basePath
 }
+const isDev = process.env.NODE_ENV === 'development'
+baseMap.dev = isDev ? baseMap.dev : baseMap.prod
 export default {
   /**
    * 获取所有项目的组件库使用情况
