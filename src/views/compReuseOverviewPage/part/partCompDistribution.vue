@@ -168,7 +168,12 @@ const destroyChart = () => {
 }
 const getLibData = (val) => {
   selectOptions.value = props.originData
-    .filter((item) => item.projectName === val)
+    .filter((item) => {
+      return item.projectName === val
+    })
+    .filter(
+      (obj, index, self) => index === self.findIndex((item) => item['libName'] === obj['libName'])
+    )
     .map((item) => ({
       value: item.libName,
       label: item.libName
@@ -177,21 +182,20 @@ const getLibData = (val) => {
 }
 const getLibComponentData = async (val) => {
   console.log(val)
-  const data = await api.getLatestStatsByLibName({ libName: val })
+  const data = (await api.getLatestStatsByLibName({ libName: val })) || []
   const result = new Map()
   showLeftChart.value = true
-  data.map((item) => {
-    if (item.detail) {
-      const detail = JSON.parse(item.detail)
-      detail.map((item) => {
-        if (result.has(item.name)) {
-          result.set(item.name, result.get(item.name) + item.count)
-        } else {
-          result.set(item.name, item.count)
-        }
-      })
-    }
-  })
+  const targetDetail = data.find((item) => item.projectName === selectProjectValue.value)
+  if (targetDetail.detail) {
+    const detail = JSON.parse(targetDetail.detail)
+    detail.map((item) => {
+      if (result.has(item.name)) {
+        result.set(item.name, result.get(item.name) + item.count)
+      } else {
+        result.set(item.name, item.count)
+      }
+    })
+  }
   setLeftChartData(Array.from(result, ([name, count]) => ({ name, count })))
 }
 const setLeftChartData = (datas) => {
