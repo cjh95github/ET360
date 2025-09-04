@@ -143,7 +143,8 @@ const filterAndSumByKey = (array, groupKey, sumKey) => {
       result[groupValue] = { ...item }
     } else {
       // 如果分组已存在，累加sumKey的值
-      result[groupValue][sumKey] = (result[groupValue][sumKey] || 0) + (item[sumKey] || 0)
+      result[groupValue][sumKey] =
+        (Number(result[groupValue][sumKey]) || 0) + (Number(item[sumKey]) || 0)
     }
   })
 
