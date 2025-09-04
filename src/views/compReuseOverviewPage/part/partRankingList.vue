@@ -198,23 +198,26 @@ onBeforeUnmount(() => {
 <style scoped lang="scss">
 .ranking-container {
   width: 100%;
-  padding: 16px;
-  background: #fff;
-  border-radius: 8px;
   display: flex;
   justify-content: space-between;
   margin-bottom: 16px;
   .left {
+    background: #fff;
+    padding: 16px;
+    border-radius: 8px;
     width: calc(50% - 8px);
   }
   .right {
+    background: #fff;
+    padding: 16px;
+    border-radius: 8px;
     width: calc(50% - 8px);
   }
 }
 .part-header {
-  text-align: center;
+  border-bottom: 1px solid #d8d8d8;
   h1 {
-    padding: 8px;
+    padding-bottom: 16px;
   }
 }
 </style>

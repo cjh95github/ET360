@@ -4,39 +4,39 @@
     <div class="left">
       <div class="part-header">
         <h1>组件复用次数分布</h1>
-        <div class="select-container">
-          <div style="text-align: left">
-            <span>项目：</span>
-            <a-select
-              placeholder="请选择项目"
-              v-model:value="selectProjectValue"
-              @change="getLibData"
-              style="width: 300px; margin-top: 16px"
+      </div>
+      <div class="select-container">
+        <div style="text-align: left">
+          <span>项目：</span>
+          <a-select
+            placeholder="请选择项目"
+            v-model:value="selectProjectValue"
+            @change="getLibData"
+            style="width: 300px"
+          >
+            <a-select-option
+              v-for="(item, idx) in selectProjectOptions"
+              :value="item.value"
+              :key="`#${idx}`"
+              >{{ item.label }}</a-select-option
             >
-              <a-select-option
-                v-for="(item, idx) in selectProjectOptions"
-                :value="item.value"
-                :key="`#${idx}`"
-                >{{ item.label }}</a-select-option
-              >
-            </a-select>
-          </div>
-          <div style="text-align: left; margin-left: 10px">
-            <span>组件库：</span>
-            <a-select
-              placeholder="请选择组件库"
-              v-model:value="selectValue"
-              @change="getLibComponentData"
-              style="width: 300px; margin-top: 16px"
+          </a-select>
+        </div>
+        <div style="text-align: left; margin-left: 10px">
+          <span>组件库：</span>
+          <a-select
+            placeholder="请选择组件库"
+            v-model:value="selectValue"
+            @change="getLibComponentData"
+            style="width: 300px"
+          >
+            <a-select-option
+              v-for="(item, idx) in selectOptions"
+              :value="item.value"
+              :key="`#${idx}`"
+              >{{ item.label }}</a-select-option
             >
-              <a-select-option
-                v-for="(item, idx) in selectOptions"
-                :value="item.value"
-                :key="`#${idx}`"
-                >{{ item.label }}</a-select-option
-              >
-            </a-select>
-          </div>
+          </a-select>
         </div>
       </div>
       <div ref="refLeftChat">
@@ -57,7 +57,12 @@
         <div class="part-header">
           <h1>组件库使用统计</h1>
         </div>
-        <a-table :columns="columns" :data-source="tableData" :pagination="{ pageSize: 10 }">
+        <a-table
+          style="margin-top: 16px"
+          :columns="columns"
+          :data-source="tableData"
+          :pagination="{ pageSize: 10 }"
+        >
           <template #bodyCell="{ column, record }">
             <template v-if="column.key === 'sort'">
               <img class="sortImg" v-if="record.sort === 1" :src="goldenImg" alt="Gold" />
@@ -300,26 +305,33 @@ onBeforeUnmount(() => {
 <style scoped lang="scss">
 .ranking-container {
   width: 100%;
-  padding: 16px;
-  background: #fff;
-  border-radius: 8px;
   display: flex;
   justify-content: space-between;
   margin-bottom: 16px;
   .left {
-    width: calc(60% - 8px);
+    background: #fff;
+    padding: 16px;
+    border-radius: 8px;
+    width: calc(50% - 8px);
+    .part-header {
+      align-items: center;
+    }
   }
   .right {
-    width: calc(40% - 8px);
+    background: #fff;
+    padding: 16px;
+    border-radius: 8px;
+    width: calc(50% - 8px);
   }
 }
 .part-header {
-  text-align: center;
+  border-bottom: 1px solid #d8d8d8;
   h1 {
-    padding: 8px;
+    padding-bottom: 16px;
   }
 }
 .select-container {
+  margin-top: 16px;
   display: flex;
 }
 .sortImg {
