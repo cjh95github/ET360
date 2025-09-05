@@ -29,7 +29,7 @@ const chartInit = () => {
 }
 const destroyChart = () => {
   refLeftChatInstance.destroy()
-  refRightChatInstance.destroy()
+  //refRightChatInstance.destroy()
 }
 const setLeftChartData = () => {
   refLeftChatInstance.coordinate({ transform: [{ type: 'transpose' }] })
