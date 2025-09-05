@@ -40,19 +40,33 @@
         </div>
       </div>
     </div>
-    <Modal title="视频教程" v-model:open="diaVisible" width="800px">
-      <div class="dialog-content" style="height: 600px">
+    <div v-if="diaVisible" class="dialog-mask">
+      <div class="close-icon" @click="diaVisible = false">
+        <svg
+          style="width: 24px; height: 24px"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 1024 1024"
+        >
+          <path
+            fill="currentColor"
+            d="M764.288 214.592 512 466.88 259.712 214.592a31.936 31.936 0 0 0-45.12 45.12L466.752 512 214.528 764.224a31.936 31.936 0 1 0 45.12 45.184L512 557.184l252.288 252.288a31.936 31.936 0 0 0 45.12-45.12L557.12 512.064l252.288-252.352a31.936 31.936 0 1 0-45.12-45.184z"
+          ></path>
+        </svg>
+      </div>
+      <div class="dialog-content">
         <video
-          style="width: 100%"
-          src="https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/iChery20250829-144923.mp4"
+          ref="videoPlayer"
           controls
+          autoplay
+          style="width: 100%; height: 100%"
+          src="https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/iChery20250829-144923.mp4"
         ></video>
       </div>
-    </Modal>
+    </div>
   </div>
 </template>
 <script setup>
-import { ref, onUnmounted } from 'vue'
+import { ref, onUnmounted, nextTick, onMounted } from 'vue'
 import { Modal } from '@design-middle-center/fuse-design-vue'
 import requirementPageBkg from '@/assets/images/requirement/requirement-page-bkg.webp'
 import design from '@/assets/images/requirement/design.webp'
@@ -62,7 +76,10 @@ import brand from '@/assets/images/requirement/brand.webp'
 import arrowRight from '@/assets/images/requirement/arrow-right.webp'
 import arrowRightHover from '@/assets/images/requirement/arrow-right-hover.webp'
 import { useMainStore } from '@/stores/main.ts'
+import { useMeta } from '../../composables/useMeta'
+const { setDescription, setTitle } = useMeta()
 const useMain = useMainStore()
+const videoPlayer = ref(null)
 const competencyCardList = ref([
   {
     imgSrc: design,
@@ -92,10 +109,16 @@ const handleSubmit = () => {
     '_blank'
   )
 }
-initData()
+onMounted(() => {
+  setDescription('需求页面 - 提交设计需求，快速生成定制化组件配置方案，提升开发效率与用户体验。')
+  setTitle('需求页面 - Fuse.')
+  initData()
+})
+
 const handleOpenDia = () => {
   diaVisible.value = true
 }
+
 function initData() {
   useMain.setAllBlackStatus(true)
   useMain.setHeaderLogoClass('requirement-page-header-logo')
@@ -250,6 +273,33 @@ onUnmounted(() => {
         }
       }
     }
+  }
+}
+.dialog-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 99999;
+  background-color: rgba(0, 0, 0, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  .close-icon {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 24px;
+    color: #fff;
+    cursor: pointer;
+  }
+  .dialog-content {
+    background: #000000;
+    video {
+      max-height: 80vh;
+    }
+    width: 80vw;
   }
 }
 </style>

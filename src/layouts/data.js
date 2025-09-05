@@ -61,13 +61,13 @@ const headerList = [
     url: ``,
     disable: true,
     alertInfo: '敬请期待'
-  },
-  {
-    title: '业务组件',
-    url: `${VITE_HOST_URL}/businessCompTest`,
-    disable: false,
-    alertInfo: '敬请期待'
-  },
+  }
+  // {
+  //   title: '业务组件',
+  //   url: `${VITE_HOST_URL}/businessCompTest`,
+  //   disable: false,
+  //   alertInfo: '敬请期待'
+  // },
 ]
 
 //底部数据

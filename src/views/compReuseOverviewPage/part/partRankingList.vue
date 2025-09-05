@@ -1,22 +1,28 @@
 <!--项目使用组件分布-->
 <template>
-  <div class="part-header">
-    <h1>组件使用排行榜</h1>
-  </div>
-  <div class="part-content">
+  <div class="ranking-container">
     <div class="left">
-      <div ref="refLeftChat"></div>
+      <div class="part-header">
+        <h1>组件库复用排行榜</h1>
+      </div>
+      <div ref="refLeftChat" style="height: 400px"></div>
     </div>
     <div class="right">
-      <div ref="refRightChat"></div>
+      <div class="part-header">
+        <h1>组件库参与项目统计</h1>
+      </div>
+      <div ref="refRightChat" style="height: 400px"></div>
     </div>
   </div>
 </template>
-<script setup>
-import { onMounted, ref, reactive, onBeforeUnmount } from 'vue'
+<script setup lang="ts">
+import { onMounted, ref, reactive, onBeforeUnmount, watch } from 'vue'
 import { Chart } from '@antv/g2'
 import { Pie } from '@antv/g2plot'
 import api from '@/api/compReuse.ts'
+const props = defineProps<{
+  originData: object
+}>()
 const refLeftChat = ref(null)
 const refRightChat = ref(null)
 let refLeftChatInstance = reactive(null)
@@ -34,51 +40,30 @@ const destroyChart = () => {
 const setLeftChartData = () => {
   refLeftChatInstance.coordinate({ transform: [{ type: 'transpose' }] })
   // api.getAllProjectsLibUsages()
-  const originData = [
-    {
-      projectName: '@wanxiang/wanxiang-website',
-      libName: '@wanxiang/chery-b-ui',
-      libVersion: 'unknown',
-      totalLibUsages: 651,
-      latestCreateAt: '2025-08-18T10:24:25.000Z'
-    },
-    {
-      projectName: '@wanxiang/wanxiang-website',
-      libName: 'ant-design-vue',
-      libVersion: '4.2.6',
-      totalLibUsages: 32,
-      latestCreateAt: '2025-08-18T09:49:59.000Z'
-    },
-    {
-      projectName: 'fused-design',
-      libName: '@design-middle-center/fuse-design-vue',
-      libVersion: '0.0.17',
-      totalLibUsages: 671,
-      latestCreateAt: '2025-08-21T11:10:04.000Z'
-    },
-    {
-      projectName: 'icar-official-website',
-      libName: '@design-middle-center/fuse-design-vue',
-      libVersion: '0.0.17',
-      totalLibUsages: 928,
-      latestCreateAt: '2025-08-22T02:37:28.000Z'
-    }
-  ]
-  const data = filterAndSumByKey(originData, 'libName', 'totalLibUsages')
+  const data = filterAndSumByKey(props.originData, 'libName', 'totalLibUsages')
   console.log('getAllProjectsLibUsages:', data)
+  refLeftChatInstance.scale({
+    y: {
+      type: 'linear',
+      domainMin: 0
+    }
+  })
   refLeftChatInstance
     .interval()
     .data(data)
-    .transform({ type: 'sortX', reverse: true })
+    .transform({ type: 'sortX', by: 'y', reverse: true })
     .encode({ x: 'libName', y: 'totalLibUsages' })
     .axis('x', {
       title: '组件包名称',
-      labelFormatter: (text) => text.slice(0, 10) + '...' // 仅显示前5个字符
+      labelFormatter: (text) => (text.length > 10 ? text.slice(0, 10) + '...' : text)
     })
     .axis('y', {
-      title: '所有项目总使用次数(次)',
+      title: '项目总使用次数(次)',
       label: {
-        formatter: (text) => text.slice(0, 5) + '...' // 仅显示前5个字符
+        formatter: (text) => {
+          const str = String(text)
+          return str.length > 5 ? str.slice(0, 5) + '...' : str
+        }
       }
     })
     .label({
@@ -90,7 +75,7 @@ const setLeftChartData = () => {
     .tooltip({
       items: [
         (d, i, data, column) => ({
-          name: '使用总次数',
+          name: '复用总次数',
           value: column.y.value[i]
         })
       ]
@@ -106,41 +91,13 @@ const setRightChartData = () => {
   //   { projectName: '分类五', totalLibUsages: 10 },
   //   { projectName: '其他', totalLibUsages: 5 },
   // ];
-  const originData = [
-    {
-      projectName: '@wanxiang/wanxiang-website',
-      libName: '@wanxiang/chery-b-ui',
-      libVersion: 'unknown',
-      totalLibUsages: 651,
-      latestCreateAt: '2025-08-18T10:24:25.000Z'
-    },
-    {
-      projectName: '@wanxiang/wanxiang-website',
-      libName: 'ant-design-vue',
-      libVersion: '4.2.6',
-      totalLibUsages: 32,
-      latestCreateAt: '2025-08-18T09:49:59.000Z'
-    },
-    {
-      projectName: 'fused-design',
-      libName: '@design-middle-center/fuse-design-vue',
-      libVersion: '0.0.17',
-      totalLibUsages: 671,
-      latestCreateAt: '2025-08-21T11:10:04.000Z'
-    },
-    {
-      projectName: 'icar-official-website',
-      libName: '@design-middle-center/fuse-design-vue',
-      libVersion: '0.0.17',
-      totalLibUsages: 928,
-      latestCreateAt: '2025-08-22T02:37:28.000Z'
-    }
-  ]
-  const data = calculatePercentages(originData)
+
+  const data = calculatePercentages(props.originData)
   console.log('getAllProjectsLibUsages:', data)
   const piePlot = new Pie(refRightChat.value, {
     appendPadding: 10,
     data,
+    color: ['#E4F5FF', '#E1FFED', '#EDECFF'],
     angleField: 'useTimer',
     colorField: 'projectName',
     radius: 0.75,
@@ -149,6 +106,17 @@ const setRightChartData = () => {
       labelHeight: 28,
       content: '{name}\n{percentage}'
     },
+    state: {
+      active: {
+        style: {
+          stroke: '#f0f0f0',
+          lineWidth: 2
+        }
+      }
+    },
+    legend: {
+      position: 'bottom'
+    },
     interactions: [{ type: 'pie-legend-active' }, { type: 'element-active' }],
     tooltip: {
       // 明确指定需要哪些字段到 tooltip 中
@@ -156,9 +124,9 @@ const setRightChartData = () => {
       // 对字段进行格式化
       formatter: (datum) => {
         // datum 是原始数据记录
-        return { name: '项目：', value: `${datum.projectName}使用了${datum.useTimer} 次` };
-      },
-    },
+        return { name: `${datum.projectName}`, value: `${datum.useTimer}次` }
+      }
+    }
   })
 
   piePlot.render()
@@ -175,7 +143,8 @@ const filterAndSumByKey = (array, groupKey, sumKey) => {
       result[groupValue] = { ...item }
     } else {
       // 如果分组已存在，累加sumKey的值
-      result[groupValue][sumKey] = (result[groupValue][sumKey] || 0) + (item[sumKey] || 0)
+      result[groupValue][sumKey] =
+        (Number(result[groupValue][sumKey]) || 0) + (Number(item[sumKey]) || 0)
     }
   })
 
@@ -188,11 +157,11 @@ const calculatePercentages = (data) => {
   const dataTimerMap = data.reduce((map, item) => {
     const { projectName, libName } = item
     // 如果Map中还没有这个userId，就初始化一个空的Set
-    if (!map.has(projectName)) {
-      map.set(projectName, new Set())
+    if (!map.has(libName)) {
+      map.set(libName, new Set())
     }
     // 将当前商品添加到对应用户的Set中（Set会自动去重）
-    map.get(projectName).add(libName)
+    map.get(libName).add(projectName)
     return map
   }, new Map()) // 初始值是一个空的Map
   // 2. 将Map转换为易于阅读的对象形式
@@ -214,32 +183,41 @@ const calculatePercentages = (data) => {
 }
 onMounted(() => {
   chartInit()
-  setLeftChartData()
-  setRightChartData()
 })
+watch(
+  () => props.originData,
+  (newVal) => {
+    setLeftChartData()
+    setRightChartData()
+  }
+)
 onBeforeUnmount(() => {
   destroyChart()
 })
 </script>
 <style scoped lang="scss">
-.part-header {
-  h1 {
-    padding: 8px;
-  }
-}
-.part-content {
-  height: 100%;
+.ranking-container {
   width: 100%;
   display: flex;
-  padding-top: 8px;
-
+  justify-content: space-between;
+  margin-bottom: 16px;
   .left {
-    height: 600px;
-    width: 50%;
+    background: #fff;
+    padding: 16px;
+    border-radius: 8px;
+    width: calc(50% - 8px);
   }
   .right {
-    height: 600px;
-    width: 50%;
+    background: #fff;
+    padding: 16px;
+    border-radius: 8px;
+    width: calc(50% - 8px);
+  }
+}
+.part-header {
+  border-bottom: 1px solid #d8d8d8;
+  h1 {
+    padding-bottom: 16px;
   }
 }
 </style>
