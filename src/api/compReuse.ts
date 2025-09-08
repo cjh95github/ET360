@@ -14,7 +14,7 @@ const baseMap = {
   prod: 'https://superstar.mychery.com:6443' + basePath
 }
 const isDev = process.env.NODE_ENV === 'development'
-baseMap.dev = isDev ? baseMap.dev : baseMap.prod
+baseMap.dev = isDev ? baseMap.prod : baseMap.prod
 export default {
   /**
    * 获取所有项目的组件库使用情况
