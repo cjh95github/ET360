@@ -26,7 +26,6 @@ const props = defineProps<{
 const refLeftChat = ref(null)
 const refRightChat = ref(null)
 let refLeftChatInstance = reactive(null)
-let refRightChatInstance = reactive(null)
 const chartInit = () => {
   refLeftChatInstance = new Chart({
     container: refLeftChat.value,
@@ -34,8 +33,7 @@ const chartInit = () => {
   })
 }
 const destroyChart = () => {
-  //refLeftChatInstance.destroy()
-  //refRightChatInstance.destroy()
+  refLeftChatInstance.destroy()
 }
 const setLeftChartData = () => {
   refLeftChatInstance.coordinate({ transform: [{ type: 'transpose' }] })

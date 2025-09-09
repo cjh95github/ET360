@@ -17,7 +17,7 @@ export const service = axios.create({
 service.interceptors.request.use((config) => {
   // @ts-ignore
   config.headers = {
-     'Content-Type': 'multipart/form-data'
+    'Content-Type': 'multipart/form-data'
   }
   return config
 })
@@ -25,8 +25,8 @@ service.interceptors.request.use((config) => {
 service.interceptors.response.use(
   (response) => {
     const res = response.data
-    const { success, data } = res
-    if (!success) {
+    const { success, data, code } = res
+    if (!success && code !== 200) {
       const errorMsg = res.message || '网络异常，请稍后再试。'
       message.error(errorMsg)
       return Promise.reject(new Error(errorMsg))
