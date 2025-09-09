@@ -34,7 +34,7 @@ const chartInit = () => {
   })
 }
 const destroyChart = () => {
-  refLeftChatInstance.destroy()
+  //refLeftChatInstance.destroy()
   //refRightChatInstance.destroy()
 }
 const setLeftChartData = () => {
