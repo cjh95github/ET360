@@ -1,16 +1,16 @@
 <template>
   <div class="bounced-arrows" :class="arrowBoxClass.boxClassName">
     <div class="arrow arrow-02" :class="{ visible: showSecondArrow }">
-      <a-image
-        class="w-[0.44rem] lg:w-[0.24rem]"
+      <img
+        class="arrow-img"
         :src="arrowSrc.firArrow"
         :preview="false"
         alt="Bouncing navigation arrow 2"
       />
     </div>
     <div class="arrow arrow-01" :class="{ visible: showFirstArrow }">
-      <a-image
-        class="w-[0.44rem] lg:w-[0.24rem]"
+      <img
+        class="arrow-img"
         :src="arrowSrc.secArrow"
         :preview="false"
         alt="Bouncing navigation arrow 1"
@@ -92,6 +92,9 @@ export default defineComponent({
     &.visible {
       opacity: 1;
       transform: translateY(0);
+    }
+    .arrow-img{
+      width: 0.44rem;
     }
   }
 }
