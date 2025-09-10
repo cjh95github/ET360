@@ -26,7 +26,6 @@ const props = defineProps<{
 const refLeftChat = ref(null)
 const refRightChat = ref(null)
 let refLeftChatInstance = reactive(null)
-let refRightChatInstance = reactive(null)
 const chartInit = () => {
   refLeftChatInstance = new Chart({
     container: refLeftChat.value,
@@ -35,7 +34,6 @@ const chartInit = () => {
 }
 const destroyChart = () => {
   refLeftChatInstance.destroy()
-  refRightChatInstance.destroy()
 }
 const setLeftChartData = () => {
   refLeftChatInstance.coordinate({ transform: [{ type: 'transpose' }] })
@@ -143,7 +141,8 @@ const filterAndSumByKey = (array, groupKey, sumKey) => {
       result[groupValue] = { ...item }
     } else {
       // 如果分组已存在，累加sumKey的值
-      result[groupValue][sumKey] = (result[groupValue][sumKey] || 0) + (item[sumKey] || 0)
+      result[groupValue][sumKey] =
+        (Number(result[groupValue][sumKey]) || 0) + (Number(item[sumKey]) || 0)
     }
   })
 
@@ -197,23 +196,26 @@ onBeforeUnmount(() => {
 <style scoped lang="scss">
 .ranking-container {
   width: 100%;
-  padding: 16px;
-  background: #fff;
-  border-radius: 8px;
   display: flex;
   justify-content: space-between;
   margin-bottom: 16px;
   .left {
+    background: #fff;
+    padding: 16px;
+    border-radius: 8px;
     width: calc(50% - 8px);
   }
   .right {
+    background: #fff;
+    padding: 16px;
+    border-radius: 8px;
     width: calc(50% - 8px);
   }
 }
 .part-header {
-  text-align: center;
+  border-bottom: 1px solid #d8d8d8;
   h1 {
-    padding: 8px;
+    padding-bottom: 16px;
   }
 }
 </style>

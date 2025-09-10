@@ -1,12 +1,14 @@
 {
   "name": "@design-middle-center/fuse-design-business",
-  "version": "0.0.1-alpha",
+  "version": "0.0.1-alpha.1",
   "description": "A business components Library with vue3 by Chery middle design team",
   "module": "dist/fuse-design-business.es.js",
   "main": "dist/fuse-design-business.umd.js",
   "license": "MIT",
   "author": "Aire <zhouxiaoping@mychery.com>",
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "dev": "vite build --config lib.config.js --watch --mode development",
     "build:component": "vite build --config lib.config.js",
@@ -20,7 +22,16 @@
     "vue": "^3.2.0"
   },
   "devDependencies": {
-    "vite": "^4.0.0",
-    "@vitejs/plugin-vue": "^4.0.0"
-  }
+    "@vitejs/plugin-vue": "^4.0.0",
+    "sass": "^1.92.1",
+    "vite": "^4.0.0"
+  },
+  "directories": {
+    "lib": "lib"
+  },
+  "dependencies": {
+    "vue": "^3.5.18"
+  },
+  "keywords": [],
+  "type": "commonjs"
 }

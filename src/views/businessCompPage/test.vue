@@ -4,16 +4,23 @@
     <MyButton>测试按钮1</MyButton>
     <br>
     <my-button>测试按钮2</my-button>
+    <br/>
+    <BouncedArrows :arrowBoxClass="{ 'boxClassName':'bgGray padding-20' }" :arrowSrc="arrowSrc"/>
   </div>
 </template>
 <script setup>
 import { onUnmounted } from 'vue'
 import { useMainStore } from '@/stores/main.ts'
+
 const useMain = useMainStore()
 initData()
 function initData (){
   useMain.setAllBlackStatus(true)
   useMain.setHeaderLogoClass('requirement-page-header-logo')
+}
+const arrowSrc={
+  firArrow:'/images/bouncedArrows/guide-arrow01.png',
+  secArrow:'/images/bouncedArrows/guide-arrow02.png'
 }
 onUnmounted(()=>{
   useMain.setAllBlackStatus(false)
