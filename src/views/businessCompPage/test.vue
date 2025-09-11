@@ -1,19 +1,26 @@
 <template>
   <div class="business-page">
     <h1>业务组件</h1>
-    <MyButton>测试按钮1</MyButton>
+    <fbMyButton>测试按钮1</fbMyButton>
     <br>
-    <my-button>测试按钮2</my-button>
+    <fb-my-button>测试按钮2</fb-my-button>
+    <br/>
+    <fbBouncedArrows :arrowBoxClass="{ 'boxClassName':'bgGray padding-20' }" :arrowSrc="arrowSrc"/>
   </div>
 </template>
 <script setup>
 import { onUnmounted } from 'vue'
 import { useMainStore } from '@/stores/main.ts'
+
 const useMain = useMainStore()
 initData()
 function initData (){
   useMain.setAllBlackStatus(true)
   useMain.setHeaderLogoClass('requirement-page-header-logo')
+}
+const arrowSrc={
+  firArrow:'/images/bouncedArrows/guide-arrow01.png',
+  secArrow:'/images/bouncedArrows/guide-arrow02.png'
 }
 onUnmounted(()=>{
   useMain.setAllBlackStatus(false)
