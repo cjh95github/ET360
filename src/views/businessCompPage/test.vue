@@ -1,11 +1,11 @@
 <template>
   <div class="business-page">
     <h1>业务组件</h1>
-    <MyButton>测试按钮1</MyButton>
+    <fbMyButton>测试按钮1</fbMyButton>
     <br>
-    <my-button>测试按钮2</my-button>
+    <fb-my-button>测试按钮2</fb-my-button>
     <br/>
-    <BouncedArrows :arrowBoxClass="{ 'boxClassName':'bgGray padding-20' }" :arrowSrc="arrowSrc"/>
+    <fbBouncedArrows :arrowBoxClass="{ 'boxClassName':'bgGray padding-20' }" :arrowSrc="arrowSrc"/>
   </div>
 </template>
 <script setup>
