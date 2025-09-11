@@ -32,7 +32,7 @@
     "@design-middle-center/fuse-design-vue": "workspace:*",
     "@photo-sphere-viewer/core": "5.11.5",
     "@photo-sphere-viewer/equirectangular-tiles-adapter": "5.11.5",
-    "@wanxiang/wanxiang-mcp": "^1.0.37",
+    "@wanxiang/wanxiang-mcp": "^1.0.39",
     "ant-design-vue": "^4.2.6",
     "canvas": "^3.1.0",
     "crypto-js": "^4.2.0",

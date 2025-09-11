@@ -1,6 +1,6 @@
 import MyButton from './lib/components/Button/index.vue'
 import BouncedArrows from './lib/components/BouncedArrows/index.vue'
-const prefix = 'Fb'; // 定义前缀
+const prefix = 'fb'; // 定义前缀
 const components = {
   MyButton,
   BouncedArrows

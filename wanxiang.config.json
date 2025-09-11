@@ -9,7 +9,7 @@
     "name": "@design-middle-center/fuse-design-business",
     "url": "https://devsecops.mychery.com:8443/pkg/chery/npm/npm/release/",
     "type": "npm",
-    "prefix": "Fb"
+    "prefix": "fb"
   }],
   "output": "./component-stats.json",
   "statistics": {

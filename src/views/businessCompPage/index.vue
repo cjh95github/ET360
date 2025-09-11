@@ -1,5 +1,11 @@
 <template>
   <div class="configQuestionnaire">
+    <h1>业务组件</h1>
+    <fbMyButton>测试按钮1</fbMyButton>
+    <br>
+    <fb-my-button>测试按钮2</fb-my-button>
+    <br/>
+    <fbBouncedArrows :arrowBoxClass="{ 'boxClassName':'bgGray padding-20' }" :arrowSrc="arrowSrc"/>
   </div>
 </template>
 <script setup lang="ts">
