@@ -39,12 +39,8 @@
           </a-select>
         </div>
       </div>
-      <div ref="refLeftChat">
-        <Empty
-          description="暂无数据"
-          v-if="!showLeftChart"
-          style="margin-top: 100px; margin-bottom: 100px"
-        />
+      <div ref="refLeftChat" style="height: 400px; margin-top: 16px">
+        <Empty description="暂无数据" v-if="!showLeftChart" style="margin-bottom: 100px" />
       </div>
     </div>
     <div class="right">
@@ -59,6 +55,7 @@
         </div>
         <a-table
           style="margin-top: 16px"
+          :scroll="{ y: 400 }"
           :columns="columns"
           :data-source="tableData"
           :pagination="{ pageSize: 10 }"
