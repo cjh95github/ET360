@@ -65,7 +65,7 @@
   </div>
 
   <!-- 不同纬度的柱状图 -->
-  <div class="part-interval-chat">
+  <div class="part-interval-chat" v-show="!isGouNei">
     <!-- 浏览器与设备纬度 -->
     <div class="interval-chart-container">
 
@@ -139,6 +139,100 @@
     </div>
   </div>
 
+  <!-- 百度统计表格 -->
+  <div class="part-baidu-table" v-show="isGouNei">
+    <div class="part-table-item">
+      <div class="part-baidu-head">Top10 搜索词</div>
+      <div class="part-baidu-table-head">
+        <div class="part-baidu-table-head-title table-head-title">搜索词</div>
+        <div class="table-head-subTitle table-head-title">
+          <div>浏览量（PV）</div>
+          <div>占比</div>
+        </div>
+      </div>
+      <div v-for="(item, index) in dateDataSingleChat6" :key="index" class="part-baidu-table-head"
+        style="margin-top: 8px;">
+        <div class="part-baidu-table-head-title table-head-title" style="color: #383874;">{{ item.name }}</div>
+        <div class="table-head-subTitle table-head-title" style="color: #383874;">
+          <div>{{ item.pv_count }}</div>
+          <div>{{ item.pv_ratio }}%</div>
+        </div>
+      </div>
+    </div>
+    <div class="part-table-item">
+      <div class="part-baidu-head">Top10 来源网站</div>
+      <div class="part-baidu-table-head">
+        <div class="part-baidu-table-head-title table-head-title">来源网站</div>
+        <div class="table-head-subTitle table-head-title">
+          <div>浏览量（PV）</div>
+          <div>占比</div>
+        </div>
+      </div>
+
+      <div v-for="(item, index) in dateDataSingleChat7" :key="index" class="part-baidu-table-head"
+        style="margin-top: 8px;">
+        <div class="part-baidu-table-head-title table-head-title" style="color: #383874;">{{ item.name }}</div>
+        <div class="table-head-subTitle table-head-title" style="color: #383874;">
+          <div>{{ item.pv_count }}</div>
+          <div>{{ item.pv_ratio }}%</div>
+        </div>
+      </div>
+    </div>
+    <div class="part-table-item">
+      <div class="part-baidu-head">新老访客</div>
+      <div class="part-baidu-item3-content">
+        <img :src="newOler" style="width: 66px;height: 100%;padding-top: 15px;" />
+        <div
+          style="height: 100%;display: flex;flex-direction: column;justify-content: space-between;align-items: center;">
+          <div
+            style="color: #787A7D;font-family: MiSans;font-size: 14px;font-weight: 380;line-height: 24px;text-align: center;">
+            新访客</div>
+          <div
+            style="font-family: MiSans;font-size: 22px;font-weight: 380;line-height: 150%;text-transform: capitalize;letter-spacing: 0em;color: #4DC0F4;">
+            {{ dateDataSingleChat8_1.ratio }}%</div>
+        </div>
+        <div
+          style="height: 100%;display: flex;flex-direction: column;justify-content: space-between;align-items: center;">
+          <div
+            style="color: #787A7D;font-family: MiSans;font-size: 14px;font-weight: 380;line-height: 24px;text-align: center;">
+            老访客</div>
+          <div
+            style="font-family: MiSans;font-size: 22px;font-weight: 380;line-height: 150%;text-transform: capitalize;letter-spacing: 0em;color: #4DC0F4;">
+            {{ dateDataSingleChat8_2.ratio }}%</div>
+        </div>
+      </div>
+
+      <table class="stats-table">
+        <tr>
+          <td>浏览量</td>
+          <td>{{ dateDataSingleChat8_1.pv_count }}</td>
+          <td>{{ dateDataSingleChat8_2.pv_count }}</td>
+        </tr>
+        <tr>
+          <td>访客数</td>
+          <td>{{ dateDataSingleChat8_1.visitor_count }}</td>
+          <td>{{ dateDataSingleChat8_2.visitor_count }}</td>
+        </tr>
+        <tr>
+          <td>跳出率</td>
+          <td>{{ dateDataSingleChat8_1.bounce_ratio }}%</td>
+          <td>{{ dateDataSingleChat8_2.bounce_ratio }}%</td>
+        </tr>
+        <tr>
+          <td>平均访问时长</td>
+          <td>{{ dateDataSingleChat8_1.avg_visit_time }}</td>
+          <td>{{ dateDataSingleChat8_2.avg_visit_time }}</td>
+        </tr>
+        <tr>
+          <td>平均访问页数</td>
+          <td>{{ dateDataSingleChat8_1.avg_visit_pages }}</td>
+          <td>{{ dateDataSingleChat8_2.avg_visit_pages }}</td>
+        </tr>
+      </table>
+
+    </div>
+  </div>
+
   <!-- 不同页面的用户访问数 -->
   <div class="part-content-one" style="margin-top: 24px;">
     <div class="part-header" style="padding: 0px;min-height: 20px;">
@@ -146,7 +240,56 @@
     </div>
     <div style="width: 100%;height: 1px;background: #F0F0F0;position:absolute;top:50px;left: 0;right: 0;"></div>
 
-    <div class="chat-container" ref="intervalChart5"></div>
+    <div class="chat-container" style="margin-top: 16px;" ref="intervalChart5"></div>
+  </div>
+
+  <!-- 漏斗分析 -->
+  <div class="part-content-one" style="margin-top: 16px;">
+    <p class="part-header-title" style="font-size: 16px;">漏斗分析</p>
+    <div
+      style="display: flex;flex-direction: row;justify-content: start;align-items: center;margin-top: 20px;gap: 16px;">
+      <div class="part-header-title" style="font-size: 14px;">漏斗配置:</div>
+
+      <div style="display: flex;flex-direction: row;justify-content: start;align-items: center">
+        <div
+          style="font-size: 12px;justify-content: center;display: flex;align-items: center;margin-left: 16px;margin-right: 16px;width: 20px;height: 20px;background-color: #176BF8;border-radius: 10px;color: #fff;">
+          1</div>
+        <a-select :getPopupContainer="trigger => trigger.parentNode" mode="tag" ref="select" v-model:value="fromData"
+          style="font-family: PingFang SC !important;width: 174px;font-size: 14px; color:#9797B5" class="select-from"
+          :options="options1" @focus="focusFrom" @change="handleChangeFrom"></a-select>
+      </div>
+
+      <div style="display: flex;flex-direction: row;justify-content: start;align-items: center">
+        <div
+          style="font-size: 12px;justify-content: center;display: flex;align-items: center;margin-left: 16px;margin-right: 16px;width: 20px;height: 20px;background-color: #176BF8;border-radius: 10px;color: #fff;">
+          2</div>
+        <a-select :getPopupContainer="trigger => trigger.parentNode" mode="tag" ref="select" v-model:value="fromData"
+          style="font-family: PingFang SC !important;width: 174px;font-size: 14px; color:#9797B5" class="select-from"
+          :options="options1" @focus="focusFrom" @change="handleChangeFrom"></a-select>
+      </div>
+
+      <div style="display: flex;flex-direction: row;justify-content: start;align-items: center">
+        <div
+          style="font-size: 12px;justify-content: center;display: flex;align-items: center;margin-left: 16px;margin-right: 16px;width: 20px;height: 20px;background-color: #176BF8;border-radius: 10px;color: #fff;">
+          3</div>
+        <a-select :getPopupContainer="trigger => trigger.parentNode" mode="tag" ref="select" v-model:value="fromData"
+          style="font-family: PingFang SC !important;width: 174px;font-size: 14px; color:#9797B5" class="select-from"
+          :options="options1" @focus="focusFrom" @change="handleChangeFrom"></a-select>
+      </div>
+    </div>
+    <div style="border-top: 1px dashed #DBDFF1;height: 1px;width: 100%; margin-top: 16px;"></div>
+
+    <div style="width: 100%;display: flex;flex-direction: row-reverse;margin: 16px;gap: 16px;">
+      <a-button style="margin-right: 16px;">重置</a-button>
+      <a-button type="primary">查询</a-button>
+    </div>
+  </div>
+
+  <div class="part-content-one" style="margin-top: 16px;min-height: 384px;">
+    <p class="part-header-title" style="font-size: 16px;">图形展示</p>
+    <div style="width: 100%;height: 1px;background: #F0F0F0;position:absolute;top:50px;left: 0;right: 0;"></div>
+
+    <div class="chat-container" style="margin-top: 16px;width: 100%;" ref="intervalChart6"></div>
   </div>
 
   <!-- 对比弹窗 -->
@@ -165,6 +308,7 @@ import axios from 'axios';
 import arrow from '@/assets/images/common/arrow.svg';
 import { DatePicker } from '@design-middle-center/fuse-design-vue';
 import dayjs from 'dayjs';
+import newOler from '@/assets/images/newOlder.svg';
 
 
 const formattedDate = ref(formatDate(new Date()))
@@ -177,6 +321,8 @@ const intervalChart2 = ref(null)
 const intervalChart3 = ref(null)
 const intervalChart4 = ref(null)
 const intervalChart5 = ref(null)
+const intervalChart6 = ref(null)
+const isGouNei = ref(true);//是否国内数据
 
 let oneChatIns = reactive(null) //折线图实例
 let intervalChart1Ins = reactive(null) //柱状图实例1
@@ -184,6 +330,7 @@ let intervalChart2Ins = reactive(null) //环图实例2
 let intervalChart3Ins = reactive(null) //30分钟活跃用户
 let intervalChart4Ins = reactive(null) //分辨率柱状图实例1
 let intervalChart5Ins = reactive(null) //不同页面图实例
+let intervalChart6Ins = reactive(null) //漏斗分析图
 const peopleAll = ref(0)//过去30分钟活跃用户数
 /**
  * 初始化图表
@@ -227,6 +374,13 @@ const chartInit = () => {
     autoFit: true,
     width: oneChat.value.offsetWidth,
   });
+
+  intervalChart6Ins = new Chart({
+    container: intervalChart6.value,
+    autoFit: true,
+    width: 480,
+  });
+  upChart6Type();
 
 }
 
@@ -523,7 +677,7 @@ const upChart3Type = () => {
       gridOpacity: 3,
     })
     .style({
-      fillOpacity:0.3,
+      fillOpacity: 0.3,
     })
     .encode('color', 'appName')
     .animate('enter', { type: 'fadeIn' })
@@ -538,10 +692,10 @@ const upChart3Type = () => {
       }
     })
 
-     
+
 
   dateDataSingleChat3.map(item => {
-    peopleAll.value += item.pv_count; 
+    peopleAll.value += item.pv_count;
   })
 
   intervalChart3Ins.options({
@@ -615,15 +769,18 @@ const upChart4Type = () => {
 
 // 更新不同页面访客面积图类型
 const upChart5Type = () => {
-    ///console.log('Chart type changed to:', oneTitles.value[oneTitleIndex.value].value)
+  ///console.log('Chart type changed to:', oneTitles.value[oneTitleIndex.value].value)
   intervalChart5Ins.clear();
   intervalChart5Ins
-    .area()
+    .interval()
     .encode('y', 'pv_count')
-    .encode('x', 'appName')
+    .encode('x', isGouNei.value ? 'name' : 'pageUrl')
     .axis('x', {
       title: '',
       line: true,
+      labelFormatter: (datum, index, data) => {
+        return datum.length > 8 ? `...${datum.slice(-12)}` : datum;
+      }
     })
     .axis('y', {
       title: '',
@@ -633,12 +790,12 @@ const upChart5Type = () => {
       gridOpacity: 3,
     })
     .style({
-      fillOpacity:0.3,
+      fillOpacity: 0.3,
     })
-    .encode('color', 'pageUrl')
+    //.encode('color', 'pageUrl')
     .animate('enter', { type: 'fadeIn' })
     .legend('color', {
-      itemLabelText: (datum, index, data) => index===0 ? '总计' : dateDataSingleChat5[index].pageUrl,
+      itemLabelText: (datum, index, data) => index === 0 ? '总计' : dateDataSingleChat5[index].pageUrl,
       position: 'bottom',
       layout: {
         justifyContent: 'center', // 主轴（水平）居中
@@ -648,10 +805,11 @@ const upChart5Type = () => {
         //upChartType();
       }
     })
- 
+
+  console.log("dateDataSingleChat5_1", dateDataSingleChat5_1);
   intervalChart5Ins.options({
     data: {
-      value: dateDataSingleChat5.slice(0, 4),
+      value: isGouNei.value ? dateDataSingleChat5_1.slice(0, 8) : dateDataSingleChat5.slice(0, 8),
       transform: [{
         type: 'filter',
         callback: (d) => {
@@ -662,6 +820,100 @@ const upChart5Type = () => {
 
   });
   intervalChart5Ins.render();
+}
+
+const upChart6Type = () => {
+  const r = (start, end) => `${(((start - end) / start) * 100).toFixed(2)} %`;
+  const data = [
+    { text: '首页', value: 12000 },
+    { text: '车型页面-J8', value: 9800 },
+    { text: '全球属地网站导航页面', value: 6789 },
+    { text: '车型页面-ICAR', value: 4569 },
+  ];
+  intervalChart6Ins.coordinate({
+    transform: [{ type: 'transpose' }],
+  });
+  const encodeX = 'text';
+  const encodeY = 'value';
+  intervalChart6Ins
+    .interval()
+    .data(data)
+    .transform({ type: 'symmetryY' })
+    .axis(false)
+    .legend(false)
+    .encode('x', encodeX)
+    .encode('y', encodeY)
+    .encode('color', encodeX)
+    .encode('shape', 'funnel')
+    .scale('x', { paddingOuter: 0, paddingInner: 0 })
+    .label({
+      text: (d) => `${d[encodeX]}`,
+      position: 'inside',
+      fontSize: 14,
+    })
+    .label({
+      text: '',
+      // Use div to mock a line.
+      render: (d, data, i) =>
+        i !== 0
+          ? `<div style="height:1px;width:30px;background:#aaa;margin:0 20px;"></div>`
+          : '',
+      position: 'top-right',
+    })
+    .label({
+      text: (d, i) => (i !== 0 ? '转换率' : ''),
+      position: 'top-right',
+      textAlign: 'left',
+      textBaseline: 'middle',
+      fill: '#aaa',
+      dx: 60,
+    })
+    .label({
+      text: (d, i, data) =>
+        i !== 0 ? r(data[i - 1][encodeY], data[i][encodeY]) : '',
+      position: 'top-right',
+      textAlign: 'left',
+      textBaseline: 'middle',
+      dx: 60,
+      dy: 15,
+    });
+
+  intervalChart6Ins
+    .connector()
+    .data([
+      {
+        startX: data[0][encodeX],
+        startY: data[data.length - 1][encodeX],
+        endX: 0,
+        endY: (data[0][encodeY] - data[data.length - 1][encodeY]) / 2,
+      },
+    ])
+    .encode('x', 'startX')
+    .encode('x1', 'startY')
+    .encode('y', 'endX')
+    .encode('y1', 'endY')
+    .label({
+      text: '转换率',
+      position: 'left',
+      textAlign: 'start',
+      textBaseline: 'middle',
+      fill: '#aaa',
+      dx: 10,
+    })
+    .label({
+      text: r(data[0][encodeY], data[data.length - 1][encodeY]),
+      position: 'left',
+      textAlign: 'start',
+      dy: 15,
+      dx: 10,
+      fill: '#000',
+    })
+    .style('stroke', '#aaa')
+    .style('markerEnd', false)
+    .style('connectLength1', -12)
+    .style('offset2', -20);
+
+  intervalChart6Ins.render();
 }
 
 
@@ -736,6 +988,7 @@ const chatLineDateChange = () => {
   setIntervalChart2Data();
   setIntervalChart4Data();
   setIntervalChart5Data();
+  setBaiduData1();
 };
 
 
@@ -743,6 +996,11 @@ const focusFrom = () => {
   console.log('focus');
 };
 let options1Index = 0;
+
+/**
+ * 
+ * @param value 选择不同的官网触发事件
+ */
 const handleChangeFrom = value => {
 
   if (valueCompare.value) {
@@ -757,12 +1015,22 @@ const handleChangeFrom = value => {
   const selectedItem3 = chatAllDataChat3.find(item => item.appId === value);
   const selectedItem4 = chatAllDataChat4.find(item => item.appId === value);
   const selectedItem5 = chatAllDataChat5.find(item => item.appId === value);
+  const selectedItem5_1 = chatAllDataChat5_1.find(item => item.appId === value);
+
+  const selectedItem6 = chatAllDataChat6.value.find(item => item.appId === value);
+  const selectedItem7 = chatAllDataChat7.value.find(item => item.appId === value);
+  const selectedItem8 = chatAllDataChat8.value.find(item => item.appId === value);
 
   if (selectedItem) {
     dateDataSingle.length = 0;
     dateDataSingle.push(...selectedItem.data);
     upChartType();
     //oneChatIns.data(dateDataSingle);
+    if (selectedItem.appId.includes('guonei')) {
+      isGouNei.value = true;
+    } else {
+      isGouNei.value = false;
+    }
 
     if (selectedItem1) {
       console.log('selectedItem1', selectedItem1);
@@ -791,11 +1059,38 @@ const handleChangeFrom = value => {
       upChart4Type();
     }
 
-     if (selectedItem5) {
+    if (selectedItem5) {
       console.log('selectedItem5', selectedItem5);
       dateDataSingleChat5.length = 0;
       dateDataSingleChat5.push(...selectedItem5.data);
       upChart5Type();
+    }
+
+    if (selectedItem5_1) {
+      console.log('selectedItem5_1', selectedItem5_1);
+      dateDataSingleChat5_1.length = 0;
+      dateDataSingleChat5_1.push(...selectedItem5_1.data.data);
+      upChart5Type();
+    }
+
+    if (selectedItem6) {
+      console.log('selectedItem5', selectedItem6);
+      dateDataSingleChat6.value.length = 0;
+      dateDataSingleChat6.value.push(...selectedItem6.data);
+    }
+
+    if (selectedItem7) {
+      console.log('selectedItem5', selectedItem6);
+      dateDataSingleChat7.value.length = 0;
+      dateDataSingleChat7.value.push(...selectedItem7.data);
+    }
+
+    if (selectedItem8) {
+      console.log('selectedItem8', selectedItem8);
+      dateDataSingleChat8_1.value.length = 0;
+      dateDataSingleChat8_2.value.length = 0;
+      dateDataSingleChat8_1.value = (selectedItem8.data.newVisitor);
+      dateDataSingleChat8_2.value = (selectedItem8.data.oldVisitor);
     }
   }
   options2.value.map(item => {
@@ -874,8 +1169,22 @@ const dateDataSingleChat4 = [];//分辨率访问用户用于展示的数据
 const chatAllDataChat5 = [];//不同页面访问用户全部数据
 const dateDataSingleChat5 = [];//不同页面访问用户用于展示的数据
 
+const chatAllDataChat5_1 = [];//不同页面访问用户全部数据 百度数据
+const dateDataSingleChat5_1 = [];//不同页面访问用户用于展示的数据 百度数据
 
-const setOneChartData = (data) => {
+const chatAllDataChat6 = ref([]);//百度搜索词全部数据
+const dateDataSingleChat6 = ref([]);//百度搜索词用于展示的数据
+
+const chatAllDataChat7 = ref([]);//百度来源全部数据
+const dateDataSingleChat7 = ref([]);//百度来源用于展示的数据
+
+const chatAllDataChat8 = ref([]);//百度新老访客全部数据
+const dateDataSingleChat8_1 = ref({});//百度新访客用于展示的数据
+const dateDataSingleChat8_2 = ref({});//百度老访客用于展示的数据
+
+
+
+const setOneChartData = () => {
   //  oneChatIns.coordinate({ transform: [{ type: 'transpose' }] })
   getData().then(
     (res) => {
@@ -903,6 +1212,9 @@ const setOneChartData = (data) => {
 
       fromData.value = options1.value[0].label;
       options2.value[0].disabled = true;
+      if (options1.value[0].value.includes('guonei')) {
+        isGouNei.value = true;
+      }
 
       dateDataSingle.push(...chatAllData[0].data)
       //console.log("dateDataSingle", dateDataSingle)
@@ -916,7 +1228,7 @@ const setOneChartData = (data) => {
 }
 
 
-const setIntervalChart1Data = (data) => {
+const setIntervalChart1Data = () => {
   //  oneChatIns.coordinate({ transform: [{ type: 'transpose' }] })
   chatAllDataChat1.length = 0;
   dateDataSingleChat1.length = 0;
@@ -941,7 +1253,7 @@ const setIntervalChart1Data = (data) => {
 
 }
 
-const setIntervalChart2Data = (data) => {
+const setIntervalChart2Data = () => {
   //  oneChatIns.coordinate({ transform: [{ type: 'transpose' }] })
   chatAllDataChat2.length = 0;
   dateDataSingleChat2.length = 0;
@@ -966,7 +1278,7 @@ const setIntervalChart2Data = (data) => {
 
 }
 
-const setIntervalChart3Data = (data) => {
+const setIntervalChart3Data = () => {
   //  oneChatIns.coordinate({ transform: [{ type: 'transpose' }] })
   chatAllDataChat3.length = 0;
   dateDataSingleChat3.length = 0;
@@ -991,7 +1303,7 @@ const setIntervalChart3Data = (data) => {
 
 }
 
-const setIntervalChart4Data = (data) => {
+const setIntervalChart4Data = () => {
   //  oneChatIns.coordinate({ transform: [{ type: 'transpose' }] })
   chatAllDataChat4.length = 0;
   dateDataSingleChat4.length = 0;
@@ -1016,10 +1328,12 @@ const setIntervalChart4Data = (data) => {
 
 }
 
-const setIntervalChart5Data = (data) => {
+const setIntervalChart5Data = () => {
   //  oneChatIns.coordinate({ transform: [{ type: 'transpose' }] })
   chatAllDataChat5.length = 0;
   dateDataSingleChat5.length = 0;
+  dateDataSingleChat5_1.length = 0;
+  //谷歌数据
   getIntervalChart5Data().then(
     (res) => {
       //console.log('res', res);
@@ -1039,7 +1353,126 @@ const setIntervalChart5Data = (data) => {
     }
   )
 
+  //百度数据
+  getIntervalChart5BaiduData().then(
+    (res) => {
+      console.log('百度数据res', res);
+      chatAllDataChat5_1.length = 0;
+      chatAllDataChat5_1.push(...res.data);
+      chatAllDataChat5_1.map(item => {
+        console.log('chatAllDataChat5_1', item);
+        item.data.data.map(child => {
+          child.appName = item.appName;
+          child.appId = item.appId;
+        })
+
+      })
+      dateDataSingleChat5_1.push(...chatAllDataChat5_1[0].data.data)
+      //console.log("dateDataSingle", dateDataSingle)
+      upChart5Type();
+    }
+  )
+
 }
+
+const setBaiduData1 = () => {
+  getBaiduData1().then(
+    (res) => {
+      chatAllDataChat6.value.length = 0;
+      dateDataSingleChat6.value.length = 0;
+      chatAllDataChat6.value.push(...res.data);
+      dateDataSingleChat6.value.push(...chatAllDataChat6.value[0].data);
+    }
+  )
+
+  getBaiduData2().then(
+    (res) => {
+      chatAllDataChat7.value.length = 0;
+      dateDataSingleChat7.value.length = 0;
+      chatAllDataChat7.value.push(...res.data);
+      dateDataSingleChat7.value.push(...chatAllDataChat7.value[0].data);
+    }
+  )
+
+  getBaiduData3().then(
+    (res) => {
+      chatAllDataChat8.value.length = 0;
+      dateDataSingleChat8_1.value.length = 0;
+      dateDataSingleChat8_2.value.length = 0;
+      chatAllDataChat8.value.push(...res.data);
+      dateDataSingleChat8_1.value = (chatAllDataChat8.value[0].data.newVisitor);
+      dateDataSingleChat8_2.value = (chatAllDataChat8.value[0].data.oldVisitor);
+
+      console.log('dateDataSingleChat8_1', dateDataSingleChat8_1.value);
+
+    }
+  )
+
+}
+
+/**
+ * 获取新老访客数据
+ */
+async function getBaiduData3() {
+  try {
+    spinning.value = true;
+    const response = await axios.post('https://sit-fuse.mychery.com/api/sensor/getVisitorDetail', {
+      //"dateRange": ["20250901", "20250930"],
+      "dateRange": dateRange,
+    }); // 替换为你的API端点
+    const data = response.data;
+    // 处理数据
+    console.log('getVisitorDetail', data);
+    spinning.value = false;
+    return data;
+  } catch (error) {
+    console.error('Error fetching data:', error);
+  }
+}
+
+/**
+ * 获取搜索词和来源网站
+ */
+async function getBaiduData2() {
+  try {
+    spinning.value = true;
+    const response = await axios.post('https://sit-fuse.mychery.com/api/sensor/getTopValue', {
+      //"dateRange": ["20250901", "20250930"],
+      "dateRange": dateRange,
+      "type": "SOURCE",
+    }); // 替换为你的API端点
+    const data = response.data;
+    // 处理数据
+    console.log('getTopValue', data);
+    spinning.value = false;
+    return data;
+  } catch (error) {
+    console.error('Error fetching data:', error);
+  }
+}
+
+
+/**
+ * 获取搜索词和来源网站
+ */
+async function getBaiduData1() {
+  try {
+    spinning.value = true;
+    const response = await axios.post('https://sit-fuse.mychery.com/api/sensor/getTopValue', {
+      //"dateRange": ["20250901", "20250930"],
+      "dateRange": dateRange,
+      "type": "SEARCHKEY",
+    }); // 替换为你的API端点
+    const data = response.data;
+    // 处理数据
+    console.log('getTopValue', data);
+    spinning.value = false;
+    return data;
+  } catch (error) {
+    console.error('Error fetching data:', error);
+  }
+}
+
 
 /**
  * 获取不同页面面积图数据
@@ -1048,6 +1481,27 @@ async function getIntervalChart5Data() {
   try {
     spinning.value = true;
     const response = await axios.post('https://sit-fuse.mychery.com/api/sensor/getPageData', {
+      //"dateRange": ["20250901", "20250930"],
+      "dateRange": dateRange,
+    }); // 替换为你的API端点
+    const data = response.data;
+    // 处理数据
+    console.log('getBrowserData', data);
+    spinning.value = false;
+    return data;
+  } catch (error) {
+    console.error('Error fetching data:', error);
+  }
+}
+
+
+/**
+ * 获取不同页面面积图数据
+ */
+async function getIntervalChart5BaiduData() {
+  try {
+    spinning.value = true;
+    const response = await axios.post('https://sit-fuse.mychery.com/api/sensor/getPageOverview', {
       //"dateRange": ["20250901", "20250930"],
       "dateRange": dateRange,
     }); // 替换为你的API端点
@@ -1203,6 +1657,7 @@ onMounted(() => {
   setIntervalChart3Data()
   setIntervalChart4Data()
   setIntervalChart5Data()
+  setBaiduData1()
 })
 onBeforeUnmount(() => {
   destroyChart()
@@ -1213,11 +1668,114 @@ onBeforeUnmount(() => {
   padding: 16px 0px;
 }
 
+.part-baidu-table {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+
+  .stats-table {
+    width: 100%;
+    margin-top: 10px;
+    border-collapse: collapse;
+    /* 合并单元格边框，避免重复 */
+    text-align: center;
+
+    table-layout: fixed;
+    /* 文字水平居中 */
+    font-family: MiSans;
+    font-size: 14px;
+    font-weight: 330;
+    line-height: 22px;
+    text-align: center;
+    text-transform: capitalize;
+    letter-spacing: 0em;
+    font-variation-settings: "opsz" auto;
+    color: #787A7D;
+  }
+
+  .stats-table td {
+    border: 1px solid #F0F0F0;
+    /* 表格边框样式 */
+    padding: 12px 15px;
+    width: 33.33%;
+    /* 单元格内边距，增加留白 */
+  }
+
+  .part-table-item {
+    height: 394px;
+    border-radius: 8px;
+    background: #fff;
+    padding: 16px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .part-baidu-item3-content {
+    display: flex;
+    flex-direction: row;
+    margin: 10px;
+    justify-content: space-between;
+    align-items: center;
+    height: 80px;
+  }
+
+  .part-baidu-head {
+    width: 100%;
+    display: flex;
+    font-family: MiSans;
+    font-size: 16px;
+    font-weight: 380;
+    line-height: 24px;
+    text-align: center;
+    text-transform: capitalize;
+    letter-spacing: 0em;
+
+    font-variation-settings: "opsz" auto;
+    /* 文字色/基础文字 */
+    color: #1D2129;
+  }
+
+  .part-baidu-table-head {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 16px;
+
+    .table-head-title {
+      font-family: MiSans;
+      font-size: 14px;
+      font-weight: 330;
+      line-height: 22px;
+      text-align: center;
+      text-transform: capitalize;
+      letter-spacing: 0em;
+
+      font-variation-settings: "opsz" auto;
+      color: #787A7D;
+    }
+
+    .table-head-subTitle {
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-right: 16px;
+    }
+  }
+}
+
 .chat-container {
   display: flex;
-  justify-items: start;
+  
+  justify-items: center;
   //background: #176bf8;
-  justify-content: start;
+  justify-content: center !important;
   flex-direction: row;
   align-items: start;
 }
@@ -1623,6 +2181,15 @@ onBeforeUnmount(() => {
     height: 600px;
     width: 100%;
   }
+}
+
+:deep(.ant-btn) {
+  font-family: MiSans !important;
+  font-size: 14px;
+  font-weight: 330;
+  line-height: 22px;
+  text-transform: capitalize;
+  letter-spacing: 0em;
 }
 
 :deep(.ant-select-selection-placeholder) {
