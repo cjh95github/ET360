@@ -49,7 +49,7 @@
         v-if="!tableData.length"
         style="margin-top: 100px; margin-bottom: 100px"
       />
-      <div v-else ref="refRightChat">
+      <div v-else>
         <div class="part-header">
           <h1>组件库使用统计</h1>
         </div>
@@ -81,13 +81,10 @@ import { calculateTotalCostReduction, getComplexityByComponentName } from '@/uti
 import goldenImg from '@/assets/images/jinpai.png'
 import silveryImg from '@/assets/images/yinpai.png'
 const refLeftChat = ref(null)
-const refRightChat = ref(null)
 let refLeftChatInstance = reactive(null)
-let refRightChatInstance = reactive(null)
 const selectValue = ref()
 const selectProjectValue = ref()
 const showLeftChart = ref(false)
-const showRightChart = ref(false)
 const selectOptions = ref([])
 
 const props = defineProps({
@@ -159,14 +156,9 @@ const chartInit = () => {
     container: refLeftChat.value,
     autoFit: true
   })
-  refRightChatInstance = new Chart({
-    container: refRightChat.value,
-    autoFit: true
-  })
 }
 const destroyChart = () => {
   refLeftChatInstance.destroy()
-  refRightChatInstance.destroy()
 }
 const getLibData = (val) => {
   selectOptions.value = props.originData
