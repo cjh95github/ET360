@@ -91,6 +91,7 @@
             1</div>
           <a-select :getPopupContainer="trigger => trigger.parentNode" mode="tag" ref="select"
             v-model:value="pageValue1"
+            placeholder="页面选择"
             style="font-family: PingFang SC !important;width: 174px;font-size: 14px; color:#9797B5" class="select-from"
             :options="pageData" @focus="focusFrom" @change="handleChangePage1"></a-select>
         </div>
@@ -101,6 +102,7 @@
             2</div>
           <a-select :getPopupContainer="trigger => trigger.parentNode" mode="tag" ref="select"
             v-model:value="pageValue2"
+            placeholder="页面选择"
             style="font-family: PingFang SC !important;width: 174px;font-size: 14px; color:#9797B5" class="select-from"
             :options="pageData" @focus="focusFrom" @change="handleChangePage2"></a-select>
         </div>
@@ -111,6 +113,7 @@
             3</div>
           <a-select :getPopupContainer="trigger => trigger.parentNode" mode="tag" ref="select"
             v-model:value="pageValue3"
+            placeholder="页面选择"
             style="font-family: PingFang SC !important;width: 174px;font-size: 14px; color:#9797B5" class="select-from"
             :options="pageData" @focus="focusFrom" @change="handleChangePage3"></a-select>
         </div>
@@ -370,9 +373,9 @@ const peopleAll = ref(0)//过去30分钟活跃用户数
 let pageData = ref([]);//漏斗图页面数据集合
 const spinningPageData = ref(false);
 const spinningPageData1 = ref(false);
-const pageValue3 = ref('')
-const pageValue2 = ref('')
-const pageValue1 = ref('')
+const pageValue3 = ref(undefined)
+const pageValue2 = ref(undefined)
+const pageValue1 = ref(undefined)
 
 let pageValueId1 = '';
 let pageValueId2 = '';
