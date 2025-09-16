@@ -418,7 +418,7 @@ const handleChangePage3 = value => {
 }
 
 const resetPageData = () => {
-  pagesFunnel.length = 0;
+  steps.length = 0;
   pageValue3.value = ''
   pageValue2.value = ''
   pageValue1.value = ''
@@ -2460,6 +2460,22 @@ onBeforeUnmount(() => {
   line-height: 22px;
   text-transform: capitalize;
   letter-spacing: 0em;
+}
+:deep(.ant-btn-primary){
+  background-color: #176bf8 !important;
+  width: 60px;
+  border-radius: 4px;
+  align-items: center;
+  display: flex;
+  justify-content: center;
+}
+:deep(.ant-btn-default){
+    background-color: #fff !important;
+  width: 60px;
+  border-radius: 4px;
+  align-items: center;
+  display: flex;
+  justify-content: center;
 }
 
 :deep(.ant-select-selection-placeholder) {
