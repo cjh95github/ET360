@@ -39,7 +39,7 @@
   </div>
 
   <!-- 总体数据折线图 -->
-  <div class="part-content-chat">
+  <div class="part-content-chat" style="margin-top: 16px;">
     <div class="part-content-one">
 
       <div class="one-title">
@@ -51,7 +51,7 @@
             <div :class="{ 'one-line': index !== oneTitles.length - 1 }"></div>
           </button>
         </div>
-        <button class="one-compare" v-on:click="showDialogChat1 = false">
+        <button v-show="isShowCompare" class="one-compare" v-on:click="showDialogChat1 = false">
           <span class="compare-radio">对比</span>
           <img :src="arrow" style="margin-left: 8px;" />
         </button>
@@ -64,8 +64,91 @@
     </div>
   </div>
 
+   <!-- 漏斗分析 -->
+  <a-spin v-show="!isGouNei" :spinning="spinningPageData">
+    <div class="part-content-one" style="margin-top: 16px;">
+      <p class="part-header-title" style="font-size: 16px;">漏斗分析</p>
+      <div
+        v-if="false"
+        style="display: flex;flex-direction: row;justify-content: start;align-items: center;margin-top: 20px;gap: 16px;">
+        <div class="part-header-title" style="font-size: 14px;">漏斗图形:</div>
+
+        <a-radio-group v-model:value="chart6Type" style="margin-left: 18px;" @change="intervalChart6Type">
+          <a-radio value="funnel" style="color:#383874;font-size: 14px;font-weight: 300;">漏斗图</a-radio>
+          <a-radio value="sankey" style="color:#383874;font-size: 14px;font-weight: 300;">桑基图</a-radio>
+        </a-radio-group>
+
+      </div>
+
+
+      <div
+        style="display: flex;flex-direction: row;justify-content: start;align-items: center;margin-top: 20px;gap: 16px;">
+        <div class="part-header-title" style="font-size: 14px;">漏斗配置:</div>
+
+        <div style="display: flex;flex-direction: row;justify-content: start;align-items: center">
+          <div
+            style="font-size: 12px;justify-content: center;display: flex;align-items: center;margin-left: 16px;margin-right: 16px;width: 20px;height: 20px;background-color: #176BF8;border-radius: 10px;color: #fff;">
+            1</div>
+          <a-select :getPopupContainer="trigger => trigger.parentNode" mode="tag" ref="select"
+            v-model:value="pageValue1"
+            style="font-family: PingFang SC !important;width: 174px;font-size: 14px; color:#9797B5" class="select-from"
+            :options="pageData" @focus="focusFrom" @change="handleChangePage1"></a-select>
+        </div>
+
+        <div style="display: flex;flex-direction: row;justify-content: start;align-items: center">
+          <div
+            style="font-size: 12px;justify-content: center;display: flex;align-items: center;margin-left: 16px;margin-right: 16px;width: 20px;height: 20px;background-color: #176BF8;border-radius: 10px;color: #fff;">
+            2</div>
+          <a-select :getPopupContainer="trigger => trigger.parentNode" mode="tag" ref="select"
+            v-model:value="pageValue2"
+            style="font-family: PingFang SC !important;width: 174px;font-size: 14px; color:#9797B5" class="select-from"
+            :options="pageData" @focus="focusFrom" @change="handleChangePage2"></a-select>
+        </div>
+
+        <div style="display: flex;flex-direction: row;justify-content: start;align-items: center">
+          <div
+            style="font-size: 12px;justify-content: center;display: flex;align-items: center;margin-left: 16px;margin-right: 16px;width: 20px;height: 20px;background-color: #176BF8;border-radius: 10px;color: #fff;">
+            3</div>
+          <a-select :getPopupContainer="trigger => trigger.parentNode" mode="tag" ref="select"
+            v-model:value="pageValue3"
+            style="font-family: PingFang SC !important;width: 174px;font-size: 14px; color:#9797B5" class="select-from"
+            :options="pageData" @focus="focusFrom" @change="handleChangePage3"></a-select>
+        </div>
+      </div>
+      <div style="border-top: 1px dashed #DBDFF1;height: 1px;width: 100%; margin-top: 16px;"></div>
+
+      <div style="width: 100%;display: flex;flex-direction: row-reverse;margin: 16px;gap: 16px;">
+        <a-button style="margin-right: 16px;" @click="resetPageData">重置</a-button>
+        <a-button type="primary" @click="checkPageData">查询</a-button>
+      </div>
+    </div>
+  </a-spin>
+
+  <!-- 漏斗分析的图形展示 -->
+  <a-spin v-show="!isGouNei" :spinning="spinningPageData1">
+    <div class="part-content-one" style="margin-top: 16px;min-height: 384px;">
+      <p class="part-header-title" style="font-size: 16px;">图形展示</p>
+      <div style="width: 100%;height: 1px;background: #F0F0F0;position:absolute;top:50px;left: 0;right: 0;"></div>
+
+      <div v-show="chart6Type === 'funnel'" class="chat-container" style="margin-top: 16px;width: 100%;"
+        ref="intervalChart6"></div>
+      <div v-show="chart6Type === 'sankey'" class="chat-container" style="margin-top: 16px;width: 100%;"
+        ref="intervalChart7"></div>
+    </div>
+  </a-spin>
+
+  <!-- 不同页面的用户访问数 -->
+  <div class="part-content-one" style="margin-top: 16px;">
+    <div class="part-header" style="padding: 0px;min-height: 20px;">
+      不同页面的用户访问数
+    </div>
+    <div style="width: 100%;height: 1px;background: #F0F0F0;position:absolute;top:50px;left: 0;right: 0;"></div>
+
+    <div class="chat-container" style="margin-top: 16px;" ref="intervalChart5"></div>
+  </div>
+
   <!-- 不同纬度的柱状图 -->
-  <div class="part-interval-chat" v-show="!isGouNei">
+  <div class="part-interval-chat" v-show="!isGouNei" style="margin-top: 16px;">
     <!-- 浏览器与设备纬度 -->
     <div class="interval-chart-container">
 
@@ -140,7 +223,7 @@
   </div>
 
   <!-- 百度统计表格 -->
-  <div class="part-baidu-table" v-show="isGouNei">
+  <div class="part-baidu-table" v-show="isGouNei" style="margin-top: 16px;">
     <div class="part-table-item">
       <div class="part-baidu-head">Top10 搜索词</div>
       <div class="part-baidu-table-head">
@@ -233,88 +316,9 @@
     </div>
   </div>
 
-  <!-- 不同页面的用户访问数 -->
-  <div class="part-content-one" style="margin-top: 24px;">
-    <div class="part-header" style="padding: 0px;min-height: 20px;">
-      不同页面的用户访问数
-    </div>
-    <div style="width: 100%;height: 1px;background: #F0F0F0;position:absolute;top:50px;left: 0;right: 0;"></div>
+  
 
-    <div class="chat-container" style="margin-top: 16px;" ref="intervalChart5"></div>
-  </div>
-
-  <!-- 漏斗分析 -->
-  <a-spin :spinning="spinningPageData">
-    <div class="part-content-one" style="margin-top: 16px;">
-      <p class="part-header-title" style="font-size: 16px;">漏斗分析</p>
-      <div
-        v-if="false"
-        style="display: flex;flex-direction: row;justify-content: start;align-items: center;margin-top: 20px;gap: 16px;">
-        <div class="part-header-title" style="font-size: 14px;">漏斗图形:</div>
-
-        <a-radio-group v-model:value="chart6Type" style="margin-left: 18px;" @change="intervalChart6Type">
-          <a-radio value="funnel" style="color:#383874;font-size: 14px;font-weight: 300;">漏斗图</a-radio>
-          <a-radio value="sankey" style="color:#383874;font-size: 14px;font-weight: 300;">桑基图</a-radio>
-        </a-radio-group>
-
-      </div>
-
-
-      <div
-        style="display: flex;flex-direction: row;justify-content: start;align-items: center;margin-top: 20px;gap: 16px;">
-        <div class="part-header-title" style="font-size: 14px;">漏斗配置:</div>
-
-        <div style="display: flex;flex-direction: row;justify-content: start;align-items: center">
-          <div
-            style="font-size: 12px;justify-content: center;display: flex;align-items: center;margin-left: 16px;margin-right: 16px;width: 20px;height: 20px;background-color: #176BF8;border-radius: 10px;color: #fff;">
-            1</div>
-          <a-select :getPopupContainer="trigger => trigger.parentNode" mode="tag" ref="select"
-            v-model:value="pageValue1"
-            style="font-family: PingFang SC !important;width: 174px;font-size: 14px; color:#9797B5" class="select-from"
-            :options="pageData" @focus="focusFrom" @change="handleChangePage1"></a-select>
-        </div>
-
-        <div style="display: flex;flex-direction: row;justify-content: start;align-items: center">
-          <div
-            style="font-size: 12px;justify-content: center;display: flex;align-items: center;margin-left: 16px;margin-right: 16px;width: 20px;height: 20px;background-color: #176BF8;border-radius: 10px;color: #fff;">
-            2</div>
-          <a-select :getPopupContainer="trigger => trigger.parentNode" mode="tag" ref="select"
-            v-model:value="pageValue2"
-            style="font-family: PingFang SC !important;width: 174px;font-size: 14px; color:#9797B5" class="select-from"
-            :options="pageData" @focus="focusFrom" @change="handleChangePage2"></a-select>
-        </div>
-
-        <div style="display: flex;flex-direction: row;justify-content: start;align-items: center">
-          <div
-            style="font-size: 12px;justify-content: center;display: flex;align-items: center;margin-left: 16px;margin-right: 16px;width: 20px;height: 20px;background-color: #176BF8;border-radius: 10px;color: #fff;">
-            3</div>
-          <a-select :getPopupContainer="trigger => trigger.parentNode" mode="tag" ref="select"
-            v-model:value="pageValue3"
-            style="font-family: PingFang SC !important;width: 174px;font-size: 14px; color:#9797B5" class="select-from"
-            :options="pageData" @focus="focusFrom" @change="handleChangePage3"></a-select>
-        </div>
-      </div>
-      <div style="border-top: 1px dashed #DBDFF1;height: 1px;width: 100%; margin-top: 16px;"></div>
-
-      <div style="width: 100%;display: flex;flex-direction: row-reverse;margin: 16px;gap: 16px;">
-        <a-button style="margin-right: 16px;" @click="resetPageData">重置</a-button>
-        <a-button type="primary" @click="checkPageData">查询</a-button>
-      </div>
-    </div>
-  </a-spin>
-
-  <!-- 漏斗分析的图形展示 -->
-  <a-spin :spinning="spinningPageData1">
-    <div class="part-content-one" style="margin-top: 16px;min-height: 384px;">
-      <p class="part-header-title" style="font-size: 16px;">图形展示</p>
-      <div style="width: 100%;height: 1px;background: #F0F0F0;position:absolute;top:50px;left: 0;right: 0;"></div>
-
-      <div v-show="chart6Type === 'funnel'" class="chat-container" style="margin-top: 16px;width: 100%;"
-        ref="intervalChart6"></div>
-      <div v-show="chart6Type === 'sankey'" class="chat-container" style="margin-top: 16px;width: 100%;"
-        ref="intervalChart7"></div>
-    </div>
-  </a-spin>
+ 
 
 
 
@@ -1935,7 +1939,7 @@ onBeforeUnmount(() => {
 </script>
 <style scoped lang="scss">
 .part-content-chat {
-  padding: 16px 0px;
+  //padding: 16px 0px;
 }
 
 .part-baidu-table {
