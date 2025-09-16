@@ -22,9 +22,9 @@
 
     <div class="part-header-filter-time">
       <p class="basic-text">项目选择：</p>
-      <a-select :getPopupContainer="trigger => trigger.parentNode" mode="tag" ref="select" v-model:value="fromData"
+      <a-select :getPopupContainer="trigger => trigger.parentNode" mode="tag" ref="select" v-model:value="fromDataLable"
         style="font-family: PingFang SC !important;width: 174px;font-size: 14px; color:#9797B5" class="select-from"
-        :options="options1" @focus="focusFrom" @change="handleChangeFrom"></a-select>
+        :options="options1" @change="handleChangeFrom"></a-select>
 
 
       <div style="width: 1px;height: 16px;background: #F0F0F0;margin-left: 24px;margin-right: 16px;"></div>
@@ -72,7 +72,7 @@
       <div class="interval-chart-content">
         <div class="interval-chart-header">
           <div class="part-header-title">不同浏览器的用户访问数</div>
-          <button class="one-compare" v-on:click="showDialogChat1 = false">
+          <button v-show="isShowCompare" class="one-compare" v-on:click="showDialogChat1 = false">
             <span class="compare-radio">对比</span>
             <img :src="arrow" style="margin-left: 8px;" />
           </button>
@@ -91,7 +91,7 @@
       <div class="interval-chart-content">
         <div class="interval-chart-header">
           <div class="part-header-title">不同设备的用户访问数</div>
-          <button class="one-compare" v-on:click="showDialogChat1 = false">
+          <button v-show="isShowCompare" class="one-compare" v-on:click="showDialogChat1 = false">
             <span class="compare-radio">对比</span>
             <img :src="arrow" style="margin-left: 8px;" />
           </button>
@@ -109,7 +109,7 @@
           <div class="part-header-title-30" style="display: flex;justify-items: center;align-items: center;">
             过去30分种活跃的用户数 <div class="part-header-title-30-num">{{ peopleAll }}</div>
           </div>
-          <button class="one-compare" v-on:click="showDialogChat1 = false">
+          <button v-show="isShowCompare" class="one-compare" v-on:click="showDialogChat1 = false">
             <span class="compare-radio">对比</span>
             <img :src="arrow" style="margin-left: 8px;" />
           </button>
@@ -122,7 +122,7 @@
       <div class="interval-chart-content">
         <div class="interval-chart-header">
           <div class="part-header-title">不同分辨率的用户访问数</div>
-          <button class="one-compare" v-on:click="showDialogChat1 = false">
+          <button v-show="isShowCompare" class="one-compare" v-on:click="showDialogChat1 = false">
             <span class="compare-radio">对比</span>
             <img :src="arrow" style="margin-left: 8px;" />
           </button>
@@ -244,53 +244,79 @@
   </div>
 
   <!-- 漏斗分析 -->
-  <div class="part-content-one" style="margin-top: 16px;">
-    <p class="part-header-title" style="font-size: 16px;">漏斗分析</p>
-    <div
-      style="display: flex;flex-direction: row;justify-content: start;align-items: center;margin-top: 20px;gap: 16px;">
-      <div class="part-header-title" style="font-size: 14px;">漏斗配置:</div>
+  <a-spin :spinning="spinningPageData">
+    <div class="part-content-one" style="margin-top: 16px;">
+      <p class="part-header-title" style="font-size: 16px;">漏斗分析</p>
+      <div
+        v-if="false"
+        style="display: flex;flex-direction: row;justify-content: start;align-items: center;margin-top: 20px;gap: 16px;">
+        <div class="part-header-title" style="font-size: 14px;">漏斗图形:</div>
 
-      <div style="display: flex;flex-direction: row;justify-content: start;align-items: center">
-        <div
-          style="font-size: 12px;justify-content: center;display: flex;align-items: center;margin-left: 16px;margin-right: 16px;width: 20px;height: 20px;background-color: #176BF8;border-radius: 10px;color: #fff;">
-          1</div>
-        <a-select :getPopupContainer="trigger => trigger.parentNode" mode="tag" ref="select" v-model:value="fromData"
-          style="font-family: PingFang SC !important;width: 174px;font-size: 14px; color:#9797B5" class="select-from"
-          :options="options1" @focus="focusFrom" @change="handleChangeFrom"></a-select>
+        <a-radio-group v-model:value="chart6Type" style="margin-left: 18px;" @change="intervalChart6Type">
+          <a-radio value="funnel" style="color:#383874;font-size: 14px;font-weight: 300;">漏斗图</a-radio>
+          <a-radio value="sankey" style="color:#383874;font-size: 14px;font-weight: 300;">桑基图</a-radio>
+        </a-radio-group>
+
       </div>
 
-      <div style="display: flex;flex-direction: row;justify-content: start;align-items: center">
-        <div
-          style="font-size: 12px;justify-content: center;display: flex;align-items: center;margin-left: 16px;margin-right: 16px;width: 20px;height: 20px;background-color: #176BF8;border-radius: 10px;color: #fff;">
-          2</div>
-        <a-select :getPopupContainer="trigger => trigger.parentNode" mode="tag" ref="select" v-model:value="fromData"
-          style="font-family: PingFang SC !important;width: 174px;font-size: 14px; color:#9797B5" class="select-from"
-          :options="options1" @focus="focusFrom" @change="handleChangeFrom"></a-select>
-      </div>
 
-      <div style="display: flex;flex-direction: row;justify-content: start;align-items: center">
-        <div
-          style="font-size: 12px;justify-content: center;display: flex;align-items: center;margin-left: 16px;margin-right: 16px;width: 20px;height: 20px;background-color: #176BF8;border-radius: 10px;color: #fff;">
-          3</div>
-        <a-select :getPopupContainer="trigger => trigger.parentNode" mode="tag" ref="select" v-model:value="fromData"
-          style="font-family: PingFang SC !important;width: 174px;font-size: 14px; color:#9797B5" class="select-from"
-          :options="options1" @focus="focusFrom" @change="handleChangeFrom"></a-select>
+      <div
+        style="display: flex;flex-direction: row;justify-content: start;align-items: center;margin-top: 20px;gap: 16px;">
+        <div class="part-header-title" style="font-size: 14px;">漏斗配置:</div>
+
+        <div style="display: flex;flex-direction: row;justify-content: start;align-items: center">
+          <div
+            style="font-size: 12px;justify-content: center;display: flex;align-items: center;margin-left: 16px;margin-right: 16px;width: 20px;height: 20px;background-color: #176BF8;border-radius: 10px;color: #fff;">
+            1</div>
+          <a-select :getPopupContainer="trigger => trigger.parentNode" mode="tag" ref="select"
+            v-model:value="pageValue1"
+            style="font-family: PingFang SC !important;width: 174px;font-size: 14px; color:#9797B5" class="select-from"
+            :options="pageData" @focus="focusFrom" @change="handleChangePage1"></a-select>
+        </div>
+
+        <div style="display: flex;flex-direction: row;justify-content: start;align-items: center">
+          <div
+            style="font-size: 12px;justify-content: center;display: flex;align-items: center;margin-left: 16px;margin-right: 16px;width: 20px;height: 20px;background-color: #176BF8;border-radius: 10px;color: #fff;">
+            2</div>
+          <a-select :getPopupContainer="trigger => trigger.parentNode" mode="tag" ref="select"
+            v-model:value="pageValue2"
+            style="font-family: PingFang SC !important;width: 174px;font-size: 14px; color:#9797B5" class="select-from"
+            :options="pageData" @focus="focusFrom" @change="handleChangePage2"></a-select>
+        </div>
+
+        <div style="display: flex;flex-direction: row;justify-content: start;align-items: center">
+          <div
+            style="font-size: 12px;justify-content: center;display: flex;align-items: center;margin-left: 16px;margin-right: 16px;width: 20px;height: 20px;background-color: #176BF8;border-radius: 10px;color: #fff;">
+            3</div>
+          <a-select :getPopupContainer="trigger => trigger.parentNode" mode="tag" ref="select"
+            v-model:value="pageValue3"
+            style="font-family: PingFang SC !important;width: 174px;font-size: 14px; color:#9797B5" class="select-from"
+            :options="pageData" @focus="focusFrom" @change="handleChangePage3"></a-select>
+        </div>
+      </div>
+      <div style="border-top: 1px dashed #DBDFF1;height: 1px;width: 100%; margin-top: 16px;"></div>
+
+      <div style="width: 100%;display: flex;flex-direction: row-reverse;margin: 16px;gap: 16px;">
+        <a-button style="margin-right: 16px;" @click="resetPageData">重置</a-button>
+        <a-button type="primary" @click="checkPageData">查询</a-button>
       </div>
     </div>
-    <div style="border-top: 1px dashed #DBDFF1;height: 1px;width: 100%; margin-top: 16px;"></div>
+  </a-spin>
 
-    <div style="width: 100%;display: flex;flex-direction: row-reverse;margin: 16px;gap: 16px;">
-      <a-button style="margin-right: 16px;">重置</a-button>
-      <a-button type="primary">查询</a-button>
+  <!-- 漏斗分析的图形展示 -->
+  <a-spin :spinning="spinningPageData1">
+    <div class="part-content-one" style="margin-top: 16px;min-height: 384px;">
+      <p class="part-header-title" style="font-size: 16px;">图形展示</p>
+      <div style="width: 100%;height: 1px;background: #F0F0F0;position:absolute;top:50px;left: 0;right: 0;"></div>
+
+      <div v-show="chart6Type === 'funnel'" class="chat-container" style="margin-top: 16px;width: 100%;"
+        ref="intervalChart6"></div>
+      <div v-show="chart6Type === 'sankey'" class="chat-container" style="margin-top: 16px;width: 100%;"
+        ref="intervalChart7"></div>
     </div>
-  </div>
+  </a-spin>
 
-  <div class="part-content-one" style="margin-top: 16px;min-height: 384px;">
-    <p class="part-header-title" style="font-size: 16px;">图形展示</p>
-    <div style="width: 100%;height: 1px;background: #F0F0F0;position:absolute;top:50px;left: 0;right: 0;"></div>
 
-    <div class="chat-container" style="margin-top: 16px;width: 100%;" ref="intervalChart6"></div>
-  </div>
 
   <!-- 对比弹窗 -->
   <div class="dialog-container" v-show="showDialogChat1">
@@ -314,6 +340,9 @@ import newOler from '@/assets/images/newOlder.svg';
 const formattedDate = ref(formatDate(new Date()))
 const dateFormat = 'YYYY-MM-DD';
 const { RangePicker } = DatePicker;
+const fromDataLable = ref('');
+const chart6Type = ref('funnel')
+const isShowCompare = ref(false)
 
 const oneChat = ref(null)
 const intervalChart1 = ref(null)
@@ -322,6 +351,7 @@ const intervalChart3 = ref(null)
 const intervalChart4 = ref(null)
 const intervalChart5 = ref(null)
 const intervalChart6 = ref(null)
+const intervalChart7 = ref(null)
 const isGouNei = ref(true);//是否国内数据
 
 let oneChatIns = reactive(null) //折线图实例
@@ -331,7 +361,102 @@ let intervalChart3Ins = reactive(null) //30分钟活跃用户
 let intervalChart4Ins = reactive(null) //分辨率柱状图实例1
 let intervalChart5Ins = reactive(null) //不同页面图实例
 let intervalChart6Ins = reactive(null) //漏斗分析图
+let intervalChart7Ins = reactive(null) //漏斗分析图桑基图
 const peopleAll = ref(0)//过去30分钟活跃用户数
+let pageData = ref([]);//漏斗图页面数据集合
+const spinningPageData = ref(false);
+const spinningPageData1 = ref(false);
+const pageValue3 = ref('')
+const pageValue2 = ref('')
+const pageValue1 = ref('')
+
+let pageValueId1 = '';
+let pageValueId2 = '';
+let pageValueId3 = '';
+let steps = [];//用于查询漏斗分析页面集合
+
+const intervalChart6Type = e => {
+  console.log("intervalChart6Type", chart6Type.value)
+}
+
+const handleChangePage1 = value => {
+  pageValueId1 = value
+  pageValue1.value = pageData.value.find(item => item.value === pageValueId1).label;
+  console.log("pageValue1.value", pageData.value.find(item => item.value === pageValueId1).label)
+  if(pageValueId1 == pageValueId2){
+    pageValue2.value = '';
+    pageValueId2 = ''
+  }
+  if(pageValueId1 == pageValueId3){
+    pageValue3.value = '';
+    pageValueId3 = ''
+  }
+}
+const handleChangePage2 = value => {
+  pageValueId2 = value
+  pageValue2.value = pageData.value.find(item => item.value === pageValueId2).label;
+  if(pageValueId2 == pageValueId1){
+    pageValue1.value = '';
+    pageValueId1 = ''
+  }
+  if(pageValueId2 == pageValueId3){
+    pageValue3.value = '';
+    pageValueId3 = ''
+  }
+}
+const handleChangePage3 = value => {
+  pageValueId3 = value
+  pageValue3.value = pageData.value.find(item => item.value === pageValueId3).label;
+  if(pageValueId3 == pageValueId1){
+    pageValue1.value = '';
+    pageValueId1 = ''
+  }
+  if(pageValueId3 == pageValueId2){
+    pageValue2.value = '';
+    pageValueId2 = ''
+  }
+}
+
+const resetPageData = () => {
+  pagesFunnel.length = 0;
+  pageValue3.value = ''
+  pageValue2.value = ''
+  pageValue1.value = ''
+  pageValueId1 = '';
+  pageValueId2 = '';
+  pageValueId3 = '';
+}
+
+const checkPageData = () => {
+  steps.length = 0;
+  steps.push({
+    name: pageValue1.value,
+    path: pageValueId1
+  });
+  steps.push({
+    name: pageValue2.value,
+    path: pageValueId2
+  });
+  steps.push({
+    name: pageValue3.value,
+    path: pageValueId3
+  });
+  getFunnelReportData()
+    .then((res) => {
+      dateDataSingleChat9.length = 0;
+      console.log("getFunnelReportData:", res.data);
+
+      res.data.response.map(item => {
+        dateDataSingleChat9.push({
+          text: item.name,
+          value: item.activeUsers,
+        })
+      })
+      upChart6Type()
+    })
+
+}
+
 /**
  * 初始化图表
  */
@@ -378,9 +503,14 @@ const chartInit = () => {
   intervalChart6Ins = new Chart({
     container: intervalChart6.value,
     autoFit: true,
-    width: 480,
+    width: 600,
   });
-  upChart6Type();
+  intervalChart7Ins = new Chart({
+    container: intervalChart7.value,
+    autoFit: true,
+    width: 600,
+  });
+  upChart7Type();
 
 }
 
@@ -394,7 +524,7 @@ const value1 = ref('a');
 const valueDate = ref([]);
 const valueCompare = ref([]);
 const activeTabIndex = ref(0);
-const fromData = ref('');
+const fromData = ref({});
 
 const oneTitleIndex = ref(0);
 const showDialogChat1 = ref(false);
@@ -523,18 +653,6 @@ const upChartType = () => {
     })
     .tooltip(false)
 
-  oneChatIns.options({
-    data: {
-      value: dateDataSingle,
-      transform: [{
-        type: 'filter',
-        callback: (d) => {
-          return d.pv_count !== '--';
-        }
-      }]
-    },
-
-  });
 
   if (dateDataSingle[0].pv_count === '--') {
     oneChatIns.scale('x', {
@@ -543,6 +661,18 @@ const upChartType = () => {
       tickMethod: (min, max, count) => [0, 5, 10, 15, 20,],
       //range: [0, 1], // 指定值域
     })
+    oneChatIns.options({
+      data: {
+        value: dateDataSingle,
+        transform: [{
+          type: 'filter',
+          callback: (d) => {
+            return d.pv_count !== '--';
+          }
+        }]
+      },
+
+    });
   } else {
     console.log('scale', 'scale');
     oneChatIns.scale('x', {
@@ -550,7 +680,24 @@ const upChartType = () => {
       //tickMethod: (min, max, count) => [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24],
       //range: [0, 1], // 指定值域
     })
+    // 根据date属性升序排序
+    const sortedEventsAsc = [...dateDataSingle].sort((a, b) =>
+      new Date(a.date) - new Date(b.date)
+    );
+    oneChatIns.options({
+      data: {
+        value: sortedEventsAsc,
+        transform: [{
+          type: 'filter',
+          callback: (d) => {
+            return d.pv_count !== '--';
+          }
+        }]
+      },
+
+    });
   }
+
   oneChatIns.render();
 }
 
@@ -823,13 +970,10 @@ const upChart5Type = () => {
 }
 
 const upChart6Type = () => {
+  intervalChart6Ins.clear();
+
   const r = (start, end) => `${(((start - end) / start) * 100).toFixed(2)} %`;
-  const data = [
-    { text: '首页', value: 12000 },
-    { text: '车型页面-J8', value: 9800 },
-    { text: '全球属地网站导航页面', value: 6789 },
-    { text: '车型页面-ICAR', value: 4569 },
-  ];
+
   intervalChart6Ins.coordinate({
     transform: [{ type: 'transpose' }],
   });
@@ -837,7 +981,7 @@ const upChart6Type = () => {
   const encodeY = 'value';
   intervalChart6Ins
     .interval()
-    .data(data)
+    .data(dateDataSingleChat9)
     .transform({ type: 'symmetryY' })
     .axis(false)
     .legend(false)
@@ -847,18 +991,30 @@ const upChart6Type = () => {
     .encode('shape', 'funnel')
     .scale('x', { paddingOuter: 0, paddingInner: 0 })
     .label({
-      text: (d) => `${d[encodeX]}`,
+      text: (d) => `${d[encodeX]}
+${d[encodeY]}`,
       position: 'inside',
       fontSize: 14,
     })
+    .style({
+      maxHeight: 3,
+      columnWidthRatio: 0.9,
+      fill: (d, index, data, column) => {
+        if (index == 0) {
+          return '#176BF8'
+        } else if (index == 1) {
+          return '#67A8F9'
+        } else if (index == 2) {
+          return '#88D4FC'
+        }
+      }
+    })
     .label({
-      text: '',
+      text: (d, i) => (i !== 0 ? '_____' : ''),
       // Use div to mock a line.
-      render: (d, data, i) =>
-        i !== 0
-          ? `<div style="height:1px;width:30px;background:#aaa;margin:0 20px;"></div>`
-          : '',
       position: 'top-right',
+      fill: '#aaa',
+      dx: 50,
     })
     .label({
       text: (d, i) => (i !== 0 ? '转换率' : ''),
@@ -874,6 +1030,7 @@ const upChart6Type = () => {
       position: 'top-right',
       textAlign: 'left',
       textBaseline: 'middle',
+      fill: '#aaa',
       dx: 60,
       dy: 15,
     });
@@ -882,10 +1039,10 @@ const upChart6Type = () => {
     .connector()
     .data([
       {
-        startX: data[0][encodeX],
-        startY: data[data.length - 1][encodeX],
+        startX: dateDataSingleChat9[0][encodeX],
+        startY: dateDataSingleChat9[dateDataSingleChat9.length - 1][encodeX],
         endX: 0,
-        endY: (data[0][encodeY] - data[data.length - 1][encodeY]) / 2,
+        endY: (dateDataSingleChat9[0][encodeY] - dateDataSingleChat9[dateDataSingleChat9.length - 1][encodeY]) / 2,
       },
     ])
     .encode('x', 'startX')
@@ -901,7 +1058,7 @@ const upChart6Type = () => {
       dx: 10,
     })
     .label({
-      text: r(data[0][encodeY], data[data.length - 1][encodeY]),
+      text: r(dateDataSingleChat9[0][encodeY], dateDataSingleChat9[dateDataSingleChat9.length - 1][encodeY]),
       position: 'left',
       textAlign: 'start',
       dy: 15,
@@ -914,6 +1071,58 @@ const upChart6Type = () => {
     .style('offset2', -20);
 
   intervalChart6Ins.render();
+}
+
+const upChart7Type = () => {
+  const data = {
+    nodes: [
+      { id: 'a', key: '首页' },
+      { id: 'b', key: '页面1' },
+      { id: 'b_1', key: '页面1' },
+      { id: 'c', key: '页面2' },
+      { id: 'c_1', key: '页面2' },
+    ],
+    links: [
+      { source: 'a', target: 'b', value: 100 },
+      { source: 'b', target: 'c', value: 80 },
+
+      { source: 'c', target: 'b_1', value: 80 },
+      { source: 'b_1', target: 'c_1', value: 40 },
+
+    ],
+  };
+
+  intervalChart7Ins.options({
+    type: 'sankey',
+    width: 900,
+    height: 600,
+    data: {
+      value: data,
+      transform: [
+        {
+          type: 'custom',
+          callback: (data) => ({
+            nodes: data.nodes,
+            links: data.links,
+          }),
+        },
+      ],
+    },
+    layout: {
+      nodeId: (d) => d.id,
+      nodeAlign: 'center',
+      nodePadding: 0.03,
+      iterations: 25,
+    },
+    style: {
+      labelSpacing: 3,
+      labelFontWeight: 'bold',
+      linkFillOpacity: 0.2,
+      linkFill: '#3F96FF',
+    },
+  });
+
+  intervalChart7Ins.render();
 }
 
 
@@ -996,19 +1205,27 @@ const focusFrom = () => {
   console.log('focus');
 };
 let options1Index = 0;
+let chooseAppId = '';
 
 /**
  * 
  * @param value 选择不同的官网触发事件
  */
 const handleChangeFrom = value => {
-
   if (valueCompare.value) {
     valueCompare.value = [];
   }
 
+  console.log("选择:",value)
+  console.log("option1:",options1.value);
+  chooseAppId = value;
+  //fromData.value.value = value;
+  
+  
+
   const selectedItem = chatAllData.find(item => item.appId === value);
   options1Index = chatAllData.findIndex(item => item.appId === value);
+  fromDataLable.value = options1.value[options1Index].label;
 
   const selectedItem1 = chatAllDataChat1.find(item => item.appId === value);
   const selectedItem2 = chatAllDataChat2.find(item => item.appId === value);
@@ -1102,6 +1319,7 @@ const handleChangeFrom = value => {
     const newArr = valueCompare.value.filter(item => item !== value);
     valueCompare.value = newArr;
   }
+  setFunnelReport();
 };
 
 // 时间选项卡数据
@@ -1131,16 +1349,22 @@ const handleDeselect = (value) => {
 function CompareOneChartChange() {
   console.log('selected compare', valueCompare.value);
   dateDataSingle.length = 0;
+  console.log("chatAllData", chatAllData);
   console.log('fromData', options1.value[options1Index].value);
   let selectedItem = chatAllData.find(item => item.appId === options1.value[options1Index].value);
+  console.log("selectedItem:", selectedItem);
   dateDataSingle.push(...selectedItem.data);
   valueCompare.value.map(item => {
     console.log('item', item);
     const index = chatAllData.findIndex(opt => opt.appId === item);
+    console.log('index', index);
     if (index !== -1) {
+      console.log("dateDataSingle:", dateDataSingle);
+      console.log("chatAllData[index].data:", chatAllData[index].data);
       dateDataSingle.push(...chatAllData[index].data);
     }
   });
+  console.log('dateDataSingle', dateDataSingle);
   upChartType();
 }
 
@@ -1182,7 +1406,8 @@ const chatAllDataChat8 = ref([]);//百度新老访客全部数据
 const dateDataSingleChat8_1 = ref({});//百度新访客用于展示的数据
 const dateDataSingleChat8_2 = ref({});//百度老访客用于展示的数据
 
-
+const chatAllDataChat9 = [];//漏斗分析全部数据
+const dateDataSingleChat9 = [];//漏斗分析用于展示的数据
 
 const setOneChartData = () => {
   //  oneChatIns.coordinate({ transform: [{ type: 'transpose' }] })
@@ -1210,18 +1435,21 @@ const setOneChartData = () => {
 
       })
 
-      fromData.value = options1.value[0].label;
+      fromData.value = options1.value[0];
+      fromDataLable.value = options1.value[0].label;
+      console.log('fromData', fromData.value);
       options2.value[0].disabled = true;
       if (options1.value[0].value.includes('guonei')) {
         isGouNei.value = true;
       }
 
       dateDataSingle.push(...chatAllData[0].data)
-      //console.log("dateDataSingle", dateDataSingle)
+      console.log("options1.value", options1.value)
       oneChatIns.data({
         type: 'inline',
         values: [],
       });
+      
       upChartType();
     }
   )
@@ -1410,12 +1638,70 @@ const setBaiduData1 = () => {
 
 }
 
+const setFunnelReport = () => {
+  getPathData()
+    .then((res) => {
+      console.log('getPathData', res.data);
+      if (res.data) {
+        res.data.data.map(item => {
+          pageData.value.push({
+            value: item.path,
+            label: item.name,
+            disabled: false
+          })
+        });
+      }
+
+    })
+}
+
+async function getFunnelReportData() {
+  try {
+    spinningPageData1.value = true;
+    console.log('appId', chooseAppId)
+    const response = await axios.post('https://sit-fuse.mychery.com/api/sensor/getFunnelReport', {
+      //"dateRange": ["20250901", "20250930"],
+      "dateRange": dateRange,
+      "appId": chooseAppId,
+      "steps": steps,
+    }); // 替换为你的API端点
+    spinningPageData1.value = false;
+    const data = response.data;
+    // 处理数据
+    console.log('getFunnelReportData', data);
+    return data;
+  } catch (error) {
+    console.error('Error fetching data:', error);
+  }
+}
+
+/**
+ * 获取用于分析的漏斗页面数据
+ */
+async function getPathData() {
+  try {
+    spinningPageData.value = true;
+    console.log('appId', chooseAppId)
+    const response = await axios.post('https://sit-fuse.mychery.com/api/sensor/getPathData', {
+      //"dateRange": ["20250901", "20250930"],
+      "dateRange": dateRange,
+      "appId": chooseAppId,
+    }); // 替换为你的API端点
+    const data = response.data;
+    // 处理数据
+    spinningPageData.value = false;
+    console.log('getPathData', data);
+    return data;
+  } catch (error) {
+    console.error('Error fetching data:', error);
+  }
+}
+
 /**
  * 获取新老访客数据
  */
 async function getBaiduData3() {
   try {
-    spinning.value = true;
     const response = await axios.post('https://sit-fuse.mychery.com/api/sensor/getVisitorDetail', {
       //"dateRange": ["20250901", "20250930"],
       "dateRange": dateRange,
@@ -1423,7 +1709,6 @@ async function getBaiduData3() {
     const data = response.data;
     // 处理数据
     console.log('getVisitorDetail', data);
-    spinning.value = false;
     return data;
   } catch (error) {
     console.error('Error fetching data:', error);
@@ -1435,7 +1720,6 @@ async function getBaiduData3() {
  */
 async function getBaiduData2() {
   try {
-    spinning.value = true;
     const response = await axios.post('https://sit-fuse.mychery.com/api/sensor/getTopValue', {
       //"dateRange": ["20250901", "20250930"],
       "dateRange": dateRange,
@@ -1444,7 +1728,6 @@ async function getBaiduData2() {
     const data = response.data;
     // 处理数据
     console.log('getTopValue', data);
-    spinning.value = false;
     return data;
   } catch (error) {
     console.error('Error fetching data:', error);
@@ -1457,7 +1740,6 @@ async function getBaiduData2() {
  */
 async function getBaiduData1() {
   try {
-    spinning.value = true;
     const response = await axios.post('https://sit-fuse.mychery.com/api/sensor/getTopValue', {
       //"dateRange": ["20250901", "20250930"],
       "dateRange": dateRange,
@@ -1466,7 +1748,6 @@ async function getBaiduData1() {
     const data = response.data;
     // 处理数据
     console.log('getTopValue', data);
-    spinning.value = false;
     return data;
   } catch (error) {
     console.error('Error fetching data:', error);
@@ -1479,7 +1760,6 @@ async function getBaiduData1() {
  */
 async function getIntervalChart5Data() {
   try {
-    spinning.value = true;
     const response = await axios.post('https://sit-fuse.mychery.com/api/sensor/getPageData', {
       //"dateRange": ["20250901", "20250930"],
       "dateRange": dateRange,
@@ -1487,7 +1767,6 @@ async function getIntervalChart5Data() {
     const data = response.data;
     // 处理数据
     console.log('getBrowserData', data);
-    spinning.value = false;
     return data;
   } catch (error) {
     console.error('Error fetching data:', error);
@@ -1500,7 +1779,6 @@ async function getIntervalChart5Data() {
  */
 async function getIntervalChart5BaiduData() {
   try {
-    spinning.value = true;
     const response = await axios.post('https://sit-fuse.mychery.com/api/sensor/getPageOverview', {
       //"dateRange": ["20250901", "20250930"],
       "dateRange": dateRange,
@@ -1508,7 +1786,6 @@ async function getIntervalChart5BaiduData() {
     const data = response.data;
     // 处理数据
     console.log('getBrowserData', data);
-    spinning.value = false;
     return data;
   } catch (error) {
     console.error('Error fetching data:', error);
@@ -1521,7 +1798,6 @@ async function getIntervalChart5BaiduData() {
  */
 async function getIntervalChart4Data() {
   try {
-    spinning.value = true;
     const response = await axios.post('https://sit-fuse.mychery.com/api/sensor/getResolutionData', {
       //"dateRange": ["20250901", "20250930"],
       "dateRange": dateRange,
@@ -1529,7 +1805,6 @@ async function getIntervalChart4Data() {
     const data = response.data;
     // 处理数据
     console.log('getBrowserData', data);
-    spinning.value = false;
     return data;
   } catch (error) {
     console.error('Error fetching data:', error);
@@ -1541,12 +1816,10 @@ async function getIntervalChart4Data() {
  */
 async function getIntervalChart3Data() {
   try {
-    spinning.value = true;
     const response = await axios.post('https://sit-fuse.mychery.com/api/sensor/getLast30MinutesData', {}); // 替换为你的API端点
     const data = response.data;
     // 处理数据
     console.log('getLast30MinutesData', data);
-    spinning.value = false;
     return data;
   } catch (error) {
     console.error('Error fetching data:', error);
@@ -1560,7 +1833,6 @@ async function getIntervalChart3Data() {
  */
 async function getIntervalChart2Data() {
   try {
-    spinning.value = true;
     const response = await axios.post('https://sit-fuse.mychery.com/api/sensor/getDeviceData', {
       //"dateRange": ["20250901", "20250930"],
       "dateRange": dateRange,
@@ -1568,7 +1840,6 @@ async function getIntervalChart2Data() {
     const data = response.data;
     // 处理数据
     console.log('getDeviceData', data);
-    spinning.value = false;
     return data;
   } catch (error) {
     console.error('Error fetching data:', error);
@@ -1582,7 +1853,6 @@ async function getIntervalChart2Data() {
  */
 async function getIntervalChart1Data() {
   try {
-    spinning.value = true;
     const response = await axios.post('https://sit-fuse.mychery.com/api/sensor/getBrowserData', {
       //"dateRange": ["20250901", "20250930"],
       "dateRange": dateRange,
@@ -1590,7 +1860,6 @@ async function getIntervalChart1Data() {
     const data = response.data;
     // 处理数据
     console.log('getBrowserData', data);
-    spinning.value = false;
     return data;
   } catch (error) {
     console.error('Error fetching data:', error);
@@ -1658,6 +1927,7 @@ onMounted(() => {
   setIntervalChart4Data()
   setIntervalChart5Data()
   setBaiduData1()
+  setFunnelReport()
 })
 onBeforeUnmount(() => {
   destroyChart()
@@ -1772,7 +2042,7 @@ onBeforeUnmount(() => {
 
 .chat-container {
   display: flex;
-  
+
   justify-items: center;
   //background: #176bf8;
   justify-content: center !important;
