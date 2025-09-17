@@ -8,7 +8,7 @@
     <Textarea placeholder="问题描述" class="mt-12" auto-size style=" border: none;" />
     <div v-for="(field, key) in configForm" :key="key" class="field-wrapper">
       <template v-if="field.type === '1'">
-        <div class="mt-60 field-item">
+        <div class="mt-60 field-item" v-show="showQuestion(field)">
           <div class="question-title"><span class="question-index">{{ key + 1 }}<img class="question-index-icon"
                 src="./images/right.png" alt="" /></span> {{ field.title }}</div>
           <Textarea v-model:value="field.text" placeholder="问题描述" class="mt-12" auto-size
@@ -28,7 +28,7 @@
                 src="./images/plus.png" alt="" /> 添加选项</div>
             <div class="side-bar" >
               <img src="./images/delete.png" @click="removeQuestion(key)" alt="" class="item-delete" />
-              <img src="./images/more.png" alt="" class="item-more" />
+              <img src="./images/more.png" alt="" class="item-more" @click="openVisibilityModal(field.id)" />
             </div>
 
           </div>
@@ -43,14 +43,14 @@
               <div class="add-type-item" @click="onAddFromPopover('4', key, field.id)">评分题</div>
             </div>
           </template>
-          <Button type="dashed" class="mt-12">
+          <Button type="dashed" class="mt-12 insert-btn" v-show="showQuestion(field)">
             <PlusOutlined />插入问题
           </Button>
         </Popover>
         <Button danger class="mt-12 ml-20" @click="removeQuestion(key)" style="display: none;">删除题目</Button>
       </template>
       <template v-else-if="field.type === '2'">
-        <div class="mt-60 field-item">
+        <div class="mt-60 field-item" v-show="showQuestion(field)">
           <div class="question-title">
             <span class="question-index">{{ key + 1 }}<img class="question-index-icon" src="./images/right.png" alt="" /></span> {{ field.title }}
           </div>
@@ -68,7 +68,7 @@
             </div>
             <div class="side-bar">
               <img src="./images/delete.png" @click="removeQuestion(key)" alt="" class="item-delete" />
-              <img src="./images/more.png" alt="" class="item-more" />
+              <img src="./images/more.png" alt="" class="item-more" @click="openVisibilityModal(field.id)" />
             </div>
           </div>
         </div>
@@ -82,12 +82,12 @@
               <div class="add-type-item" @click="onAddFromPopover('4', key, field.id)">评分题</div>
             </div>
           </template>
-          <Button type="dashed" class="mt-12 insert-btn"><PlusOutlined />插入问题</Button>
+          <Button type="dashed" class="mt-12 insert-btn" v-show="showQuestion(field)"><PlusOutlined />插入问题</Button>
         </Popover>
         <Button danger class="mt-12 ml-20" @click="removeQuestion(key)" style="display: none;">删除题目</Button>
       </template>
       <template v-else-if="field.type === '3'">
-        <div class="mt-60 field-item">
+        <div class="mt-60 field-item" v-show="showQuestion(field)">
           <div class="question-title">
             <span class="question-index">{{ key + 1 }}<img class="question-index-icon" src="./images/right.png" alt="" /></span> {{ field.title }}
           </div>
@@ -96,7 +96,7 @@
             class="mt-16" style="width: 500px; display: block; border-radius: 8px; min-height: 120px; padding-left: 12px !important;" />
           <div class="side-bar">
             <img src="./images/delete.png" @click="removeQuestion(key)" alt="" class="item-delete" />
-            <img src="./images/more.png" alt="" class="item-more" />
+            <img src="./images/more.png" alt="" class="item-more" @click="openVisibilityModal(field.id)" />
           </div>
         </div>
 
@@ -109,7 +109,7 @@
               <div class="add-type-item" @click="onAddFromPopover('4', key, field.id)">评分题</div>
             </div>
           </template>
-          <Button type="dashed" class="mt-12 insert-btn"><PlusOutlined />插入问题</Button>
+          <Button type="dashed" class="mt-12 insert-btn" v-show="showQuestion(field)"><PlusOutlined />插入问题</Button>
         </Popover>
         <Button danger class="mt-12 ml-20" @click="removeQuestion(key)" style="display: none;">删除题目</Button>
       </template>
@@ -124,7 +124,7 @@
       </template> -->
 
       <template v-else-if="field.type === '4'">
-        <div class="mt-60 field-item">
+        <div class="mt-60 field-item" v-show="showQuestion(field)">
           <div class="question-title">
             <span class="question-index">{{ key + 1 }}<img class="question-index-icon" src="./images/right.png" alt="" /></span> {{ field.title }}
           </div>
@@ -137,7 +137,7 @@
           </div>
           <div class="side-bar">
             <img src="./images/delete.png" @click="removeQuestion(key)" alt="" class="item-delete" />
-            <img src="./images/more.png" alt="" class="item-more" />
+            <img src="./images/more.png" alt="" class="item-more" @click="openVisibilityModal(field.id)" />
           </div>
         </div>
 
@@ -150,7 +150,7 @@
               <div class="add-type-item" @click="onAddFromPopover('4', key, field.id)">评分题</div>
             </div>
           </template>
-          <Button type="dashed" class="mt-12 insert-btn"><PlusOutlined />插入问题</Button>
+          <Button type="dashed" class="mt-12 insert-btn" v-show="showQuestion(field)"><PlusOutlined />插入问题</Button>
         </Popover>
         <Button danger class="mt-12 ml-20" @click="removeQuestion(key)" style="display: none;">删除题目</Button>
       </template>
@@ -158,8 +158,32 @@
 
     </div>
 
-    <Button type="primary" @click="saveQuestionnaire" class="mt-20">保存问卷</Button>
+    <div class="btn-wrapper">
+  <Button type="primary" @click="saveQuestionnaire" class="mt-20 save-btn">
+    保存问卷
+  </Button>
+</div>
+
     <!-- <Checkbox.Group v-model:value="value3" :options="options" /> -->
+    <Modal v-model:open="visibilityModal.open" title="题目显示逻辑" :maskClosable="false">
+      <div class="select-equals-row mt-12">
+        <Select v-model:value="visibilityModal.selectedQuestionId"
+                :options="questionNumberOptions"
+                placeholder="请选择题目编号"
+                style="width: 320px;" />
+        <span class="equals-text">等于</span>
+        <Select v-model:value="visibilityModal.selectedAnswerValue"
+                :options="answerOptionsForSelectedQuestion"
+                :disabled="answerOptionsForSelectedQuestion.length === 0"
+                placeholder="请选择答案选项"
+                style="width: 320px;" />
+      </div>
+
+      <template #footer>
+        <Button @click="closeVisibilityModal">取消</Button>
+        <Button type="primary" @click="confirmVisibility">确定</Button>
+      </template>
+    </Modal>
   </div>
 </template>
 <script setup lang="ts">
@@ -181,7 +205,7 @@ import {
 } from '@design-middle-center/fuse-design-vue'
 import { Item } from 'ant-design-vue/es/menu';
 import { PlusOutlined } from '@ant-design/icons-vue'
-import { ref, onBeforeMount } from 'vue'
+import { ref, onBeforeMount, computed } from 'vue'
 interface IConfigForm {
   type: string;
   id: string;
@@ -190,6 +214,7 @@ interface IConfigForm {
   selectedOption?: string;
   selectedOptions?: string[];
   data?: Array<{ type: string, text: string, questionDesc?: string }> | Array<{ value: string, label: string }>;
+  visibleIf?: { questionId: string; answerValue: string };
 }
 const random8 = () => Math.random().toString(36).slice(-8);
 const random12 = () => Math.random().toString(36).slice(-10);
@@ -340,12 +365,120 @@ const onAddFromPopover = (type: string, index: number, id: string) => {
   addMenuVisible.value[id] = false
 }
 
+// 可见性 Modal 状态
+const visibilityModal = ref({
+  open: false,
+  workingFieldId: null,
+  selectedQuestionId: undefined,
+  selectedAnswerValue: undefined,
+})
+
+// 打开/关闭
+const openVisibilityModal = (fieldId: string) => {
+  visibilityModal.value.open = true;
+  visibilityModal.value.workingFieldId = fieldId;
+  visibilityModal.value.selectedQuestionId = undefined;
+  visibilityModal.value.selectedAnswerValue = undefined;
+};
+const closeVisibilityModal = () => {
+  visibilityModal.value.open = false;
+  visibilityModal.value.workingFieldId = null;
+  visibilityModal.value.selectedQuestionId = undefined;
+  visibilityModal.value.selectedAnswerValue = undefined;
+};
+
+// 题目编号下拉（按当前顺序，显示“1、2、3...”）
+const questionNumberOptions = computed(() => {
+  const workingId = visibilityModal.value.workingFieldId;
+  return configForm.value
+    .filter(q => q.id !== workingId)
+    .map(q => {
+      const idx = configForm.value.findIndex(x => x.id === q.id);
+      return { label: `${idx + 1}（${q.title || typeToLabel(q.type)}）`, value: q.id };
+    });
+});
+
+// 依据所选题目，给出答案选项（单选/多选用 data；评分题给 1~5；简答题无选项）
+const answerOptionsForSelectedQuestion = computed(() => {
+  const qid = visibilityModal.value.selectedQuestionId;
+  if (!qid) return [];
+  const q = configForm.value.find(x => x.id === qid);
+  if (!q) return [];
+  if (q.type === '1' || q.type === '2') {
+    const arr = (q.data as Array<{ value: string; label: string }>) || [];
+    return arr.map(opt => ({ label: opt.label || opt.value, value: opt.value }));
+  } else if (q.type === '4') {
+    return [
+      { label: '😡 1', value: '1' },
+      { label: '😕 2', value: '2' },
+      { label: '😐 3', value: '3' },
+      { label: '🙂 4', value: '4' },
+      { label: '😄 5', value: '5' },
+    ];
+  }
+  // 简答题无预设选项
+  return [];
+});
+
+// 确认：把条件写入当前题目 visibleIf
+const confirmVisibility = () => {
+  const workingId = visibilityModal.value.workingFieldId;
+  if (!workingId) return;
+  const idx = configForm.value.findIndex(x => x.id === workingId);
+  if (idx === -1) return;
+
+  const qid = visibilityModal.value.selectedQuestionId;
+  const ans = visibilityModal.value.selectedAnswerValue;
+  if (!qid || !ans) {
+    closeVisibilityModal();
+    return;
+  }
+  if (qid === workingId) {
+    message?.warning?.('不能选择当前题目作为条件');
+    return;
+  }
+  configForm.value[idx].visibleIf = { questionId: qid, answerValue: String(ans) };
+  closeVisibilityModal();
+};
+
+// 工具：类型转标签
+const typeToLabel = (type: string) => {
+  switch (type) {
+    case '1': return '单选题';
+    case '2': return '多选题';
+    case '3': return '简答题';
+    case '4': return '评分题';
+    default: return '题目';
+  }
+};
+
+// 显示逻辑：没有条件 => 显示；有条件 => 对应题的答案匹配才显示
+const showQuestion = (field: IConfigForm): boolean => {
+  const cond = field.visibleIf;
+  if (!cond) return true;
+  const refQ = configForm.value.find(x => x.id === cond.questionId);
+  if (!refQ) return true; // 参考题被删，则不限制显示
+
+  if (refQ.type === '1') {
+    // 单选
+    return (refQ.selectedOption || '') === cond.answerValue;
+  } else if (refQ.type === '2') {
+    // 多选
+    return (refQ.selectedOptions || []).includes(cond.answerValue);
+  } else if (refQ.type === '4') {
+    // 评分
+    return String(refQ.selected || '') === cond.answerValue;
+  }
+  // 简答题不产生选项，默认不匹配（或放宽为始终显示）
+  return true;
+};
+
 </script>
 <style scoped lang="scss">
 .chery-config-questionnaire {
   background: white;
   border-radius: 8px;
-  padding: 20px 20px 20px 45px;
+  padding: 20px 45px 20px 45px;
   width: 100%;
   min-height: 100vh;
 
@@ -547,6 +680,22 @@ const onAddFromPopover = (type: string, index: number, id: string) => {
   opacity: 1;
   visibility: visible;
 }
+.select-equals-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.equals-text {
+  color: #666;
+  white-space: nowrap;
+}
+.btn-wrapper {
+  display: flex;
+}
+.save-btn {
+  margin-left: auto;
+}
+
 </style>
 <style>
 .ant-input:focus {
@@ -566,11 +715,15 @@ const onAddFromPopover = (type: string, index: number, id: string) => {
   margin-inline-end: 8px;
 }
 
-.ant-btn {
+/* .ant-btn {
   padding: 4px 32px;
   background: #F2F2F0;
+} */
+.insert-btn {
+  padding: 4px 32px;
+  margin-left: 32px;
+  background: #F2F2F0;
 }
-
 .ant-btn-dashed {
   border-style: none !important;
 }

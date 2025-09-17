@@ -29,7 +29,7 @@ const menuItems = ref([
       {
         key: '2-1',
         label: '问卷配置',
-        path: '/businessComp'
+        path: '/createQuestion'
       }
     ]
   },
