@@ -34,12 +34,12 @@ if (isDev) {
       name: 'compReuseOverviewTest',
       component: compReuseOverviewPageTest
     },
-     {
+    {
       path: '/buriedPoint',
       name: 'buriedPoint',
       component: buriedPointPage
     },
-     {
+    {
       path: '/buriedPointTest',
       name: 'buriedPointTest',
       component: buriedPointPageTest
@@ -57,11 +57,16 @@ if (isDev) {
       name: 'compReuseOverview',
       component: compReuseOverviewPage
     },
- {
+    {
       path: '/buriedPoint',
       name: 'buriedPoint',
       component: buriedPointPage
     },
+    {
+      path: '/createQuestion',
+      name: 'createQuestion',
+      component: createQuestion
+    }
   ]
 }
 export { customRouteList }
