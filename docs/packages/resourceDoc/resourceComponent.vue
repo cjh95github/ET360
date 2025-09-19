@@ -2,8 +2,8 @@
 const openResource = (index) => {
   //资源
   const url = [
-    'https://mastergo.com/goto/GF1GGVtw?page_id=2565:147804&file=137376088182701',
-    'https://mastergo.com/goto/GF1FQ73g?page_id=0:92&file=119802558162705',
+    'https://mastergo.com/goto/MLjRTJTN?page_id=2565:147804&file=136984977843337',
+    'https://mastergo.com/goto/MLjXqXUL?page_id=0:2&layer_id=106:25529&file=134360733411810',
     'https://mastergo.com/goto/GF1Hkx5G?page_id=1:4723&file=150236202454308',
     'https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/%E4%B8%9A%E5%8A%A1%E7%B3%BB%E7%BB%9FPC%E9%80%9A%E7%94%A8%E7%BB%84%E4%BB%B6.rplib',
     'https://static-resource-data.obs.cn-east-3.myhuaweicloud.com/design-middle-center/%E4%B8%9A%E5%8A%A1%E7%B3%BB%E7%BB%9FAPP%E9%80%9A%E7%94%A8%E7%BB%84%E4%BB%B6.rplib'
@@ -15,26 +15,26 @@ const openResource = (index) => {
 <template>
   <div class="resource-container">
     <div class="resource-item">
-      <img class="item-img" src="/assets/resourceDoc/5.png" alt="" />
+      <img class="item-img" src="/assets/resourceDoc/5.webp" alt="" />
       <div class="item-main-text">
         <img src="/assets/resourceDoc/4.png" class="item-icon" alt="" />
-        <span class="item-title">Web组件库 MasterGo资源</span>
+        <span class="item-title">B端Web组件库 MasterGo资源</span>
       </div>
       <a-button type="primary" class="open-btn" @click="openResource(0)">打开</a-button>
     </div>
     <div class="resource-item">
-      <img class="item-img" src="/assets/resourceDoc/6.png" alt="" />
+      <img class="item-img" src="/assets/resourceDoc/6.webp" alt="" />
       <div class="item-main-text">
         <img src="/assets/resourceDoc/4.png" class="item-icon" alt="" />
-        <span class="item-title">Web组件库 MasterGo资源</span>
+        <span class="item-title">B端Mobile组件库 MasterGo资源</span>
       </div>
       <a-button type="primary" class="open-btn" @click="openResource(1)">打开</a-button>
     </div>
     <div class="resource-item">
-      <img class="item-img" src="/assets/resourceDoc/7.png" alt="" />
+      <img class="item-img" src="/assets/resourceDoc/7.webp" alt="" />
       <div class="item-main-text">
         <img src="/assets/resourceDoc/4.png" class="item-icon" alt="" />
-        <span class="item-title">Web组件库 MasterGo资源</span>
+        <span class="item-title">图标 MasterGo资源</span>
       </div>
       <a-button type="primary" class="open-btn" @click="openResource(2)">打开</a-button>
     </div>
